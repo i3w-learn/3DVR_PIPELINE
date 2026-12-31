@@ -880,6 +880,7 @@ No attribution is required for these. They are listed for the record.
 - Own work, made from numbers by tools/build/rasoighar-make.js (with -form, -heads, -skin, -hair, -body, -cloth, -net, -people) and tools/build/rasoighar-pictures.js
 - Own work: photographs of this project's own three-dimensional things, taken by tools/build/road-cards.js; the bend of the road, the bucket and the cap are modelled in that script.
 - Poly Haven (polyhaven.com): red_sandstone_pavement, white_rough_plaster, sandstone_cracks, weathered_brown_planks, and the bark of the neem out of the sheet of barks of evs-nur-trees (japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore; all CC0) — photographed surfaces; everything else made by this project
+- Poly Haven panoramas: evening_field, kloofendal_48d_partly_cloudy_puresky, belfast_sunset, lakeside_sunrise, snow_field_2, goegap, shudu_lake, epping_forest_01; Poly Haven photo textures: clay_plaster, dirt_floor, reed_roof_04, red_brick, grey_plaster, beige_wall_001, weathered_brown_planks, raw_plank_wall, snow_02, aerial_beach_01, rough_linen, bamboo_wall, bamboo_wall_03, bark_willow_02, stone_pathway_02, leafy_grass, forrest_ground_01, clay_roof_tiles_02; bark of the trees from the Poly Haven photographs of the note chhaon (evs-nur-trees); everything else made by this project
 - Poly Haven — Aerial Beach 01
 - Poly Haven — Belfast Sunset (Pure Sky)
 - Poly Haven — Island Tree 01 (photoscan)

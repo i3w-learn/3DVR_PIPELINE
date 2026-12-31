@@ -1,182 +1,87 @@
 #!/usr/bin/env node
 /**
- * Lay out "Types of houses" (UKG EVS).
+ * Lay out "Types of houses" (UKG EVS): "Many kinds of houses".
  *
- *   node tools/build/housetypes.js     writes app/stages/gharyatra.json and
- *                                      app/lessons/evs-ukg-types-of-houses.json
+ *   node tools/build/housetypes.js     writes app/stages/basera.json and app/lessons/evs-ukg-types-of-houses.json
  *
- * A walk past eight houses. On one plain page, on one low oval stand, a boy
- * with a small backpack goes from house to house. Each house stands big in
- * front of the child as it is named, and is then made again out of what the
- * voice says it is made of, or does what the voice says it does:
+ * A girl and a boy carry a lantern made of a snail's shell and look for the house in which it may shine. Every house is built before the child's eyes out of
+ * what the voice says it is made of, in a world of its own, and then somebody lives in it:
  *
- *   HUT          two hands pat the mud wall; bundles of straw land as its roof
- *   PUCCA HOUSE  red bricks stack, cement runs between them; the boy pushes
- *                it with all his might and it does not stir
- *   FLATS        four floors come down one on another; a family waves from each
- *   HOUSEBOAT    glides in, bobs, its window opens and a family waves
- *   IGLOO        blocks of ice stack into a dome in falling snow
- *   TENT         cloth unrolls over poles; folded up, a man carries it on his
- *                back to another place and it goes up again
- *   STILT HOUSE  its poles grow tall; the water rises and stays below it
- *   TREE HOUSE   comes down among the branches; the boy climbs up to it
+ *   1 the village field in the evening     2 HUT: mud goes on a frame of twigs, straw on the rafters     3 PUCCA HOUSE: bricks row by row, cement over them
+ *   4 FLATS: floor on floor, a family lives on each                 5 HOUSEBOAT: carved wood on a misty lake      6 IGLOO: blocks of snow in a spiral
+ *   7 TENT: cloth goes up over poles in the desert                  8 STILT HOUSE: the river rises, the floor stays dry      9 TREE HOUSE in a great banyan
+ *   10 all eight, small and lit, in the night; the lantern shines on the child
  *
- * On the first step the eight peep up small beside him, on the last they stand
- * in two rows and he asks the child about their own house.
- *
- * Everything seen is `gharsair` (app/src/builders/gharsair.js), with its houses
- * (gharghar.js) and its people (gharfolk.js); the second at which each word is
- * said in each language is in gharsair.js too. HERE are the words, where the
- * names hang, and the page.
- *
- * The words are in English and Hindi (`say`); Marathi and Odia come from
- * raw/translations/. A clip is named after its step
- * (evs-ukg-types-of-houses-s03.mp3).
+ * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was. When a word is said, in each language, stands
+ * in tools/build/houses-times.json. All that is seen: app/src/builders/basera.js and its helpers; pictures: tools/build/basera-pictures.js; people: tools/build/basera-make.js.
  */
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { signs } from '../lib/nature.js';
-import { ROOT, STAGES_DIR, lessonFile } from '../lib/paths.js';
-import { lessonText } from '../lib/score.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'evs-ukg-types-of-houses';
-const STAGE = 'gharyatra';
-
-/** One page, one colour for every name. */
-const PAGE = '#bfe4e6', INK = '#b23a24';
-
-/* ------------------------------------------------------------ the steps -- */
-
+const LESSON = 'evs-ukg-types-of-houses', STAGE = 'basera';
+const TIMES = JSON.parse(await fs.readFile(new URL('./houses-times.json', import.meta.url), 'utf8'));
+/** The second at which the longest of the four recordings of a step ends. */
+const SAID = [8.4, 5.1, 7.6, 6.4, 7.5, 5.3, 8.4, 8.6, 5.5, 5.7];
+/** The steps, in order: the name that comes up, the least time a step may take (milliseconds), and what is said. */
 const STEPS = [
-  {
-    act: 'hello', key: 'Houses', word: 'HOUSES', hindi: 'घर',
-    say: { en: 'Hello kids! People live in many kinds of houses. Let us go and see them.', hi: 'नमस्ते बच्चो! लोग कई तरह के घरों में रहते हैं। चलो, उन्हें देखने चलें।' },
-  },
-  {
-    act: 'hut', key: 'Hut', word: 'HUT', hindi: 'झोपड़ी',
-    say: { en: 'This is a hut. It is made of mud and straw.', hi: 'यह झोपड़ी है। यह मिट्टी और घास-फूस से बनी है।' },
-  },
-  {
-    // Longer than its clip asks: in Odia "It is strong" comes late, and the push and the thumbs up follow it.
-    act: 'pucca', key: 'Pucca', word: 'PUCCA HOUSE', hindi: 'पक्का घर', length: 10500,
-    say: { en: 'This is a pucca house. It is made of bricks and cement. It is strong.', hi: 'यह पक्का घर है। यह ईंट और सीमेंट से बना है। यह मज़बूत है।' },
-  },
-  {
-    act: 'flats', key: 'Flats', word: 'FLATS', hindi: 'फ़्लैट',
-    say: { en: 'These are flats. Many families live here, one above the other.', hi: 'ये फ़्लैट हैं। इनमें बहुत से परिवार एक के ऊपर एक रहते हैं।' },
-  },
-  {
-    act: 'boat', key: 'Boat', word: 'HOUSEBOAT', hindi: 'हाउसबोट', x: -1.17, // the longest name: further in, or its H is on the rim of a headset's lens
-    say: { en: 'This is a houseboat. It floats on the water, and people live in it.', hi: 'यह हाउसबोट है। यह पानी पर तैरती है, और लोग इसमें रहते हैं।' },
-  },
-  {
-    act: 'igloo', key: 'Igloo', word: 'IGLOO', hindi: 'इग्लू',
-    say: { en: 'This is an igloo. It is made of blocks of ice and snow.', hi: 'यह इग्लू है। यह बर्फ़ के टुकड़ों से बना है।' },
-  },
-  {
-    act: 'tent', key: 'Tent', word: 'TENT', hindi: 'तंबू',
-    say: { en: 'This is a tent. It is made of cloth. People can carry it from place to place.', hi: 'यह तंबू है। यह कपड़े से बना है। लोग इसे एक जगह से दूसरी जगह ले जा सकते हैं।' },
-  },
-  {
-    act: 'stilt', key: 'Stilt', word: 'STILT HOUSE', hindi: 'खंभों पर घर',
-    say: { en: 'This is a stilt house. It stands on tall poles, so the water stays below it.', hi: 'यह खंभों पर बना घर है। यह ऊँचे खंभों पर खड़ा है, ताकि पानी नीचे ही रहे।' },
-  },
-  {
-    act: 'tree', key: 'Tree', word: 'TREE HOUSE', hindi: 'पेड़ घर',
-    say: { en: 'This is a tree house. It is built high up in a tree.', hi: 'यह पेड़ घर है। यह एक पेड़ पर ऊँचाई पर बना है।' },
-  },
-  {
-    act: 'all', key: 'Houses', word: 'HOUSES', hindi: 'घर',
-    say: { en: 'There are many kinds of houses. What kind of house do you live in?', hi: 'घर कई तरह के होते हैं। तुम किस तरह के घर में रहते हो?' },
-  },
+  { word: 'HOUSES', hindi: 'घर', length: 10000, say: { en: 'Hello kids! People live in many kinds of houses. Let us go and see them.', hi: 'नमस्ते बच्चो! लोग कई तरह के घरों में रहते हैं। चलो, उन्हें देखने चलें।' } },
+  { word: 'HUT', hindi: 'झोपड़ी', length: 9000, say: { en: 'This is a hut. It is made of mud and straw.', hi: 'यह झोपड़ी है। यह मिट्टी और घास-फूस से बनी है।' } },
+  { word: 'PUCCA HOUSE', hindi: 'पक्का घर', length: 10500, say: { en: 'This is a pucca house. It is made of bricks and cement. It is strong.', hi: 'यह पक्का घर है। यह ईंट और सीमेंट से बना है। यह मज़बूत है।' } },
+  { word: 'FLATS', hindi: 'फ़्लैट', length: 9000, say: { en: 'These are flats. Many families live here, one above the other.', hi: 'ये फ़्लैट हैं। इनमें बहुत से परिवार एक के ऊपर एक रहते हैं।' } },
+  { word: 'HOUSEBOAT', hindi: 'हाउसबोट', length: 9500, say: { en: 'This is a houseboat. It floats on the water, and people live in it.', hi: 'यह हाउसबोट है। यह पानी पर तैरती है, और लोग इसमें रहते हैं।' } },
+  { word: 'IGLOO', hindi: 'इग्लू', length: 9000, say: { en: 'This is an igloo. It is made of blocks of ice and snow.', hi: 'यह इग्लू है। यह बर्फ़ के टुकड़ों से बना है।' } },
+  { word: 'TENT', hindi: 'तंबू', length: 10500, say: { en: 'This is a tent. It is made of cloth. People can carry it from place to place.', hi: 'यह तंबू है। यह कपड़े से बना है। लोग इसे एक जगह से दूसरी जगह ले जा सकते हैं।' } },
+  { word: 'STILT HOUSE', hindi: 'खंभों पर घर', length: 10500, say: { en: 'This is a stilt house. It stands on tall poles, so the water stays below it.', hi: 'यह खंभों पर बना घर है। यह ऊँचे खंभों पर खड़ा है, ताकि पानी नीचे ही रहे।' } },
+  { word: 'TREE HOUSE', hindi: 'पेड़ घर', length: 9000, say: { en: 'This is a tree house. It is built high up in a tree.', hi: 'यह पेड़ घर है। यह एक पेड़ पर ऊँचाई पर बना है।' } },
+  { word: 'HOUSES', hindi: 'घर', length: 9000, say: { en: 'There are many kinds of houses. What kind of house do you live in?', hi: 'घर कई तरह के होते हैं। तुम किस तरह के घर में रहते हो?' } },
 ];
-const ACTS = STEPS.map((step) => step.act);
-
-/** The least each step stays up, in milliseconds. A step is never made shorter than it was. */
-const LENGTH = 9000;
-
-/* ------------------------------------------------------------ the place -- */
-
-const STAGE_FILE = {
+/** A question takes this long: the cards rise, a child looks and chooses, the right one lights by itself, a window lights in the lantern. */
+const LANGS = ['en', 'hi', 'mr', 'or'], PLAY = 1.35 + 5.4 + 4.5;
+/** What is on the sheet of pictures (tools/build/basera-cards.js), in its order. */
+const CARDS = ['mud', 'ice', 'cloth', 'pucca', 'tent', 'igloo', 'boat', 'flats', 'hut', 'snow', 'straw', 'bricks', 'stilt'];
+/** The questions, by the number of the step. `cards`: from the left; `right`: which of them it is; `from`: the second at which it is asked. Every sentence is written on the screen, never spoken. */
+const GAME = {
+  names: {
+    en: ['Mud and straw', 'Ice', 'Cloth', 'Pucca house', 'Tent', 'Igloo', 'Houseboat', 'Flats', 'Hut', 'Ice and snow', 'Straw', 'Bricks', 'Stilt house'],
+    hi: ['मिट्टी, घास-फूस', 'बर्फ़', 'कपड़ा', 'पक्का घर', 'तंबू', 'इग्लू', 'हाउसबोट', 'फ़्लैट', 'झोपड़ी', 'बर्फ़', 'घास-फूस', 'ईंट', 'खंभों पर घर'],
+    mr: ['माती, गवत', 'बर्फ', 'कापड', 'पक्कं घर', 'तंबू', 'इग्लू', 'हाउसबोट', 'सदनिका', 'झोपडी', 'बर्फ', 'गवत', 'विटा', 'खांबांवरचं घर'],
+    or: ['ମାଟି, ନଡ଼ା', 'ବରଫ', 'କପଡ଼ା', 'ପକ୍କା ଘର', 'ତମ୍ବୁ', 'ଇଗ୍ଲୁ', 'ହାଉସବୋଟ', 'ଫ୍ଲାଟ', 'କୁଡ଼ିଆ ଘର', 'ବରଫ', 'ନଡ଼ା', 'ଇଟା', 'ଖୁଣ୍ଟ ଉପର ଘର'],
+  },
+  wrong: { en: 'Look again!', hi: 'फिर से देखो!', mr: 'पुन्हा बघा!', or: 'ପୁଣି ଦେଖ!' },
+  2: { from: 8.8, cards: ['mud', 'ice', 'cloth'], right: 0, ask: { en: 'What is a hut made of?', hi: 'झोपड़ी किससे बनती है?', mr: 'झोपडी कशापासून बनते?', or: 'କୁଡ଼ିଆ ଘର କେଉଁଥିରେ ତିଆରି?' }, yes: { en: 'Yes! Mud and straw!', hi: 'हाँ! मिट्टी और घास-फूस!', mr: 'हो! माती आणि गवत!', or: 'ହଁ! ମାଟି ଓ ନଡ଼ା!' } },
+  3: { from: 11.5, cards: ['tent', 'pucca', 'igloo'], right: 1, ask: { en: 'Which house is made of bricks?', hi: 'ईंटों से कौन सा घर बना है?', mr: 'विटांचं घर कोणतं?', or: 'କେଉଁ ଘର ଇଟାରେ ତିଆରି?' }, yes: { en: 'Yes! The pucca house!', hi: 'हाँ! पक्का घर!', mr: 'हो! पक्कं घर!', or: 'ହଁ! ପକ୍କା ଘର!' } },
+  5: { from: 9.2, cards: ['flats', 'hut', 'boat'], right: 2, ask: { en: 'Which house floats?', hi: 'कौन सा घर पानी पर तैरता है?', mr: 'कोणतं घर पाण्यावर तरंगतं?', or: 'କେଉଁ ଘର ପାଣିରେ ଭାସେ?' }, yes: { en: 'Yes! The houseboat!', hi: 'हाँ! हाउसबोट!', mr: 'हो! हाउसबोट!', or: 'ହଁ! ହାଉସବୋଟ!' } },
+  6: { from: 8.8, cards: ['straw', 'snow', 'bricks'], right: 1, ask: { en: 'What is an igloo made of?', hi: 'इग्लू किससे बनता है?', mr: 'इग्लू कशापासून बनतं?', or: 'ଇଗ୍ଲୁ କେଉଁଥିରେ ତିଆରି?' }, yes: { en: 'Yes! Ice and snow!', hi: 'हाँ! बर्फ़!', mr: 'हो! बर्फ!', or: 'ହଁ! ବରଫ!' } },
+  8: { from: 10.4, cards: ['stilt', 'igloo', 'tent'], right: 0, ask: { en: 'Which house stands on poles?', hi: 'खंभों पर कौन सा घर है?', mr: 'खांबांवर कोणतं घर आहे?', or: 'କେଉଁ ଘର ଖୁଣ୍ଟ ଉପରେ ଅଛି?' }, yes: { en: 'Yes! The stilt house!', hi: 'हाँ! खंभों पर बना घर!', mr: 'हो! खांबांवरचं घर!', or: 'ହଁ! ଖୁଣ୍ଟ ଉପର ଘର!' } },
+};
+const gameOf = (n) => { const g = GAME[n]; return { yours: Object.fromEntries(LANGS.map((l) => [l, g.from])), game: { cards: g.cards.map((c) => CARDS.indexOf(c)), right: g.right, ...Object.fromEntries(LANGS.map((l) => [l, { ask: g.ask[l], yes: g.yes[l], wrong: GAME.wrong[l], names: GAME.names[l] }])) } }; };
+/** No step is shorter than it was; one with a question is as long as the question needs. */
+const lengthOf = (i) => Math.max(STEPS[i].length, GAME[i + 1] ? Math.ceil((GAME[i + 1].from + PLAY) * 10) * 100 : 0);
+const plan = { steps: STEPS.map(({ word, hindi }, i) => ({ word, hindi, length: lengthOf(i) / 1000, said: SAID[i], at: TIMES[`s${String(i + 1).padStart(2, '0')}`], ...(GAME[i + 1] ? gameOf(i + 1) : {}) })) };
+const stage = {
   id: STAGE,
-  _comment:
-    'The page of the types-of-houses lesson (evs-ukg-types-of-houses): one soft colour all round, one low oval stand close to the child and a pale round of light behind it. ' +
-    'The stand, the eight houses, the boy who walks past them and what happens on each step are `gharsair` (app/src/builders/gharsair.js); `acts` is what happens, in step order. ' +
-    'WRITTEN BY tools/build/housetypes.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Kept only for its light: the page hides it.' },
-  sun: { position: '-4.5 8 6.5', color: '#fff3e0', intensity: 1.15, _comment: 'In front of the houses, above and to the left: every face is lit, and shadows fall back and to the right.' },
-  light: { sky: '#fffaf2', ground: '#f3dcb4', intensity: 0.6 },
+  _comment: 'Nothing but light: the nine worlds of "Many kinds of houses" are the lesson\'s own (app/src/builders/basera.js and its helpers), which also turns the sun and the light of the sky from world to world and puts them back when it ends. WRITTEN BY tools/build/housetypes.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.35, _comment: 'Only for a little shine in eyes and wet things: the sky that is seen is the lesson\'s.' },
+  sun: { position: '-6 8 5', color: '#ffe4b8', intensity: 2.9, _comment: 'Turned by the lesson from world to world.' },
+  light: { sky: '#d5e6f5', ground: '#a99a68', intensity: 1.0 },
   shadows: true,
-  shadow: { extent: 7, mapSize: 3072, centre: '0 0 -2.9', contact: 0, _comment: 'The box is the stand and no more, so a shadow is drawn sharp.' },
+  shadow: { extent: 7.2, mapSize: 2048, centre: '0 1.2 -4.6', contact: 0 },
   start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, floor: 0.1 }, _comment: 'The page. Its floor is as good as none: the stand has its own top for shadows, and the round of light reaches below it.' },
-    { build: 'gharsair', position: '0 0 0', contact: false, params: { acts: ACTS.join(' ') } },
-  ],
+  props: [],
 };
-
-/* ------------------------------------------------------------ the names -- */
-
-const font = await loadFont();
-const tables = await loadTables();
-
-/** Where a name hangs: over the boy, at the left, always. A name of two words has them one under the other. */
-const NAME = { x: -1.5, z: -3.0, tall: 0.31, line: 0.45, foot: 2.32, card: 0.33, cardFoot: 1.92 };
-
-/** How wide a Hindi card is for each metre of its height: as wide as its words and a margin. */
-const cardWide = (text) => {
-  let n = 0;
-  for (const c of text) n += /[\u093e\u093f\u0940\u0949\u094b\u094c]/.test(c) ? 0.55 : /[\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963]/.test(c) ? 0 : c === ' ' ? 0.6 : 1;
-  return 0.36 * n + 0.7;
-};
-
-function name(key, word, hindi, x = NAME.x) {
-  const sign = signs(font, { word: { x, y: NAME.foot, z: NAME.z, most: NAME.tall, widest: 9 }, hindi: { y: NAME.cardFoot, height: NAME.card } });
-  const words = word.split(' ');
-  const lines = words.map((one, i) => sign(`${key}${i + 1}`, one, hindi, INK, { y: (words.length - 1 - i) * NAME.line }));
-  const card = lines.at(-1).at(-1);
-  card.id = `hindi${key}`;
-  card.params.char = ` ${hindi} `;
-  card.params.width = Math.round(NAME.card * cardWide(hindi) * 100) / 100;
-  card.params.card = '#fff6e0';
-  const letters = lines.map((line) => line[0]);
-  // Thin and still: a name that bobs or shows thick sides is hard to read.
-  for (const one of letters) Object.assign(one.params, { depth: 0.035, float: false, drop: 0 });
-  return [...letters, card];
-}
-
-/* ---------------------------------------------------------------- write -- */
-
-const file = lessonFile(LESSON);
-const old = JSON.parse(await fs.readFile(file, 'utf8').catch(() => 'null'));
-const objects = [];
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-for (const one of STEPS) {
-  const names = name(one.key, one.word, one.hindi, one.x);
-  for (const thing of names) if (!objects.some((o) => o.id === thing.id)) objects.push(thing);
-  step(one.say, one.length ?? LENGTH, { show: names.map((thing) => thing.id) });
-}
-
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null), { steps, add } = stepsFor(LESSON, await loadTables(), old);
+const play = { id: 'houses', build: 'basera', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } };
+for (const [i, s] of STEPS.entries()) add(s.say, lengthOf(i), { show: [play.id] });
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'A walk past eight houses on one plain page. A boy with a small backpack waves hello and eight small houses peep up beside him; then he goes from one to the next. ' +
-    'Each stands big in front of the child as it is named and is then made again from what the voice names, at the word: the HUT (two hands pat its mud wall, bundles of straw land as its roof), ' +
-    'the PUCCA HOUSE (bricks stack, cement runs between them, the boy pushes it and it does not stir), the FLATS (four floors, a family waving from each, lit from the bottom up), ' +
-    'the HOUSEBOAT (it glides in and bobs, its window opens, a pot steams), the IGLOO (blocks of ice stack in falling snow, a child in a fur hood looks out), ' +
-    'the TENT (cloth unrolls over poles; it is folded, carried on a man\'s back to another place and put up again), the STILT HOUSE (its poles grow tall, the water rises and stays below it) ' +
-    'and the TREE HOUSE (it comes down among the branches and the boy climbs up). Last, all eight stand in two rows, each hops in turn, and he holds out his hand: what kind of house do you live in? ' +
-    'Words, the names\' places and the stage come from tools/build/housetypes.js; everything seen, and the second of each word in each language, from app/src/builders/gharsair.js.',
-  objects,
-  steps,
+  id: LESSON, template: old?.template ?? 'identify', stage: STAGE,
+  notes: 'A girl and a boy carry a lantern made of a snail\'s shell through nine worlds and look for the house in which it may shine (app/src/builders/basera.js). Each house is large and real, is built before the child\'s eyes out of what the voice says it is made of, and then somebody lives in it. '
+    + '1: a village field in the evening. 2 hut: mud on a frame of twigs, straw on the rafters. 3 pucca house: bricks and cement. 4 flats: floor on floor, a family on each. 5 houseboat on a misty lake. 6 igloo of snow blocks. 7 tent of cloth in the desert. 8 stilt house: the river rises, the floor stays dry. 9 tree house in a banyan. 10: all eight in the night; the lantern shines on the child. After 2, 3, 5, 6 and 8 three picture cards ask one small question on the screen (never spoken); each answer lights a window in the lantern, and the right one lights by itself if nobody plays. '
+    + 'Words, times and the place come from tools/build/housetypes.js and tools/build/houses-times.json: change them there.',
+  objects: [play], steps,
 };
-
-await fs.writeFile(path.join(STAGES_DIR, `${STAGE}.json`), `${JSON.stringify(STAGE_FILE, null, 2)}\n`);
-await fs.writeFile(file, lessonText(lesson));
-console.log(`app/stages/${STAGE}.json, ${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+for (const [i, s] of steps.entries()) { const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || JSON.stringify(before.audio) !== JSON.stringify(s.audio))) throw new Error(`step ${i + 1} would change what is said`); if (before && s.duration < STEPS[i].length) throw new Error(`step ${i + 1} would be shorter than it was`); }
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`); await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);
