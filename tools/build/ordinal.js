@@ -1,198 +1,93 @@
 #!/usr/bin/env node
 /**
- * "First to fifth: the race" as a toy play on one plain page.
+ * Lay "First, second, third: the race" out as one afternoon at a village fair, and write its place.
  *
- *   node tools/build/ordinal.js     writes app/stages/melapage.json
- *                                   and app/lessons/math-lkg-ordinal-numbers.json
+ *   node tools/build/ordinal.js     writes app/stages/hod.json and app/lessons/math-lkg-ordinal-numbers.json
  *
  * ## The one rule
  *
- * The race is always seen from the SIDE, and runs from the child's left to
- * their right: at every moment it is plain who is ahead. (Seen from the front,
- * as it once was, nobody can tell, and that is the one thing this lesson has
- * to show. The version after that ran far away across a realistic fair ground,
- * and nothing in it was bigger than a thumb.)
+ * The race is seen exactly from the side, and runs from the child's left to their right: who is ahead is read in one look, at every moment.
+ * Each goes through the gate AT the word that says it "comes first" (second ...), in each of the four languages, whatever is touched. That is counted in
+ * app/src/builders/hod-daud.js and proved by tools/test/ordinal-race.test.js.
  *
- * ## What is seen
+ *   1  all five before the fair in the evening sun; the children wave                RACE
+ *   2  ready: they crouch; steady: quite still; go: the flag falls                   GO
+ *   3 to 7  the next one through the gate, round to the child, its ribbon with the figure on its breast; who is in stands behind, in order
+ *                                                                                     1 FIRST ... 5 FIFTH, LAST
+ *   8  the first and the last, near; the others quiet behind them                      FIRST, LAST
+ *   9  all five on a wooden stand of five steps, each at its word                       1 2 3 4 5
+ * After 3, 5, 7, 8 and 9 something is asked with three cards (GAME).
  *
- *   1  "Hello kids!"  the five stand in a row before a tiny fair (a striped
- *      tent, a big wheel, flags); at "five animals" each hops; then they trot
- *      to the start line                                                RACE
- *   2  "Ready, steady, go!"  they crouch, and gallop; the ground goes by under
- *      them and the gaps between them open; at the end the finish comes in
- *      from the right                                                     GO
- *   3–7  each one crosses the finish line at the word that says it "comes
- *      first" (second …), comes round to the front, big, and hops as it "is
- *      first"; then its own block rises from the ground, and it
- *      jumps up. No block is there before, so that nobody is ever seen at a
- *      number that is not its own                           FIRST … FIFTH
- *      (at 7 LAST comes beside FIFTH, at the word)
- *   8  the horse lights and hops at "first", the duck at "last"  FIRST  LAST
- *   9  the five in their order, each at its word; then all cheer
- *
- * The horse, the camel, the donkey, the goat and the duck, and all they do, are
- * in app/src/builders/melarace.js and melarace-animals.js. The duck is last,
- * and as glad as the rest.
- *
- * ## The voice
- *
- * The nine lines are as they were recorded, word for word, and no step is
- * shorter. The four voices say a line at different moments, so `TIMES` holds
- * the second of each word that is acted, for each language, read off the clips.
- * If a clip is ever recorded again, read them again and change them here.
+ * When each word is spoken, in each of the four languages, stands in tools/build/ordinal-times.json. What is said and its recordings are the lesson's own: they are
+ * read out of the lesson file as it stands and written back (checked below). No step is shorter than it was.
  */
-
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+const LESSON = 'math-lkg-ordinal-numbers', STAGE = 'hod', LANGS = ['en', 'hi', 'mr', 'or'];
+/** What is said, in English: the lesson must agree. How long each step was before; it never gets shorter. */
+const SAYS = ['Hello kids! It is race day at the village fair. Five animals will run a race.', 'Ready, steady, go! Who will come first?', 'The horse comes first. The horse is first!', 'The camel comes second. The camel is second.', 'The donkey comes third. The donkey is third.', 'The goat comes fourth. The goat is fourth.', 'The duck comes fifth. The duck is last.', 'The horse is first. The duck is last. First and last!', 'First, second, third, fourth, fifth. Well done, kids!'];
+const LEAST = [9, 13, 8.5, 8.5, 8.5, 8.5, 8.5, 9, 9.5];
+const TIMES = JSON.parse(await fs.readFile(new URL('./ordinal-times.json', import.meta.url), 'utf8'));
+const run = promisify(execFile), CLIPS = await Promise.all(SAYS.map((_, i) => Promise.all(LANGS.map((lang) => run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`)]).then(({ stdout }) => Math.round(Number(stdout) * 100) / 100)))));
 
-const LESSON = 'math-lkg-ordinal-numbers';
-const STAGE = 'melapage';
-const round = (v) => Math.round(v * 1000) / 1000;
-
-/* -------------------------------------------------------- lines and times -- */
-
-const STEPS = [
-  { long: 9000, say: { en: 'Hello kids! It is race day at the village fair. Five animals will run a race.', hi: 'नमस्ते बच्चो! आज गाँव के मेले में दौड़ है। पाँच जानवर दौड़ लगाएँगे।' } },
-  { long: 13000, say: { en: 'Ready, steady, go! Who will come first?', hi: 'एक, दो, तीन... दौड़ो! कौन पहले आएगा?' } },
-  { long: 8500, say: { en: 'The horse comes first. The horse is first!', hi: 'घोड़ा सबसे पहले आया। घोड़ा पहला है!' } },
-  { long: 8500, say: { en: 'The camel comes second. The camel is second.', hi: 'ऊँट दूसरे नंबर पर आया। ऊँट दूसरा है।' } },
-  { long: 8500, say: { en: 'The donkey comes third. The donkey is third.', hi: 'गधा तीसरे नंबर पर आया। गधा तीसरा है।' } },
-  { long: 8500, say: { en: 'The goat comes fourth. The goat is fourth.', hi: 'बकरी चौथे नंबर पर आई। बकरी चौथी है।' } },
-  { long: 8500, say: { en: 'The duck comes fifth. The duck is last.', hi: 'बत्तख पाँचवें नंबर पर आई। बत्तख सबसे आख़िरी है।' } },
-  { long: 9000, say: { en: 'The horse is first. The duck is last. First and last!', hi: 'घोड़ा पहला है। बत्तख आख़िरी है। पहला और आख़िरी!' } },
-  { long: 9500, say: { en: 'First, second, third, fourth, fifth. Well done, kids!', hi: 'पहला, दूसरा, तीसरा, चौथा, पाँचवाँ। शाबाश बच्चो!' } },
-];
-
-/**
- * The second of each acted word in each voice's clip, a step at a time.
- *   1  race: "race day"; five: "five animals"; run: "will run"
- *   2  ready, steady, go
- *   3–7  cross: the "first" of "comes first"; name: the "first" of "is first"
- *   8  first, last, and the two again
- *   9  each of the five; well: "well done"
- */
-const crossing = (list) => list.map(([cross, name]) => ({ cross, name }));
-const TIMES = {
-  en: [
-    { race: 1.75, five: 3.45, run: 4.4 }, { ready: 0.45, steady: 0.95, go: 1.45 },
-    ...crossing([[1.4, 2.8], [1.25, 2.7], [1.4, 3.05], [1.28, 2.6], [1.35, 2.72]]),
-    { first: 1.12, last: 2.32, first2: 3.32, last2: 3.86 }, { each: [0.45, 0.95, 1.5, 1.93, 2.45], well: 3.12 },
-  ],
-  hi: [
-    { race: 3.0, five: 4.2, run: 5.3 }, { ready: 0.3, steady: 0.74, go: 1.58 },
-    ...crossing([[1.2, 2.82], [0.8, 2.94], [1.0, 3.3], [1.05, 3.0], [1.0, 3.4]]),
-    { first: 0.68, last: 2.2, first2: 3.24, last2: 3.9 }, { each: [0.3, 1.5, 2.17, 2.8, 3.68], well: 4.6 },
-  ],
-  mr: [
-    { race: 2.9, five: 4.3, run: 5.4 }, { ready: 0.22, steady: 1.22, go: 2.45 },
-    ...crossing([[1.28, 2.82], [0.85, 3.05], [1.1, 3.4], [0.95, 3.75], [0.9, 3.5]]),
-    { first: 1.17, last: 3.28, first2: 4.45, last2: 5.45 }, { each: [0.22, 1.22, 2.1, 2.88, 3.65], well: 4.95 },
-  ],
-  or: [
-    { race: 3.2, five: 4.05, run: 5.4 }, { ready: 0.32, steady: 1.08, go: 2.12 },
-    ...crossing([[1.32, 3.48], [0.8, 2.87], [0.98, 3.36], [1.15, 3.88], [1.02, 3.8]]),
-    { first: 0.99, last: 2.12, first2: 2.84, last2: 3.6 }, { each: [0.35, 1.18, 2.22, 3.0, 4.05], well: 4.95 },
-  ],
-};
-
-/* ------------------------------------------------------------- the words -- */
-
-const font = await loadFont();
-const tables = await loadTables();
-const SPACE = 0.07;
-
-/** Each place's own colour: its block, and its written word. */
-const INKS = ['#e0322d', '#1766cf', '#238a3a', '#7d3cb5', '#e2590a'];
+/** Each place's own colour: its ribbon (INKS in app/src/builders/hod-cheez.js) and its word. */
+const INKS = ['#c5301c', '#1a5fa8', '#2c7d3c', '#7a3f9e', '#c45a10'];
 const PLACES = [['FIRST', 'पहला'], ['SECOND', 'दूसरा'], ['THIRD', 'तीसरा'], ['FOURTH', 'चौथा'], ['FIFTH', 'पाँचवाँ']];
-
-/** Where a word stands (one far to the side is thin, or its edge is seen as a second word): high in the middle, its Hindi under it. In step 9 five smaller ones stand in a row, each over its own block. */
-const HIGH = { y: 3.1, z: -2.9, tall: 0.34, deep: 0.05, card: 0.5, under: 0.37 };
-const ROW = { y: 3.24, z: -2.9, tall: 0.205, deep: 0.014, card: 0.57, under: 0.285 };
-const SIDES = { ...HIGH, y: 3.17, tall: 0.31, under: 0.3 };
-
-const objects = [], words = [];
-function word(step, key, id, text, hindi, ink, { x = 0, place = HIGH, again } = {}) {
-  const ids = [`word${id}`, `hindi${id}`];
-  objects.push({
-    id: ids[0], build: 'letter3d', contact: false, castShadow: false,
-    params: { char: text, height: Math.min(place.tall, letterHeight(font, text, place.tall, 9)), depth: x ? Math.min(0.018, place.deep) : place.deep, drop: 0, color: ink, float: false, shadow: false, halo: 0, spacing: SPACE, curves: place === ROW ? 4 : 6, bevels: place === ROW ? 1 : 2 },
-    position: at(round(x), place.y, place.z),
-  }, {
-    id: ids[1], build: 'melahindi', contact: false, castShadow: false,
-    params: { char: hindi, height: place.card, ink },
-    position: at(round(x), round(place.y - place.under), place.z),
-  });
-  words.push({ ids, step, key, ...(again ? { again } : {}) });
-}
-word(1, 'race', 'Race', 'RACE', 'दौड़', INKS[0]);
-word(2, 'go', 'Go', 'GO', 'दौड़ो', INKS[2]);
-PLACES.forEach(([en, hi], i) => word(i + 3, 'cross', en[0] + en.slice(1).toLowerCase(), en, hi, INKS[i], i < 4 ? { again: 'name' } : {}));
-word(7, 'name', 'Last', 'LAST', 'आख़िरी', INKS[4], { x: 2.3, place: SIDES });
-/** The middles of the five blocks as they stand in steps 8 and 9, brought to where the words hang. */
-const OVER = [-2, -1, 0, 1, 2].map((k) => (k * 1.19 * 2.9) / 2.73);
-word(8, 'first', 'BestFirst', 'FIRST', 'पहला', INKS[0], { x: OVER[0], place: SIDES, again: 'first2' });
-word(8, 'last', 'BestLast', 'LAST', 'आख़िरी', INKS[4], { x: OVER[4], place: SIDES, again: 'last2' });
-PLACES.forEach(([en, hi], i) => word(9, `each${i}`, `All${i + 1}`, en, hi, INKS[i], { x: OVER[i], place: ROW }));
-
 /**
- * The animals' own voices, at the second of their step they were always heard.
- * Each belongs to its step's word, so that the player finds the sound there.
+ * The words. `at`: the spoken word that brings it, `again`: that which makes it beat once more; `till`: how long it stays, when it goes before the step ends. `flat`: where in the picture [across, down, how high a letter: parts of the picture];
+ * `lens`: the same in a headset [degrees to the right, metres over the eye, metres away, how high a letter in metres].
  */
-const CALLS = { 3: ['wordFirst', 'horse.mp3', 4], 5: ['wordThird', 'donkey.mp3', 4], 6: ['wordFourth', 'goat.mp3', 4], 7: ['wordFifth', 'duck.mp3', 5.2] };
-for (const [id, sound] of Object.values(CALLS)) objects.find((o) => o.id === id).sound = sound;
-
-/* ------------------------------------------------------------- the lesson -- */
-
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add } = stepsFor(LESSON, tables, old);
-STEPS.forEach((one, i) => add(one.say, one.long, { show: ['race', ...words.filter((w) => w.step === i + 1).flatMap((w) => w.ids)] }));
-
-const play = {
-  id: 'race', build: 'racefair', contact: false, position: '0 0 0',
-  params: {
-    lengths: JSON.stringify(steps.map((s) => s.duration / 1000)),
-    times: JSON.stringify(TIMES),
-    words: JSON.stringify(words),
-    inks: JSON.stringify(INKS),
-    calls: JSON.stringify(Object.fromEntries(Object.entries(CALLS).map(([step, [id, , second]]) => [step, { id, at: second }]))),
-  },
+const place = (k, flat, lens, more) => ({ word: PLACES[k][0], small: PLACES[k][1], figure: String(k + 1), ink: INKS[k], flat, lens, ...more });
+const comes = (k, flat = [0.80, 0.155, 0.085], lens = [10, 2.3, 5.6, 0.44], more = {}) => place(k, flat, lens, { at: 'cross', again: 'name', ...more });
+const SIGNS = [
+  [{ word: 'RACE', small: 'दौड़', ink: INKS[0], at: 'race', flat: [0.445, 0.120, 0.079], lens: [0, 2.0, 6, 0.45] }],
+  [{ word: 'GO', small: 'दौड़ो', ink: INKS[2], at: 'go', till: 4.2, flat: [0.14, 0.12, 0.080], lens: [-18, 1.7, 6, 0.55] }],
+  [comes(0)], [comes(1, [0.80, 0.155, 0.072], [12, 2.75, 5.6, 0.42])], [comes(2, [0.54, 0.120, 0.074], [4, 2.5, 5.6, 0.36])], [comes(3, [0.545, 0.120, 0.072], [4, 2.5, 5.6, 0.36])],
+  [comes(4, [0.72, 0.108, 0.066], [12, 1.9, 5.6, 0.34], { until: 'name' }), { word: 'LAST', small: 'आख़िरी', ink: INKS[4], at: 'name', flat: [0.72, 0.110, 0.075], lens: [12, 1.9, 5.6, 0.36] }],
+  [place(0, [0.265, 0.078, 0.052], [-17, 1.75, 5, 0.28], { at: 'first', again: 'first2' }), { word: 'LAST', small: 'आख़िरी', ink: INKS[4], at: 'last', again: 'last2', flat: [0.79, 0.110, 0.076], lens: [27, 1.75, 5, 0.30] }],
+  PLACES.map((_, k) => ({ word: PLACES[k][0], small: PLACES[k][1], ink: INKS[k], at: 'each', nth: k, flat: [[0.275, 0.43, 0.58, 0.735, 0.89][k], 0.065, 0.040], lens: [[-23, -7.5, 7, 20, 33][k], 2.35, 6, 0.20] })),
+];
+/**
+ * What is asked after five of the lines (written, never spoken): three cards, which is right, in the four languages. `wait`: so long after the last word the question comes.
+ */
+const say = (en, hi, mr, or) => ({ en, hi, mr, or }), CALLED = { ghoda: say('horse', 'घोड़ा', 'घोडा', 'ଘୋଡ଼ା'), oont: say('camel', 'ऊँट', 'उंट', 'ଓଟ'), gadha: say('donkey', 'गधा', 'गाढव', 'ଗଧ'), bakri: say('goat', 'बकरी', 'शेळी', 'ଛେଳି'), battakh: say('duck', 'बत्तख', 'बदक', 'ବତକ') }, AGAIN = say('Look again!', 'फिर से देखो!', 'पुन्हा बघा!', 'ପୁଣି ଦେଖ!');
+const GAME = {
+  3: { cards: ['ghoda', 'battakh', 'bakri'], right: 0, wait: 1.0, ask: say('Who is first?', 'पहला कौन है?', 'पहिला कोण आहे?', 'କିଏ ପ୍ରଥମ?'), yes: say('Yes! The horse is first!', 'हाँ! घोड़ा पहला है!', 'हो! घोडा पहिला आहे!', 'ହଁ! ଘୋଡ଼ା ପ୍ରଥମ!') },
+  5: { cards: ['gadha', 'oont', 'ghoda'], right: 0, wait: 1.0, ask: say('Who came third?', 'तीसरे नंबर पर कौन आया?', 'तिसऱ्या क्रमांकावर कोण आले?', 'ତୃତୀୟ ସ୍ଥାନରେ କିଏ ଆସିଲା?'), yes: say('Yes! The donkey is third!', 'हाँ! गधा तीसरा है!', 'हो! गाढव तिसरे आहे!', 'ହଁ! ଗଧ ତୃତୀୟ!') },
+  7: { cards: ['battakh', 'bakri', 'oont'], right: 0, wait: 2.8, ask: say('Who is last?', 'सबसे आख़िरी कौन है?', 'सगळ्यात शेवटी कोण आहे?', 'ସବୁଠୁ ଶେଷରେ କିଏ?'), yes: say('Yes! The duck is last!', 'हाँ! बत्तख सबसे आख़िरी है!', 'हो! बदक सगळ्यात शेवटी आहे!', 'ହଁ! ବତକ ସବୁଠୁ ଶେଷରେ!') },
+  8: { cards: ['oont', 'battakh', 'gadha'], right: 0, wait: 1.0, ask: say('Who came after the horse?', 'घोड़े के बाद कौन आया?', 'घोड्यानंतर कोण आले?', 'ଘୋଡ଼ା ପରେ କିଏ ଆସିଲା?'), yes: say('Yes! The camel is second!', 'हाँ! ऊँट दूसरा है!', 'हो! उंट दुसरा आहे!', 'ହଁ! ଓଟ ଦ୍ୱିତୀୟ!') },
+  9: { cards: ['bakri', 'gadha', 'battakh'], right: 0, wait: 1.2, ask: say('Who is fourth?', 'चौथा कौन है?', 'चौथे क्रमांकावर कोण आहे?', 'ଚତୁର୍ଥ କିଏ?'), yes: say('Yes! The goat is fourth!', 'हाँ! बकरी चौथी है!', 'हो! शेळी चौथी आहे!', 'ହଁ! ଛେଳି ଚତୁର୍ଥ!') },
 };
+/** The right card is the first in the lists above; where it lies among the three, so that it is not always the same place. */
+const LIES = { 3: 0, 5: 1, 7: 2, 8: 1, 9: 0 };
+/** Seconds: the cards are up and wait for a child, and then the right one answers by itself and there is time for joy (jadukhel.js: 4.5). */
+const CHOOSE = 7.4, JOY = 4.5;
+const gameOf = (n) => { const g = GAME[n]; if (!g) return null; const cards = g.cards.slice(1); cards.splice(LIES[n], 0, g.cards[0]); return { cards, right: LIES[n], from: Object.fromEntries(LANGS.map((l, i) => [l, Math.round((CLIPS[n - 1][i] + g.wait) * 100) / 100])), ...Object.fromEntries(LANGS.map((l) => [l, { ask: g.ask[l], yes: g.yes[l], wrong: AGAIN[l], names: cards.map((c) => CALLED[c][l]) }])) }; };
+/** The racers' own voices, at the second of their step at which they were always heard. */
+const CALLS = { 3: ['horseVoice', 'horse.mp3', 4], 5: ['donkeyVoice', 'donkey.mp3', 4], 6: ['goatVoice', 'goat.mp3', 4], 7: ['duckVoice', 'duck.mp3', 5.2] };
+
+const plan = { steps: SAYS.map((_, i) => ({ number: i + 1, signs: SIGNS[i], ...(GAME[i + 1] && { game: gameOf(i + 1) }), ...(CALLS[i + 1] && { call: { id: CALLS[i + 1][0], at: CALLS[i + 1][2] } }), length: Math.round(Math.max(LEAST[i], Math.max(...CLIPS[i]) + 1, GAME[i + 1] ? Math.max(...CLIPS[i]) + GAME[i + 1].wait + CHOOSE + JOY : 0) * 10) / 10, at: Object.fromEntries(LANGS.map((l) => [l, TIMES[l][`s${i + 1}`]])) })) };
+for (const s of plan.steps) for (const l of LANGS) for (const w of s.signs.flatMap((q) => [q.at, q.again, q.until].filter(Boolean))) if (s.at[l]?.[w] === undefined) throw new Error(`step ${s.number}, ${l}: no time for the word "${w}"`);
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page of "First to fifth": one calm sky blue all round, a pale round of light, and close to the child one long low stand of grass with a straight earth race track along it, seen from the side. Nothing else: the racers, the little fair, the finish and the blocks are the lesson\'s. ' +
-    'Drawn by app/src/builders/studio.js and melarace.js (`racefairground`). WRITTEN BY tools/build/ordinal.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.42 },
-  sun: { position: '-2.6 7 5', color: '#fff4e2', intensity: 1.2, _comment: 'High and in front, a little to the left: every face is in the light, and a soft shadow lies under each foot.' },
-  light: { sky: '#ffffff', ground: '#e6e2c8', intensity: 0.6 },
-  shadows: true,
-  shadow: { extent: 6, mapSize: 2048, centre: '0 0.6 -2.6', contact: 0 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#a9d9f1', shade: '#4a7a94', strength: 0.2, floor: 0.1 } },
-    { build: 'racefairground', position: '0 0 0', contact: false, castShadow: false, params: { light: '#cfeaf7' } },
-  ],
+  _comment: 'A village fair on a wide green after harvest, late in the afternoon, for "First, second, third: the race". Sky, hills, tents, wheel, track and gate are the play\'s own (app/src/builders/hod.js and its helpers), because the ground goes by under the runners. WRITTEN BY tools/build/ordinal.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.22, _comment: 'Only for a little shine in eyes and hair: the sky that is seen is the play\'s.' },
+  sun: { position: '-7.70 4.40 4.62', color: '#ffd29a', intensity: 2.9, _comment: 'Low and gold from the left, a little on our side: every face is in the light.' },
+  light: { sky: '#a9c6ee', ground: '#8a6a3c', intensity: 1.10 },
+  fog: { color: '#ecd9b4', near: 200, far: 2000 },
+  shadows: true, shadow: { extent: 7.0, mapSize: 2048, centre: '0.4 0.6 -6', contact: 0 },
+  start: { position: '0 1.12 0', facing: 0 }, props: [],
 };
-
-const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'First, second, third, fourth, fifth, and first and last, as a toy race on one plain page, always seen from the side and run from left to right (app/src/builders/melarace.js). Five soft toy animals of one make: a horse, a camel, a donkey, a goat and a duck. ' +
-    'They stand in a row before a tiny fair and each hops at "five animals"; they crouch side by side on one straight start line, nobody ahead, and swing round into the straight and gallop at "go", the ground goes by and the gaps between them open; the finish comes in from the right. Then one step each: the next one crosses the finish line at the very word that says so, comes round to the front, hops as it is named again, and jumps up onto its own block, which rises only then (so that nobody is ever seen at a number that is not its own), 1st to 5th from left to right, while FIRST … FIFTH stands in one fixed place with its Hindi under it, in the colour of the block; and LAST comes beside FIFTH as the duck "is last". ' +
-    'Then the horse lights at "first" and the duck at "last"; and the five light in order, each under its own word, and all cheer. The duck is last and as glad as the rest. ' +
-    'It is one play, not nine: each step begins exactly where the last one ended. The acts go by the second of each spoken word in each of the four languages (`TIMES` in tools/build/ordinal.js). The sentences are the old ones, so the clips are too. Page, words and times come from `node tools/build/ordinal.js`: change them there.',
-  objects: [play, ...objects],
-  steps,
-};
-
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${lesson.objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); if (old.steps.length !== SAYS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are ${SAYS.length} here`);
+const play = { id: 'race', build: 'hod', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+const voices = Object.values(CALLS).map(([id, sound]) => ({ id, build: 'hodawaaz', contact: false, sound, position: '0 0 0' }));
+const steps = old.steps.map((was, i) => { if (was.script.en !== SAYS[i]) throw new Error(`step ${i + 1}: the lesson says "${was.script.en}", and this says "${SAYS[i]}"`); return { duration: Math.round(plan.steps[i].length * 1000), script: was.script, audio: was.audio, show: [play.id, ...(CALLS[i + 1] ? [CALLS[i + 1][0]] : [])] }; });
+const lesson = { id: LESSON, template: 'identify', stage: STAGE, notes: 'First to fifth, and first and last, as a race at a village fair, seen exactly from the side and run from left to right. A horse, a camel, a donkey, a goat and a duck stand before the fair (RACE); a girl lets the starting flag fall and they run, the ground going by under them (GO); then one step each: the next one goes through the gate of marigolds at the very word that says so, comes round to the child, and a boy pins on its ribbon with the figure as it is named again, while those who are in stand behind in their order (FIRST to FIFTH); the first and the last (FIRST, LAST); and all five in order, each at its word. The duck is last, and nobody laughs at her. The place is app/stages/hod.json, the play app/src/builders/hod.js; who is where is counted in hod-daud.js and proved by tools/test/ordinal-race.test.js. When each word is spoken stands in tools/build/ordinal-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/ordinal.js: change them there.', objects: [play, ...voices], steps };
+for (const [i, s] of steps.entries()) if (s.duration < LEAST[i] * 1000) throw new Error(`step ${i + 1} would be shorter than it was`);
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`); await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, lessonFile(LESSON))}: ${steps.map((s) => s.duration).join(' ')}`);

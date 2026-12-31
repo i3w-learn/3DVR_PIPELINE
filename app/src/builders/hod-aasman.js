@@ -1,0 +1,21 @@
+/**
+ * ALL THAT IS FAR in "First, second, third: the race" (hod.js), all round the child: a deep blue afternoon sky, fair clouds with soft edges that the low sun lights from the left
+ * (hod_badal.webp, tools/build/hod-badal.js), and three depths of wooded hills, each paler than the one before it. Registers nothing.
+ */
+import { AIR, Heap, TAU, U, misty, mix, mix3, picture, quiet, rgb, some } from './hod-stuff.js';
+
+/** The clouds: degrees to the side and up (its foot), how wide in degrees, which of the four, turned round or not. */
+const HEAPS = [[-34, 10.5, 25, 0, 0], [-9, 14.5, 19, 1, 0], [17, 9.5, 27, 2, 0], [40, 13, 24, 3, 0], [-58, 15, 30, 2, 0], [66, 11, 28, 1, 0], [3, 6.2, 12, 3, 0], [-22, 5.6, 11, 1, 0], [30, 5.8, 11, 0, 0], [100, 14, 32, 0, 1], [140, 10, 28, 2, 1], [180, 15, 30, 3, 1], [-140, 10, 26, 1, 1], [-100, 13, 30, 0, 1]];
+const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+export class Aasman {
+  constructor(to) {
+    this.meshes = []; const put = (m, order) => { quiet(m); m.frustumCulled = false; m.renderOrder = order; to.add(m); this.meshes.push(m); return m; };
+    this.sky = put(new THREE.Mesh(new THREE.SphereGeometry(300, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }', fragmentShader: `varying vec3 vD; ${AIR}\nvoid main() { gl_FragColor = vec4(airAt(vD), 1.0); ${END} gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0; }` })), -30);
+    { const P = [], T = [], I = [], R = 280; HEAPS.forEach(([az, el, w, k, turned], n) => { const a = az * Math.PI / 180, e = el * Math.PI / 180, half = Math.tan(w * Math.PI / 360) * R, c = [Math.sin(a) * Math.cos(e) * R, Math.sin(e) * R, -Math.cos(a) * Math.cos(e) * R], side = [Math.cos(a), 0, Math.sin(a)], up = [-Math.sin(a) * Math.sin(e), Math.cos(e), Math.cos(a) * Math.sin(e)], o = n * 4; for (const [i, j] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) { P.push(...c.map((v, q) => v + side[q] * i * half + up[q] * j * half)); T.push((k + ((turned ? -i : i) * 0.499 + 0.5)) / 4, 0.01 + 0.98 * j); } I.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); g.setIndex(I); this.clouds = put(new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { paper: { value: picture('hod_badal.webp') } }, vertexShader: 'varying vec2 vT; varying vec3 vD; void main() { vT = uv; vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }', fragmentShader: `uniform sampler2D paper; varying vec2 vT; varying vec3 vD; ${AIR}\nvoid main() { vec4 c = texture2D(paper, vT); vec3 d = normalize(vD); float far = smoothstep(0.30, 0.06, d.y); gl_FragColor = vec4(mix(c.rgb * 0.84, airAt(d), 0.45 * far), c.a * mix(0.96, 0.80, far)); ${END} }` })), -29); this.clouds.material.forceSinglePass = true; }
+    const h = new Heap(); [[170, 15, 8, '#5d7486', 2], [118, 7.5, 5.0, '#4f6a4c', 5], [80, 2.8, 2.8, '#47602c', 11]].forEach(([r, base, more, hue, f], q) => { const n = 120, top = rgb(hue), low = mix3(top, rgb('#a89a5a'), 0.25); h.sheet(n, 2, (u, v) => { const a = u * TAU, y = base * 0.35 + more * (0.5 + 0.28 * Math.sin(a * f + q) + 0.16 * Math.sin(a * (f * 2 + 1) + 2 * q) + 0.10 * Math.sin(a * (f * 5 + 1)) + (q ? 0.20 * some(Math.round(u * n) % n, 7 + q) : 0)); return [Math.sin(a) * r, mix(0.2, y, v), -Math.cos(a) * r]; }, (u, v) => mix3(low, top, v)); });
+    this.hills = put(new THREE.Mesh(h.done(), misty(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.3 }), 'hills', { from: 20, thick: 0.0105 })), -20);
+  }
+  show(clock) { this.clouds.rotation.y = -clock * 0.0006; void U; }
+  remove() { for (const m of this.meshes) { m.geometry.dispose(); m.material.dispose(); m.removeFromParent(); } }
+}

@@ -1,505 +1,45 @@
 {
   "id": "math-lkg-ordinal-numbers",
   "template": "identify",
-  "stage": "melapage",
-  "notes": "First, second, third, fourth, fifth, and first and last, as a toy race on one plain page, always seen from the side and run from left to right (app/src/builders/melarace.js). Five soft toy animals of one make: a horse, a camel, a donkey, a goat and a duck. They stand in a row before a tiny fair and each hops at \"five animals\"; they crouch side by side on one straight start line, nobody ahead, and swing round into the straight and gallop at \"go\", the ground goes by and the gaps between them open; the finish comes in from the right. Then one step each: the next one crosses the finish line at the very word that says so, comes round to the front, hops as it is named again, and jumps up onto its own block, which rises only then (so that nobody is ever seen at a number that is not its own), 1st to 5th from left to right, while FIRST … FIFTH stands in one fixed place with its Hindi under it, in the colour of the block; and LAST comes beside FIFTH as the duck \"is last\". Then the horse lights at \"first\" and the duck at \"last\"; and the five light in order, each under its own word, and all cheer. The duck is last and as glad as the rest. It is one play, not nine: each step begins exactly where the last one ended. The acts go by the second of each spoken word in each of the four languages (`TIMES` in tools/build/ordinal.js). The sentences are the old ones, so the clips are too. Page, words and times come from `node tools/build/ordinal.js`: change them there.",
+  "stage": "hod",
+  "notes": "First to fifth, and first and last, as a race at a village fair, seen exactly from the side and run from left to right. A horse, a camel, a donkey, a goat and a duck stand before the fair (RACE); a girl lets the starting flag fall and they run, the ground going by under them (GO); then one step each: the next one goes through the gate of marigolds at the very word that says so, comes round to the child, and a boy pins on its ribbon with the figure as it is named again, while those who are in stand behind in their order (FIRST to FIFTH); the first and the last (FIRST, LAST); and all five in order, each at its word. The duck is last, and nobody laughs at her. The place is app/stages/hod.json, the play app/src/builders/hod.js; who is where is counted in hod-daud.js and proved by tools/test/ordinal-race.test.js. When each word is spoken stands in tools/build/ordinal-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/ordinal.js: change them there.",
   "objects": [
     {
       "id": "race",
-      "build": "racefair",
+      "build": "hod",
       "contact": false,
-      "position": "0 0 0",
       "params": {
-        "lengths": "[9,13,8.5,8.5,8.5,8.5,8.5,9,9.5]",
-        "times": "{\"en\":[{\"race\":1.75,\"five\":3.45,\"run\":4.4},{\"ready\":0.45,\"steady\":0.95,\"go\":1.45},{\"cross\":1.4,\"name\":2.8},{\"cross\":1.25,\"name\":2.7},{\"cross\":1.4,\"name\":3.05},{\"cross\":1.28,\"name\":2.6},{\"cross\":1.35,\"name\":2.72},{\"first\":1.12,\"last\":2.32,\"first2\":3.32,\"last2\":3.86},{\"each\":[0.45,0.95,1.5,1.93,2.45],\"well\":3.12}],\"hi\":[{\"race\":3,\"five\":4.2,\"run\":5.3},{\"ready\":0.3,\"steady\":0.74,\"go\":1.58},{\"cross\":1.2,\"name\":2.82},{\"cross\":0.8,\"name\":2.94},{\"cross\":1,\"name\":3.3},{\"cross\":1.05,\"name\":3},{\"cross\":1,\"name\":3.4},{\"first\":0.68,\"last\":2.2,\"first2\":3.24,\"last2\":3.9},{\"each\":[0.3,1.5,2.17,2.8,3.68],\"well\":4.6}],\"mr\":[{\"race\":2.9,\"five\":4.3,\"run\":5.4},{\"ready\":0.22,\"steady\":1.22,\"go\":2.45},{\"cross\":1.28,\"name\":2.82},{\"cross\":0.85,\"name\":3.05},{\"cross\":1.1,\"name\":3.4},{\"cross\":0.95,\"name\":3.75},{\"cross\":0.9,\"name\":3.5},{\"first\":1.17,\"last\":3.28,\"first2\":4.45,\"last2\":5.45},{\"each\":[0.22,1.22,2.1,2.88,3.65],\"well\":4.95}],\"or\":[{\"race\":3.2,\"five\":4.05,\"run\":5.4},{\"ready\":0.32,\"steady\":1.08,\"go\":2.12},{\"cross\":1.32,\"name\":3.48},{\"cross\":0.8,\"name\":2.87},{\"cross\":0.98,\"name\":3.36},{\"cross\":1.15,\"name\":3.88},{\"cross\":1.02,\"name\":3.8},{\"first\":0.99,\"last\":2.12,\"first2\":2.84,\"last2\":3.6},{\"each\":[0.35,1.18,2.22,3,4.05],\"well\":4.95}]}",
-        "words": "[{\"ids\":[\"wordRace\",\"hindiRace\"],\"step\":1,\"key\":\"race\"},{\"ids\":[\"wordGo\",\"hindiGo\"],\"step\":2,\"key\":\"go\"},{\"ids\":[\"wordFirst\",\"hindiFirst\"],\"step\":3,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordSecond\",\"hindiSecond\"],\"step\":4,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordThird\",\"hindiThird\"],\"step\":5,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordFourth\",\"hindiFourth\"],\"step\":6,\"key\":\"cross\",\"again\":\"name\"},{\"ids\":[\"wordFifth\",\"hindiFifth\"],\"step\":7,\"key\":\"cross\"},{\"ids\":[\"wordLast\",\"hindiLast\"],\"step\":7,\"key\":\"name\"},{\"ids\":[\"wordBestFirst\",\"hindiBestFirst\"],\"step\":8,\"key\":\"first\",\"again\":\"first2\"},{\"ids\":[\"wordBestLast\",\"hindiBestLast\"],\"step\":8,\"key\":\"last\",\"again\":\"last2\"},{\"ids\":[\"wordAll1\",\"hindiAll1\"],\"step\":9,\"key\":\"each0\"},{\"ids\":[\"wordAll2\",\"hindiAll2\"],\"step\":9,\"key\":\"each1\"},{\"ids\":[\"wordAll3\",\"hindiAll3\"],\"step\":9,\"key\":\"each2\"},{\"ids\":[\"wordAll4\",\"hindiAll4\"],\"step\":9,\"key\":\"each3\"},{\"ids\":[\"wordAll5\",\"hindiAll5\"],\"step\":9,\"key\":\"each4\"}]",
-        "inks": "[\"#e0322d\",\"#1766cf\",\"#238a3a\",\"#7d3cb5\",\"#e2590a\"]",
-        "calls": "{\"3\":{\"id\":\"wordFirst\",\"at\":4},\"5\":{\"id\":\"wordThird\",\"at\":4},\"6\":{\"id\":\"wordFourth\",\"at\":4},\"7\":{\"id\":\"wordFifth\",\"at\":5.2}}"
-      }
+        "plan": "{\"steps\":[{\"number\":1,\"signs\":[{\"word\":\"RACE\",\"small\":\"दौड़\",\"ink\":\"#c5301c\",\"at\":\"race\",\"flat\":[0.445,0.12,0.079],\"lens\":[0,2,6,0.45]}],\"length\":9,\"at\":{\"en\":{\"race\":1.75,\"five\":3.45,\"run\":4.4},\"hi\":{\"race\":3,\"five\":4.2,\"run\":5.3},\"mr\":{\"race\":2.9,\"five\":4.3,\"run\":5.4},\"or\":{\"race\":3.2,\"five\":4.05,\"run\":5.4}}},{\"number\":2,\"signs\":[{\"word\":\"GO\",\"small\":\"दौड़ो\",\"ink\":\"#2c7d3c\",\"at\":\"go\",\"till\":4.2,\"flat\":[0.14,0.12,0.08],\"lens\":[-18,1.7,6,0.55]}],\"length\":13,\"at\":{\"en\":{\"ready\":0.45,\"steady\":0.95,\"go\":1.45},\"hi\":{\"ready\":0.3,\"steady\":0.74,\"go\":1.58},\"mr\":{\"ready\":0.22,\"steady\":1.22,\"go\":2.45},\"or\":{\"ready\":0.32,\"steady\":1.08,\"go\":2.12}}},{\"number\":3,\"signs\":[{\"word\":\"FIRST\",\"small\":\"पहला\",\"figure\":\"1\",\"ink\":\"#c5301c\",\"flat\":[0.8,0.155,0.085],\"lens\":[10,2.3,5.6,0.44],\"at\":\"cross\",\"again\":\"name\"}],\"game\":{\"cards\":[\"ghoda\",\"battakh\",\"bakri\"],\"right\":0,\"from\":{\"en\":4.86,\"hi\":4.59,\"mr\":4.73,\"or\":5.37},\"en\":{\"ask\":\"Who is first?\",\"yes\":\"Yes! The horse is first!\",\"wrong\":\"Look again!\",\"names\":[\"horse\",\"duck\",\"goat\"]},\"hi\":{\"ask\":\"पहला कौन है?\",\"yes\":\"हाँ! घोड़ा पहला है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"घोड़ा\",\"बत्तख\",\"बकरी\"]},\"mr\":{\"ask\":\"पहिला कोण आहे?\",\"yes\":\"हो! घोडा पहिला आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"घोडा\",\"बदक\",\"शेळी\"]},\"or\":{\"ask\":\"କିଏ ପ୍ରଥମ?\",\"yes\":\"ହଁ! ଘୋଡ଼ା ପ୍ରଥମ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଘୋଡ଼ା\",\"ବତକ\",\"ଛେଳି\"]}},\"call\":{\"id\":\"horseVoice\",\"at\":4},\"length\":17.3,\"at\":{\"en\":{\"cross\":1.4,\"name\":2.8},\"hi\":{\"cross\":1.2,\"name\":2.82},\"mr\":{\"cross\":1.28,\"name\":2.82},\"or\":{\"cross\":1.32,\"name\":3.48}}},{\"number\":4,\"signs\":[{\"word\":\"SECOND\",\"small\":\"दूसरा\",\"figure\":\"2\",\"ink\":\"#1a5fa8\",\"flat\":[0.8,0.155,0.072],\"lens\":[12,2.75,5.6,0.42],\"at\":\"cross\",\"again\":\"name\"}],\"length\":8.5,\"at\":{\"en\":{\"cross\":1.25,\"name\":2.7},\"hi\":{\"cross\":0.8,\"name\":2.94},\"mr\":{\"cross\":0.85,\"name\":3.05},\"or\":{\"cross\":0.8,\"name\":2.87}}},{\"number\":5,\"signs\":[{\"word\":\"THIRD\",\"small\":\"तीसरा\",\"figure\":\"3\",\"ink\":\"#2c7d3c\",\"flat\":[0.54,0.12,0.074],\"lens\":[4,2.5,5.6,0.36],\"at\":\"cross\",\"again\":\"name\"}],\"game\":{\"cards\":[\"oont\",\"gadha\",\"ghoda\"],\"right\":1,\"from\":{\"en\":5.13,\"hi\":5.18,\"mr\":5.55,\"or\":5.26},\"en\":{\"ask\":\"Who came third?\",\"yes\":\"Yes! The donkey is third!\",\"wrong\":\"Look again!\",\"names\":[\"camel\",\"donkey\",\"horse\"]},\"hi\":{\"ask\":\"तीसरे नंबर पर कौन आया?\",\"yes\":\"हाँ! गधा तीसरा है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"ऊँट\",\"गधा\",\"घोड़ा\"]},\"mr\":{\"ask\":\"तिसऱ्या क्रमांकावर कोण आले?\",\"yes\":\"हो! गाढव तिसरे आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"उंट\",\"गाढव\",\"घोडा\"]},\"or\":{\"ask\":\"ତୃତୀୟ ସ୍ଥାନରେ କିଏ ଆସିଲା?\",\"yes\":\"ହଁ! ଗଧ ତୃତୀୟ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଓଟ\",\"ଗଧ\",\"ଘୋଡ଼ା\"]}},\"call\":{\"id\":\"donkeyVoice\",\"at\":4},\"length\":17.5,\"at\":{\"en\":{\"cross\":1.4,\"name\":3.05},\"hi\":{\"cross\":1,\"name\":3.3},\"mr\":{\"cross\":1.1,\"name\":3.4},\"or\":{\"cross\":0.98,\"name\":3.36}}},{\"number\":6,\"signs\":[{\"word\":\"FOURTH\",\"small\":\"चौथा\",\"figure\":\"4\",\"ink\":\"#7a3f9e\",\"flat\":[0.545,0.12,0.072],\"lens\":[4,2.5,5.6,0.36],\"at\":\"cross\",\"again\":\"name\"}],\"call\":{\"id\":\"goatVoice\",\"at\":4},\"length\":8.5,\"at\":{\"en\":{\"cross\":1.28,\"name\":2.6},\"hi\":{\"cross\":1.05,\"name\":3},\"mr\":{\"cross\":0.95,\"name\":3.75},\"or\":{\"cross\":1.15,\"name\":3.88}}},{\"number\":7,\"signs\":[{\"word\":\"FIFTH\",\"small\":\"पाँचवाँ\",\"figure\":\"5\",\"ink\":\"#c45a10\",\"flat\":[0.72,0.108,0.066],\"lens\":[12,1.9,5.6,0.34],\"at\":\"cross\",\"again\":\"name\",\"until\":\"name\"},{\"word\":\"LAST\",\"small\":\"आख़िरी\",\"ink\":\"#c45a10\",\"at\":\"name\",\"flat\":[0.72,0.11,0.075],\"lens\":[12,1.9,5.6,0.36]}],\"game\":{\"cards\":[\"bakri\",\"oont\",\"battakh\"],\"right\":2,\"from\":{\"en\":6.79,\"hi\":6.99,\"mr\":7.9,\"or\":7.73},\"en\":{\"ask\":\"Who is last?\",\"yes\":\"Yes! The duck is last!\",\"wrong\":\"Look again!\",\"names\":[\"goat\",\"camel\",\"duck\"]},\"hi\":{\"ask\":\"सबसे आख़िरी कौन है?\",\"yes\":\"हाँ! बत्तख सबसे आख़िरी है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"बकरी\",\"ऊँट\",\"बत्तख\"]},\"mr\":{\"ask\":\"सगळ्यात शेवटी कोण आहे?\",\"yes\":\"हो! बदक सगळ्यात शेवटी आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेळी\",\"उंट\",\"बदक\"]},\"or\":{\"ask\":\"ସବୁଠୁ ଶେଷରେ କିଏ?\",\"yes\":\"ହଁ! ବତକ ସବୁଠୁ ଶେଷରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଛେଳି\",\"ଓଟ\",\"ବତକ\"]}},\"call\":{\"id\":\"duckVoice\",\"at\":5.2},\"length\":19.8,\"at\":{\"en\":{\"cross\":1.35,\"name\":2.72},\"hi\":{\"cross\":1,\"name\":3.4},\"mr\":{\"cross\":0.9,\"name\":3.5},\"or\":{\"cross\":1.02,\"name\":3.8}}},{\"number\":8,\"signs\":[{\"word\":\"FIRST\",\"small\":\"पहला\",\"figure\":\"1\",\"ink\":\"#c5301c\",\"flat\":[0.265,0.078,0.052],\"lens\":[-17,1.75,5,0.28],\"at\":\"first\",\"again\":\"first2\"},{\"word\":\"LAST\",\"small\":\"आख़िरी\",\"ink\":\"#c45a10\",\"at\":\"last\",\"again\":\"last2\",\"flat\":[0.79,0.11,0.076],\"lens\":[27,1.75,5,0.3]}],\"game\":{\"cards\":[\"battakh\",\"oont\",\"gadha\"],\"right\":1,\"from\":{\"en\":5.68,\"hi\":5.76,\"mr\":7.29,\"or\":5.41},\"en\":{\"ask\":\"Who came after the horse?\",\"yes\":\"Yes! The camel is second!\",\"wrong\":\"Look again!\",\"names\":[\"duck\",\"camel\",\"donkey\"]},\"hi\":{\"ask\":\"घोड़े के बाद कौन आया?\",\"yes\":\"हाँ! ऊँट दूसरा है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"बत्तख\",\"ऊँट\",\"गधा\"]},\"mr\":{\"ask\":\"घोड्यानंतर कोण आले?\",\"yes\":\"हो! उंट दुसरा आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"बदक\",\"उंट\",\"गाढव\"]},\"or\":{\"ask\":\"ଘୋଡ଼ା ପରେ କିଏ ଆସିଲା?\",\"yes\":\"ହଁ! ଓଟ ଦ୍ୱିତୀୟ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବତକ\",\"ଓଟ\",\"ଗଧ\"]}},\"length\":19.2,\"at\":{\"en\":{\"first\":1.12,\"last\":2.32,\"first2\":3.32,\"last2\":3.86},\"hi\":{\"first\":0.68,\"last\":2.2,\"first2\":3.24,\"last2\":3.9},\"mr\":{\"first\":1.17,\"last\":3.28,\"first2\":4.45,\"last2\":5.45},\"or\":{\"first\":0.99,\"last\":2.12,\"first2\":2.84,\"last2\":3.6}}},{\"number\":9,\"signs\":[{\"word\":\"FIRST\",\"small\":\"पहला\",\"ink\":\"#c5301c\",\"at\":\"each\",\"nth\":0,\"flat\":[0.275,0.065,0.04],\"lens\":[-23,2.35,6,0.2]},{\"word\":\"SECOND\",\"small\":\"दूसरा\",\"ink\":\"#1a5fa8\",\"at\":\"each\",\"nth\":1,\"flat\":[0.43,0.065,0.04],\"lens\":[-7.5,2.35,6,0.2]},{\"word\":\"THIRD\",\"small\":\"तीसरा\",\"ink\":\"#2c7d3c\",\"at\":\"each\",\"nth\":2,\"flat\":[0.58,0.065,0.04],\"lens\":[7,2.35,6,0.2]},{\"word\":\"FOURTH\",\"small\":\"चौथा\",\"ink\":\"#7a3f9e\",\"at\":\"each\",\"nth\":3,\"flat\":[0.735,0.065,0.04],\"lens\":[20,2.35,6,0.2]},{\"word\":\"FIFTH\",\"small\":\"पाँचवाँ\",\"ink\":\"#c45a10\",\"at\":\"each\",\"nth\":4,\"flat\":[0.89,0.065,0.04],\"lens\":[33,2.35,6,0.2]}],\"game\":{\"cards\":[\"bakri\",\"gadha\",\"battakh\"],\"right\":0,\"from\":{\"en\":5.9,\"hi\":6.91,\"mr\":7.52,\"or\":7.87},\"en\":{\"ask\":\"Who is fourth?\",\"yes\":\"Yes! The goat is fourth!\",\"wrong\":\"Look again!\",\"names\":[\"goat\",\"donkey\",\"duck\"]},\"hi\":{\"ask\":\"चौथा कौन है?\",\"yes\":\"हाँ! बकरी चौथी है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"बकरी\",\"गधा\",\"बत्तख\"]},\"mr\":{\"ask\":\"चौथे क्रमांकावर कोण आहे?\",\"yes\":\"हो! शेळी चौथी आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेळी\",\"गाढव\",\"बदक\"]},\"or\":{\"ask\":\"ଚତୁର୍ଥ କିଏ?\",\"yes\":\"ହଁ! ଛେଳି ଚତୁର୍ଥ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଛେଳି\",\"ଗଧ\",\"ବତକ\"]}},\"length\":19.8,\"at\":{\"en\":{\"each\":[0.45,0.95,1.5,1.93,2.45],\"well\":3.12},\"hi\":{\"each\":[0.3,1.5,2.17,2.8,3.68],\"well\":4.6},\"mr\":{\"each\":[0.22,1.22,2.1,2.88,3.65],\"well\":4.95},\"or\":{\"each\":[0.35,1.18,2.22,3,4.05],\"well\":4.95}}}]}"
+      },
+      "position": "0 0 0"
     },
     {
-      "id": "wordRace",
-      "build": "letter3d",
+      "id": "horseVoice",
+      "build": "hodawaaz",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RACE",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#e0322d",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9"
+      "sound": "horse.mp3",
+      "position": "0 0 0"
     },
     {
-      "id": "hindiRace",
-      "build": "melahindi",
+      "id": "donkeyVoice",
+      "build": "hodawaaz",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दौड़",
-        "height": 0.5,
-        "ink": "#e0322d"
-      },
-      "position": "0 2.73 -2.9"
+      "sound": "donkey.mp3",
+      "position": "0 0 0"
     },
     {
-      "id": "wordGo",
-      "build": "letter3d",
+      "id": "goatVoice",
+      "build": "hodawaaz",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GO",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#238a3a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9"
+      "sound": "goat.mp3",
+      "position": "0 0 0"
     },
     {
-      "id": "hindiGo",
-      "build": "melahindi",
+      "id": "duckVoice",
+      "build": "hodawaaz",
       "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दौड़ो",
-        "height": 0.5,
-        "ink": "#238a3a"
-      },
-      "position": "0 2.73 -2.9"
-    },
-    {
-      "id": "wordFirst",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FIRST",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#e0322d",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9",
-      "sound": "horse.mp3"
-    },
-    {
-      "id": "hindiFirst",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पहला",
-        "height": 0.5,
-        "ink": "#e0322d"
-      },
-      "position": "0 2.73 -2.9"
-    },
-    {
-      "id": "wordSecond",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SECOND",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#1766cf",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9"
-    },
-    {
-      "id": "hindiSecond",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दूसरा",
-        "height": 0.5,
-        "ink": "#1766cf"
-      },
-      "position": "0 2.73 -2.9"
-    },
-    {
-      "id": "wordThird",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THIRD",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#238a3a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9",
-      "sound": "donkey.mp3"
-    },
-    {
-      "id": "hindiThird",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तीसरा",
-        "height": 0.5,
-        "ink": "#238a3a"
-      },
-      "position": "0 2.73 -2.9"
-    },
-    {
-      "id": "wordFourth",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FOURTH",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#7d3cb5",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9",
-      "sound": "goat.mp3"
-    },
-    {
-      "id": "hindiFourth",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "चौथा",
-        "height": 0.5,
-        "ink": "#7d3cb5"
-      },
-      "position": "0 2.73 -2.9"
-    },
-    {
-      "id": "wordFifth",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FIFTH",
-        "height": 0.34,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#e2590a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "0 3.1 -2.9",
-      "sound": "duck.mp3"
-    },
-    {
-      "id": "hindiFifth",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पाँचवाँ",
-        "height": 0.5,
-        "ink": "#e2590a"
-      },
-      "position": "0 2.73 -2.9"
-    },
-    {
-      "id": "wordLast",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LAST",
-        "height": 0.31,
-        "depth": 0.018,
-        "drop": 0,
-        "color": "#e2590a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "2.3 3.17 -2.9"
-    },
-    {
-      "id": "hindiLast",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आख़िरी",
-        "height": 0.5,
-        "ink": "#e2590a"
-      },
-      "position": "2.3 2.87 -2.9"
-    },
-    {
-      "id": "wordBestFirst",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FIRST",
-        "height": 0.31,
-        "depth": 0.018,
-        "drop": 0,
-        "color": "#e0322d",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "-2.528 3.17 -2.9"
-    },
-    {
-      "id": "hindiBestFirst",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पहला",
-        "height": 0.5,
-        "ink": "#e0322d"
-      },
-      "position": "-2.528 2.87 -2.9"
-    },
-    {
-      "id": "wordBestLast",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LAST",
-        "height": 0.31,
-        "depth": 0.018,
-        "drop": 0,
-        "color": "#e2590a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 6,
-        "bevels": 2
-      },
-      "position": "2.528 3.17 -2.9"
-    },
-    {
-      "id": "hindiBestLast",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आख़िरी",
-        "height": 0.5,
-        "ink": "#e2590a"
-      },
-      "position": "2.528 2.87 -2.9"
-    },
-    {
-      "id": "wordAll1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FIRST",
-        "height": 0.205,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#e0322d",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 4,
-        "bevels": 1
-      },
-      "position": "-2.528 3.24 -2.9"
-    },
-    {
-      "id": "hindiAll1",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पहला",
-        "height": 0.57,
-        "ink": "#e0322d"
-      },
-      "position": "-2.528 2.955 -2.9"
-    },
-    {
-      "id": "wordAll2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SECOND",
-        "height": 0.205,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#1766cf",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 4,
-        "bevels": 1
-      },
-      "position": "-1.264 3.24 -2.9"
-    },
-    {
-      "id": "hindiAll2",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दूसरा",
-        "height": 0.57,
-        "ink": "#1766cf"
-      },
-      "position": "-1.264 2.955 -2.9"
-    },
-    {
-      "id": "wordAll3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THIRD",
-        "height": 0.205,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#238a3a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 4,
-        "bevels": 1
-      },
-      "position": "0 3.24 -2.9"
-    },
-    {
-      "id": "hindiAll3",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तीसरा",
-        "height": 0.57,
-        "ink": "#238a3a"
-      },
-      "position": "0 2.955 -2.9"
-    },
-    {
-      "id": "wordAll4",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FOURTH",
-        "height": 0.205,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#7d3cb5",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 4,
-        "bevels": 1
-      },
-      "position": "1.264 3.24 -2.9"
-    },
-    {
-      "id": "hindiAll4",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "चौथा",
-        "height": 0.57,
-        "ink": "#7d3cb5"
-      },
-      "position": "1.264 2.955 -2.9"
-    },
-    {
-      "id": "wordAll5",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FIFTH",
-        "height": 0.205,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#e2590a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 4,
-        "bevels": 1
-      },
-      "position": "2.528 3.24 -2.9"
-    },
-    {
-      "id": "hindiAll5",
-      "build": "melahindi",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पाँचवाँ",
-        "height": 0.57,
-        "ink": "#e2590a"
-      },
-      "position": "2.528 2.955 -2.9"
+      "sound": "duck.mp3",
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -513,9 +53,7 @@
       },
       "audio": "math-lkg-ordinal-numbers-s01.mp3",
       "show": [
-        "race",
-        "wordRace",
-        "hindiRace"
+        "race"
       ]
     },
     {
@@ -528,13 +66,11 @@
       },
       "audio": "math-lkg-ordinal-numbers-s02.mp3",
       "show": [
-        "race",
-        "wordGo",
-        "hindiGo"
+        "race"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 17300,
       "script": {
         "hi": "घोड़ा सबसे पहले आया। घोड़ा पहला है!",
         "en": "The horse comes first. The horse is first!",
@@ -544,8 +80,7 @@
       "audio": "math-lkg-ordinal-numbers-s03.mp3",
       "show": [
         "race",
-        "wordFirst",
-        "hindiFirst"
+        "horseVoice"
       ]
     },
     {
@@ -558,13 +93,11 @@
       },
       "audio": "math-lkg-ordinal-numbers-s04.mp3",
       "show": [
-        "race",
-        "wordSecond",
-        "hindiSecond"
+        "race"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 17500,
       "script": {
         "hi": "गधा तीसरे नंबर पर आया। गधा तीसरा है।",
         "en": "The donkey comes third. The donkey is third.",
@@ -574,8 +107,7 @@
       "audio": "math-lkg-ordinal-numbers-s05.mp3",
       "show": [
         "race",
-        "wordThird",
-        "hindiThird"
+        "donkeyVoice"
       ]
     },
     {
@@ -589,12 +121,11 @@
       "audio": "math-lkg-ordinal-numbers-s06.mp3",
       "show": [
         "race",
-        "wordFourth",
-        "hindiFourth"
+        "goatVoice"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 19800,
       "script": {
         "hi": "बत्तख पाँचवें नंबर पर आई। बत्तख सबसे आख़िरी है।",
         "en": "The duck comes fifth. The duck is last.",
@@ -604,14 +135,11 @@
       "audio": "math-lkg-ordinal-numbers-s07.mp3",
       "show": [
         "race",
-        "wordFifth",
-        "hindiFifth",
-        "wordLast",
-        "hindiLast"
+        "duckVoice"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 19200,
       "script": {
         "hi": "घोड़ा पहला है। बत्तख आख़िरी है। पहला और आख़िरी!",
         "en": "The horse is first. The duck is last. First and last!",
@@ -620,15 +148,11 @@
       },
       "audio": "math-lkg-ordinal-numbers-s08.mp3",
       "show": [
-        "race",
-        "wordBestFirst",
-        "hindiBestFirst",
-        "wordBestLast",
-        "hindiBestLast"
+        "race"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 19800,
       "script": {
         "hi": "पहला, दूसरा, तीसरा, चौथा, पाँचवाँ। शाबाश बच्चो!",
         "en": "First, second, third, fourth, fifth. Well done, kids!",
@@ -637,17 +161,7 @@
       },
       "audio": "math-lkg-ordinal-numbers-s09.mp3",
       "show": [
-        "race",
-        "wordAll1",
-        "hindiAll1",
-        "wordAll2",
-        "hindiAll2",
-        "wordAll3",
-        "hindiAll3",
-        "wordAll4",
-        "hindiAll4",
-        "wordAll5",
-        "hindiAll5"
+        "race"
       ]
     }
   ]

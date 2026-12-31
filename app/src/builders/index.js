@@ -278,3 +278,4 @@ import './antriksh.js';
 import './jodi.js';
 import './sagartat.js';
 import './chhaon.js';
+import './hod.js';
