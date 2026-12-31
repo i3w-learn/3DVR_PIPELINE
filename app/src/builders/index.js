@@ -259,3 +259,4 @@ import './mamta.js';
 import './indriya.js';
 import './jheel.js';
 import './sadak.js';
+import './samay.js';
