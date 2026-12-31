@@ -255,3 +255,4 @@ import './gajraj.js';
 import './pagdandi.js';
 import './dopahar.js';
 import './puliya.js';
+import './mamta.js';

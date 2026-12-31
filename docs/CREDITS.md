@@ -721,6 +721,7 @@ No attribution is required for these. They are listed for the record.
 - Carol Stripling — seven old nursery songs, from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1
+- Made for this project from numbers alone: tools/build/mamta-pictures.js (far, clay, thatch); tools/build/mamta-shapes.js with mamta-clay.js, mamta-head.js, mamta-paws.js and mamta-birds.js (gai, bachhda, bhed, memna, kutta, pilla, billi, billota, murgi, chuza); tools/build/mamta-cards.js (cards)
 - Made for this project — tools/build/cauliflower.py
 - Made for this project — tools/build/cookertwo.js
 - Made for this project — tools/build/garland.py
