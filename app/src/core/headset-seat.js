@@ -33,7 +33,6 @@ export const HEADSET_BACK = {
   'evs-nur-trees': 1.0, // PLANT A TREE, SAVE TREES, the sun at the top right
   'evs-ukg-butterfly-life-cycle': 0.8, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
   'evs-ukg-our-teeth': 0.4, // VEGETABLES
-  'evs-ukg-sun-moon-earth': 1.2, // the Sun's face at the left
   'gk-lkg-desert-snow-animals': 0.6, // the mountain goat on its rock
   'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
   'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND
