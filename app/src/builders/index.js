@@ -295,3 +295,4 @@ import './basera.js';
 import './vanbhoj.js';
 import './purvai.js';
 import './chhapai.js';
+import './osara.js';

@@ -39,7 +39,6 @@ export const HEADSET_BACK = {
   'hin-ukg-anusvar-chandrabindu': 0.6, // the girl at the left
   'hin-ukg-vyanjan': 0.7, // the last wagon of each group
   'math-ukg-number-names': 0.35, // the boy at the left with his arm out, the printer at the right
-  'math-ukg-skip-counting': 0.9, // the big number at the right, up to 100
 };
 
 /** Metres further back for this lesson in a headset; zero when it is not listed. */

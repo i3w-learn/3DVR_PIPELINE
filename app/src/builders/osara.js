@@ -1,0 +1,94 @@
+/**
+ * "Skip counting" as one small film: the porch of a village school on the morning of its fair. Every step of math-ukg-skip-counting, written by tools/build/skipcount.js. (osara: porch.)
+ *
+ * A hoopoe goes along a path of number stones, from every number that is said to the next, over those that are skipped; and with every jump exactly one more pair of chappals, one more
+ * handprint, one more ten-rupee note comes. All that was counted stays, so that one can see that it is true.
+ *
+ *   osara-ginti.js  which number is reached when     osara-acts.js  what happens, word by word     osara-ghar.js  the porch, the yard, where all stands
+ *   osara-jute.js  the chappals     osara-chhaap.js  the prints     osara-note.js  the notes     osara-raah.js  the stones     osara-hudhud.js, -plume.js, -par.js  the bird
+ *   osara-log.js, -tan.js, -chehra.js, -aankh.js, -baal.js  the five children     osara-word.js  what is written     osara-chhuo.js, osara-jawab.js  touch
+ *   osara-masti.js  small moments     osara-khel.js  the questions     osara-mela.js  the fair behind the child     osara-manch.js  the stands of the last step     osara-stuff.js, -karigar.js  small sums, stones
+ *
+ * THE SET MOVES, the child stands still. On a flat screen the picture is taken as a photographer takes a house: the camera looks straight ahead and its lens is shifted down (`lens`), so that one looks
+ * down on the chappals and no pillar leans. In a headset nothing of that is used: there the eyes are the child's own, and the set stands so far off that nothing is nearer than a metre.
+ */
+import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
+import { letGo, softDot, sprites } from './finish-kit.js';
+import { Acts, PRINTS, RIGHT } from './osara-acts.js';
+import { Chhaap, PAINT } from './osara-chhaap.js';
+import { Touch } from './osara-chhuo.js';
+import { answer, listen } from './osara-jawab.js';
+import { Khel } from './osara-khel.js';
+import { Manch } from './osara-manch.js';
+import { F, Ghar, PLACE, X, Y } from './osara-ghar.js';
+import { BY, count, lit } from './osara-ginti.js';
+import { Hudhud, SIZE, stand } from './osara-hudhud.js';
+import { Jute } from './osara-jute.js';
+import { CHILD, Log } from './osara-log.js';
+import { Notes } from './osara-note.js';
+import { forgetNoise, freshNoise } from './osara-par.js';
+import { forgetDown } from './osara-plume.js';
+import { Raah } from './osara-raah.js';
+import { SUN, U, blend, clamp01, letLeavesGo, mix, patch, quiet, shady, smooth } from './osara-stuff.js';
+import { lathe } from './osara-karigar.js';
+import { Likha } from './osara-word.js';
+
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), WHO = ['minu', 'bholu', 'tara', 'kabir', 'aman'], PARTS = ['twos', 'fives', 'tens'];
+/** How the whole porch is seen at the beginning and at the end. */
+const WIDE = { x: 0, eye: 1.02, line: 140, z: 3.60 };
+/** In a headset: where the eyes are in the set, [x, y, z], and how much larger the set is there: the whole row is in the lens, the eyes look less far down, nothing is nearer than a metre. */
+const WORN = { twos: [PLACE.twos.x, 1.06, 0.10, 1], fives: [0, 1.0, 0.14, 1], tens: [PLACE.tens.x, 0.99, 0.10, 1.16], wide: [0, 1.0, 3.6, 1] };
+
+AFRAME.registerComponent('osara', {
+  schema: { plan: { type: 'string', default: '' } },
+  init() {
+    this.plan = JSON.parse(this.data.plan); this.eyeY = this.plan.eye; let from = 5; this.starts = this.plan.steps.map((s) => { const at = from; from += s.length; return at; }); freshNoise(); const root = this.root = new THREE.Group(), set = this.set = new THREE.Group(); root.add(set);
+    this.ghar = new Ghar(set); this.jute = new Jute(set); this.prints = new Chhaap(set, PRINTS, RIGHT); this.notes = new Notes(set, this.el.sceneEl); this.stone = this.stoneStuff(); this.paths = Object.fromEntries(PARTS.map((p) => [p, new Raah(set, p, BY[p], this.stone)]));
+    this.bird = new Hudhud(); set.add(this.bird.group); { const dark = this.dark = new THREE.Group(), egg = (r, at) => { const m = shady(new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })), true, false); m.scale.set(...r); m.position.set(...at); dark.add(m); }; egg([0.17, 0.17, 0.32], [0, 0.45, 0]); egg([0.10, 0.12, 0.30], [0, 0.95, 0.10]); egg([0.02, 0.02, 0.24], [0, 0.78, 0.50]); this.bird.group.traverse((o) => { if (o.isMesh) { o.userData.castShadow = o.castShadow = false; } }); set.add(dark); }
+    this.log = new Log(set); this.bowl = this.bowlOf(); set.add(this.bowl); this.acts = new Acts(this.plan); this.words = new Likha(set, this.plan.words); this.manch = new Manch(set, this.ghar.stuff); this.game = new Khel({ el: this.el, set }); this.glow = sprites(12, softDot(), { glow: 0.55, order: 6 }); set.add(this.glow.mesh); this.dots = this.dotsOf(); this.touch = new Touch(this.el); listen(this, WHO); this.touch.onTouch = (name) => { const t = this.touch.things.get(name); this.game.bells(t.el.object3D.getWorldPosition(V()), [t.times % 2 ? 784 : 988], 0.035, 0.05, 0.5); }; this.el.setObject3D('play', root);
+  },
+  stoneStuff() { const m = new THREE.MeshStandardMaterial({ roughness: 0.84, envMapIntensity: 0.6 }); m.onBeforeCompile = (s) => { s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nvarying vec3 vAt;'], ['#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvAt = (instanceMatrix * vec4(position, 1.0)).xyz;\n#else\nvAt = position;\n#endif']]); s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nvarying vec3 vAt; float g3(vec3 p) { return fract(sin(dot(p, vec3(41.3, 289.1, 117.7))) * 43758.5); } float gr(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(g3(i), g3(i + vec3(1,0,0)), f.x), mix(g3(i + vec3(0,1,0)), g3(i + vec3(1,1,0)), f.x), f.y), mix(mix(g3(i + vec3(0,0,1)), g3(i + vec3(1,0,1)), f.x), mix(g3(i + vec3(0,1,1)), g3(i + vec3(1,1,1)), f.x), f.y), f.z); }'], ['#include <color_fragment>', '#include <color_fragment>\n{ float a = gr(vAt * 34.0), b = gr(vAt * 120.0), c = gr(vAt * 420.0); diffuseColor.rgb *= 0.80 + 0.20 * a + 0.12 * b + 0.10 * c; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.62, 0.6 * smoothstep(0.70, 0.80, b)); }']]); }; m.customProgramCacheKey = () => 'osara-stone'; return m; },
+  /** Dabs of paint on faces: small round drops that go with the head. */
+  dotsOf() { const g = new THREE.SphereGeometry(1, 12, 8); return Object.fromEntries(WHO.map((w) => { const m = quiet(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ roughness: 0.35 })), true); m.visible = false; this.log.all[w].headGroup.add(m); return [w, m]; })); },
+  /** A clay bowl of paint, held by the friend. */
+  bowlOf() { const g = new THREE.Group(), clay = shady(new THREE.Mesh(lathe([[0.001, 0], [0.040, 0.002], [0.072, 0.030], [0.082, 0.052], [0.078, 0.054], [0.066, 0.034], [0.001, 0.026]], 26), new THREE.MeshStandardMaterial({ color: '#a4552f', roughness: 0.8 })), true, true), wet = quiet(new THREE.Mesh(new THREE.CircleGeometry(0.0695, 26).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ roughness: 0.22 })), true); wet.position.y = 0.040; g.add(clay, wet); g.userData.wet = wet; g.visible = false; return g; },
+  getReady(how) { return getReady(this, how, () => this.log.here && this.log.pictures && this.ghar.done && this.words.done && this.notes.done && this.prints.ready && this.game.ready); },
+  remove() {
+    this.gone = true; this.lens(null); this.lights(null); for (const o of [this.touch, this.game, this.manch, this.log, this.words, this.jute, this.prints, this.notes, ...Object.values(this.paths), this.bird, this.ghar]) o.remove(); this.stone.dispose(); this.glow.dispose(); this.root.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const m of [o.material].flat()) m.dispose(); }); forgetDown(); forgetNoise(); letLeavesGo(); letGo(); this.el.removeObject3D('play');
+  },
+  /** The language the class is hearing: a headset only knows it from the folder of the clip that is playing. */
+  spoken() { const clip = document.querySelector('#voice')?.components?.sound?.data?.src ?? ''; return /audio\/([a-z]+)\//.exec(String(clip))?.[1] ?? document.body.dataset.lang ?? 'en'; },
+  runs(i, t, dt) { const own = this.starts[i] + t; if (this.ran && this.ran.i !== i) this.carry = this.ran.at + dt - own; const at = own + (this.carry ?? 0); this.ran = { i, at }; return at; },
+
+  /** The lens of the flat picture: a metre one metre away is as wide in every window; `line`: where the horizon lies in a picture 1280 wide, told from the caption bar. Nothing: as it was. */
+  lens(line) {
+    const cam = this.el.sceneEl.camera; if (!cam) return; if (line === null) { if (this.was) { cam.fov = this.was.fov; cam.view = this.was.view; cam.updateProjectionMatrix(); this.was = null; } return; } this.was ??= { fov: cam.fov, view: cam.view }; const w = window.innerWidth, h = window.innerHeight, k = w / 1280, fov = (Math.atan(h / 2 / (F * k)) * 360) / Math.PI, bar = h - (720 - 580) * mix(1, k, 0), at = bar + (line - 580) * k, off = (h / 2 - at) / h, key = `${fov.toFixed(4)} ${off.toFixed(5)}`; if (this.lensKey === key && cam.view && Math.abs(cam.fov - fov) < 1e-3) return; this.lensKey = key; cam.fov = fov; cam.view = { enabled: true, fullWidth: 1, fullHeight: 1, offsetX: 0, offsetY: off, width: 1, height: 1 }; cam.updateProjectionMatrix();
+  },
+  /** The sun goes with the place, and so does the room its shadows are drawn in. */
+  lights(part) {
+    const sun = document.querySelector('#sun')?.getObject3D('light'); if (!sun?.shadow) return; if (part === null) return; const wide = part === 'wide', c = this.set.localToWorld(wide ? V(0.15, 0.5, 0.35) : V(PLACE[part].x + 0.12 * (part === 'twos' ? 1 : 0.6), 0.72, -PLACE[part].row)), r = (wide ? 2.7 : 1.42) * this.set.scale.x; sun.position.copy(c).addScaledVector(SUN, 6); sun.target.position.copy(c); if (!sun.target.parent) this.el.sceneEl.object3D.add(sun.target); sun.target.updateMatrixWorld(); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.006; const cam = sun.shadow.camera; if (cam.right !== r) { cam.left = cam.bottom = -r; cam.right = cam.top = r; cam.near = 0.5; cam.far = 14; cam.updateProjectionMatrix(); }
+  },
+  /** A short half-dark when the view goes to another place, in the pause between two words. */
+  veil(i, t) { const n = this.plan.steps.length, L = this.plan.steps[i].length, k = (this.worn ? 1 : 0.38) * Math.max(i > 0 && this.acts.cuts(i - 1, i) ? 1 - smooth((t - (this.worn ? 0.10 : 0.03)) / 0.22) : 0, i < n - 1 && this.acts.cuts(i, i + 1) ? smooth((t - L + 0.20) / 0.17) : 0); if (k > 0 && !this.lid) { this.lid = quiet(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { k: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform float k; void main() { gl_FragColor = vec4(0.05, 0.035, 0.02, k); }', transparent: true, depthTest: false, depthWrite: false }))); this.lid.frustumCulled = false; this.lid.renderOrder = 99; this.root.add(this.lid); } if (this.lid) { this.lid.visible = k > 0.002; this.lid.material.uniforms.k.value = k; } },
+
+  tick(time, delta) {
+    const n = Math.min(Math.max(stepNumber(), 1), this.plan.steps.length), i = n - 1, t = stepSeconds(), dt = Math.min(0.1, Math.max(0, delta ?? 16) / 1000), clock = this.runs(i, t, dt), { set, acts, log } = this, s = this.plan.steps[i], part = acts.part(i), worn = this.worn = acts.worn = !!this.el.sceneEl.renderer?.xr?.isPresenting || !!this.asIfWorn;
+    if (this.now && this.now.i !== i) { this.last = this.now; this.touch.fresh(); } this.now = { i, t }; acts.lang = this.spoken(); U.beat.value = clock; this.game.see(n, s, t, acts.lang); acts.won[i] = this.game.playing ? this.game.right : Infinity;
+    /* where the set stands */ const P = part === 'wide' ? null : PLACE[part], eye = this.look ?? (worn ? WORN[part] : P ? [P.x, P.eye, 0] : [WIDE.x, WIDE.eye, WIDE.z]); const big = eye[3] ?? 1, c0 = Math.cos(this.turned ?? 0), s0 = Math.sin(this.turned ?? 0); set.scale.setScalar(big); set.rotation.y = this.turned ?? 0; set.position.set(-(eye[0] * c0 + eye[2] * s0) * big, this.eyeY - eye[1] * big, -(-eye[0] * s0 + eye[2] * c0) * big); set.updateMatrixWorld(true); if (worn) { if (this.was) this.lens(null); } else this.lens(this.line ?? (P ? P.line : WIDE.line)); this.lights(part); this.veil(i, t); [CHILD[0], CHILD[1], CHILD[2]] = acts.child(part);
+
+    /* the moment, and over its first instants what the step before was still doing, if it was left early */ const q = acts.scene(i, t, log.all), b = t < 0.4 && this.last && !acts.cuts(this.last.i, i) && Math.abs(this.last.i - i) === 1 ? this.last : null, was = b ? acts.scene(b.i, b.t + t, log.all) : null; this.q = q; this.counted = s.part ? (s.act === 'recap' ? 10 : s.act === 'count' ? count(s, acts.lang, t).groups : 0) : 0; const quiz = s.game && t > s.long && t < acts.wonAt(i) + 0.4; this.nextStone = !s.part || quiz || s.act === 'recap' || s.game ? null : s.act === 'intro' ? 0 : this.counted; const said = answer(this, q, WHO);
+    for (const w of WHO) { const p = log.all[w]; p.shown(!!q[w]); if (!q[w] || !p.done) continue; let m = log.numbers(w, q[w]); if (was?.[w]) m = blend(log.numbers(w, was[w]), m, smooth(t / 0.4)); if (this.setFeel) m.feel = { ...this.setFeel }; const f = q.paint[w]; p.paints(f?.hand ?? 0, f ? PAINT[f.k] : null, f ? f.much : 0); log.wear(w, m, clock); p.weigh(worn, worn, part === 'wide'); }
+    for (const w of WHO) { const m = this.dots[w], d = q.dots.find((o) => o.who === w); m.visible = !!d && !!q[w]; if (m.visible) { m.position.set(...d.at); m.scale.set(0.066 * d.seen, 0.060 * d.seen, 0.026 * d.seen); m.material.color.set(PAINT[d.k]); } } this.glow.begin(); for (const [w, f] of Object.entries(q.paint)) if (f?.fingers > 0 && log.all[w].done) [[0.30, 0.37], [0.175, 0.64], [0.055, 0.69], [-0.075, 0.645], [-0.185, 0.54]].forEach(([x, y], n) => { const k = smooth(f.fingers - n); if (k > 0) { const p = log.all[w], a = p.toRoom(p.inHand(f.hand, x, y, 0.14).toArray()); this.glow.add(a[0], a[1], a[2], 0.046 * (0.7 + 0.3 * k), 0.046 * (0.7 + 0.3 * k), '#ffe27a', 0.80 * k); } }); this.glow.end(); this.game.show(t, dt); this.manch.show(s.act === 'bye', q.stands);
+    this.jute.put(q.shoes, worn, part === 'wide'); if (this.jute.heap) this.jute.heap.position.y = q.heapUp ?? 0; this.prints.place(part === 'wide', q.printsUp ?? 1); q.notes.forEach((o, k) => { const N = this.notes.all[k]; if (o) N.put(o.at, o.q, o.size, o.bend); else N.group.visible = false; }); this.prints.mesh.visible = !!q.prints; q.prints?.forEach((o, k) => this.prints.put(k, o.here, o.wet, o.run, o.lit)); this.bowl.visible = !!q.bowl; if (q.bowl) { this.bowl.position.set(...q.bowl.at); this.bowl.userData.wet.material.color.set(PAINT[q.bowl.k]); }
+
+    /* stones and bird; from before the porch the three paths and the empty boards would be specks: they are not there */ this.ghar.parts.rack.visible = this.ghar.parts.board.visible = part !== 'wide' || !this.warm; const c = part === 'wide' ? null : count(s, acts.lang, t); for (const p of PARTS) { const path = this.paths[p]; path.shown(p === part); path.weigh(worn); if (p === part) { const B = acts.bird(i, t, path.top), shine = s.act === 'recap' ? Array.from({ length: 10 }, (_, k) => { const w = t - acts.times(s)[k]; return w > 0 ? 1 - smooth((w - 0.1) / 0.5) : 0; }) : B && c.stone >= 0 ? Object.assign([], { [c.stone]: 1 - smooth((B.since - 0.2) / 1.2) }) : null, light = said.shine.map((v, k) => Math.max(v, shine?.[k] ?? 0)), g = s.game ? t - s.long : -1, blank = g > 0.1 && t < acts.wonAt(i) + 1.0 ? s.game.from + 1 + (9 - s.game.from) * Math.max(1 - smooth((g - 0.1) / 0.4), smooth((t - acts.wonAt(i) - 0.5) / 0.4)) : 99; B.crest = Math.max(B.crest, said.bird.crest); B.sing = Math.max(B.sing ?? 0, said.bird.sing); B.at = [B.at[0], B.at[1] + said.bird.up, B.at[2]]; path.show(s.act === 'recap' ? lit(s, acts.lang, t) : c.groups - 1 + clamp01(B.since < 9 && c.groups > s.k ? (B.since + 0.02) / 0.16 : 1), said.stone ? [this.nextStone, said.stone] : [g > 0 ? s.game.from + (t > acts.wonAt(i) ? 1 : 0) : c.stone, 0.006 * B.land * path.d], light, blank); this.fly(B, clock); } } if (part === 'wide') { const b = q.bird; b.unit = (WIDE.z - b.at[2]) / F; b.at[1] += said.bird.up; this.fly({ turn: 1, crouch: 0, land: 0, back: 0, ...b, crest: Math.max(b.crest, said.bird.crest), sing: Math.max(b.sing ?? 0, said.bird.sing) }, clock); }
+    /* what is written stands in the room, on the calm wall left of the row */ const d = P ? P.row * 1.06 : 0; this.words.say(acts.writes(i, t).map((w) => ({ ...w, at: P ? [X(part, w.px, d), Y(part, w.py, d), -d] : [WIDE.x + ((w.px - 640) * 4.6) / F, WIDE.eye - ((w.py - WIDE.line) * 4.6) / F, WIDE.z - 4.6], tall: (w.tall * (P ? d : 4.6)) / F, most: ((w.most ?? 900) * (P ? d : 4.6)) / F })));
+    const cam = this.el.sceneEl.camera; if (cam) { const way = V().setFromMatrixColumn(cam.matrixWorld, 2).negate(); this.ghar.parts.yard.visible = !this.warm || !!this.turned || !!this.look || way.z > -0.80; this.ghar.earth.visible = part === 'wide' || worn || this.ghar.parts.yard.visible; this.warm = true; if (this.ghar.parts.yard.visible) this.ghar.mela.tick(clock); } this.touch.tick(dt);
+  },
+  /** The bird as this moment wants him. */
+  fly(B, clock) {
+    const b = this.bird, g = b.group; g.visible = this.dark.visible = !!B; if (!B) return; const size = (B.unit * (this.worn ? 68 : 96) * (B.small ?? 1)) / 1.36, f = B.go ? smooth(Math.min(B.go, 1 - B.go) * 6) * (1 - (B.soft ?? 0)) : 0, beat = Math.sin(clock * 38), c = clock, look = 0.5 * Math.sin(c * 0.7) * Math.sin(c * 0.31 + 1) * (1 - f), sing = (B.sing ?? 0) * (1 - f), song = Math.sin(clock * 17), wing = { open: Math.max(f, 0.62 * sing), flap: 0.15 + 0.9 * f * beat + 0.55 * sing * song, sweep: 0, twist: 0.2 * f * Math.cos(clock * 38), spread: 1, bend: -0.25 * f * beat }, dip = 0.05 * B.crouch + 0.055 * B.land;
+    b.pose(stand({ x: B.at[0], y: B.at[1], z: B.at[2], yaw: 0.98 * B.turn, up: -dip * 1.4, pitch: 0.16 + 0.20 * B.crouch + 0.10 * f - 0.05 * B.land, neck: -0.10 - 0.1 * f, long: 0.012, turn: -0.42 * B.turn * (1 - f) + look, tilt: 0.12 * Math.sin(c * 0.6) * (1 - f), nod: -0.12 + 0.26 * B.crouch - 0.05 * f - 0.25 * (B.tap ?? 0) - 0.12 * sing, beak: 0.5 * clamp01(B.crest) * Math.max(0, Math.sin(clock * 9)) * (B.since < 0.8 || sing > 0.2 ? 1 : 0), crest: B.crest, blink: Math.max(0, 1 - Math.abs((c % 3.3) - 1.2) / 0.08), L: wing, R: wing, tail: { up: 0.12 + 0.25 * f + 0.30 * B.land + 0.04 * Math.sin(c * 2.1), fan: 0.10 + 0.8 * f, side: 0 }, tuck: f > 0.4 ? smooth((f - 0.4) * 1.8) : 0, grip: 0.3 })); g.scale.setScalar(size); this.dark.position.copy(g.position); this.dark.quaternion.copy(g.quaternion); this.dark.scale.copy(g.scale); void SIZE;
+  },
+});
