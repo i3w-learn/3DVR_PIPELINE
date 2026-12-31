@@ -270,3 +270,4 @@ import './ghati.js';
 import './pitara.js';
 import './dukaan.js';
 import './barkha.js';
+import './poshak.js';
