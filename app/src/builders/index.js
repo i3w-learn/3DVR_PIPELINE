@@ -286,3 +286,4 @@ import './yatra.js';
 import './chowk.js';
 import './madar.js';
 import './subah.js';
+import './nukkad.js';

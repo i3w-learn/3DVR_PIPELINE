@@ -829,6 +829,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Haven — aerial_rocks_02
 - Poly Haven — forest_leaves_02
 - Poly Haven — mud_cracked_dry_03
+- Poly Haven — painted_plaster_wall, red_plaster_weathered, yellow_plaster, red_bricks_04, marble_01, white_sandstone_blocks_02, red_sandstone_pavement, blue_painted_planks, wood_shutter, painted_metal_shutter, clay_roof_tiles_02, concrete_floor_worn_001, pavement_06, asphalt_floor, corrugated_iron_02, gravel_floor (all CC0)
 - Poly Pizza — "Backpack" by Quaternius
 - Poly Pizza — "Boat" by Quaternius
 - Poly Pizza — "Car" by Quaternius
