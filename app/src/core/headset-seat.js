@@ -32,7 +32,6 @@ export const HEADSET_BACK = {
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
   'evs-ukg-butterfly-life-cycle': 0.8, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
   'evs-ukg-our-teeth': 0.4, // VEGETABLES
-  'gk-lkg-desert-snow-animals': 0.6, // the mountain goat on its rock
   'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
   'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND
   'hin-nur-kavita-hathi': 0.2, // the third card, the wide lines of the whole song

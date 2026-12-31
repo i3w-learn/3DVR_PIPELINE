@@ -744,6 +744,7 @@ No attribution is required for these. They are listed for the record.
 - Made for this project
 - Made for this project by its own tools, from numbers only
 - Made for this project from numbers alone: tools/build/mamta-pictures.js (far, clay, thatch); tools/build/mamta-shapes.js with mamta-clay.js, mamta-head.js, mamta-paws.js and mamta-birds.js (gai, bachhda, bhed, memna, kutta, pilla, billi, billota, murgi, chuza); tools/build/mamta-cards.js (cards)
+- Made for this project from numbers alone: tools/build/yatra-shapes.js with yatra-clay.js, yatra-head.js, yatra-panje.js, yatra-panje-ank.js, yatra-khur-ank.js and yatra-reng-pankh.js (oont, bakri, yaak, lomdi, bhalu, tendua, penguin, girgit); the two people (body, head, hair, skin, relief, cloth) are this project's own rani and dada of the note kutumb
 - Made for this project — tools/build/cauliflower.py
 - Made for this project — tools/build/cookertwo.js
 - Made for this project — tools/build/garland.py
