@@ -10,6 +10,11 @@ It was written after more than sixty lessons were rebuilt this way. Any agent or
 Read all of it before touching a file. Then read `references/critic-checklist.md`, and look at the
 pictures in `references/examples/` (listed in `references/examples.md`): they show the bar.
 
+> **TWO LOOKS. Ask which one is meant, or see what the owner asked last.** Sections 1 and 5 describe the first look,
+> a plain page with hand-made toys. Since the end of 2026 the owner wants the second: a REAL PLACE with living players, a
+> small story, things to touch and picture questions. For every lesson of the page "New lessons from the Excel sheet" read
+> `references/real-place-lessons.md` right after this file; where the two differ, that file wins. All rules of section 2 stay.
+
 ## 1. The bar
 
 The owner of this project judges every lesson by pictures of the flat teacher view, as a child or a
@@ -643,6 +648,21 @@ goes to GitHub.
 - "The narrator never started" in several steps of the browser check, or pictures one step too late, may only mean that the
   Mac was overloaded. Look at `uptime`, wait until it is quiet, and run that lesson again alone before you believe it.
 - Safari draws nothing while the lid is closed or the Mac is locked. Say that the Safari look is missing; do not guess.
+- A HINDI RHYME nobody has recorded freely: let the lesson's own Hindi voice sing it on a tune of your own. `tools/lib/hindi-rhyme.js`
+  does the work; copy `tools/build/bandar-song.js` (the richest example: long and short lines, syllables from other clips) and change
+  the table. The tune must be your own: some of these verses are also known from films, whose tunes are not free.
+  1. Look at each line: `showspectrumpic` of about a second at a time (0.05 s a grid line). Write for every syllable where its
+     consonant starts and where its vowel starts. Cut the silence inside a line out with `gap`.
+  2. The voice creaks at line ends (a crosshatched picture, pitch jumping or missing). Do not try to repair such a syllable: take the
+     same one from another language's clip, which sings the same Hindi line first (`last: [cut, [clip, from, to], ...]`). The Odia
+     voice is the clearest, but it adds a vowel to closed syllables: only use what sounds the same.
+  3. Measure the pitch of every syllable in `voice.wav` against the tune. More than half a tone off means a rough source, not a wrong
+     note. A window that begins too early measures the glide from the note before.
+  4. Measure the balance BEFORE the files are made equally loud: the voice about 10 dB over the band above 220 Hz.
+  5. The spoken meaning comes after the sung line, cut from the old clip. Look at every cut: it must lie in silence. Cuts that
+     were only reckoned lay in the middle of an "and" and of a Hindi word. `voice-look.mjs` in the kit's `scripts` prints pauses,
+     pitch and loudness.
+  6. Send the first whole song to the owner early; only a person can judge the sung words.
 - THE FIRST PICTURE. A rich lesson used to stand still for seconds when it opened, while prints, shaders and textures were
   made, and the greeting was missed. Give the lesson's own component `getReady(how) { return getReady(this, how); }` from
   `app/src/builders/get-ready.js` (a third argument tells when the game's small pictures are done) and set `this.gone = true`

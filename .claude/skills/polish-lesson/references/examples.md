@@ -78,3 +78,10 @@ the new look and still failed an independent review; the right sides passed a se
   the little one beside the crow, as its line says.
 - `fixround-sparrow-not-owl.jpg`: a built "sparrow" that every eye read as an owl (eye discs,
   speckled breast, upright body), and the same bird given a sparrow's telling marks.
+
+## The second look: a real place (see `real-place-lessons.md`)
+
+- `place-hare.jpg` (The Hare and the Tortoise): the race from the side, a quiet hazy wood behind, one word place,
+  a sleeper who is sweet and whole.
+- `place-hathi.jpg` (Hathi Raja): a festive lane, one big living hero, two children who act with him.
+- `place-lion.jpg` (The Lion and the Mouse): fur and mane, a small hero kept readable beside a very big one.
