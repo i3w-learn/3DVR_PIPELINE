@@ -973,6 +973,7 @@ No attribution is required for these. They are listed for the record.
 - This project — worked out from numbers by tools/build/kutumb-ghar-pictures.js; no photograph is in it
 - This project — worked out from numbers, no photograph of anybody and no model of others in it; only the far view behind the windows (view) is a small blurred piece of the photograph "Ninomaru Teien" by Poly Haven (CC0), https://polyhaven.com/a/ninomaru_teien
 - This project — worked out from numbers; no photograph and no model of others is in it
+- This project, own work, but the barks in the far trees are Poly Haven: japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark (CC0), and the grass on one answer card is a piece of ambientCG — Grass004 (CC0)
 - VS Chamber Orchestra: Community Edition — harp, cellos, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
