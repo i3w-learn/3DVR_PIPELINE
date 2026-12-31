@@ -275,3 +275,4 @@ import './nauka.js';
 import './boond.js';
 import './gharaunda.js';
 import './antriksh.js';
+import './jodi.js';

@@ -788,6 +788,7 @@ No attribution is required for these. They are listed for the record.
 - Own work, made by tools/build/gharaunda-pictures.js
 - Own work, made from numbers by tools/build/dukaan-make.js (with dukaan-form.js, dukaan-heads.js, dukaan-skin.js, dukaan-hair.js, dukaan-body.js, dukaan-cloth.js), tools/build/dukaan-pictures.js and tools/build/dukaan-labels.js
 - Own work, made from numbers by tools/build/indriya-form.js, indriya-face.js, indriya-skin.js, indriya-hair.js, indriya-body.js, indriya-plants.js, indriya-cards.js and indriya-cloth.js; the garden is a blurred photograph from Poly Haven: Ninomaru Teien and Je Gray 02
+- Own work, made from numbers by tools/build/jodi-make.js (with -form, -heads, -skin, -hair, -body, -cloth, -net, -people), tools/build/jodi-pups.js (with -pup-clay, -pup-head) and tools/build/jodi-pictures.js
 - Own work, made from numbers by tools/build/pitara-pictures.js, tools/build/pitara-car.js, tools/build/pitara-girna.js and tools/build/pitara-cards.js
 - Own work, made from numbers by tools/build/poshak-sew.js, poshak-cloth.js, poshak-print.js, poshak-saree.js, poshak-form.js, poshak-face.js, poshak-skin.js, poshak-hair.js, poshak-body.js and poshak-aangan.js; the cards are photographs of it by poshak-cards.js
 - Own work, made from numbers by tools/build/rasoighar-make.js (with -form, -heads, -skin, -hair, -body, -cloth, -net, -people) and tools/build/rasoighar-pictures.js
