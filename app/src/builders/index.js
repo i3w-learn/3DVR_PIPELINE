@@ -261,3 +261,4 @@ import './jheel.js';
 import './sadak.js';
 import './samay.js';
 import './amrai.js';
+import './fasal.js';

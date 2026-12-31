@@ -1,526 +1,17 @@
 {
   "id": "eng-lkg-story-red-hen",
   "template": "identify",
-  "stage": "khalihan",
-  "notes": "The Little Red Hen, acted on one plain page by four soft toy animals who stay through all thirteen steps (`redhenplay`; its score, timed to the words in each language, is app/src/builders/redhen-plan.js). The cat on her cushion, the dog on his mat and the duck in her tub rest on the right all through; the hen works in the middle and on the left. Each \"Not I\" is one animal's own lazy no, exactly at its words; then the hen shrugs, nods and does it herself: three furrows and grains row by row, water from a can and green shoots, a smiling sun and wheat as tall as she is that turns gold from the top down, a sickle and three sheaves, a chakki and white flour, dough, a clay oven and a golden loaf whose smell goes across to three noses. At each \"I will!\" one jumps up; they all run to her, are sorry, and she shares the loaf in four. They promise to help, and in the last step all four work and then eat together. The Hindi clip of step 10 was recorded without its last words (the duck's \"मैं!\" and \"और सब दौड़े चले आए!\"); they are acted in the quiet after it. Covers the sheet's LKG English \"Story: The Little Red Hen\".",
+  "stage": "fasal",
+  "notes": "The Little Red Hen as one small film in a farm yard in Punjab, from sowing to harvest (app/stages/fasal.json, app/src/builders/fasal.js). A small red hen, every feather her own, with a blue checked scarf and wings that hold like hands, works on the left and in her own bed of earth in the middle; her three lazy, lovable friends rest on the right: a ginger cat on a string cot, a brown dog under the shisham, a white duck in a tub. The field is bare earth, then shoots, green, gold and stubble; the day goes from a cool morning to stars. Everything named can be touched and answers in two ways. The Hindi clip of step 10 was recorded without its last words (the duck's \"मैं!\" and \"और सब दौड़े चले आए!\"); they are acted in the quiet after it. When each word is spoken stands in tools/build/hen-times.json. Covers the sheet's LKG English \"Story: The Little Red Hen\". Words, layout and times come from tools/build/storyhen.js: change them there.",
   "objects": [
     {
-      "id": "play",
-      "build": "redhenplay",
+      "id": "henPlay",
+      "build": "fasal",
       "contact": false,
       "params": {
-        "hen": 1.17
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"length\":9,\"clip\":{\"en\":6.16,\"hi\":6.57,\"mr\":6.65,\"or\":7.55},\"at\":{\"hello\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"story\":{\"en\":1.9,\"hi\":2.4,\"mr\":2.4,\"or\":2.7},\"name\":{\"en\":4.35,\"hi\":5.15,\"mr\":4.9,\"or\":5.1}},\"big\":[\"THE LITTLE\",\"RED HEN\"],\"small\":\"नन्ही लाल मुर्गी\",\"key\":\"name\"},{\"act\":\"grains\",\"length\":20.44,\"clip\":{\"en\":7.06,\"hi\":7.47,\"mr\":8.24,\"or\":7.96},\"at\":{\"hen\":{\"en\":1.2,\"hi\":1.1,\"mr\":1.35,\"or\":1.2},\"peck\":{\"en\":2.88,\"hi\":3.42,\"mr\":3.68,\"or\":3},\"found\":{\"en\":4.5,\"hi\":5.08,\"mr\":5.32,\"or\":5.32},\"grains\":{\"en\":5.05,\"hi\":6.4,\"mr\":6.74,\"or\":6.4},\"wheat\":{\"en\":5.55,\"hi\":5.5,\"mr\":5.6,\"or\":5.86}},\"big\":[\"WHEAT\"],\"small\":\"गेहूँ\",\"key\":\"wheat\",\"game\":{\"ask\":{\"en\":\"What did she find?\",\"hi\":\"मुर्गी को क्या मिला?\",\"mr\":\"कोंबडीला काय सापडलं?\",\"or\":\"କୁକୁଡ଼ାକୁ କ'ଣ ମିଳିଲା?\"},\"yes\":{\"en\":\"Yes! Wheat!\",\"hi\":\"हाँ! गेहूँ!\",\"mr\":\"हो! गहू!\",\"or\":\"ହଁ! ଗହମ!\"},\"wrong\":{\"en\":\"Not this one. Try again!\",\"hi\":\"यह नहीं। फिर से देखो!\",\"mr\":\"हे नाही. पुन्हा बघ!\",\"or\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\"},\"cards\":[{\"of\":1,\"name\":{\"en\":\"Stones\",\"hi\":\"पत्थर\",\"mr\":\"दगड\",\"or\":\"ପଥର\"}},{\"of\":0,\"name\":{\"en\":\"Wheat\",\"hi\":\"गेहूँ\",\"mr\":\"गहू\",\"or\":\"ଗହମ\"}},{\"of\":2,\"name\":{\"en\":\"Leaves\",\"hi\":\"पत्ते\",\"mr\":\"पानं\",\"or\":\"ପତ୍ର\"}}],\"right\":1,\"yours\":{\"en\":7.65,\"hi\":9,\"mr\":9.34,\"or\":9},\"joy\":4.5}},{\"act\":\"plant\",\"length\":15.5,\"clip\":{\"en\":9.32,\"hi\":9.67,\"mr\":11.06,\"or\":13.86},\"at\":{\"ask\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.25,\"or\":0.32},\"plant\":{\"en\":1.05,\"hi\":0.65,\"mr\":0.6,\"or\":0.75},\"asked\":{\"en\":2.1,\"hi\":2.65,\"mr\":2.7,\"or\":3.95},\"cat\":{\"en\":3.46,\"hi\":4.7,\"mr\":4.84,\"or\":6.28},\"dog\":{\"en\":5.44,\"hi\":6.44,\"mr\":7.22,\"or\":8.76},\"duck\":{\"en\":7.18,\"hi\":7.84,\"mr\":9.14,\"or\":11.28}},\"big\":[\"PLANT\"],\"small\":\"बोना\",\"key\":\"plant\"},{\"act\":\"sow\",\"length\":12.5,\"clip\":{\"en\":7.76,\"hi\":8.39,\"mr\":9.6,\"or\":7.86},\"at\":{\"self\":{\"en\":0.42,\"hi\":0.32,\"mr\":0.22,\"or\":0.34},\"did\":{\"en\":3.62,\"hi\":3.44,\"mr\":3.82,\"or\":3.44},\"put\":{\"en\":4.48,\"hi\":5.28,\"mr\":5.5,\"or\":4.78},\"row\":{\"en\":6.3,\"hi\":5.96,\"mr\":5.86,\"or\":5.05}},\"big\":[\"SOW\"],\"small\":\"बीज बोना\",\"key\":\"put\"},{\"act\":\"water\",\"length\":20.9,\"clip\":{\"en\":7.6,\"hi\":8.67,\"mr\":7.13,\"or\":8.64},\"at\":{\"let\":{\"en\":0.6,\"hi\":0.9,\"mr\":0.75,\"or\":0.7},\"water\":{\"en\":0.96,\"hi\":0.7,\"mr\":0.66,\"or\":0.72},\"ran\":{\"en\":2.16,\"hi\":2.12,\"mr\":1.92,\"or\":1.98},\"soon\":{\"en\":5.28,\"hi\":4.86,\"mr\":4.54,\"or\":5},\"shoots\":{\"en\":6,\"hi\":6.14,\"mr\":5.7,\"or\":6.6}},\"big\":[\"WATER\"],\"small\":\"पानी\",\"key\":\"water\",\"game\":{\"ask\":{\"en\":\"What do the plants need?\",\"hi\":\"पौधों को क्या चाहिए?\",\"mr\":\"रोपांना काय हवं?\",\"or\":\"ଗଛକୁ କ'ଣ ଦରକାର?\"},\"yes\":{\"en\":\"Yes! Water!\",\"hi\":\"हाँ! पानी!\",\"mr\":\"हो! पाणी!\",\"or\":\"ହଁ! ପାଣି!\"},\"wrong\":{\"en\":\"Not this one. Try again!\",\"hi\":\"यह नहीं। फिर से देखो!\",\"mr\":\"हे नाही. पुन्हा बघ!\",\"or\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\"},\"cards\":[{\"of\":3,\"name\":{\"en\":\"Water\",\"hi\":\"पानी\",\"mr\":\"पाणी\",\"or\":\"ପାଣି\"}},{\"of\":4,\"name\":{\"en\":\"Milk\",\"hi\":\"दूध\",\"mr\":\"दूध\",\"or\":\"କ୍ଷୀର\"}},{\"of\":5,\"name\":{\"en\":\"Sand\",\"hi\":\"रेत\",\"mr\":\"वाळू\",\"or\":\"ବାଲି\"}}],\"right\":0,\"yours\":{\"en\":9.2,\"hi\":9.34,\"mr\":8.9,\"or\":9.8},\"joy\":4.5}},{\"act\":\"grow\",\"length\":9.5,\"clip\":{\"en\":5.86,\"hi\":6.47,\"mr\":5.64,\"or\":6.89},\"at\":{\"sun\":{\"en\":0.45,\"hi\":0.35,\"mr\":0.3,\"or\":0.4},\"grew\":{\"en\":1.65,\"hi\":1.95,\"mr\":1.4,\"or\":1.6},\"tall\":{\"en\":3.3,\"hi\":3.8,\"mr\":3.2,\"or\":3.4},\"gold\":{\"en\":4.4,\"hi\":5.3,\"mr\":4.5,\"or\":5.1}},\"big\":[\"GROW\"],\"small\":\"बढ़ना\",\"key\":\"grew\"},{\"act\":\"cut\",\"length\":15.5,\"clip\":{\"en\":9.95,\"hi\":10.4,\"mr\":12.79,\"or\":13.74},\"at\":{\"ask\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"cat\":{\"en\":2.55,\"hi\":2.9,\"mr\":3.2,\"or\":3.7},\"dog\":{\"en\":4.25,\"hi\":4.9,\"mr\":5.85,\"or\":6.35},\"duck\":{\"en\":5.75,\"hi\":6.7,\"mr\":7.95,\"or\":8.75},\"so\":{\"en\":7.7,\"hi\":8.55,\"mr\":10.05,\"or\":11}},\"big\":[\"CUT\"],\"small\":\"काटना\",\"key\":\"ask\"},{\"act\":\"grind\",\"length\":28.9,\"clip\":{\"en\":12.13,\"hi\":13.73,\"mr\":15.39,\"or\":15.1},\"at\":{\"ask\":{\"en\":0.5,\"hi\":0.3,\"mr\":0.3,\"or\":0.35},\"cat\":{\"en\":2.4,\"hi\":3.2,\"mr\":3.1,\"or\":4},\"dog\":{\"en\":4.3,\"hi\":5.55,\"mr\":6.8,\"or\":6.65},\"duck\":{\"en\":6.35,\"hi\":8,\"mr\":9.6,\"or\":8.85},\"so\":{\"en\":8.3,\"hi\":10.35,\"mr\":11.6,\"or\":11.4},\"flour\":{\"en\":10.3,\"hi\":12.6,\"mr\":14,\"or\":13.4}},\"big\":[\"GRIND\"],\"small\":\"पीसना\",\"key\":\"ask\",\"game\":{\"ask\":{\"en\":\"What comes out of the chakki?\",\"hi\":\"चक्की से क्या निकलता है?\",\"mr\":\"जात्यातून काय निघतं?\",\"or\":\"ଚକିରୁ କ'ଣ ବାହାରେ?\"},\"yes\":{\"en\":\"Yes! Flour!\",\"hi\":\"हाँ! आटा!\",\"mr\":\"हो! पीठ!\",\"or\":\"ହଁ! ଅଟା!\"},\"wrong\":{\"en\":\"Not this one. Try again!\",\"hi\":\"यह नहीं। फिर से देखो!\",\"mr\":\"हे नाही. पुन्हा बघ!\",\"or\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\"},\"cards\":[{\"of\":7,\"name\":{\"en\":\"Grains\",\"hi\":\"दाने\",\"mr\":\"दाणे\",\"or\":\"ଦାନା\"}},{\"of\":3,\"name\":{\"en\":\"Water\",\"hi\":\"पानी\",\"mr\":\"पाणी\",\"or\":\"ପାଣି\"}},{\"of\":6,\"name\":{\"en\":\"Flour\",\"hi\":\"आटा\",\"mr\":\"पीठ\",\"or\":\"ଅଟା\"}}],\"right\":2,\"yours\":{\"en\":14.1,\"hi\":16.4,\"mr\":17.8,\"or\":17.2},\"joy\":4.5}},{\"act\":\"bake\",\"length\":18.5,\"clip\":{\"en\":12.72,\"hi\":14.45,\"mr\":14.08,\"or\":17.25},\"at\":{\"ask\":{\"en\":0.4,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"cat\":{\"en\":2.45,\"hi\":3.1,\"mr\":3.45,\"or\":4.05},\"dog\":{\"en\":4.3,\"hi\":4.85,\"mr\":5.5,\"or\":6.9},\"duck\":{\"en\":6.1,\"hi\":7.7,\"mr\":7.7,\"or\":9.1},\"so\":{\"en\":7.95,\"hi\":9.9,\"mr\":9.7,\"or\":11.6},\"mmm\":{\"en\":10.4,\"hi\":12.6,\"mr\":12.3,\"or\":14.5}},\"big\":[\"BAKE\"],\"small\":\"सेंकना\",\"key\":\"ask\"},{\"act\":\"eat\",\"length\":16,\"clip\":{\"en\":11.18,\"hi\":7.07,\"mr\":14.64,\"or\":13.8},\"at\":{\"ask\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"cat\":{\"en\":3.9,\"hi\":4.15,\"mr\":5.5,\"or\":6.1},\"dog\":{\"en\":6.15,\"hi\":5.85,\"mr\":8.3,\"or\":8.05},\"duck\":{\"en\":7.75,\"hi\":7.6,\"mr\":10.65,\"or\":9.8},\"come\":{\"en\":9.4,\"hi\":8.9,\"mr\":13,\"or\":11.65}},\"big\":[\"EAT\"],\"small\":\"खाना\",\"key\":\"ask\"},{\"act\":\"share\",\"length\":25,\"clip\":{\"en\":8.09,\"hi\":9.73,\"mr\":9.39,\"or\":11.88},\"at\":{\"not\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.3,\"or\":0.3},\"kind\":{\"en\":4.4,\"hi\":5.5,\"mr\":5.05,\"or\":6.7},\"share\":{\"en\":5.55,\"hi\":7.4,\"mr\":6.6,\"or\":8.5}},\"big\":[\"SHARE\"],\"small\":\"बाँटना\",\"key\":\"share\",\"game\":{\"ask\":{\"en\":\"What did the hen do?\",\"hi\":\"मुर्गी ने क्या किया?\",\"mr\":\"कोंबडीने काय केलं?\",\"or\":\"କୁକୁଡ଼ା କ'ଣ କଲା?\"},\"yes\":{\"en\":\"Yes! She shared!\",\"hi\":\"हाँ! उसने बाँटकर खाया!\",\"mr\":\"हो! तिने वाटून खाल्लं!\",\"or\":\"ହଁ! ସେ ବାଣ୍ଟି ଖାଇଲା!\"},\"wrong\":{\"en\":\"Not this one. Try again!\",\"hi\":\"यह नहीं। फिर से देखो!\",\"mr\":\"हे नाही. पुन्हा बघ!\",\"or\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\"},\"cards\":[{\"of\":9,\"name\":{\"en\":\"Hid it\",\"hi\":\"छिपा दी\",\"mr\":\"लपवली\",\"or\":\"ଲୁଚାଇଲା\"}},{\"of\":8,\"name\":{\"en\":\"Shared\",\"hi\":\"बाँट दी\",\"mr\":\"वाटली\",\"or\":\"ବାଣ୍ଟିଲା\"}},{\"of\":10,\"name\":{\"en\":\"Ate alone\",\"hi\":\"अकेले खाई\",\"mr\":\"एकटी खाल्ली\",\"or\":\"ଏକା ଖାଇଲା\"}}],\"right\":1,\"yours\":{\"en\":10.95,\"hi\":12.8,\"mr\":12,\"or\":13.9},\"joy\":4.5}},{\"act\":\"thanks\",\"length\":10.5,\"clip\":{\"en\":6.01,\"hi\":7.48,\"mr\":8.88,\"or\":7.72},\"at\":{\"thanks\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"next\":{\"en\":3.75,\"hi\":4.05,\"mr\":5.95,\"or\":4.65}},\"big\":[\"THANK YOU\"],\"small\":\"धन्यवाद\",\"key\":\"thanks\"},{\"act\":\"moral\",\"length\":20.08,\"clip\":{\"en\":6.01,\"hi\":7.06,\"mr\":7.03,\"or\":8.63},\"at\":{\"work\":{\"en\":2.25,\"hi\":2.4,\"mr\":2.1,\"or\":2.95},\"share\":{\"en\":3.95,\"hi\":4.9,\"mr\":4.35,\"or\":5.45}},\"big\":[\"WORK\",\"TOGETHER\"],\"small\":\"मिलकर काम\",\"key\":\"work\",\"game\":{\"ask\":{\"en\":\"What do good friends do?\",\"hi\":\"अच्छे दोस्त क्या करते हैं?\",\"mr\":\"चांगले मित्र काय करतात?\",\"or\":\"ଭଲ ସାଙ୍ଗ କ'ଣ କରନ୍ତି?\"},\"yes\":{\"en\":\"Yes! They help!\",\"hi\":\"हाँ! वे मदद करते हैं!\",\"mr\":\"हो! ते मदत करतात!\",\"or\":\"ହଁ! ସେମାନେ ସାହାଯ୍ୟ କରନ୍ତି!\"},\"wrong\":{\"en\":\"Not this one. Try again!\",\"hi\":\"यह नहीं। फिर से देखो!\",\"mr\":\"हे नाही. पुन्हा बघ!\",\"or\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\"},\"cards\":[{\"of\":11,\"name\":{\"en\":\"Help\",\"hi\":\"मदद\",\"mr\":\"मदत\",\"or\":\"ସାହାଯ୍ୟ\"}},{\"of\":12,\"name\":{\"en\":\"Sleep\",\"hi\":\"सोना\",\"mr\":\"झोपणं\",\"or\":\"ଶୋଇବା\"}},{\"of\":13,\"name\":{\"en\":\"Run away\",\"hi\":\"भागना\",\"mr\":\"पळणं\",\"or\":\"ପଳାଇବା\"}}],\"right\":0,\"yours\":{\"en\":7.35,\"hi\":8.3,\"mr\":7.75,\"or\":8.98},\"joy\":4.5}}]}"
       },
-      "position": "0 0.56 -2.27"
-    },
-    {
-      "id": "wordTitle1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LITTLE",
-        "height": 0.32,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-1.131 2.8 -3.35"
-    },
-    {
-      "id": "wordTitle2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RED",
-        "height": 0.32,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.3 2.8 -3.35"
-    },
-    {
-      "id": "wordTitle3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HEN",
-        "height": 0.32,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "1.431 2.8 -3.35"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "नन्ही लाल मुर्गी",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordGrains",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GRAINS",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiGrains",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दाने",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordNotI1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NOT",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.168 2.8 -3.35"
-    },
-    {
-      "id": "wordNotI2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "I",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.643 2.8 -3.35"
-    },
-    {
-      "id": "hindiNotI",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मैं नहीं",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordPlant",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PLANT",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiPlant",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बोना",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordWater",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WATER",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiWater",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पानी",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordGrow",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GROW",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiGrow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बढ़ना",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordCut",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CUT",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiCut",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "काटना",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordGrind",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GRIND",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiGrind",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पीसना",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordBake",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BAKE",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiBake",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सेंकना",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordEat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EAT",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiEat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "खाना",
-        "height": 0.538,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.26 -3.35"
-    },
-    {
-      "id": "wordShare",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SHARE",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiShare",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बाँटना",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
-    },
-    {
-      "id": "wordHelp",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HELP",
-        "height": 0.345,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.8 -3.35"
-    },
-    {
-      "id": "hindiHelp",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मदद",
-        "height": 0.386,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.34 -3.35"
-    },
-    {
-      "id": "wordMoral1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WORK",
-        "height": 0.29,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-1.281 2.8 -3.35"
-    },
-    {
-      "id": "wordMoral2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TOGETHER",
-        "height": 0.29,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#9b2f1b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.08,
-        "halo": 0,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.732 2.8 -3.35"
-    },
-    {
-      "id": "hindiMoral",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मिलकर काम करो",
-        "height": 0.46,
-        "bare": true,
-        "ink": "#9b2f1b"
-      },
-      "position": "0 2.27 -3.35"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -534,15 +25,11 @@
       },
       "audio": "eng-lkg-story-red-hen-s01.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "wordTitle3",
-        "hindiTitle",
-        "play"
+        "henPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 20440,
       "script": {
         "hi": "एक दिन नन्ही लाल मुर्गी आँगन में दाना चुग रही थी। उसे गेहूँ के कुछ दाने मिले।",
         "en": "One day, the little red hen was pecking in the yard. She found some grains of wheat.",
@@ -551,9 +38,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s02.mp3",
       "show": [
-        "wordGrains",
-        "hindiGrains",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -566,10 +51,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s03.mp3",
       "show": [
-        "wordNotI1",
-        "wordNotI2",
-        "hindiNotI",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -582,13 +64,11 @@
       },
       "audio": "eng-lkg-story-red-hen-s04.mp3",
       "show": [
-        "wordPlant",
-        "hindiPlant",
-        "play"
+        "henPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 20900,
       "script": {
         "hi": "उसने पानी छोड़ा। पानी उसके छोटे खेत में बह आया। जल्दी ही छोटे-छोटे हरे अंकुर निकल आए!",
         "en": "She let the water in. The water ran into her little field. Soon, small green shoots came up!",
@@ -597,9 +77,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s05.mp3",
       "show": [
-        "wordWater",
-        "hindiWater",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -612,9 +90,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s06.mp3",
       "show": [
-        "wordGrow",
-        "hindiGrow",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -627,13 +103,11 @@
       },
       "audio": "eng-lkg-story-red-hen-s07.mp3",
       "show": [
-        "wordCut",
-        "hindiCut",
-        "play"
+        "henPlay"
       ]
     },
     {
-      "duration": 17000,
+      "duration": 28900,
       "script": {
         "hi": "\"गेहूँ पीसने में कौन मेरी मदद करेगा?\" \"मैं नहीं,\" बिल्ली बोली। \"मैं नहीं,\" कुत्ता बोला। \"मैं नहीं,\" बत्तख बोली। तो मुर्गी ने ख़ुद चक्की चलाई और आटा बनाया।",
         "en": "\"Who will help me grind the wheat?\" \"Not I,\" said the cat. \"Not I,\" said the dog. \"Not I,\" said the duck. So the hen turned the chakki, and made the flour herself.",
@@ -642,9 +116,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s08.mp3",
       "show": [
-        "wordGrind",
-        "hindiGrind",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -657,9 +129,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s09.mp3",
       "show": [
-        "wordBake",
-        "hindiBake",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -672,13 +142,11 @@
       },
       "audio": "eng-lkg-story-red-hen-s10.mp3",
       "show": [
-        "wordEat",
-        "hindiEat",
-        "play"
+        "henPlay"
       ]
     },
     {
-      "duration": 13500,
+      "duration": 25000,
       "script": {
         "hi": "\"तुमने मेरी मदद नहीं की,\" मुर्गी ने कहा। पर नन्ही लाल मुर्गी दयालु थी। उसने सबके साथ रोटी बाँटी।",
         "en": "\"You did not help me,\" said the hen. But the little red hen was kind. She shared the bread with them all.",
@@ -687,9 +155,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s11.mp3",
       "show": [
-        "wordShare",
-        "hindiShare",
-        "play"
+        "henPlay"
       ]
     },
     {
@@ -702,13 +168,11 @@
       },
       "audio": "eng-lkg-story-red-hen-s12.mp3",
       "show": [
-        "wordHelp",
-        "hindiHelp",
-        "play"
+        "henPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 20080,
       "script": {
         "hi": "काम में हमेशा मदद करो। जब हम सब मिलकर काम करते हैं, तो सब मिलकर रोटी खाते हैं!",
         "en": "Always help with the work. When we all work together, we can all share the bread!",
@@ -717,10 +181,7 @@
       },
       "audio": "eng-lkg-story-red-hen-s13.mp3",
       "show": [
-        "wordMoral1",
-        "wordMoral2",
-        "hindiMoral",
-        "play"
+        "henPlay"
       ]
     }
   ]

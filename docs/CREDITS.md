@@ -654,6 +654,9 @@ Their authors must be credited wherever this application is distributed.
 - **chauka_skin.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
 - **chauka_stone.webp** — Sketchfab — "Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital; Sketchfab — "Fence (Wood)" by trentspi; ambientCG — Asphalt026C, Concrete034, Plaster001
 - **dopahar_cards.jpg** — game cards: Sketchfab — "3 Great Feathers Pack" by Incg5764, "Garden Water tap" by Shahriar Shahrabi, "Beanie With Pom-Pom" by lord cabal
+- **fasal_cards.jpg** — made for this project by tools/build/fasal-pictures.js and tools/build/fasal-cards.js; the glass of milk on one game card: Sketchfab — "Vaso" by DRSJir
+- **fasal_door.webp** — made for this project by tools/build/fasal-pictures.js and tools/build/fasal-cards.js; the glass of milk on one game card: Sketchfab — "Vaso" by DRSJir
+- **fasal_gehu.webp** — made for this project by tools/build/fasal-pictures.js and tools/build/fasal-cards.js; the glass of milk on one game card: Sketchfab — "Vaso" by DRSJir
 - **gajraj_body.bin** — This project — worked out from numbers and drawn shapes; only four small pictures on the cards show models of others (see notes)
 - **gajraj_cards.webp** — This project — worked out from numbers and drawn shapes; only four small pictures on the cards show models of others (see notes)
 - **gajraj_far.webp** — This project — worked out from numbers and drawn shapes; only four small pictures on the cards show models of others (see notes)
