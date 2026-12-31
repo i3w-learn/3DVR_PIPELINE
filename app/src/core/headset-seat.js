@@ -40,7 +40,6 @@ export const HEADSET_BACK = {
   'hin-nur-kavita-machhli': 0.6, // the first letter of each line
   'hin-ukg-anusvar-chandrabindu': 0.6, // the girl at the left
   'hin-ukg-vyanjan': 0.7, // the last wagon of each group
-  'math-lkg-countdown-zero': 0.6, // the 0 at the end of the row
   'math-lkg-ordinal-numbers': 0.9, // FIRST and LAST over a row of five
   'math-lkg-top-middle-bottom': 0.9, // the third boat and AFTER
   'math-nur-sort-colour': 0.6, // the basket at the left, ALL SORTED at the right
