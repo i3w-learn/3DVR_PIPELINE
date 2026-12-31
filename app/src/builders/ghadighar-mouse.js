@@ -115,7 +115,7 @@ precision highp sampler3D; uniform sampler3D hairs; varying float vLay; varying 
   vec3 tint = vColor * (0.86 + 0.34 * slow); vec3 deep = tint * mix(vec3(0.42, 0.38, 0.37), vec3(0.8, 0.73, 0.66), smoothstep(0.35, 0.75, dot(vColor, vec3(0.33)))), tip = tint * 1.18 + 0.03;
   diffuseColor.rgb *= mix(vColor, mix(deep, tip, smoothstep(0.0, 0.85, gUp + 0.32 * (one.a - 0.45))), hairy); diffuseColor.a = held;`)
       .replace('#include <normal_fragment_maps>', '{ vec3 l = (one.rgb - 0.5) * 0.9 + (two.gbr - 0.5) * 0.5; normal = normalize(normal + l * hairy * 0.55); }')
-      .replace('#include <opaque_fragment>', `{ float away = pow(1.0 - clamp(abs(dot(nonPerturbedNormal, geometryViewDir)), 0.0, 1.0), 2.2); outgoingLight += 0.55 * away * hairy * gUp * sqrt(diffuseColor.rgb) * (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse);
+      .replace('#include <opaque_fragment>', `{ float away = pow(1.0 - clamp(abs(dot(nonPerturbedNormal, geometryViewDir)), 0.0, 1.0), 2.2); outgoingLight += 0.55 * away * hairy * gUp * sqrt(max(diffuseColor.rgb, vec3(0.0))) * (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse);
 #if NUM_DIR_LIGHTS > 0
   // Fur is soft: the sun reaches a little round the side. And thin ears glow when it stands behind them.
   float sun = dot(nonPerturbedNormal, directionalLights[0].direction); outgoingLight += diffuseColor.rgb * directionalLights[0].color * 0.3183 * vec3(0.2, 0.15, 0.12) * smoothstep(-0.7, 0.1, sun) * (1.0 - smoothstep(0.0, 0.8, sun));
