@@ -27,7 +27,6 @@ export const HEADSET_BACK = {
   'eng-nur-classroom-things': 0.6, // BLACKBOARD, SCHOOL BAG, CLASSROOM
   'eng-nur-rhyme-hickory': 0.4, // the boy at the left while the mouse runs up the clock
   'eng-nur-rhyme-jackjill': 0.4, // the two children in the hay at the left, the little tree at the right
-  'eng-ukg-action-words': 0.6, // the two rows of ten words
   'eng-ukg-naming-words': 0.6, // the word card at the right, the four shelves at the left
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
   'evs-ukg-butterfly-life-cycle': 0.2, // CATERPILLAR, BUTTERFLY, LIFE CYCLE

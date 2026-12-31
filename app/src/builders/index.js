@@ -285,3 +285,4 @@ import './tekri.js';
 import './yatra.js';
 import './chowk.js';
 import './madar.js';
+import './subah.js';
