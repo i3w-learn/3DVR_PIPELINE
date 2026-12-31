@@ -43,7 +43,6 @@ export const HEADSET_BACK = {
   'hin-ukg-anusvar-chandrabindu': 0.6, // the girl at the left
   'hin-ukg-vyanjan': 0.7, // the last wagon of each group
   'math-lkg-countdown-zero': 0.6, // the 0 at the end of the row
-  'math-lkg-indian-coins': 0.6, // 5 RUPEES, THANK YOU
   'math-lkg-ordinal-numbers': 0.9, // FIRST and LAST over a row of five
   'math-lkg-top-middle-bottom': 0.9, // the third boat and AFTER
   'math-nur-count-match': 0.4,

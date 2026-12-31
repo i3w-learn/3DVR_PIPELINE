@@ -1,528 +1,17 @@
 {
   "id": "math-lkg-indian-coins",
   "template": "identify",
-  "stage": "paisadukaan",
-  "notes": "Indian money, on one plain warm page. \"Hello kids!\" at a small hand-made shop with a smiling shopkeeper; at \"our money\" two coins and a note come up beside him. Then the shop slides away. The coins: all four roll in and stand in a row, turn like wheels at \"round\" and glint at \"metal\"; then one at a time (₹1, ₹2, ₹5, ₹10), big, each rolling in and turning once. The notes: all four flutter down into two rows of two and ripple at \"paper\"; then one at a time (₹10, ₹20, ₹50, ₹100), big, with light of its own colour behind it when the colour is named. Coins and notes are each drawn at one size for all, so the child can compare them. Last the shop comes back and a girl buys a lollipop: its price is ₹5, the ₹5 coin goes from her hand to the shopkeeper's, and the lollipop from his hand to hers. The play is `paisaplay` in the place (app/src/builders/paisaplay.js, with paisa-folk.js and paisa-plan.js); the lesson's own objects are only the English words. The coins and notes are drawn by tools/build/rupees.js; words and layout come from tools/build/coins.js: change them there.",
+  "stage": "dukaan",
+  "notes": "Indian money, as one small film in a corner shop on a warm morning (app/stages/dukaan.json, app/src/builders/dukaan.js). The coins and notes are drawn by tools/build/rupees.js and are seen true in size to each other. Words, layout and times come from tools/build/coins.js and tools/build/coin-times.json: change them there.",
   "objects": [
     {
-      "id": "wordHello",
-      "build": "letter3d",
+      "id": "shopPlay",
+      "build": "dukaan",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "MONEY",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#b8420f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"MONEY\",\"hindi\":\"पैसे\",\"length\":9,\"at\":{\"en\":{\"shop\":1.3,\"name\":4.1},\"hi\":{\"shop\":1.55,\"name\":4.4},\"mr\":{\"shop\":1.2,\"name\":5.1},\"or\":{\"shop\":1.5,\"name\":5.1}}},{\"act\":\"coins\",\"word\":\"COINS\",\"hindi\":\"सिक्के\",\"length\":9,\"at\":{\"en\":{\"name\":0.9,\"round\":2.15,\"metal\":3.3},\"hi\":{\"name\":0.8,\"round\":2.3,\"metal\":3.4},\"mr\":{\"name\":0.8,\"round\":2.3,\"metal\":3.7},\"or\":{\"name\":0.8,\"round\":2.2,\"metal\":3.5}}},{\"act\":\"coin1\",\"number\":1,\"word\":\"RUPEE\",\"hindi\":\"एक रुपया\",\"length\":8,\"at\":{\"en\":{\"name\":1.05},\"hi\":{\"name\":1.05},\"mr\":{\"name\":1.05},\"or\":{\"name\":1.05}}},{\"act\":\"coin2\",\"number\":2,\"word\":\"RUPEES\",\"hindi\":\"दो रुपये\",\"length\":8,\"at\":{\"en\":{\"name\":1.05},\"hi\":{\"name\":1.05},\"mr\":{\"name\":1.05},\"or\":{\"name\":1.05}}},{\"act\":\"coin5\",\"number\":5,\"word\":\"RUPEES\",\"hindi\":\"पाँच रुपये\",\"length\":8.4,\"at\":{\"en\":{\"name\":1.05,\"colour\":2.4},\"hi\":{\"name\":1.05,\"colour\":2.75},\"mr\":{\"name\":1.05,\"colour\":2.7},\"or\":{\"name\":1.05,\"colour\":2.8}}},{\"act\":\"coin10\",\"number\":10,\"word\":\"RUPEES\",\"hindi\":\"दस रुपये\",\"length\":16,\"at\":{\"en\":{\"name\":1.05,\"colour\":2.6},\"hi\":{\"name\":1.05,\"colour\":2.75},\"mr\":{\"name\":1.05,\"colour\":2.85},\"or\":{\"name\":1.05,\"colour\":2.7}},\"game\":{\"cards\":[\"coin2\",\"coin5\",\"coin1\"],\"right\":1,\"en\":{\"ask\":\"Which one is five rupees?\",\"yes\":\"Yes! Five rupees!\",\"wrong\":\"Look again!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]},\"hi\":{\"ask\":\"पाँच रुपये का सिक्का कौन-सा है?\",\"yes\":\"हाँ! पाँच रुपये!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]},\"mr\":{\"ask\":\"पाच रुपयांचे नाणे कोणते?\",\"yes\":\"हो! पाच रुपये!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]},\"or\":{\"ask\":\"ପାଞ୍ଚ ଟଙ୍କିଆ ମୁଦ୍ରା କେଉଁଟି?\",\"yes\":\"ହଁ! ପାଞ୍ଚ ଟଙ୍କା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]}}},{\"act\":\"notes\",\"word\":\"NOTES\",\"hindi\":\"नोट\",\"length\":9,\"at\":{\"en\":{\"name\":0.95,\"paper\":2.9},\"hi\":{\"name\":0.8,\"paper\":2.4},\"mr\":{\"name\":0.9,\"paper\":2.6},\"or\":{\"name\":0.8,\"paper\":2.6}}},{\"act\":\"note10\",\"number\":10,\"word\":\"RUPEES\",\"hindi\":\"दस रुपये\",\"length\":16,\"at\":{\"en\":{\"name\":1.1,\"colour\":2.65},\"hi\":{\"name\":1,\"colour\":2.75},\"mr\":{\"name\":1,\"colour\":2.8},\"or\":{\"name\":1.1,\"colour\":2.35}},\"game\":{\"cards\":[\"note10\",\"lolly\",\"coin10\"],\"right\":2,\"en\":{\"ask\":\"Which one is a coin?\",\"yes\":\"Yes! A coin!\",\"wrong\":\"Look again!\",\"names\":[\"note\",\"lollipop\",\"coin\"]},\"hi\":{\"ask\":\"सिक्का कौन-सा है?\",\"yes\":\"हाँ! सिक्का!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"नोट\",\"लॉलीपॉप\",\"सिक्का\"]},\"mr\":{\"ask\":\"नाणे कोणते?\",\"yes\":\"हो! नाणे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"नोट\",\"लॉलीपॉप\",\"नाणे\"]},\"or\":{\"ask\":\"ମୁଦ୍ରା କେଉଁଟି?\",\"yes\":\"ହଁ! ମୁଦ୍ରା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ନୋଟ୍\",\"ଲଲିପପ୍\",\"ମୁଦ୍ରା\"]}}},{\"act\":\"note20\",\"number\":20,\"word\":\"RUPEES\",\"hindi\":\"बीस रुपये\",\"length\":8,\"at\":{\"en\":{\"name\":1.1,\"colour\":2.5},\"hi\":{\"name\":1,\"colour\":2.85},\"mr\":{\"name\":1,\"colour\":2.6},\"or\":{\"name\":1.1,\"colour\":2.8}}},{\"act\":\"note50\",\"number\":50,\"word\":\"RUPEES\",\"hindi\":\"पचास रुपये\",\"length\":8,\"at\":{\"en\":{\"name\":1.1,\"colour\":2.5},\"hi\":{\"name\":1,\"colour\":2.8},\"mr\":{\"name\":1,\"colour\":2.65},\"or\":{\"name\":1.1,\"colour\":2.8}}},{\"act\":\"note100\",\"number\":100,\"word\":\"RUPEES\",\"hindi\":\"सौ रुपये\",\"length\":16.5,\"at\":{\"en\":{\"name\":1.1,\"colour\":2.65},\"hi\":{\"name\":1,\"colour\":3.05},\"mr\":{\"name\":1,\"colour\":2.85},\"or\":{\"name\":1.1,\"colour\":2.8}},\"game\":{\"cards\":[\"note50\",\"note100\",\"note20\"],\"right\":0,\"en\":{\"ask\":\"Which note is fifty?\",\"yes\":\"Yes! Fifty rupees!\",\"wrong\":\"Look again!\",\"names\":[\"₹50\",\"₹100\",\"₹20\"]},\"hi\":{\"ask\":\"पचास रुपये का नोट कौन-सा है?\",\"yes\":\"हाँ! पचास रुपये!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"₹50\",\"₹100\",\"₹20\"]},\"mr\":{\"ask\":\"पन्नास रुपयांची नोट कोणती?\",\"yes\":\"हो! पन्नास रुपये!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"₹50\",\"₹100\",\"₹20\"]},\"or\":{\"ask\":\"ପଚାଶ ଟଙ୍କିଆ ନୋଟ୍ କେଉଁଟି?\",\"yes\":\"ହଁ! ପଚାଶ ଟଙ୍କା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"₹50\",\"₹100\",\"₹20\"]}}},{\"act\":\"price\",\"word\":\"LOLLIPOP\",\"hindi\":\"लॉलीपॉप\",\"length\":17,\"at\":{\"en\":{\"name\":1.25,\"price\":2.7},\"hi\":{\"name\":1.2,\"price\":3.1},\"mr\":{\"name\":1.2,\"price\":3.5},\"or\":{\"name\":1.2,\"price\":3.2}},\"game\":{\"cards\":[\"coin1\",\"coin10\",\"coin5\"],\"right\":2,\"en\":{\"ask\":\"How much is the lollipop?\",\"yes\":\"Yes! Five rupees!\",\"wrong\":\"Look again!\",\"names\":[\"₹1\",\"₹10\",\"₹5\"]},\"hi\":{\"ask\":\"लॉलीपॉप कितने का है?\",\"yes\":\"हाँ! पाँच रुपये!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"₹1\",\"₹10\",\"₹5\"]},\"mr\":{\"ask\":\"लॉलीपॉपची किंमत किती?\",\"yes\":\"हो! पाच रुपये!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"₹1\",\"₹10\",\"₹5\"]},\"or\":{\"ask\":\"ଲଲିପପ୍ ର ଦାମ କେତେ?\",\"yes\":\"ହଁ! ପାଞ୍ଚ ଟଙ୍କା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"₹1\",\"₹10\",\"₹5\"]}}},{\"act\":\"pay\",\"number\":5,\"word\":\"RUPEES\",\"hindi\":\"पाँच रुपये\",\"length\":17,\"at\":{\"en\":{\"give\":0.6},\"hi\":{\"give\":0.7},\"mr\":{\"give\":0.7},\"or\":{\"give\":0.7}},\"game\":{\"cards\":[\"coin2\",\"coin5\",\"coin1\"],\"right\":1,\"en\":{\"ask\":\"Now you! Give five rupees.\",\"yes\":\"Yes! Thank you!\",\"wrong\":\"Look again!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]},\"hi\":{\"ask\":\"अब तुम! पाँच रुपये दो।\",\"yes\":\"हाँ! धन्यवाद!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]},\"mr\":{\"ask\":\"आता तू! पाच रुपये दे.\",\"yes\":\"हो! धन्यवाद!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]},\"or\":{\"ask\":\"ଏବେ ତୁମେ! ପାଞ୍ଚ ଟଙ୍କା ଦିଅ।\",\"yes\":\"ହଁ! ଧନ୍ୟବାଦ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"₹2\",\"₹5\",\"₹1\"]}}},{\"act\":\"thanks\",\"word\":\"THANK YOU\",\"hindi\":\"धन्यवाद\",\"length\":10,\"at\":{\"en\":{\"gives\":0.6,\"thank\":2.9},\"hi\":{\"gives\":0.6,\"thank\":2.8},\"mr\":{\"gives\":0.6,\"thank\":3.05},\"or\":{\"gives\":0.6,\"thank\":2.95}}}]}"
       },
-      "position": "1.36 2.3 -2.2"
-    },
-    {
-      "id": "wordCoins",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COINS",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#b8420f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "1",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#4a5d74",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.691 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin1Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEE",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#4a5d74",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.176 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "2",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#4a5d74",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin2Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#4a5d74",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.176 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin5",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "5",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin5Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.176 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin10",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "10",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordcoin10Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.296 2.3 -2.2"
-    },
-    {
-      "id": "wordNotes",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NOTES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#b8420f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0 2.3 -2.2"
-    },
-    {
-      "id": "wordnote10",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "10",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#8a4f1f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordnote10Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#8a4f1f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.296 2.3 -2.2"
-    },
-    {
-      "id": "wordnote20",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "20",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#5d7f10",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordnote20Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#5d7f10",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.296 2.3 -2.2"
-    },
-    {
-      "id": "wordnote50",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "50",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#1273c9",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordnote50Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#1273c9",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.296 2.3 -2.2"
-    },
-    {
-      "id": "wordnote100",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "100",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#7440b8",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "-0.836 2.3 -2.2"
-    },
-    {
-      "id": "wordnote100Part2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#7440b8",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.414 2.3 -2.2"
-    },
-    {
-      "id": "wordLollipop",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LOLLIPOP",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#d11f4e",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "1.36 2.3 -2.2"
-    },
-    {
-      "id": "wordPrice",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "5",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.524 2.3 -2.2"
-    },
-    {
-      "id": "wordPricePart2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "1.536 2.3 -2.2"
-    },
-    {
-      "id": "wordPay",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "5",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.524 2.3 -2.2"
-    },
-    {
-      "id": "wordPayPart2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RUPEES",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#a86400",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "1.536 2.3 -2.2"
-    },
-    {
-      "id": "wordThanks",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THANK",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#b8420f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "0.882 2.3 -2.2"
-    },
-    {
-      "id": "wordThanksPart2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "YOU",
-        "height": 0.26,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#b8420f",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07,
-        "curves": 5,
-        "bevels": 2
-      },
-      "position": "2.116 2.3 -2.2"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -536,7 +25,7 @@
       },
       "audio": "math-lkg-indian-coins-s01.mp3",
       "show": [
-        "wordHello"
+        "shopPlay"
       ]
     },
     {
@@ -549,11 +38,11 @@
       },
       "audio": "math-lkg-indian-coins-s02.mp3",
       "show": [
-        "wordCoins"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "यह एक रुपये का सिक्का है।",
         "en": "This is a one rupee coin.",
@@ -562,12 +51,11 @@
       },
       "audio": "math-lkg-indian-coins-s03.mp3",
       "show": [
-        "wordcoin1",
-        "wordcoin1Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "यह दो रुपये का सिक्का है।",
         "en": "This is a two rupee coin.",
@@ -576,12 +64,11 @@
       },
       "audio": "math-lkg-indian-coins-s04.mp3",
       "show": [
-        "wordcoin2",
-        "wordcoin2Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 8400,
       "script": {
         "hi": "यह पाँच रुपये का सिक्का है। यह सुनहरा है।",
         "en": "This is a five rupee coin. It is golden.",
@@ -590,12 +77,11 @@
       },
       "audio": "math-lkg-indian-coins-s05.mp3",
       "show": [
-        "wordcoin5",
-        "wordcoin5Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 16000,
       "script": {
         "hi": "यह दस रुपये का सिक्का है। इसमें दो रंग हैं।",
         "en": "This is a ten rupee coin. It has two colours.",
@@ -604,8 +90,7 @@
       },
       "audio": "math-lkg-indian-coins-s06.mp3",
       "show": [
-        "wordcoin10",
-        "wordcoin10Part2"
+        "shopPlay"
       ]
     },
     {
@@ -618,11 +103,11 @@
       },
       "audio": "math-lkg-indian-coins-s07.mp3",
       "show": [
-        "wordNotes"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 16000,
       "script": {
         "hi": "यह दस रुपये का नोट है। यह भूरे रंग का है।",
         "en": "This is a ten rupee note. It is brown.",
@@ -631,12 +116,11 @@
       },
       "audio": "math-lkg-indian-coins-s08.mp3",
       "show": [
-        "wordnote10",
-        "wordnote10Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "यह बीस रुपये का नोट है। यह हरा-पीला है।",
         "en": "This is a twenty rupee note. It is green and yellow.",
@@ -645,12 +129,11 @@
       },
       "audio": "math-lkg-indian-coins-s09.mp3",
       "show": [
-        "wordnote20",
-        "wordnote20Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 8000,
       "script": {
         "hi": "यह पचास रुपये का नोट है। यह नीले रंग का है।",
         "en": "This is a fifty rupee note. It is blue.",
@@ -659,12 +142,11 @@
       },
       "audio": "math-lkg-indian-coins-s10.mp3",
       "show": [
-        "wordnote50",
-        "wordnote50Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 16500,
       "script": {
         "hi": "यह सौ रुपये का नोट है। यह बैंगनी रंग का है।",
         "en": "This is a hundred rupee note. It is purple.",
@@ -673,12 +155,11 @@
       },
       "audio": "math-lkg-indian-coins-s11.mp3",
       "show": [
-        "wordnote100",
-        "wordnote100Part2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 17000,
       "script": {
         "hi": "चलो, एक लॉलीपॉप ख़रीदते हैं। इसका दाम पाँच रुपये है।",
         "en": "Let us buy a lollipop. It costs five rupees.",
@@ -687,13 +168,11 @@
       },
       "audio": "math-lkg-indian-coins-s12.mp3",
       "show": [
-        "wordLollipop",
-        "wordPrice",
-        "wordPricePart2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 17000,
       "script": {
         "hi": "हम दुकानदार को पाँच रुपये का सिक्का देते हैं।",
         "en": "We give the shopkeeper a five rupee coin.",
@@ -702,12 +181,11 @@
       },
       "audio": "math-lkg-indian-coins-s13.mp3",
       "show": [
-        "wordPay",
-        "wordPayPart2"
+        "shopPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 10000,
       "script": {
         "hi": "दुकानदार हमें लॉलीपॉप देता है। धन्यवाद!",
         "en": "The shopkeeper gives us the lollipop. Thank you!",
@@ -716,8 +194,7 @@
       },
       "audio": "math-lkg-indian-coins-s14.mp3",
       "show": [
-        "wordThanks",
-        "wordThanksPart2"
+        "shopPlay"
       ]
     }
   ]
