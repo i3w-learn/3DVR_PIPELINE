@@ -1,0 +1,22 @@
+/**
+ * The names in "Tens and ones" (baans.js), always at the same place on the calm wall: large in English (red for a number, blue for a ten, amber for a one), on a broad cream edge with a dark side
+ * below so that it stands like a thing; the Hindi word small under it, set by the browser's own shaper. Plain colours only, no gradient (Safari).
+ */
+import { clamp01, smooth } from './baans-stuff.js';
+
+const INKS = { red: ['#c4261d', '#7a1512'], tens: ['#2358a6', '#122f60'], ones: ['#c06e06', '#6e3c02'] }, INK = '#4a2211', CREAM = '#f7eeda', LATIN = '800 $px "Avenir Next", "Trebuchet MS", Roboto, "Segoe UI", sans-serif', HINDI = '$px "JaduHindi", sans-serif'; let face = null;
+const letters = () => (face ??= new FontFace('JaduHindi', 'url(lib/fonts/NotoSansDevanagari-Regular.ttf)').load().then((f) => { document.fonts.add(f); }).catch((e) => console.error('[baans] could not load the Hindi letters', e))), pop = (t, from, over) => { const k = clamp01((t - from) / over); return k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
+/** `tall`: how high a letter is, in metres. The plate stands with its middle at 0. */
+function plate(text, tall, { hindi = false, ink = 'red' } = {}) {
+  const [RED, DEEP] = INKS[ink], S = hindi ? 132 : 180, PAD = 48, canvas = document.createElement('canvas'), map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; canvas.width = canvas.height = 2; const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, fog: false, toneMapped: false })); mesh.userData = { castShadow: false, receiveShadow: false }; mesh.renderOrder = 7; mesh.visible = false;
+  letters().then(() => { const c = canvas.getContext('2d'), font = (hindi ? HINDI : LATIN).replace('$', S); c.font = font; const wide = c.measureText(text).width; canvas.width = Math.ceil(wide + PAD * 2); canvas.height = Math.ceil(S * 1.02 + PAD * 1.5 + (hindi ? S * 0.5 : 0)); c.font = font; c.textBaseline = 'alphabetic'; c.lineJoin = c.lineCap = 'round'; const y = PAD * 0.7 + S * (hindi ? 1.06 : 0.8), put = (dx, dy, hue, line) => { c.strokeStyle = c.fillStyle = hue; c.lineWidth = line; if (line) c.strokeText(text, PAD + dx, y + dy); c.fillText(text, PAD + dx, y + dy); };
+    if (hindi) { put(0, 0, CREAM, 30); put(0, 0, INK, 4); } else { for (const k of [0, 5, 10]) put(k * 0.3, k, CREAM, 40); for (let k = 8; k > 0; k -= 1) put(k * 0.3, k, DEEP, 7); put(0, 0, RED, 4); } map.dispose(); map.needsUpdate = true; const m = tall / (S * (hindi ? 0.64 : 0.72)); mesh.scale.set(canvas.width * m, canvas.height * m, 1); mesh.userData.high = canvas.height * m; mesh.userData.drawn = true; }); return mesh;
+}
+/** All words, by name: `say(name, k, at, t)` shows one; `at`: [x, top, z, how wide it may be], `k` how much of it is there, `t` the seconds since it came. */
+export class Shabd {
+  constructor(on, words) { this.all = Object.fromEntries(Object.entries(words).map(([n, { en, hi, ink }]) => { const group = new THREE.Group(), a = plate(en, 0.27, { ink }), b = plate(hi, 0.17, { hindi: true }); group.add(a, b); group.visible = false; on.add(group); return [n, { group, a, b }]; })); }
+  get done() { return Object.values(this.all).every((w) => w.a.userData.drawn && w.b.userData.drawn); }
+  begin() { for (const w of Object.values(this.all)) w.group.visible = false; }
+  say(name, t, gone, at, clock) { const w = this.all[name], k = 1 - gone; if (!w || t < 0 || k < 0.02 || !w.a.userData.drawn) return; const s = pop(t, 0, 0.4), q = smooth((t - 0.15) / 0.3), ha = w.a.userData.high, hb = w.b.userData.high, fit = Math.min(1, at[3] / w.a.scale.x); w.group.visible = true; w.group.position.set(at[0], at[1] + 0.003 * Math.sin(clock * 0.9), at[2]); w.group.scale.setScalar(0.6 + 0.4 * s); w.a.visible = s > 0.02; w.b.visible = q > 0.01; const o = w.a.userData.own ??= w.a.scale.clone(); w.a.scale.copy(o).multiplyScalar(Math.min(1, at[3] / o.x)); w.a.position.y = (-ha * Math.min(1, at[3] / o.x)) / 2; { const p = w.b.userData.own ??= w.b.scale.clone(), f = Math.min(1, at[3] / p.x); w.b.scale.copy(p).multiplyScalar(f); w.b.position.y = -ha * Math.min(1, at[3] / o.x) - (hb * f) / 2 + 0.02; } w.a.material.opacity = Math.min(1, s * 1.6) * k; w.b.material.opacity = q * k; void fit; }
+  remove() { for (const w of Object.values(this.all)) for (const m of [w.a, w.b]) { m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); } }
+}

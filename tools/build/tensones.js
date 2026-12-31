@@ -1,98 +1,37 @@
 #!/usr/bin/env node
 /**
- * Tens and ones, with ice-cream sticks, as a little play on a plain page.
+ * Lays out "Tens and ones": a boy of six at his grandfather's bench, on the veranda where they split bamboo, puts sticks into a tray of two halves.
  *
- *   node tools/build/tensones.js    writes app/stages/teelighar.json and
- *                                   app/lessons/math-ukg-tens-ones.json
+ *   node tools/build/tensones.js     writes app/stages/baans.json and app/lessons/math-ukg-tens-ones.json
  *
- * The sheet asked for: UKG Maths "Tens and ones": ten sticks tie into one
- * bundle.
+ *   1 one stick stands up: ONE; ten in a bundle stand up: TEN        2 ten sticks are laid down, one on every number that is said
+ *   3 he pushes the ten together, a rubber band snaps round them, the bundle goes over from the ONES to the TENS
+ *   4 to 8: 13, 20, 25, 31, 47, first the bundles, then the loose sticks; after 13, 25 and 47 the child builds 14, 23 and 32    9 the five numbers in a row; the lantern of such sticks is lit
  *
- * One pale page, one low wide stand close to the child, and on it two soft
- * cloths that keep their places: TENS (orange, left) and ONES (blue, right; it
- * unrolls right across while ten ones are counted, then rolls back). A stick
- * is a one. Ten sticks in a red rubber band are a ten. A number is so many
- * bundles and so many sticks, and its two digits wear the colours of the two
- * cloths. A girl in green ties the band, claps, and opens her empty hands
- * when there are no ones.
- *
- * What is drawn and how it moves: app/src/builders/teeliyan.js. Where things
- * stand, and when each word is said in each language:
- * app/src/builders/teeliyan-plan.js. This tool writes the page, the words on
- * the cloths and the script.
- *
- * The spoken lines are what the lesson has always said, word for word, so the
- * recorded clips still belong to them.
- *
- * (The lesson was first laid on number land's counting board; that stage and
- * its sticks, app/src/builders/tensticks.js, are left as they were.)
+ * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was. When a word is said, in each language, stands in
+ * tools/build/tensones-times.json. Veranda, tray, sticks and people: app/src/builders/baans.js and its helpers; their shapes and pictures: tools/build/baans-*.js.
+ * (The stage "teelighar", where this lesson was before, still belongs to the countdown.)
  */
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { FRONT, MATS, NUMBERS, TOP, middle } from '../../app/src/builders/teeliyan-plan.js';
-import { SPACING, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'math-ukg-tens-ones';
-const STAGE = 'teelighar';
-const PAGE = '#d3ebe6';
-
-const HINDI_N = { 13: 'तेरह', 20: 'बीस', 25: 'पच्चीस', 31: 'इकतीस', 47: 'सैंतालीस' };
-const EN_N = { 13: 'Thirteen', 20: 'Twenty', 25: 'Twenty-five', 31: 'Thirty-one', 47: 'Forty-seven' };
+const LESSON = 'math-ukg-tens-ones', STAGE = 'baans';
+const TIMES = JSON.parse(await fs.readFile(new URL('./tensones-times.json', import.meta.url), 'utf8'));
+/** The second at which the longest of the four recordings of a step ends. */
+const SAID = [13.7, 14.0, 12.9, 4.7, 5.4, 7.4, 5.8, 5.7, 12.0];
+const NUMBERS = [13, 20, 25, 31, 47];
+const HINDI_N = { 13: 'तेरह', 20: 'बीस', 25: 'पच्चीस', 31: 'इकतीस', 47: 'सैंतालीस', 14: 'चौदह', 23: 'तेईस', 32: 'बत्तीस' };
+const EN_N = { 13: 'Thirteen', 20: 'Twenty', 25: 'Twenty-five', 31: 'Thirty-one', 47: 'Forty-seven', 14: 'Fourteen', 23: 'Twenty-three', 32: 'Thirty-two' };
 const EN_COUNT = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const HI_COUNT = ['', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ'];
 
-const tables = await loadTables();
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-
-/* ----------------------------------------------------------- the place -- */
-
-const stage = {
-  id: STAGE,
-  _comment:
-    'The page for "Tens and ones": one pale colour all round and nothing in it. The arch of light, the stand, the cloths, the sticks and the girl are app/src/builders/teeliyan.js. ' +
-    'WRITTEN BY tools/build/tensones.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Low: only a little shine on the solid numbers.' },
-  sun: { position: '-3.5 7.5 6', color: '#fff6e8', intensity: 1.0, _comment: 'From the child\'s left, in front and above: faces and sticks are in the light, and shadows fall back on the cloths.' },
-  light: { sky: '#ffffff', ground: '#f3ead8', intensity: 0.5 },
-  shadows: true,
-  shadow: { extent: 5, mapSize: 3072, centre: '0 0.6 -2.4', contact: 0.3, contactLift: 0.012 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#4f7f78', strength: 0 } },
-  ],
-};
-
-/* ---------------------------------------------------------- the things -- */
-
-/** The name of a cloth, on the part that hangs over the front: white solid letters. The Hindi beside them is drawn with the cloth (teeliyan.js). */
-function heading(key, word) {
-  const x = middle(MATS[key]);
-  const z = FRONT + 0.034;
-  return [
-    {
-      id: `word${key === 'tens' ? 'Tens' : 'Ones'}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: word, height: 0.125, depth: 0.006, drop: 0, color: '#ffffff', side: '#ffffff', float: false, shadow: false, spacing: SPACING },
-      position: at(x - 0.2, TOP - 0.193, z),
-    },
-  ];
-}
-
-const objects = [
-  { id: 'teeliyan', build: 'teeliyan', contact: false, params: {}, position: at(0, 0, 0) },
-  ...heading('tens', 'TENS'),
-  ...heading('ones', 'ONES'),
-];
-const show = objects.map((o) => o.id);
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null), { steps, add } = stepsFor(LESSON, await loadTables(), old), LEAST = [];
+const say = (length, en, hi) => { LEAST.push(length); add({ en, hi }, length, { show: ['bench'] }); };
 
 /* ----------------------------------------------------------- the lines -- */
-
-const { steps, add } = stepsFor(LESSON, tables, old);
-const say = (length, en, hi) => add({ en, hi }, length, { show });
 
 say(15000,
   'Hello kids! Today we learn tens and ones, with sticks. One stick is a one. A bundle of ten sticks is a ten.',
@@ -104,6 +43,8 @@ say(14500,
   'Ten ones make one ten! We tie the ten sticks together with a rubber band. Now they are a bundle. One bundle is one ten.',
   'दस इकाई मिलकर एक दहाई बनती है! हम दस तीलियों को रबर बैंड से बाँधते हैं। अब यह एक बंडल है। एक बंडल एक दहाई है।');
 
+/** After 13, 25 and 47 the child builds a number of its own: `yours` the second at which that begins (all is said, all have clapped), `build` the number. A step is as long as it was and the game after it. */
+const GAME = { 13: { yours: 6.6, build: 14 }, 25: { yours: 8.0, build: 23 }, 47: { yours: 7.8, build: 32 } }, PLAY = 17.5;
 const LENGTH = { 13: 7500, 20: 7000, 25: 9000, 31: 7500, 47: 9000 };
 for (const n of NUMBERS) {
   const t = Math.floor(n / 10);
@@ -111,26 +52,42 @@ for (const n of NUMBERS) {
   const tensEn = `${EN_COUNT[t][0].toUpperCase()}${EN_COUNT[t].slice(1)} ${t === 1 ? 'ten' : 'tens'}`;
   const onesEn = o === 0 ? 'no ones' : `${EN_COUNT[o]} ${o === 1 ? 'one' : 'ones'}`;
   const onesHi = o === 0 ? 'कोई इकाई नहीं' : `${HI_COUNT[o]} इकाई`;
-  say(LENGTH[n], `${EN_N[n]}. ${tensEn} and ${onesEn}. ${EN_N[n]}!`, `${HINDI_N[n]}। ${HI_COUNT[t]} दहाई और ${onesHi}। ${HINDI_N[n]}!`);
+  say(GAME[n] ? Math.max(LENGTH[n], Math.round((GAME[n].yours + PLAY) * 1000)) : LENGTH[n], `${EN_N[n]}. ${tensEn} and ${onesEn}. ${EN_N[n]}!`, `${HINDI_N[n]}। ${HI_COUNT[t]} दहाई और ${onesHi}। ${HINDI_N[n]}!`);
 }
 
 say(13500,
   'Well done! A bundle of ten sticks is one ten. A loose stick is one. Tens and ones make our numbers!',
   'शाबाश! दस तीलियों का बंडल एक दहाई है। एक अकेली तीली एक इकाई है। दहाई और इकाई से संख्याएँ बनती हैं!');
 
+/* ----------------------------------------------------------- the play -- */
+
+/** The words that come up: `ink` blue for tens, amber for ones, red for a number. */
+const WORDS = { both: { en: 'TENS & ONES', hi: 'दहाई और इकाई', ink: 'red' }, one: { en: 'ONE', hi: 'एक इकाई', ink: 'ones' }, ten: { en: 'TEN', hi: 'एक दहाई', ink: 'tens' }, build: { en: 'BUILD IT!', hi: 'बनाओ!', ink: 'red' }, ...Object.fromEntries(Object.values(GAME).map(({ build: n }) => [`n${n}`, { en: EN_N[n].toUpperCase(), hi: HINDI_N[n], ink: 'red' }])), ...Object.fromEntries(NUMBERS.map((n) => [`n${n}`, { en: EN_N[n].toUpperCase(), hi: HINDI_N[n], ink: 'red' }])) };
+const plan = { words: WORDS, numbers: NUMBERS, steps: steps.map((s, i) => ({ length: s.duration / 1000, said: SAID[i], ...(i >= 3 && i < 8 && GAME[NUMBERS[i - 3]] ? { game: GAME[NUMBERS[i - 3]] } : {}), at: TIMES[`s${String(i + 1).padStart(2, '0')}`] })) };
+
+const stage = {
+  id: STAGE,
+  _comment: 'The veranda of a bamboo worker with a garden round it, for "Tens and ones". All that is seen is the lesson\'s own (app/src/builders/baans.js and its helpers); it also turns the sun and the light of the sky and puts them back when it ends. WRITTEN BY tools/build/tensones.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.35, _comment: 'Only for a little shine in eyes and on the skin of the bamboo: the sky that is seen is the lesson\'s.' },
+  sun: { position: '-6 5 6', color: '#ffc988', intensity: 3.3, _comment: 'Turned by the lesson.' },
+  light: { sky: '#b9c6ea', ground: '#c09a6a', intensity: 0.86 },
+  fog: { color: '#ecdcc0', near: 9, far: 75 },
+  shadows: true,
+  shadow: { extent: 4.4, mapSize: 2048, centre: '0 0.9 -1.7', contact: 0 },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [],
+};
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
-  notes:
-    'UKG Maths "Tens and ones" (place value) as a little play on a plain page (app/src/builders/teeliyan.js). One low wide stand close to the child with two cloths that keep their places: TENS दहाई, orange, on the left, and ONES इकाई, blue, on the right. ' +
-    'A loose ice-cream stick is a one; ten of them in a fat red rubber band are a ten. In step 2 the ONES cloth unrolls right across the stand and ten sticks are counted in on it, one on each spoken number; in step 3 they slide together, the cloth rolls back, a girl puts the band round them and the bundle hops over to the TENS cloth under a 10; ' +
-    'then 13, 20, 25, 31 and 47 are built from bundles and sticks as the voice names the tens and the ones, the digit lighting with its cloth (for 20 the ONES cloth stays empty and she opens her empty hands); last, the five numbers stand in a row. ' +
-    'When each word is said, in each of the four languages, is in app/src/builders/teeliyan-plan.js; words and page come from tools/build/tensones.js: change them there.',
-  objects,
+  notes: 'UKG Maths "Tens and ones" (place value) as a play on the veranda of a bamboo worker (app/src/builders/baans.js). A boy of six stands at a low bench with a tray of two halves, TENS दहाई blue on the left and ONES इकाई yellow on the right, a board for its figure over each; his grandfather makes a lantern. '
+    + 'A split stick of bamboo is a one; ten of them in a rubber band are a ten. 2: ten sticks are laid down, one on each number said. 3: he pushes the ten together, stretches the band, it snaps tight, the bundle goes over to the TENS and the figures change from 0 10 to 1 0. Then 13, 20, 25, 31 and 47 come together from bundles and sticks as the voice names the tens and the ones. After 13, 25 and 47 the child builds a number itself (14, 23, 32) with touches on two baskets, bundles and sticks; a piece too many is given back with a smile, and if nobody plays the boy does it; each built number lights a lantern on the shelf. '
+    + 'Words, times and the place come from tools/build/tensones.js and tools/build/tensones-times.json: change them there.',
+  objects: [{ id: 'bench', build: 'baans', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } }],
   steps,
 };
-
-await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
+for (const [i, s] of steps.entries()) { const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || JSON.stringify(before.audio) !== JSON.stringify(s.audio))) throw new Error(`step ${i + 1} would change what is said`); if (s.duration < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); }
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);

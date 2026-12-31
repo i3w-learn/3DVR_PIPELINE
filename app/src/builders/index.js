@@ -296,3 +296,4 @@ import './vanbhoj.js';
 import './purvai.js';
 import './chhapai.js';
 import './osara.js';
+import './baans.js';
