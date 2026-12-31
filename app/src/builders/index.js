@@ -267,3 +267,4 @@ import './rasoighar.js';
 import './rangoli.js';
 import './hifazat.js';
 import './ghati.js';
+import './pitara.js';
