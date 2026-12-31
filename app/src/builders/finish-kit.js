@@ -287,7 +287,9 @@ varying vec4 vMade; varying vec2 vWorn; varying vec2 vSmall;`)
 vec4 worked = texture(inks, vec3(vInk.xy, floor(vInk.z + 0.5)));
 diffuseColor.rgb = mix(diffuseColor.rgb, worked.rgb * worked.rgb * vInk.w, worked.a);
 vec4 fleck = texture(small, vec3(vSmall, floor(vMade.x + 0.5)));
-diffuseColor.rgb *= max(0.0, 1.0 + (fleck.b - 0.5) * 2.0 * vWorn.y);`)
+diffuseColor.rgb *= max(0.0, 1.0 + (fleck.b - 0.5) * 2.0 * vWorn.y);
+// At the rim of a triangle a dark colour can come out a little below nothing; its square root further down is then no number, and the dot is black.
+diffuseColor.rgb = max(diffuseColor.rgb, vec3(0.0));`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vMade.y * (0.8 + 0.4 * fleck.a), 0.06, 1.0);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMade.z;')
       .replace('#include <normal_fragment_maps>', `{
