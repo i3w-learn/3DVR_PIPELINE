@@ -1,32 +1,22 @@
 #!/usr/bin/env node
 /**
- * Number names, one to twenty, on balloons: each number floats up on its own
- * balloon, and its English name is spelled under it, letter by letter.
+ * Number names, one to twenty, in an old printer's workshop: a boy and his aunt print a sheet for every number, and its English name is set letter by letter.
  *
  *   node tools/build/numbernames.js
- *     writes app/stages/gintigagan.json and app/lessons/math-ukg-number-names.json
+ *     writes app/stages/chhapai.json and app/lessons/math-ukg-number-names.json
  *
- * The sheet asked for: UKG Maths "Number names 1 to 20": number and name
- * appear on balloons.
+ * The sheet asked for: UKG Maths "Number names 1 to 20".
  *
- * The place (app/stages/gintigagan.json): one calm sky colour all round, and
- * nothing in it (app/src/builders/studio.js). It was number land, a busy
- * classroom, where the name was a tenth as tall as the picture.
- *
- * The lesson is one thing, `ginteenaam` (app/src/builders/ginteenaam.js): a
- * child on a low round stand holds the string; the balloon with the number is
- * in the middle, its name under it, and the balloons already named stand in
- * four rows of five at the side.
+ * The lesson is one thing, `chhapai` (app/src/builders/chhapai.js): at the number its figure stands on the bench with so many things in a type case; each big wooden letter hops
+ * onto the ledge at the moment it is said; at the last word the iron press comes down, and the sheet shows the name, the figure and as many leaves. It is hung on the ropes.
  *
  *   en  "Seventeen. S, E, V, E, N, T, E, E, N. Seventeen!"
  *   hi  "सेवनटीन। S, E, V, E, N, T, E, E, N। सेवनटीन — सत्रह!"
  *
- * WHEN each letter is said is in tools/build/numbernames-times.json, for each
- * of the four languages, read off the recorded clips. Record a clip again and
- * its line there must be read off again.
+ * WHEN each letter is said is in tools/build/numbernames-times.json, for each of the four languages, read off the recorded clips. Record a clip again and its line there must be read
+ * off again.
  *
- * Words are written HERE in English and Hindi; Marathi and Odia come from
- * raw/translations/. A clip is named after its step.
+ * Words are written HERE in English and Hindi; Marathi and Odia come from raw/translations/. A clip is named after its step.
  */
 
 import fs from 'node:fs/promises';
@@ -38,11 +28,8 @@ import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'math-ukg-number-names';
-const STAGE = 'gintigagan';
-const PLAY = 'gintiBalloons';
-
-/** The page: a calm sky blue, pale enough for every balloon and letter to stand clear of. */
-const PAGE = '#cfeafa';
+const STAGE = 'chhapai';
+const PLAY = 'chhapaiGhar';
 
 const NAMES = 'One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty'.split(' ');
 /** The English names as each script writes them, for the voice and the captions. */
@@ -74,32 +61,36 @@ export function sayNumber(n) {
   return script;
 }
 
-/** Each number's Hindi word, and the colour of its balloon and its letters: no two neighbours alike, all deep enough for a white number. */
+/** Each number's Hindi word, small on its sheet. */
 const HINDI = 'एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस'.split(' ');
-const COLOURS = [
-  '#e8352b', '#2a6fdb', '#1f9a4a', '#ea6a08', '#8e3fd0',
-  '#e23a8e', '#0e93ab', '#c8451c', '#4a4fd6', '#5f9410',
-  '#c2264f', '#1787c9', '#e2620c', '#7a35b8', '#0f9d7c',
-  '#d6307c', '#3a5fd0', '#3f9a2e', '#d93a24', '#9a3cc4',
-];
 
 const TIMES = JSON.parse(await fs.readFile(new URL('./numbernames-times.json', import.meta.url), 'utf8'));
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the number names are spelled on: one calm sky blue all round, overhead and underfoot, and nothing in it. The lesson stands one low round stand with a child on it at the side; ' +
-    'each number floats in the middle on its own balloon with its name under it. Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/numbernames.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Low: it is kept for a little shine on the balloons and the letters; a bright sky washes their colours out.' },
-  sun: { position: '-3.5 6 7', color: '#fff6e8', intensity: 1.25, _comment: 'In front and above, a little to the left: the face, the numbers and the letters are all in the light.' },
-  light: { sky: '#fbfdff', ground: '#d5e6f2', intensity: 0.62 },
+  _comment: "The printer's workshop of 'Number names 1 to 20'. The room and all in it are drawn by app/src/builders/chhapai.js; here is only its light. WRITTEN BY tools/build/numbernames.js: change the place there, not here.",
+  sky: { hdri: 'chhapai.jpg', intensity: 0.42, _comment: 'Seen only as the shine on iron and brass and as the soft light of the room.' },
+  sun: { position: '-5.4 2.95 1.5', color: '#ffd9a4', intensity: 3.3, _comment: 'The morning sun through the tall window at the left, a little before the people: SUN in app/src/builders/chhapai-dher.js is the same direction.' },
+  light: { sky: '#e9dcc8', ground: '#a87c52', intensity: 0.75 },
   shadows: true,
-  shadow: { extent: 3, mapSize: 2048, centre: '-2.1 0.6 -2.2', contact: 0, _comment: 'Only the child throws a shadow, on her stand.' },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3f6a8a', strength: 0, floor: 0.1 } },
-  ],
+  shadow: { extent: 2.6, mapSize: 2048, centre: '0 1.0 -1.9', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
+
+/** After 5, 10, 15 and 20 one letter of the word is gone. `gap`: which one; three wooden letters to choose from, `right` the one that fits. */
+const ROUNDS = { 5: { gap: 1, letters: ['O', 'I', 'U'], right: 1 }, 10: { gap: 2, letters: ['N', 'S', 'H'], right: 0 }, 15: { gap: 2, letters: ['V', 'X', 'F'], right: 2 }, 20: { gap: 1, letters: ['V', 'W', 'H'], right: 1 } };
+/** What is written in the bubble; it is never spoken. */
+const SAYS = {
+  en: { ask: 'Which letter is missing?', yes: 'Yes!', wrong: 'Look once more!' },
+  hi: { ask: 'कौन सा अक्षर छूट गया?', yes: 'हाँ!', wrong: 'फिर से देखो!' },
+  mr: { ask: 'कोणते अक्षर राहिले?', yes: 'हो!', wrong: 'पुन्हा बघ!' },
+  or: { ask: 'କେଉଁ ଅକ୍ଷର ନାହିଁ?', yes: 'ହଁ!', wrong: 'ଆଉଥରେ ଦେଖ!' },
+};
+/** How many seconds the small event of each number needs after its sheet has been seen (chhapai-acts.js). No step is ever shorter than its first length. */
+const EVENT = { 1: 4.2, 2: 3.4, 3: 3.2, 4: 2.4, 6: 3.5, 7: 3.1, 8: 3.1, 9: 3.8, 11: 3.7, 12: 4.6, 13: 3.2, 14: 5.4, 16: 3.5, 17: 3.6, 18: 3.7, 19: 3.8 };
+/** In a step with a round: from the last word to the child's turn, until the trays can be chosen, time to choose, and what is left when the right one goes by itself. */
+const TURN = 2.2 + 1.35 + 5.2 + 4.8;
 
 const tables = await loadTables();
 const file = lessonFile(LESSON);
@@ -121,11 +112,18 @@ for (let n = 1; n <= 20; n += 1) {
   }
 }
 add(BYE, 8000, { show: [PLAY] });
+steps.forEach((s, i) => {
+  const n = i, last = n > 0 && n < 21 ? Math.max(...Object.values(TIMES.numbers[n]).map((t) => t.at(-1))) : Math.max(...Object.values(TIMES.bye).map((t) => t.at(-1)));
+  const need = n === 0 ? 0 : n === 21 ? last + 1.3 + 4.8 + 3 : last + (ROUNDS[n] ? TURN : 1.3 + EVENT[n]);
+  s.duration = Math.max(s.duration, Math.ceil(need * 2) * 500);
+});
 
 const plan = {
-  numbers: NAMES.map((name, i) => ({ name: name.toUpperCase(), hindi: HINDI[i], color: COLOURS[i] })),
+  numbers: NAMES.map((name, i) => ({ name: name.toUpperCase(), hindi: HINDI[i] })),
   when: [TIMES.hello, ...NAMES.map((_, i) => TIMES.numbers[i + 1]), TIMES.bye],
   long: steps.map((s) => s.duration / 1000),
+  rounds: Object.fromEntries(Object.entries(ROUNDS).map(([n, r]) => [Number(n) + 1, r])),
+  says: SAYS,
 };
 
 const lesson = {
@@ -133,11 +131,10 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'UKG Maths "Number names 1 to 20", on balloons, on a plain sky page (app/stages/gintigagan.json). One thing is on it, app/src/builders/ginteenaam.js: a child on a low round stand holds the string of the balloon of the moment. ' +
-    'Each number has three beats that follow the voice: it is said, and its balloon floats up to the middle; it is spelled, and each letter pops in under the balloon as it is named; it is said again, and the letters close up into the word, word and balloon bounce, and its Hindi word comes. ' +
-    'Then the balloon shrinks and joins those already named, in four rows of five at the side. In the first step she floats in under a bunch of balloons, 1 gets its name, and all twenty rise; in the last a wave runs through the twenty and she jumps. ' +
-    'When each letter is said, in each language, is in tools/build/numbernames-times.json. Words and colours come from tools/build/numbernames.js: change them there.',
-  objects: [{ id: PLAY, build: 'ginteenaam', contact: false, params: { plan: JSON.stringify(plan) }, position: at(0, 0, 0) }],
+    'UKG Maths "Number names 1 to 20", in an old printer\'s workshop (app/stages/chhapai.json). One thing is on it, app/src/builders/chhapai.js: Munna, his aunt, a cat, an iron hand press and big wooden letters. ' +
+    'Each number has three beats that follow the voice: it is said, and its figure stands on the bench with so many things in fives; it is spelled, and each wooden letter hops onto the ledge as it is named; it is said again, the press comes down and the sheet shows name, figure and leaves. ' +
+    'When each letter is said, in each language, is in tools/build/numbernames-times.json. Words come from tools/build/numbernames.js: change them there.',
+  objects: [{ id: PLAY, build: 'chhapai', contact: false, params: { plan: JSON.stringify(plan) }, position: at(0, 0, 0) }],
   steps,
 };
 
