@@ -140,3 +140,53 @@ A street with traffic that obeys a light, wet road, crossing: `sadak*.js`. A clo
   0.45 s, only at full darkness, never on the key word (`sadak-lane.js`). A glide of several metres makes children sick.
 - A check that ends after a few seconds has not passed, it has crashed: read its log. A tool that finds nothing to click
   says nothing about the lesson.
+
+## What later rounds were sent back for
+
+- A single small bright thing before a calm sky or wall (one falling drop, petal, spark) looks like a dirty white speck
+  on the picture. Show it only where it belongs and reads: a drop from a tree only in the last metre above the puddle.
+- The licence note of a picture is found by the part of its file name BEFORE THE FIRST UNDERSCORE: `sadak_cards.webp`
+  needs `raw/textures/sadak.meta.json`. A note under another name counts as "not recorded". Run `library.js`, then
+  `credits.js`, and read the last line.
+- The named one is the biggest. A child who shows somebody ("this is my mother") stands beside or behind that person,
+  never nearer to us and before them.
+- The tool of the line is seen whole: at "grind" the mill, at "bake" the mouth of the oven, not the back of the one who
+  works at it.
+- Eyes shut from laughing only for moments (under 0.6 s); otherwise a face shows no feeling and does not lead the child's
+  eye to the thing.
+- Long walks with a headset on: the viewer stands still and the place changes once or twice in a dark blink of about
+  0.45 s, only at full darkness, never on the key word (`sadak-lane.js`). A glide of several metres makes children sick.
+- A check that ends after a few seconds has not passed, it has crashed: read its log. A tool that finds nothing to click
+  says nothing about the lesson.
+- Four steps with the same picture and only another word: every step has its own nearer view of what it names. The named thing (cap, washing) at least 60 % of the free height.
+- White boards with words look like stickers. Use the solid letters with a cream edge, squarely to the child.
+- Sun on pale walls, ground and white cloth burns out: nothing above 240 except the sun itself and cloud tops.
+- Resting faces that look worried (pressed lips, brows drawn, eyes wide). Rest = corners of the mouth up, brows relaxed.
+- A small child stands at a burning stove, a hot pan or a sharp thing. Keep at least 45 cm between, in every step.
+- A mirror in water is darker than the thing and trembles; bright copies look painted on. Rings are light and shade, not white lines.
+- Animals taken from a toy library (frog with angry brows) beside real ones: every named animal real at 1:1.
+- Sleeves, elbows and skirt hems tear or smear when an arm is lifted or a child sits: look at each pose at 1:1.
+- Bare walls and bare fields as soon as one looks to the side. A person's shadow on a pale door looks like another person.
+- What is taught (row, piece, thing) comes first in size: 130 px high at least when several stand in a row, half of the free height when alone. No empty stone, wall or floor in half of the picture.
+- Everything cream: the place needs one deep calm colour behind the taught things; the word and the thing are the brightest.
+- A dangerous thing is never held up in the air; at its word it lies still, big, nobody's hand on it.
+- Somebody important hidden behind the thing (mother behind the washing, only legs seen).
+- Views out of a window: no flat green blobs or drawn houses. When one turns round there is the rest of the room.
+- Lights in the eyes sit up beside the pupil, not at the lower lid. Irises brown, not black.
+- A hard yellow ring as a place marker looks like a sign: soft round glow on the ground.
+- Collars, necklines, hems with torn edges or a crooked thin line ("crack").
+- A spinning or falling thing touches the ground with its lowest point (2 mm), the shadow under that point.
+- COUNTING: the new piece never covers the earlier ones. At the word "three" three pieces are seen, all of them, each nearly whole. The new one grows above the row or comes from the free side.
+- A seated woman in a sari: knees and feet are seen, cloth breaks over the knees. No smooth sack ("tail").
+- The one who is named (small brother, baby) is never the lowest and smallest in the picture under an empty wall: own nearer, lower view on the flat screen.
+- Pictures a build tool needs live in `raw/textures/<name>/`, never only in a scratch folder.
+- RESTING HANDS never hang limp in the air before the belly ("paws"): on the thighs, on the friend, on the table, or holding something.
+- The thing an action word is about ("round and round", "up, up") is in FRONT and big at exactly these words in every language, not on the far side of its lap.
+- A flat plain square or stick (hanging spatula, tag) beside a head looks like a dirty speck: real form or away.
+- LAST STEP that names all things: each one is seen, at least 70 px, and answers at its name. Not a row of 20 px things on the far counter.
+- No big thing cut off in a front corner of the picture. No smear of green behind an open door.
+- A head bent over its work: turn it 15 degrees toward us so the smile is seen, not only lids.
+- The home-page picture `app/assets/lands/<card id>.jpg` (800 x 496) is taken anew from the finished lesson: no caption bar, no bubble.
+- Water on a floor is never a framed mirror: no solid rim, irregular outline, tiles seen through it, the mirror soft and stretched downwards, wet darker floor beside it; no flat cut shapes as mirror picture.
+- A light picture in `app/assets/hdri/<name>.jpg` needs its own note `raw/hdri/<name>.meta.json`, or it counts as unlicensed.
+- Pictures your tools read from `raw/textures/<name>/` are ignored by git: name the folder in your report.

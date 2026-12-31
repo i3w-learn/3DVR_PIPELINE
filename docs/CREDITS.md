@@ -817,6 +817,8 @@ No attribution is required for these. They are listed for the record.
 - Poly Pizza — "Whale" by Quaternius
 - Poly Pizza — "Wolf" by Quaternius
 - Poly Pizza — "Zebra" by Quaternius
+- This project — worked out from numbers by tools/build/kutumb-ghar-pictures.js; no photograph is in it
+- This project — worked out from numbers; no photograph and no model of others is in it
 - VS Chamber Orchestra: Community Edition — harp, cellos, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
