@@ -257,3 +257,4 @@ import './dopahar.js';
 import './puliya.js';
 import './mamta.js';
 import './indriya.js';
+import './jheel.js';

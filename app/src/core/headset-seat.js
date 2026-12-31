@@ -29,7 +29,6 @@ export const HEADSET_BACK = {
   'eng-nur-rhyme-jackjill': 0.4, // the two children in the hay at the left, the little tree at the right
   'eng-ukg-action-words': 0.6, // the two rows of ten words
   'eng-ukg-naming-words': 0.6, // the word card at the right, the four shelves at the left
-  'evs-nur-day-night': 1.2, // DAY at the left and NIGHT at the right in one picture
   'evs-nur-sunny-rainy': 1.2, // the word far to the left, the sun and the big cloud far to the right
   'evs-nur-trees': 1.0, // PLANT A TREE, SAVE TREES, the sun at the top right
   'evs-ukg-butterfly-life-cycle': 0.8, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
