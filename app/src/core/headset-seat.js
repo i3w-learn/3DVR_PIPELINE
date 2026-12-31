@@ -22,7 +22,6 @@
  */
 export const HEADSET_BACK = {
   'eng-lkg-rhyme-humpty': 0.4, // the girl at the left, the second horse at the right
-  'eng-lkg-story-hare-tortoise': 0.9, // the tortoise at the finish line
   'eng-lkg-story-lion-mouse': 0.2, // all 13 steps, words and cards are whole through the lens
   'eng-nur-classroom-things': 0.6, // BLACKBOARD, SCHOOL BAG, CLASSROOM
   'eng-nur-rhyme-hickory': 0.4, // the boy at the left while the mouse runs up the clock

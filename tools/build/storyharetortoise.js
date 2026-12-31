@@ -1,197 +1,126 @@
 #!/usr/bin/env node
 /**
- * The Hare and the Tortoise (खरगोश और कछुआ), as a toy play on one plain page.
+ * The Hare and the Tortoise (खरगोश और कछुआ), as a play on a sandy path at the edge of a wood.
  *
- *   node tools/build/storyharetortoise.js    rewrites app/stages/daudpath.json
+ *   node tools/build/storyharetortoise.js    writes app/stages/pagdandi.json
  *                                            and app/lessons/eng-lkg-story-hare-tortoise.json
  *
  * ## The one rule
  *
- * The race is always seen from the SIDE. One straight track runs across the
- * picture, the start on the child's left and the finish on the right, and the
- * runners go from left to right: at every moment it is plain who is ahead, and
- * by how much. (An earlier race was seen from the front, and nobody could
- * tell. The one after it was a path that wound away through a forest.)
+ * The race is always seen from the SIDE. One path runs across the picture, the
+ * start on the child's left and the finish on the right, and the runners go
+ * from left to right: at every moment it is plain who is ahead.
  *
  * ## What is here
  *
- * A plain cream page; a long low stand of grass close to the child with the
- * track on it; behind it a high bank and one round tree, and a low bank for
- * those who watch. On it a hare and a tortoise,
- * the same two from the first step to the last, and three friends who watch.
- * All of it, and what each of them does at each word, is in
- * app/src/builders/hareplay.js (`racestand`, `racestory`).
+ * A clear morning after rain; the path with a red ribbon at its start, an old tree
+ * with a hollow between its roots, a small bridge over a brook, and a garland of leaves and
+ * flowers at its end. On it a hare and a tortoise, the same two from the first step to the last, and a
+ * snail with a leaf for a flag. All of it is drawn and acted by `pagdandi`
+ * (app/src/builders/pagdandi.js and its helpers), so the lesson has one object.
+ *
+ * ## The game ("Five flowers for the finish", app/src/builders/pagdandi-khel.js)
+ *
+ * After steps 2, 3, 5, 7 and 10 three picture cards rise. The right one becomes a flower and hangs in
+ * the garland of the finish, where it stays. A question waits about seven seconds and is then answered by itself. Its
+ * texts are GAME below: written, never spoken. In steps 6 and 7 every touch on the tortoise, or on the path before
+ * him, cheers him on; he is at the finish on his word without it too.
  *
  * ## The voice
  *
  * The ten lines are as they were recorded, word for word: no line is new, no
  * clip changes and no step is shorter. The four voices say the same line at
- * different moments, so `TIMES` below holds the second of each word that is
- * acted, for each language, read off the clips. If a clip is ever recorded
- * again, read them again and change them here.
+ * different moments: tools/build/hare-times.json holds the second of each word that is
+ * acted, for each language. If a clip is ever recorded again, read them again and change them there.
+ * (Until December 2026 this was a toy play on a plain page: app/stages/daudpath.json and
+ * app/src/builders/hareplay.js, which are kept.)
  */
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
 const LESSON = 'eng-lkg-story-hare-tortoise';
-const STAGE = 'daudpath';
-const round = (v) => Math.round(v * 1000) / 1000;
+const STAGE = 'pagdandi';
+const LANGS = ['en', 'hi', 'mr', 'or'];
 
-/** The one colour of the page, and the one ink of the words. */
-const PAGE = '#ffeecb';
-const INK = '#263c86';
-
-/* ----------------------------------------------------- the lines, the words -- */
+/* ------------------------------------- the lines, the words written big and small -- */
 
 const STEPS = [
-  { key: 'Title', word: 'HARE AND TORTOISE', hindi: 'खरगोश और कछुआ', long: 9000,
+  { act: 'hello', rows: ['THE HARE', 'AND THE TORTOISE'], hindi: 'खरगोश और कछुआ', least: 9000,
     say: { en: 'Hello kids! Let us hear a story. It is called The Hare and the Tortoise.', hi: 'नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है खरगोश और कछुआ।' } },
-  { key: 'Hare', word: 'HARE', hindi: 'खरगोश', long: 11000,
+  { act: 'fast', rows: ['FAST'], hindi: 'तेज़', least: 11000,
     say: { en: 'Once there was a hare. He could run very fast. He laughed at the tortoise. You are so slow!', hi: 'एक खरगोश था। वह बहुत तेज़ दौड़ता था। वह कछुए पर हँसा। तुम कितने धीमे हो!' } },
-  // A little longer than it was: they walk to the start line before the race can begin.
-  { key: 'Tortoise', word: 'TORTOISE', hindi: 'कछुआ', long: 14000,
+  { act: 'slow', rows: ['SLOW'], hindi: 'धीरे', least: 14000,
     say: { en: 'The tortoise walked slowly, step by step. He said, let us have a race!', hi: 'कछुआ धीरे-धीरे, एक-एक कदम चलता था। उसने कहा, चलो, दौड़ लगाते हैं!' } },
-  { key: 'Race', word: 'RACE', hindi: 'दौड़', long: 9500,
+  { act: 'go', rows: ['GO!'], hindi: 'दौड़ो!', least: 9500,
     say: { en: 'Ready, steady, go! The race began. The hare ran far ahead.', hi: 'एक, दो, तीन, दौड़ो! दौड़ शुरू हुई। खरगोश बहुत आगे निकल गया।' } },
-  { key: 'Sleep', word: 'SLEEP', hindi: 'सोना', long: 16628,
+  { act: 'nap', rows: ['NAP'], hindi: 'झपकी', least: 16628,
     say: { en: 'The tortoise was far behind. I have time for a nap, said the hare. He lay down by the track and fell asleep.', hi: 'कछुआ बहुत पीछे था। खरगोश ने सोचा, मैं थोड़ा सो लेता हूँ। वह रास्ते के किनारे लेटकर सो गया।' } },
-  { key: 'Steady', word: 'STEADY', hindi: 'लगातार', long: 11000,
+  { act: 'steady', rows: ['STEADY'], hindi: 'लगातार', least: 11000, long: 19000,
     say: { en: 'The tortoise did not stop. Slowly and steadily, he walked on, past the sleeping hare.', hi: 'कछुआ रुका नहीं। धीरे-धीरे, लगातार, वह सोते हुए खरगोश के पास से आगे निकल गया।' } },
-  { key: 'Finish', word: 'FINISH', hindi: 'मंज़िल', long: 12410,
+  { act: 'finish', rows: ['FINISH'], hindi: 'मंज़िल', least: 12410, more: 0.8,
     say: { en: 'On and on he walked, and he reached the finish line!', hi: 'वह चलता रहा, चलता रहा, और मंज़िल तक पहुँच गया!' } },
-  // A little longer than it was: after "too late" they all come to the front for the prize.
-  { key: 'Wake', word: 'WAKE UP', hindi: 'जागना', long: 14500,
+  { act: 'late', rows: ['TOO LATE'], hindi: 'बहुत देर', least: 14500,
     say: { en: 'The hare woke up. He ran as fast as he could. But it was too late!', hi: 'खरगोश की नींद खुली। वह पूरी तेज़ी से दौड़ा। पर अब बहुत देर हो चुकी थी!' } },
-  { key: 'Winner', word: 'WINNER', hindi: 'विजेता', long: 9000,
+  { act: 'winner', rows: ['WINNER'], hindi: 'विजेता', least: 9000, long: 11500,
     say: { en: 'The tortoise won the race! All the animals cheered for him.', hi: 'कछुआ दौड़ जीत गया! सब जानवरों ने उसके लिए तालियाँ बजाईं।' } },
-  { key: 'Moral', word: 'SLOW AND STEADY', hindi: 'धीरे-धीरे, लगातार', long: 10000,
+  { act: 'moral', rows: ['SLOW AND', 'STEADY'], hindi: 'धीरे-धीरे, लगातार', least: 10000, more: 1.6,
     say: { en: 'Slow and steady wins the race. Do not show off, and never stop trying!', hi: 'धीरे-धीरे और लगातार चलने वाला ही जीतता है। घमंड मत करो, और कोशिश मत छोड़ो!' } },
 ];
 
-/**
- * The second of each acted word in each voice's clip, a step at a time (read
- * off how loud the clips are). `word`: when the written word comes.
- */
-const TIMES = {
-  en: [
-    { word: 3.65, hare: 3.7, tort: 4.65 },
-    { word: 1.4, hare: 1.4, run: 2.5, laugh: 4.1, slow: 5.8, slowEnd: 6.7 },
-    { word: 0.6, beats: [1.25, 2.05, 2.75], race: 4.2, track: 4.9, raceEnd: 5.4 },
-    { word: 2.55, flaps: [0.45, 1.05], go: 1.6, began: 2.4, ran: 3.9, far: 4.45 },
-    { word: 6.4, far: 1.35, nap: 3.2, lay: 4.85, asleep: 6.4 },
-    { word: 3.35, past: 6.0 },
-    { word: 3.4, reach: 3.45 },
-    { word: 0.85, woke: 0.85, ran: 2.0, late: 4.3 },
-    { word: 1.1, won: 1.1, cheer: 2.85 },
-    { word: 0.4, slow: 0.4, show: 2.95, never: 4.3 },
-  ],
-  hi: [
-    { word: 4.2, hare: 4.2, tort: 5.1 },
-    { word: 0.5, hare: 0.5, run: 2.6, laugh: 5.2, slow: 6.35, slowEnd: 7.4 },
-    { word: 0.3, beats: [0.8, 1.75, 2.45], race: 4.6, track: 5.25, raceEnd: 6.1 },
-    { word: 2.8, flaps: [0.25, 1.25, 1.85], go: 2.3, began: 3.5, ran: 5.0, far: 5.65 },
-    { word: 6.4, far: 1.05, nap: 3.7, lay: 5.5, asleep: 6.5 },
-    { word: 3.3, past: 6.45 },
-    { word: 2.6, reach: 3.3 },
-    { word: 1.05, woke: 1.05, ran: 2.4, late: 4.5 },
-    { word: 0.95, won: 0.95, cheer: 3.3 },
-    { word: 0.3, slow: 0.3, show: 4.2, never: 5.6 },
-  ],
-  mr: [
-    { word: 5.25, hare: 5.25, tort: 6.1 },
-    { word: 0.5, hare: 0.5, run: 2.3, laugh: 4.6, slow: 5.8, slowEnd: 7.0 },
-    { word: 0.2, beats: [0.75, 1.65, 2.4], race: 4.75, track: 5.35, raceEnd: 6.4 },
-    { word: 3.95, flaps: [0.25, 1.1, 2.1], go: 2.65, began: 4.45, ran: 5.7, far: 6.2 },
-    { word: 7.9, far: 1.2, nap: 3.85, lay: 6.15, asleep: 7.9 },
-    { word: 3.25, past: 5.8 },
-    { word: 3.5, reach: 4.6 },
-    { word: 0.6, woke: 0.6, ran: 2.6, late: 4.6 },
-    { word: 1.1, won: 1.1, cheer: 3.6 },
-    { word: 0.2, slow: 0.2, show: 2.8, never: 4.4 },
-  ],
-  or: [
-    { word: 5.85, hare: 5.85, tort: 6.8 },
-    { word: 1.0, hare: 1.0, run: 3.1, laugh: 6.2, slow: 7.45, slowEnd: 8.5 },
-    { word: 0.3, beats: [0.95, 1.85, 2.55], race: 4.7, track: 5.5, raceEnd: 7.2 },
-    { word: 3.3, flaps: [0.35, 1.1, 1.85], go: 2.4, began: 3.9, ran: 5.35, far: 5.95 },
-    { word: 6.7, far: 1.25, nap: 4.25, lay: 5.75, asleep: 6.7 },
-    { word: 2.95, past: 6.2 },
-    { word: 3.2, reach: 4.0 },
-    { word: 0.95, woke: 0.95, ran: 2.6, late: 5.6 },
-    { word: 1.1, won: 1.1, cheer: 3.6 },
-    { word: 0.5, slow: 0.5, show: 2.95, never: 4.7 },
-  ],
-};
-
-/* ------------------------------------------------------------ the words -- */
-
-const font = await loadFont();
-const tables = await loadTables();
-
-/** Every word: the same height, the same place over the middle of the track, the same ink, its Hindi under it. */
-const WORD = { y: 2.8, z: -2.9, tall: 0.31, deep: 0.05, gap: 0.42, hindi: 2.29, card: 0.48 };
-
-function word({ key, word: text, hindi }) {
-  const parts = text.split(' ');
-  const wide = parts.map((one) => WORD.tall / letterHeight(font, one, Infinity, 1));
-  let left = -(wide.reduce((sum, w) => sum + w, 0) + WORD.gap * WORD.tall * (parts.length - 1)) / 2;
-  const made = parts.map((one, i) => {
-    const x = left + wide[i] / 2;
-    left += wide[i] + WORD.gap * WORD.tall;
-    return {
-      id: `word${key}${parts.length > 1 ? i + 1 : ''}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: one, height: WORD.tall, depth: WORD.deep, drop: 0, color: INK, float: false, shadow: false, spacing: 0.07 },
-      position: at(round(x), WORD.y, WORD.z),
-    };
-  });
-  // (A space at each end keeps the last curl of a letter clear of the edge of its picture.)
-  made.push({
-    id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: ` ${hindi} `, height: WORD.card, bare: true, ink: INK },
-    position: at(0, WORD.hindi, WORD.z),
-  });
-  return made;
-}
-
-/* ----------------------------------------------------------- the lesson -- */
-
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-const written = STEPS.map(word);
-const ids = written.map((made) => made.map((one) => one.id));
-STEPS.forEach((one, i) => step(one.say, one.long, { show: ['racePlay', ...ids[i]] }));
-
-const play = {
-  id: 'racePlay', build: 'racestory', contact: false,
-  params: {
-    lengths: JSON.stringify(steps.map((one) => one.duration / 1000)),
-    times: JSON.stringify(TIMES),
-    words: JSON.stringify(ids),
+/** Everything the game writes, in the order of LANGS. `cards` are the numbers of the pictures on textures/pagdandi_cards.jpg (tools/build/pagdandi-cards.js), `names` what stands under each, `right` the place of the right one in the row. */
+const GAME = {
+  asks: {
+    fast: { ask: ['Who can run fast?', 'कौन तेज़ दौड़ता है?', 'कोण वेगाने धावतो?', 'କିଏ ଜୋରରେ ଦୌଡ଼େ?'], yes: ['Yes! The hare!', 'हाँ! खरगोश!', 'हो! ससा!', 'ହଁ! ଠେକୁଆ!'], cards: [1, 0, 2], right: 1 },
+    slow: { ask: ['How does the tortoise walk?', 'कछुआ कैसे चलता है?', 'कासव कसं चालतं?', 'କଇଁଛ କେମିତି ଚାଲେ?'], yes: ['Yes! Slowly, step by step!', 'हाँ! धीरे-धीरे!', 'हो! हळूहळू!', 'ହଁ! ଧୀରେ ଧୀରେ!'], cards: [5, 4, 3], right: 2 },
+    nap: { ask: ['What does the hare do?', 'खरगोश क्या करता है?', 'ससा काय करतो?', 'ଠେକୁଆ କ\'ଣ କରେ?'], yes: ['Yes! He sleeps!', 'हाँ! वह सोता है!', 'हो! तो झोपतो!', 'ହଁ! ସେ ଶୁଏ!'], cards: [6, 7, 8], right: 0 },
+    finish: { ask: ['Who is at the finish first?', 'पहले कौन पहुँचा?', 'पहिलं कोण पोहोचलं?', 'ପ୍ରଥମେ କିଏ ପହଞ୍ଚିଲା?'], yes: ['Yes! The tortoise!', 'हाँ! कछुआ!', 'हो! कासव!', 'ହଁ! କଇଁଛ!'], cards: [0, 9, 1], right: 2 },
+    moral: { ask: ['What helps us win?', 'जीतने के लिए क्या करें?', 'जिंकण्यासाठी काय करायचं?', 'ଜିତିବା ପାଇଁ କ\'ଣ କରିବା?'], yes: ['Yes! Keep trying!', 'हाँ! कोशिश करते रहो!', 'हो! प्रयत्न करत राहा!', 'ହଁ! ଚେଷ୍ଟା କରିଚାଲ!'], cards: [11, 10, 12], right: 1 },
   },
-  position: '0 0 0',
+  wrong: ['Not this one. Try again!', 'यह नहीं। फिर से देखो!', 'हे नाही. पुन्हा बघ!', 'ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!'],
+  names: [
+    ['Hare', 'खरगोश', 'ससा', 'ଠେକୁଆ'], ['Tortoise', 'कछुआ', 'कासव', 'କଇଁଛ'], ['Snail', 'घोंघा', 'गोगलगाय', 'ଗେଣ୍ଡା'], ['Slowly', 'धीरे-धीरे', 'हळूहळू', 'ଧୀରେ ଧୀରେ'], ['He flies', 'उड़कर', 'उडून', 'ଉଡ଼ି ଉଡ଼ି'],
+    ['He jumps', 'कूदकर', 'उडी मारून', 'ଡେଇଁ ଡେଇଁ'], ['Sleeps', 'सोता है', 'झोपतो', 'ଶୁଏ'], ['Eats', 'खाता है', 'खातो', 'ଖାଏ'], ['Swims', 'तैरता है', 'पोहतो', 'ପହଁରେ'], ['Frog', 'मेंढक', 'बेडूक', 'ବେଙ୍ଗ'],
+    ['Try', 'कोशिश', 'प्रयत्न', 'ଚେଷ୍ଟା'], ['Sleep', 'सोना', 'झोप', 'ଶୋଇବା'], ['Show off', 'घमंड', 'बढाई', 'ଅହଙ୍କାର'],
+  ],
 };
+/** When it is the child's turn, for each language: after the voice, and after what they do when the line is over. */
+const TURN = { fast: (a) => a.slowEnd + 1.9, slow: () => 13.2, nap: (a) => a.asleep + 3.4, finish: (a) => a.reach + 5.1, moral: () => 8.9 };
+/** The cards rise, there are about seven seconds to choose, then the flower flies. */
+const PLAY = 1.35 + 6.6 + 4.5;
+
+const TIMES = JSON.parse(await fs.readFile(new URL('./hare-times.json', import.meta.url), 'utf8'));
+const tables = await loadTables(), file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
+const { steps, add: step } = stepsFor(LESSON, tables, old);
+const r2 = (n) => Math.round(n * 100) / 100, yours = (one, i) => (TURN[one.act] ? Object.fromEntries(LANGS.map((lang) => [lang, r2(TURN[one.act](TIMES[lang][i]))])) : undefined);
+/** How long a step runs: as long as before, or longer where a question waits or an act needs its time. */
+const lengthOf = (one, i) => Math.round(Math.max(one.least, one.long ?? 0, TURN[one.act] ? Math.ceil((Math.max(...Object.values(yours(one, i))) + PLAY + (one.more ?? 0)) * 10) * 100 : 0));
+STEPS.forEach((one, i) => step(one.say, lengthOf(one, i), { show: ['hareTortoise'] }));
+const game = (act) => { const a = GAME.asks[act]; return a && { right: a.right, cards: a.cards, ...Object.fromEntries(LANGS.map((lang, l) => [lang, { ask: a.ask[l], yes: a.yes[l], wrong: GAME.wrong[l], names: GAME.names.map((w) => w[l]) }])) }; };
+
+/** How long each clip is, in seconds: no act may wait for a word that a clip does not have. */
+const long = (lang, i) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, steps[i].audio)], { encoding: 'utf8' }));
+const plan = { steps: STEPS.map(({ act, rows, hindi }, i) => {
+  const at = Object.fromEntries(LANGS.map((lang) => [lang, TIMES[lang][i]])), voice = Object.fromEntries(LANGS.map((lang) => [lang, Math.round(long(lang, i) * 100) / 100]));
+  for (const lang of LANGS) for (const [name, v] of Object.entries(at[lang])) for (const t of [v].flat()) if (!(t >= 0 && t < voice[lang])) throw new Error(`step ${i + 1}, ${lang}: "${name}" at ${t} s, but the clip is ${voice[lang]} s long`);
+  const turn = yours(STEPS[i], i); for (const lang of LANGS) if (turn && turn[lang] < voice[lang] + 0.3) throw new Error(`step ${i + 1}, ${lang}: the question would come while the voice speaks`);
+  return { act, rows, hindi, length: steps[i].duration / 1000, at, voice, yours: turn, game: game(act) };
+}) };
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The place of The Hare and the Tortoise: a plain cream page, a pale oval of light, and close to the child one long low stand of grass with a straight race track on it, seen from the side: the start on the left, the finish on the right. Behind the track, a high bank beside one round tree, where the hare sleeps well above the tortoise\'s back, and past the finish a low bank for those who watch. Nothing else. ' +
-    'The runners, their friends, the posts and the ribbon are the lesson\'s. Drawn by app/src/builders/studio.js and hareplay.js (`racestand`). WRITTEN BY tools/build/storyharetortoise.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.42 },
-  sun: { position: '-2.2 7 5', color: '#fff4e2', intensity: 1.15, _comment: 'High and in front, a little to the left: every face is in the light and a soft shadow lies under each foot.' },
-  light: { sky: '#ffffff', ground: '#f6e2bd', intensity: 0.6 },
+  _comment: 'A sandy path along the edge of a wood on a clear morning, for the story "The Hare and the Tortoise": the start on the left, the finish on the right. Path, grass, trees, brook, bridge, hills and sky are all the play\'s own (app/src/builders/pagdandi.js and its helpers), and so is how the light goes from morning to evening. WRITTEN BY tools/build/storyharetortoise.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.4, _comment: 'Only for the shine in eyes, on the shell and on wet stone: the sky that is seen is the play\'s.' },
+  sun: { position: '-4.9 4.7 3.7', color: '#ffe9c0', intensity: 4, _comment: 'The morning sun, from the left and from the child\'s side, so that faces are in it.' },
+  light: { sky: '#b4cdf8', ground: '#b9b070', intensity: 0.86 },
   shadows: true,
-  shadow: { extent: 6, mapSize: 2048, centre: '0 0.6 -2.5', contact: 0 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#8a6a3a', strength: 0.2, floor: 0.1 } },
-    { build: 'racestand', position: '0 0 0', contact: false },
-  ],
+  shadow: { extent: 4.4, mapSize: 2048, centre: '0.4 0.7 -2.6', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
 
 const lesson = {
@@ -199,15 +128,17 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'The Hare and the Tortoise as a toy play on one plain page, the race always seen from the side: one straight track across the picture, start on the left, finish on the right, so it is plain at every moment who is ahead (app/src/builders/hareplay.js). ' +
-    'They come in and wave; the hare runs to the right end and back in a blur and laughs, and the tortoise only blinks; the tortoise takes three slow steps, asks for a race, and the posts and the ribbon pop up; ready, steady, go, and the hare is far ahead; he looks back, yawns, lies down under the tree and sleeps; ' +
-    'the tortoise walks on past him and is ahead; his nose breaks the ribbon; the hare wakes, tears along and skids to a stop, too late; the tortoise stands on a winner\'s block with a medal while the squirrel, the bird and the little deer jump and clap; and the hare lowers his ears, shakes his foot, and they wave together. ' +
-    'It is one play, not ten: each step begins exactly where the last one ended. The acts go by the second of each spoken word in each of the four languages (`TIMES` in tools/build/storyharetortoise.js). ' +
+    'The Hare and the Tortoise as a play on a sandy path at the edge of a wood, the race always seen from the side: start on the left, finish on the right, so it is plain at every moment who is ahead (app/src/builders/pagdandi.js and its helpers). ' +
+    'The two come from both sides and bow; the hare bounds across and back and laughs; the tortoise sets one foot before the other and asks for a race; a snail lifts its leaf: ready, steady, go; far ahead the hare makes a bed of leaves under the old tree and sleeps; the tortoise goes past him on tiptoe, over the bridge and over the line, and a mynah lets a garland fall round his neck; the hare wakes too late; squirrels, frogs, a hedgehog and the mynah cheer, and the hare brings him a flower; and in the evening they go home together. ' +
+    'After steps 2, 3, 5, 7 and 10 three picture cards ask one small thing; each right answer hangs a flower into the garland of the finish, and a question nobody answers is answered by itself. In steps 6 and 7 the child cheers the tortoise on by touching him. ' +
+    'In every step things answer a touch. The acts go by the second of each spoken word in each of the four languages (tools/build/hare-times.json). ' +
     'Covers the sheet\'s LKG English "Story: The Hare and the Tortoise" and UKG Hindi "कहानी: खरगोश और कछुआ". Place, words and times come from tools/build/storyharetortoise.js: change them there.',
-  objects: [play, ...written.flat()],
+  objects: [{ id: 'hareTortoise', build: 'pagdandi', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' }],
   steps,
 };
 
+// What is said cannot change, and no step may be shorter than it was.
+steps.forEach((s, i) => { const before = old?.steps?.[i]; if (s.duration < STEPS[i].least || (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || before.audio !== s.audio || s.duration < before.duration))) throw new Error(`step ${i + 1} would change what is said, or be shorter`); });
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${lesson.objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
