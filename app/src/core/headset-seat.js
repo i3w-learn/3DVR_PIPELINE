@@ -30,7 +30,7 @@ export const HEADSET_BACK = {
   'eng-ukg-action-words': 0.6, // the two rows of ten words
   'eng-ukg-naming-words': 0.6, // the word card at the right, the four shelves at the left
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
-  'evs-ukg-butterfly-life-cycle': 0.8, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
+  'evs-ukg-butterfly-life-cycle': 0.2, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
   'evs-ukg-our-teeth': 0.4, // VEGETABLES
   'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
   'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND

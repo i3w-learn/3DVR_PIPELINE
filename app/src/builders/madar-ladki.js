@@ -1,0 +1,51 @@
+/**
+ * The girl of "How a butterfly grows" (madar.js): five years old, she lies in the grass behind the bush, one cheek in her hand, a magnifying glass in the
+ * other, and never lets the small animal out of her eyes. Her head is as large beside the leaf as a head is: she is the measure of everything here.
+ *
+ * Face, eyes, hair, arms and dress: madar-chehra.js, -aankh.js, -baal.js, -tan.js. Her own units: 0 between her eyes, one unit half the width of her head.
+ */
+import { Aankhen } from './madar-aankh.js';
+import { Baal } from './madar-baal.js';
+import { Chehra } from './madar-chehra.js';
+import { Leti } from './madar-leti.js';
+import { HANDS, Tan } from './madar-tan.js';
+import { Heap, TAU, V, blend, clamp, clamp01, drift, mix, patch, pipe, quiet, shady, smooth, some } from './madar-stuff.js';
+
+const NECK = [0, -0.74, -0.2], LENS = 0.44, LEAN = 1.02;
+/** A blink now and then, a little uneven. */
+const blink = (t) => { const beat = 3.3, n = Math.floor(t / beat), q = t - n * beat - 1.1 * some(n, 9); return q < 0 || q > 0.24 ? 0 : q < 0.09 ? smooth(q / 0.09) : 1 - smooth((q - 0.11) / 0.13); };
+/** The magnifying glass: a brass ring, a turned wooden handle, clear glass with a soft window of light in it. Its middle is 0, the handle goes down. */
+function glass() {
+  const g = new THREE.Group(), h = new Heap(); h.add(new THREE.TorusGeometry(LENS, 0.034, 9, 44), 0); h.add(pipe([[0, -LENS - 0.02, 0, 0.040], [0, -LENS - 0.10, 0, 0.036], [0, -LENS - 0.13, 0, 0.050]], 10), 0); h.add(pipe([[0, -LENS - 0.12, 0, 0.040], [0, -LENS - 0.17, 0, 0.056], [0, -LENS - 0.34, 0, 0.068], [0, -LENS - 0.56, 0, 0.055], [0, -LENS - 0.70, 0, 0.066], [0, -LENS - 0.75, 0, 0.044]], 12, true), 1);
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.4, envMapIntensity: 1.1 }); m.onBeforeCompile = (s) => { s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nattribute vec4 own; varying float vK; varying vec3 vP;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvK = own.x; vP = position;']]); s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nvarying float vK; varying vec3 vP;'], ['#include <color_fragment>', 'diffuseColor.rgb = vK < 0.5 ? vec3(0.78, 0.52, 0.20) : mix(vec3(0.22, 0.095, 0.04), vec3(0.36, 0.17, 0.075), 0.5 + 0.5 * sin(vP.y * 34.0 + 3.0 * sin(vP.x * 30.0)));'], ['#include <roughnessmap_fragment>', 'float roughnessFactor = vK < 0.5 ? 0.30 : 0.42;'], ['#include <metalnessmap_fragment>', 'float metalnessFactor = vK < 0.5 ? 0.85 : 0.0;']]); }; m.customProgramCacheKey = () => 'madar-glass'; g.add(h.mesh(m, { casts: false }));
+  const pane = quiet(new THREE.Mesh(new THREE.CircleGeometry(LENS, 40), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec2 vQ; void main() { vQ = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec2 vQ; void main() { float r = length(vQ) / ${LENS.toFixed(2)}, w = (1.0 - smoothstep(0.0, 0.10, abs(length(vQ - vec2(0.10, -0.12)) - 0.42))) * smoothstep(0.05, 0.3, vQ.y - vQ.x * 0.6); gl_FragColor = vec4(mix(vec3(0.80, 0.92, 0.90), vec3(1.0), w), 0.10 + 0.20 * smoothstep(0.7, 1.0, r) + 0.38 * w);\n#include <colorspace_fragment>\n}` }))); pane.renderOrder = 4; g.add(pane); g.userData.parts = [m, pane.material]; return g;
+}
+
+export class Ladki {
+  constructor(on, { size = 1.2, ground = -2 } = {}) {
+    this.ground = ground;
+    this.group = new THREE.Group(); this.group.scale.setScalar(size); on.add(this.group); this.size = size; const head = this.head = new THREE.Group(); head.matrixAutoUpdate = false; this.group.add(head); this.face = new Chehra(head); this.eyes = new Aankhen(head); this.body = new Tan(this.group); this.hair = new Baal(head); this.glass = glass(); this.group.add(this.glass); this.group.traverse((q) => { const m = q.material; if (m && (m.map === this.face.map || m === this.body.skin) && !m.userData.lifted) { m.userData.lifted = true; m.color.setRGB(1.95, 2.2, 2.55); } }); this.group.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.userData.castShadow = false; } }); this.headAt = new THREE.Matrix4(); this.chestAt = new THREE.Matrix4(); this.lies(0); this.legs = new Leti(this.group, this.body.dress, ground, this.chestAt); this.group.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.userData.castShadow = false; } });
+  }
+  get done() { return this.face.done && this.hair.done && this.body.done && Boolean(this.face.map.userData.ready); }
+  /** Her chest leans on her elbows; it rises and falls as she breathes. */
+  lies(breath, lift = 0) { const E = new THREE.Euler(LEAN + 0.008 * breath, 0.04, 0.02, 'YXZ'); this.chestAt.makeTranslation(NECK[0], NECK[1] - 0.04 + 0.006 * breath + lift, NECK[2] - 0.10).multiply(new THREE.Matrix4().makeRotationFromEuler(E)).multiply(new THREE.Matrix4().makeTranslation(-NECK[0], -NECK[1], -NECK[2])); }
+  /** `gaze`: what she looks at, in the room; `face`: how much of each part; `turn`, `tilt`, `roll` of the head beside that; `peer` 0 to 1: she holds the glass up; `wave` 0 to 1. */
+  show({ gaze, face = {}, turn = 0, tilt = 0, roll = 0, peer = 0, wave = 0, follow = 0.75, lift = 0, down = 0, perch = 0 }, clock) {
+    const M = this.M ??= new THREE.Matrix4(), E = this.E ??= new THREE.Euler(), about = (out, p, off, x, y, z) => out.makeTranslation(p[0] + off[0], p[1] + off[1], p[2] + off[2]).multiply(M.makeRotationFromEuler(E.set(x, y, z, 'YXZ'))).multiply(M.makeTranslation(-p[0], -p[1], -p[2])), breath = Math.sin(clock * 1.5), v = V(), p = V(); this.group.updateMatrixWorld(true); const to = this.group.worldToLocal(v.copy(gaze)).clone();
+    this.lies(breath, lift);
+    const see = () => { p.copy(to).applyMatrix4(M.copy(this.headAt).invert()); return [0.332, -0.332].map((x) => { const a = p.x - x, c = Math.max(0.4, p.z - 0.52); return [Math.atan2(a, c), Math.atan2(p.y, Math.hypot(a, c))]; }); }, soft = (x, m) => m * Math.tanh(x / m), set = (nod, side) => { about(this.headAt, NECK, [0, lift + 0.010 * breath, 0], tilt + nod + 0.012 * drift(clock, 1), turn + side + 0.018 * drift(clock * 0.8, 2), roll + 0.012 * drift(clock * 0.9, 3)); };
+    set(0, 0); let [l, r] = see(); const side = (l[0] + r[0]) / 2, high = (l[1] + r[1]) / 2; set(clamp(-(high - soft(high, 0.16)) * follow, -0.35, 0.35), clamp((side - soft(side, 0.22)) * follow, -0.75, 0.75)); [l, r] = see(); const mid = (l[0] + r[0]) / 2, up = (l[1] + r[1]) / 2, apart = clamp((r[0] - l[0]) / 2, -0.03, 0.15), x = soft(mid, 0.33) + 0.006 * drift(clock * 3.1, 7), y = soft(up, 0.26) + 0.004 * drift(clock * 2.7, 9); this.head.matrix.copy(this.headAt); this.head.matrixWorldNeedsUpdate = true; this.eyes.look([x - apart, y], [x + apart, y]);
+    const f = { smile: 0.55, glad: 0, shut: 0, laugh: 0, oh: 0, wide: 0, browUp: 0.12, ...face }, quick = (q) => smooth((clamp01(q) - 0.28) / 0.44); f.glad = quick(f.glad); f.shut = quick(f.shut); f.shut = Math.max(f.shut, blink(clock) * (1 - Math.max(f.glad, f.shut))) * (1 - f.glad); f.shut = Math.max(f.shut, 0.16 * clamp01((-y - 0.02) / 0.2) * (1 - f.glad)); const open = clamp01(f.laugh + f.oh), over = Math.max(1, f.laugh + f.oh); f.laugh /= over; f.oh /= over; f.smile *= 1 - 0.8 * open; this.face.show(f); const shut = Math.max(f.shut, f.glad), u = 0.143 + 0.024 * f.wide - 0.21 * shut, low = -0.092 + 0.05 * f.glad; this.eyes.lids(u, u, low, low);
+    const m = M.clone().copy(this.headAt).invert().multiply(this.chestAt); this.hair.follow(m); this.hair.tuck(0, 0, 0.012 * Math.sin(clock * 1.7));
+    // Her chin lies in her right hand, the elbow on the ground: that hand goes with the head. Or it waves. The left one holds the glass, or lets a butterfly sit.
+    this.legs.show(clock, face.glad ?? 0); this.body.hold(this.headAt, this.chestAt); if (!this.body.done) return; const N3 = new THREE.Matrix3().setFromMatrix4(this.headAt), k = 0.75, H = (q) => q.clone().lerp(q.clone().applyMatrix4(this.headAt), k), D = (q) => q.clone().lerp(q.clone().applyMatrix3(N3), k), w = smooth(wave), beat = Math.sin(clock * 7.5) * w;
+    const chin = { at: H(V(-0.50, -1.24, 0.40)).toArray(), along: D(V(-0.10, 1, 0.02)).toArray(), palm: D(V(0.86, 0.34, 0.10)).toArray(), elbow: [-0.55, -1, 0.42] }, hi = { at: [-1.72 + 0.10 * beat, -0.66, 0.02], along: [-0.12 + 0.34 * beat, 1, 0.05], palm: [-0.55, 0, 0.83], elbow: [-0.8, -1, -0.1] }; this.body.reach(1, { ...blend(chin, hi, w), hand: blend(HANDS.cup, HANDS.open, w), lift: 0.12 });
+    const p1 = smooth(peer), d1 = smooth(down), s1 = smooth(perch), holds = { at: [0.98 + 0.05 * p1, -1.10 + 0.07 * p1 + 0.010 * breath, 0.98 + 0.10 * p1], along: [-0.52, 0.16, 0.84], palm: [-0.84, 0.05, -0.52], elbow: [0.5, -1, 0.25] }, lies = { at: [0.72, this.ground + 0.13, 1.02], along: [-0.42, 0, 0.9], palm: [0, -1, 0], elbow: [1, -0.35, 0.2] }, offers = { at: [0.86, -0.98, 1.02], along: [0.30, 0.42, 0.86], palm: [-0.45, -0.75, 0.3], elbow: [0.5, -1, 0.1] }, a = blend(blend(holds, lies, d1), offers, s1);
+    this.body.reach(0, { ...a, hand: blend(blend(HANDS.hold, HANDS.flat, d1), HANDS.perch, s1), lift: 0.1 });
+    // The glass stands in her fist: its handle runs through the bent fingers to the thumb. Put down, it lies in the grass before her.
+    const Y0 = V(...holds.along).normalize(), Z0 = V(...holds.palm).negate(); Z0.addScaledVector(Y0, -Z0.dot(Y0)).normalize(); const Up = V().crossVectors(Y0, Z0).add(V(0.06, 0, 0.05)).normalize(), c = this.body.inHand(0, 0.02, 0.20, 0.085), Z = V(-0.30, 0.04, 0.95); Z.addScaledVector(Up, -Z.dot(Up)).normalize(); const G = this.glass, q0 = new THREE.Quaternion().setFromRotationMatrix(M.makeBasis(V().crossVectors(Up, Z), Up, Z)), q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2 + 0.10, 0, 0.7)); G.position.copy(c).addScaledVector(Up, LENS + 0.46).lerp(V(0.35, this.ground + 0.10, 1.75), d1); G.quaternion.copy(q0).slerp(q1, d1); void TAU; void mix; void shady;
+  }
+  /** A place in her head, in the room. */
+  at(x, y, z) { return V(x, y, z).applyMatrix4(this.headAt).applyMatrix4(this.group.matrixWorld); }
+  remove() { for (const p of [this.face, this.eyes, this.body, this.hair, this.legs]) p.remove(); this.glass.traverse((q) => q.geometry?.dispose()); this.glass.userData.parts.forEach((m) => m.dispose()); this.group.removeFromParent(); }
+}

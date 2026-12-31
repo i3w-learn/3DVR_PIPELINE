@@ -736,6 +736,7 @@ Their authors must be credited wherever this application is distributed.
 
 No attribution is required for these. They are listed for the record.
 
+- A garden meadow of Poly Haven (Meadow), put out of focus; everything else is own work, made from numbers
 - Carol Stripling — "Baa! Baa! Black Sheep", from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Carol Stripling — "Dickory Dock", from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Carol Stripling — seven old nursery songs, from the LibriVox recording of The Baby's Songbook by Walter Crane
@@ -800,6 +801,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Haven — Jacaranda Tree (photoscan)
 - Poly Haven — Kloofendal 43d Clear (Pure Sky)
 - Poly Haven — Kloofendal 48d Partly Cloudy (Pure Sky)
+- Poly Haven — Meadow
 - Poly Haven — Ninomaru Teien
 - Poly Haven — Shrub 02
 - Poly Haven — Syferfontein 1d Clear (Pure Sky)
