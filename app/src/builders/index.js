@@ -290,3 +290,4 @@ import './nukkad.js';
 import './dhulai.js';
 import './dhalaan.js';
 import './dulaar.js';
+import './khabar.js';
