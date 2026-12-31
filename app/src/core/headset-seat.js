@@ -39,6 +39,7 @@ export const HEADSET_BACK = {
   'gk-lkg-kitchen-things': 0.4, // the fridge at the right
   'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
   'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND
+  'hin-nur-kavita-hathi': 0.2, // the third card, the wide lines of the whole song
   'hin-nur-kavita-machhli': 0.6, // the first letter of each line
   'hin-ukg-anusvar-chandrabindu': 0.6, // the girl at the left
   'hin-ukg-vyanjan': 0.7, // the last wagon of each group
