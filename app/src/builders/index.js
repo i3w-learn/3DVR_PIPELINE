@@ -253,4 +253,5 @@ import './chauka.js';
 import './vanraj.js';
 import './gajraj.js';
 import './pagdandi.js';
+import './dopahar.js';
 import './puliya.js';

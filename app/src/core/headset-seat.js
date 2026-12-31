@@ -23,6 +23,7 @@
 export const HEADSET_BACK = {
   'eng-lkg-rhyme-humpty': 0.4, // the girl at the left, the second horse at the right
   'eng-lkg-story-lion-mouse': 0.2, // all 13 steps, words and cards are whole through the lens
+  'eng-lkg-story-thirsty-crow': 0.2, // the tip of his beak at the tap, his wings in the air
   'eng-nur-classroom-things': 0.6, // BLACKBOARD, SCHOOL BAG, CLASSROOM
   'eng-nur-rhyme-hickory': 0.4, // the boy at the left while the mouse runs up the clock
   'eng-nur-rhyme-jackjill': 0.4, // the two children in the hay at the left, the little tree at the right
