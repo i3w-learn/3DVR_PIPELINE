@@ -785,6 +785,7 @@ No attribution is required for these. They are listed for the record.
 - Openverse — "polly.mp3" by Willfree
 - Openverse — "sheep 3.mp3" by esperar
 - Own work, made from numbers by tools/build/indriya-form.js, indriya-face.js, indriya-skin.js, indriya-hair.js, indriya-body.js, indriya-plants.js, indriya-cards.js and indriya-cloth.js; the garden is a blurred photograph from Poly Haven: Ninomaru Teien and Je Gray 02
+- Own work, made from numbers by tools/build/rasoighar-make.js (with -form, -heads, -skin, -hair, -body, -cloth, -net, -people) and tools/build/rasoighar-pictures.js
 - Own work: photographs of this project's own three-dimensional things, taken by tools/build/road-cards.js; the bend of the road, the bucket and the cap are modelled in that script.
 - Poly Haven — Aerial Beach 01
 - Poly Haven — Belfast Sunset (Pure Sky)

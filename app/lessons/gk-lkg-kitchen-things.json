@@ -1,9 +1,18 @@
 {
   "id": "gk-lkg-kitchen-things",
   "template": "identify",
-  "stage": "rasoicorner",
-  "notes": "Things in an Indian kitchen, one at a time, each doing its job, at one kitchen counter on a plain warm page (app/stages/rasoicorner.json). Mummy and her little girl stand behind the counter. \"Hello kids!\" with a namaste and a wave. Then each thing stands big in the middle of the counter: the gas stove (Mummy sets a pot on it, the flame lights blue, the lid rattles, steam rises); the pressure cooker (it hisses, and after the voice it whistles: a jet of steam, and the girl covers her ears); the rolling pin (Mummy rolls a ball of dough into a round roti on the board); the tawa (the roti lands on it, browns and puffs up); the thali (Mummy holds it out and the food arrives in it); the matka on its stool (cool drops run down it; the girl touches it and shivers); the glass (the matka's tap fills it; the girl drinks from her own little glass); the fridge at the end of the counter (the girl pulls it open, cold air rolls out, milk, fruit and vegetables inside). Last, all eight in a row along the counter, and each hops and grows as the voice names it (timed for each language). The things are drawn much bigger than life, like toys on a table, and Mummy and the girl are dolls with big faces, so that each thing is read from where the child stands. Nothing points: a round of light on the wall is behind the thing of the moment, and a thing already taught that is needed again (the stove under the cooker and the tawa, the matka over the glass) is washed pale. Each name hangs above the tiled wall in solid letters with its Hindi on a card under it, all in one colour. The cooker's whistle is its own sound (`cookerWhistle`). What happens on each step is `acts` (\"hello stove cooker rolling tawa thali matka glass fridge bye\"). Words, the names' places and the stage come from tools/build/kitchenthings.js; everything seen comes from app/src/builders/kitchenshow.js.",
+  "stage": "rasoighar",
+  "notes": "The things in an Indian kitchen, one at a time, as one small film in the morning (app/stages/rasoighar.json, app/src/builders/rasoighar.js). Grandmother cooks behind a stone counter in a kitchen with indigo lime wash and a door to the yard; a girl of five stands beside her on a sturdy bench, a good step from the fire; a cat sits under the window, a sparrow on its sill. KITCHEN: grandmother draws the curtains apart and the sun comes in; the girl waves. GAS STOVE: a knob is turned, blue flames run round the ring, a second ring warms milk. PRESSURE COOKER: rice and dal go in, the lid on; they listen; the weight leaps and whistles, the cat jumps, the girl covers her ears and laughs. ROLLING PIN: the girl holds it out and rolls a ball of dough into a round roti. TAWA: grandmother lays the roti on the iron; it gets spots and puffs up. THALI: it shines empty and is filled, bowl by bowl. MATKA: beads of water run down cool clay under her palm, she shivers. GLASS: it stands alone and fills from a copper jug, she drinks with both hands. FRIDGE: seen from top to foot, its door wide open and every shelf full; light and cold mist, the girl hugs herself and shivers, grandmother gives her a mango. Last, the two sit on the floor round a low table with the thali, the other things stand in a row on the counter behind them; each of the eight hops, whistles or opens as it is named, and the first bite is shared. THE GAME: after the cooker, the tawa, the matka, the glass and the fridge one question is written, never spoken, and three photographs of the things come up; the right one sends a jasmine flower into the vase on the window sill, a wrong one only shakes its head, and if nobody chooses the right one lights by itself. Only grandmother touches the flame, the cooker and the tawa. Nothing points at a thing: what is named is the nearest, brightest and only moving one. Every thing, both people, cat and sparrow answer a touch, twice in their own way. The cooker's whistle is its own sound (`cookerWhistle`). Words, layout and times come from tools/build/kitchenthings.js and tools/build/kitchen-times.json: change them there.",
   "objects": [
+    {
+      "id": "kitchenPlay",
+      "build": "rasoighar",
+      "contact": false,
+      "params": {
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"KITCHEN\",\"hindi\":\"रसोई\",\"length\":8.5,\"at\":{\"en\":{\"hello\":0.42,\"today\":1.47,\"kitchen\":3.15},\"hi\":{\"hello\":0.3,\"today\":1.59,\"kitchen\":2.25},\"mr\":{\"hello\":0.3,\"today\":2.13,\"kitchen\":3.3},\"or\":{\"hello\":0.3,\"today\":2.94,\"kitchen\":4.2}}},{\"act\":\"stove\",\"word\":\"GAS STOVE\",\"hindi\":\"गैस चूल्हा\",\"length\":8,\"at\":{\"en\":{\"name\":0.95,\"cook\":2.2},\"hi\":{\"name\":0.55,\"cook\":2.76},\"mr\":{\"name\":0.45,\"cook\":3.24},\"or\":{\"name\":0.65,\"cook\":2.73}}},{\"act\":\"cooker\",\"word\":\"PRESSURE COOKER\",\"hindi\":\"प्रेशर कुकर\",\"length\":22,\"at\":{\"en\":{\"name\":1.05,\"rice\":2.5,\"dal\":3.1,\"listen\":3.9},\"hi\":{\"name\":0.55,\"rice\":2.46,\"dal\":3.21,\"listen\":4.65},\"mr\":{\"name\":0.42,\"rice\":2.35,\"dal\":3.06,\"listen\":4.44},\"or\":{\"name\":0.69,\"rice\":2.91,\"dal\":3.4,\"listen\":4.71}},\"yours\":{\"en\":10.7,\"hi\":10.7,\"mr\":10.7,\"or\":10.7},\"game\":{\"cards\":[1,5,3],\"right\":0,\"en\":{\"ask\":\"What whistles?\",\"yes\":\"Yes! The cooker!\",\"wrong\":\"Look again!\",\"names\":[\"Stove\",\"Cooker\",\"Tawa\",\"Thali\",\"Matka\",\"Glass\",\"Fridge\"]},\"hi\":{\"ask\":\"सीटी कौन बजाता है?\",\"yes\":\"हाँ! कुकर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चूल्हा\",\"कुकर\",\"तवा\",\"थाली\",\"मटका\",\"गिलास\",\"फ्रिज\"]},\"mr\":{\"ask\":\"शिट्टी कोण वाजवतं?\",\"yes\":\"हो! कुकर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेगडी\",\"कुकर\",\"तवा\",\"ताट\",\"माठ\",\"ग्लास\",\"फ्रिज\"]},\"or\":{\"ask\":\"ସିଟି କିଏ ବଜାଏ?\",\"yes\":\"ହଁ! କୁକର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚୁଲି\",\"କୁକର\",\"ତାୱା\",\"ଥାଳି\",\"ମାଟି ହାଣ୍ଡି\",\"ଗ୍ଲାସ\",\"ଫ୍ରିଜ\"]}}},{\"act\":\"rolling\",\"word\":\"ROLLING PIN\",\"hindi\":\"बेलन\",\"length\":9.6,\"at\":{\"en\":{\"name\":0.85,\"roll\":2.45,\"roti\":2.8,\"board\":3.6},\"hi\":{\"name\":0.65,\"board\":2.1,\"roti\":2.85,\"roll\":3.27},\"mr\":{\"name\":0.4,\"board\":2.28,\"roti\":2.95,\"roll\":3.36},\"or\":{\"name\":0.65,\"board\":2.1,\"roti\":2.67,\"roll\":3.15}}},{\"act\":\"tawa\",\"word\":\"TAWA\",\"hindi\":\"तवा\",\"length\":18.8,\"at\":{\"en\":{\"name\":1.05,\"roti\":1.8,\"puffs\":3.75},\"hi\":{\"name\":0.54,\"roti\":2.13,\"puffs\":3.57},\"mr\":{\"name\":0.48,\"roti\":2.16,\"puffs\":3.5},\"or\":{\"name\":0.75,\"roti\":2.45,\"puffs\":4.2}},\"yours\":{\"en\":7.05,\"hi\":6.87,\"mr\":6.8,\"or\":7.5},\"game\":{\"cards\":[6,2,4],\"right\":1,\"en\":{\"ask\":\"Where does the roti puff up?\",\"yes\":\"Yes! On the tawa!\",\"wrong\":\"Look again!\",\"names\":[\"Stove\",\"Cooker\",\"Tawa\",\"Thali\",\"Matka\",\"Glass\",\"Fridge\"]},\"hi\":{\"ask\":\"रोटी कहाँ फूलती है?\",\"yes\":\"हाँ! तवे पर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चूल्हा\",\"कुकर\",\"तवा\",\"थाली\",\"मटका\",\"गिलास\",\"फ्रिज\"]},\"mr\":{\"ask\":\"पोळी कशावर फुगते?\",\"yes\":\"हो! तव्यावर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेगडी\",\"कुकर\",\"तवा\",\"ताट\",\"माठ\",\"ग्लास\",\"फ्रिज\"]},\"or\":{\"ask\":\"ରୁଟି କେଉଁଥିରେ ଫୁଲେ?\",\"yes\":\"ହଁ! ତାୱା ଉପରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚୁଲି\",\"କୁକର\",\"ତାୱା\",\"ଥାଳି\",\"ମାଟି ହାଣ୍ଡି\",\"ଗ୍ଲାସ\",\"ଫ୍ରିଜ\"]}}},{\"act\":\"thali\",\"word\":\"THALI\",\"hindi\":\"थाली\",\"length\":9.6,\"at\":{\"en\":{\"name\":1.05,\"eat\":2.13},\"hi\":{\"name\":0.55,\"eat\":2.4},\"mr\":{\"name\":0.72,\"eat\":2.46},\"or\":{\"name\":0.72,\"eat\":2.43}}},{\"act\":\"matka\",\"word\":\"MATKA\",\"hindi\":\"मटका\",\"length\":17.5,\"at\":{\"en\":{\"name\":0.8,\"water\":2.43,\"cool\":3.12},\"hi\":{\"name\":0.55,\"water\":2.19,\"cool\":2.52},\"mr\":{\"name\":0.6,\"water\":2.34,\"cool\":2.79},\"or\":{\"name\":0.99,\"water\":2.73,\"cool\":3.09}},\"yours\":{\"en\":6.22,\"hi\":5.62,\"mr\":5.89,\"or\":6.19},\"game\":{\"cards\":[0,2,4],\"right\":2,\"en\":{\"ask\":\"What keeps water cool?\",\"yes\":\"Yes! The matka!\",\"wrong\":\"Look again!\",\"names\":[\"Stove\",\"Cooker\",\"Tawa\",\"Thali\",\"Matka\",\"Glass\",\"Fridge\"]},\"hi\":{\"ask\":\"पानी किसमें ठंडा रहता है?\",\"yes\":\"हाँ! मटके में!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चूल्हा\",\"कुकर\",\"तवा\",\"थाली\",\"मटका\",\"गिलास\",\"फ्रिज\"]},\"mr\":{\"ask\":\"पाणी कशात थंड राहतं?\",\"yes\":\"हो! माठात!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेगडी\",\"कुकर\",\"तवा\",\"ताट\",\"माठ\",\"ग्लास\",\"फ्रिज\"]},\"or\":{\"ask\":\"ପାଣି କେଉଁଥିରେ ଥଣ୍ଡା ରହେ?\",\"yes\":\"ହଁ! ମାଟି ହାଣ୍ଡିରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚୁଲି\",\"କୁକର\",\"ତାୱା\",\"ଥାଳି\",\"ମାଟି ହାଣ୍ଡି\",\"ଗ୍ଲାସ\",\"ଫ୍ରିଜ\"]}}},{\"act\":\"glass\",\"word\":\"GLASS\",\"hindi\":\"गिलास\",\"length\":18.8,\"at\":{\"en\":{\"name\":0.95,\"drink\":2.1,\"water\":2.55},\"hi\":{\"name\":0.5,\"water\":2.37,\"drink\":2.76},\"mr\":{\"name\":0.5,\"water\":2.49,\"drink\":2.91},\"or\":{\"name\":0.65,\"water\":2.73,\"drink\":3.12}},\"yours\":{\"en\":6.45,\"hi\":7.11,\"mr\":7.26,\"or\":7.47},\"game\":{\"cards\":[5,2,1],\"right\":0,\"en\":{\"ask\":\"What do we drink from?\",\"yes\":\"Yes! The glass!\",\"wrong\":\"Look again!\",\"names\":[\"Stove\",\"Cooker\",\"Tawa\",\"Thali\",\"Matka\",\"Glass\",\"Fridge\"]},\"hi\":{\"ask\":\"हम पानी किससे पीते हैं?\",\"yes\":\"हाँ! गिलास से!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चूल्हा\",\"कुकर\",\"तवा\",\"थाली\",\"मटका\",\"गिलास\",\"फ्रिज\"]},\"mr\":{\"ask\":\"आपण पाणी कशाने पितो?\",\"yes\":\"हो! ग्लासने!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेगडी\",\"कुकर\",\"तवा\",\"ताट\",\"माठ\",\"ग्लास\",\"फ्रिज\"]},\"or\":{\"ask\":\"ଆମେ କେଉଁଥିରେ ପାଣି ପିଉ?\",\"yes\":\"ହଁ! ଗ୍ଲାସରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚୁଲି\",\"କୁକର\",\"ତାୱା\",\"ଥାଳି\",\"ମାଟି ହାଣ୍ଡି\",\"ଗ୍ଲାସ\",\"ଫ୍ରିଜ\"]}}},{\"act\":\"fridge\",\"word\":\"FRIDGE\",\"hindi\":\"फ्रिज\",\"length\":18.2,\"at\":{\"en\":{\"name\":0.9,\"food\":2.37,\"cold\":2.7,\"fresh\":3.6},\"hi\":{\"name\":0.66,\"food\":2.73,\"cold\":3.15,\"fresh\":4.29},\"mr\":{\"name\":0.6,\"food\":2.7,\"cold\":3.18,\"fresh\":4.08},\"or\":{\"name\":0.78,\"food\":2.64,\"cold\":3.48,\"fresh\":4.41}},\"yours\":{\"en\":5.9,\"hi\":6.88,\"mr\":6.43,\"or\":6.71},\"game\":{\"cards\":[0,3,6],\"right\":2,\"en\":{\"ask\":\"What keeps food cold?\",\"yes\":\"Yes! The fridge!\",\"wrong\":\"Look again!\",\"names\":[\"Stove\",\"Cooker\",\"Tawa\",\"Thali\",\"Matka\",\"Glass\",\"Fridge\"]},\"hi\":{\"ask\":\"खाना ठंडा कौन रखता है?\",\"yes\":\"हाँ! फ्रिज!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चूल्हा\",\"कुकर\",\"तवा\",\"थाली\",\"मटका\",\"गिलास\",\"फ्रिज\"]},\"mr\":{\"ask\":\"अन्न थंड कोण ठेवतं?\",\"yes\":\"हो! फ्रिज!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"शेगडी\",\"कुकर\",\"तवा\",\"ताट\",\"माठ\",\"ग्लास\",\"फ्रिज\"]},\"or\":{\"ask\":\"ଖାଦ୍ୟକୁ କିଏ ଥଣ୍ଡା ରଖେ?\",\"yes\":\"ହଁ! ଫ୍ରିଜ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚୁଲି\",\"କୁକର\",\"ତାୱା\",\"ଥାଳି\",\"ମାଟି ହାଣ୍ଡି\",\"ଗ୍ଲାସ\",\"ଫ୍ରିଜ\"]}}},{\"act\":\"bye\",\"word\":\"KITCHEN\",\"hindi\":\"रसोई\",\"length\":15.5,\"at\":{\"en\":{\"each\":[0.55,1.15,1.75,2.7,3.35,3.9,4.73,5.4]},\"hi\":{\"each\":[0.28,1.06,1.65,2.36,2.99,3.6,4.23,4.95]},\"mr\":{\"each\":[0.2,1.18,2.07,3.09,3.67,4.38,5.1,6.04]},\"or\":{\"each\":[0.32,0.95,1.79,2.77,3.45,4.04,5.18,5.95]}}}]}"
+      },
+      "position": "0 0 0"
+    },
     {
       "id": "cookerWhistle",
       "build": "kitchenshow",
@@ -14,336 +23,6 @@
       "position": "-0.22 1.5 -1.48",
       "contact": false,
       "castShadow": false
-    },
-    {
-      "id": "wordTitle",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KITCHEN",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.12 2.26 -2.26"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रसोई",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.44
-      },
-      "position": "-0.12 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordStovePart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GAS",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.667 2.26 -2.26"
-    },
-    {
-      "id": "wordStove",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STOVE",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.072 2.26 -2.26"
-    },
-    {
-      "id": "hindiStove",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गैस चूल्हा",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.66
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordCookerPart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PRESSURE",
-        "height": 0.13,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.659 2.26 -2.26"
-    },
-    {
-      "id": "wordCooker",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COOKER",
-        "height": 0.13,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.313 2.26 -2.26"
-    },
-    {
-      "id": "hindiCooker",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "प्रेशर कुकर",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.78
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRollingPart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ROLLING",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.486 2.26 -2.26"
-    },
-    {
-      "id": "wordRolling",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PIN",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.389 2.26 -2.26"
-    },
-    {
-      "id": "hindiRolling",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बेलन",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.4
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTawa",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TAWA",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.22 2.26 -2.26"
-    },
-    {
-      "id": "hindiTawa",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तवा",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.36
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordThali",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THALI",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.22 2.26 -2.26"
-    },
-    {
-      "id": "hindiThali",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "थाली",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.41
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordMatka",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MATKA",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.22 2.26 -2.26"
-    },
-    {
-      "id": "hindiMatka",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मटका",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.44
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordGlass",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GLASS",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.22 2.26 -2.26"
-    },
-    {
-      "id": "hindiGlass",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गिलास",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.49
-      },
-      "position": "-0.22 1.92 -2.26",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFridge",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FRIDGE",
-        "height": 0.17,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e4521b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.3 2.26 -2.26"
-    },
-    {
-      "id": "hindiFridge",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फ्रिज",
-        "height": 0.25,
-        "card": "#fff3b0",
-        "width": 0.44
-      },
-      "position": "1.3 1.92 -2.26",
-      "arrive": "pop"
     }
   ],
   "steps": [
@@ -357,8 +36,7 @@
       },
       "audio": "gk-lkg-kitchen-things-s01.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle"
+        "kitchenPlay"
       ]
     },
     {
@@ -371,13 +49,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s02.mp3",
       "show": [
-        "wordStovePart1",
-        "wordStove",
-        "hindiStove"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 22000,
       "script": {
         "hi": "यह प्रेशर कुकर है। इसमें चावल और दाल पकते हैं। इसकी सीटी सुनो!",
         "en": "This is a pressure cooker. It cooks rice and dal. Listen to its whistle!",
@@ -386,14 +62,12 @@
       },
       "audio": "gk-lkg-kitchen-things-s03.mp3",
       "show": [
-        "wordCookerPart1",
-        "wordCooker",
-        "hindiCooker",
+        "kitchenPlay",
         "cookerWhistle"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 9600,
       "script": {
         "hi": "यह बेलन है। हम चकले पर रोटी बेलते हैं।",
         "en": "This is a rolling pin. We roll the roti on the board.",
@@ -402,13 +76,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s04.mp3",
       "show": [
-        "wordRollingPart1",
-        "wordRolling",
-        "hindiRolling"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 18800,
       "script": {
         "hi": "यह तवा है। तवे पर रोटी पकती है और फूल जाती है।",
         "en": "This is a tawa. The roti cooks on the tawa and puffs up.",
@@ -417,12 +89,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s05.mp3",
       "show": [
-        "wordTawa",
-        "hindiTawa"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 9600,
       "script": {
         "hi": "यह थाली है। हम थाली में खाना खाते हैं।",
         "en": "This is a thali. We eat our food in a thali.",
@@ -431,12 +102,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s06.mp3",
       "show": [
-        "wordThali",
-        "hindiThali"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 7000,
+      "duration": 17500,
       "script": {
         "hi": "यह मटका है। इसमें पानी ठंडा रहता है।",
         "en": "This is a matka. It keeps our water cool.",
@@ -445,12 +115,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s07.mp3",
       "show": [
-        "wordMatka",
-        "hindiMatka"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 18800,
       "script": {
         "hi": "यह गिलास है। हम गिलास से पानी पीते हैं।",
         "en": "This is a glass. We drink water from a glass.",
@@ -459,12 +128,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s08.mp3",
       "show": [
-        "wordGlass",
-        "hindiGlass"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 18200,
       "script": {
         "hi": "यह फ्रिज है। यह हमारा खाना ठंडा और ताज़ा रखता है।",
         "en": "This is a fridge. It keeps our food cold and fresh.",
@@ -473,12 +141,11 @@
       },
       "audio": "gk-lkg-kitchen-things-s09.mp3",
       "show": [
-        "wordFridge",
-        "hindiFridge"
+        "kitchenPlay"
       ]
     },
     {
-      "duration": 14500,
+      "duration": 15500,
       "script": {
         "hi": "चूल्हा, कुकर, बेलन, तवा, थाली, मटका, गिलास और फ्रिज। ये हैं हमारी रसोई की चीज़ें!",
         "en": "Stove, cooker, rolling pin, tawa, thali, matka, glass and fridge. These are the things in our kitchen!",
@@ -487,8 +154,7 @@
       },
       "audio": "gk-lkg-kitchen-things-s10.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle"
+        "kitchenPlay"
       ]
     }
   ]

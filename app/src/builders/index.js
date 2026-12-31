@@ -263,3 +263,4 @@ import './samay.js';
 import './amrai.js';
 import './fasal.js';
 import './kutumb.js';
+import './rasoighar.js';

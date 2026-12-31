@@ -36,7 +36,6 @@ export const HEADSET_BACK = {
   'evs-ukg-our-teeth': 0.4, // VEGETABLES
   'evs-ukg-sun-moon-earth': 1.2, // the Sun's face at the left
   'gk-lkg-desert-snow-animals': 0.6, // the mountain goat on its rock
-  'gk-lkg-kitchen-things': 0.4, // the fridge at the right
   'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
   'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND
   'hin-nur-kavita-hathi': 0.2, // the third card, the wide lines of the whole song
