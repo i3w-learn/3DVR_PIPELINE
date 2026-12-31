@@ -1,0 +1,33 @@
+/**
+ * What the air carries in "Sunny day and rainy day" (barkha.js): the steam that rises from wet cloth and, after the rain, from the warm earth;
+ * the dust that the first wind drives over the lane; dry leaves that tumble in it. Every puff is a sum of the clock alone, so it can stop and
+ * go back. One picture of soft smoke as numbers, no canvas. Registers nothing.
+ */
+import { ground } from './barkha-dharti.js';
+import { HOME } from './barkha-ghar.js';
+import { TAU, U, clamp01, dots, mix, quiet, share, smooth, some } from './barkha-stuff.js';
+
+const PUFFS = 60, LEAVES = 26;
+const smoke = () => { const W = 64, d = new Uint8Array(W * W * 4); for (let j = 0, o = 0; j < W; j += 1) for (let i = 0; i < W; i += 1, o += 4) { const x = (i + 0.5) / 32 - 1, y = (j + 0.5) / 32 - 1, r = Math.hypot(x, y), n = 0.5 + 0.25 * Math.sin(x * 5 + 2 * Math.sin(y * 4)) + 0.25 * Math.sin(y * 6.5 + 2.2 * Math.sin(x * 3.4 + 1)); d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = 255 * smooth(1 - r) ** 1.3 * (0.45 + 0.55 * n); } return dots(d, W, W); };
+export class Air {
+  constructor(set) {
+    this.map = smoke(); const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.at = new THREE.InstancedBufferAttribute(new Float32Array(PUFFS * 4), 4); this.how = new THREE.InstancedBufferAttribute(new Float32Array(PUFFS * 4), 4); for (const a of [this.at, this.how]) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute('spot', this.at); g.setAttribute('how', this.how); const uniforms = { map: { value: this.map } }; share({ uniforms }, ['skyHue', 'sunHue', 'sunHere']);
+    this.puffs = quiet(new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms, vertexShader: 'attribute vec4 spot, how; varying vec2 at; varying vec2 vHow; void main() { float c = cos(how.y), s = sin(how.y); at = position.xy * 0.5 + 0.5; vHow = vec2(how.x, how.z); vec4 p = modelViewMatrix * vec4(spot.xyz, 1.0); vec2 q = vec2(position.x * c - position.y * s, position.x * s + position.y * c); p.xy += q * spot.w * length(modelMatrix[0].xyz) * vec2(1.0, how.w); gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec2 at; varying vec2 vHow; uniform sampler2D map; uniform vec3 skyHue, sunHue; uniform float sunHere; void main() { float a = texture2D(map, at).a * vHow.x; if (a < 0.003) discard; vec3 white = skyHue * 0.95 + sunHue * 0.18 * sunHere, dust = vec3(0.62, 0.42, 0.25) * (skyHue * 0.9 + sunHue * 0.16 * sunHere); gl_FragColor = vec4(mix(white, dust, vHow.y), a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }))); this.puffs.frustumCulled = false; this.puffs.renderOrder = 7; set.add(this.puffs);
+    // A dry leaf of the neem: a small bent blade.
+    const l = new THREE.InstancedBufferGeometry(); l.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, 0, 0, -0.35, 0.10, 0.34, 0.45, 0.10, 0.30, 1, 0, 0, 0.45, 0.10, -0.30, -0.35, 0.10, -0.34, 0.05, 0, 0]), 3)); l.setIndex([0, 1, 6, 1, 2, 6, 2, 3, 6, 3, 4, 6, 4, 5, 6, 5, 0, 6]); this.leaf = new THREE.InstancedMesh(l, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, color: '#ffffff' }), LEAVES); const c = new THREE.Color(); for (let i = 0; i < LEAVES; i += 1) this.leaf.setColorAt(i, c.set(['#b98a2c', '#8f7a2a', '#6f8a30', '#a8602a'][i % 4])); l.computeVertexNormals(); quiet(this.leaf, false, false); this.leaf.frustumCulled = false; set.add(this.leaf); this.n = 0; this.M = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.e = new THREE.Euler(); this.p = new THREE.Vector3(); this.s = new THREE.Vector3();
+  }
+  begin() { this.n = 0; }
+  puff(x, y, z, r, seen, turn = 0, dust = 0, flat = 1) { if (this.n >= PUFFS || seen < 0.004) return; this.at.setXYZW(this.n, x, y, z, r); this.how.setXYZW(this.n, seen, turn, dust, flat); this.n += 1; }
+  /** Steam out of places [x, y, z], `much` 0 to 1. */
+  steam(clock, much, places, size = 0.10, own = 0) { if (much < 0.02) return; places.forEach((p, i) => { for (let k = 0; k < 2; k += 1) { const s = i * 7 + k * 3 + own, T = 2.4 + 0.9 * some(s, 1), w = clock / T + some(s, 2), a = w - Math.floor(w), n = Math.floor(w); this.puff(p[0] + 0.10 * (some(s, 3 + n) - 0.5) + 0.06 * Math.sin(a * 4 + s), p[1] + 0.42 * a, p[2] + 0.03 + 0.05 * a, size * (0.6 + 1.5 * a), much * 0.62 * Math.sin(Math.PI * Math.min(1, a * 1.15)) ** 1.4, s + a * 0.7, 0, 1.25); } }); }
+  /** Steam from the earth when the sun comes back; dust and leaves in the wind before the rain. */
+  show(clock, M) {
+    if (M.steam > 0.02) for (let i = 0; i < 20; i += 1) { const T = 5 + 2.5 * some(i, 61), w = clock / T + some(i, 62), a = w - Math.floor(w), n = Math.floor(w), z = mix(-2.6, -8.5, some(i + n * 3, 63)), x = mix(-1.0, 2.6, some(i + n * 5, 64)) + 0.15 * (-z - 2.5) + 0.12 * a; this.puff(x, ground(x, z) + 0.06 + 0.34 * a, z, 0.34 + 0.36 * a, 0.20 * M.steam * Math.sin(Math.PI * a), i, 0, 0.55); }
+    const dusty = smooth((M.wind - 0.5) / 0.4) * (1 - smooth((M.spots - 0.15) / 0.5)); if (dusty > 0.02) for (let i = 0; i < 22; i += 1) { const T = 2.1 + 0.9 * some(i, 71), w = clock / T + some(i, 72), a = w - Math.floor(w), n = Math.floor(w), z = mix(-2.3, -8.5, some(i + n * 3, 73) ** 1.3), x = mix(3.2, -2.6, a) + 1.2 * (some(i + n, 74) - 0.5) + 0.2 * (-z - 2); this.puff(x, ground(x, z) + 0.05 + 0.16 * a, z, 0.20 + 0.34 * a, 0.30 * dusty * Math.sin(Math.PI * a) ** 1.3, i * 2 + a, 1, 0.5); }
+    let k = 0; for (let i = 0; i < LEAVES; i += 1) { const T = 2.6 + 1.6 * some(i, 81), w = clock / T + some(i, 82), a = w - Math.floor(w), n = Math.floor(w), z = mix(-2.5, -7.0, some(i + n * 3, 83)), x = mix(4.2, -3.4, a), hop = Math.abs(Math.sin(a * (7 + 5 * some(i, 84)) + i)), s = 0.030 * clamp01(dusty * 1.6 - some(i, 85) * 0.5) * smooth(a / 0.06) * smooth((1 - a) / 0.06); if (s < 0.002) continue; const y = ground(x, z) + 0.02 + (0.10 + 0.75 * some(i + n, 86) ** 2) * hop * (0.4 + 0.6 * Math.sin(Math.PI * a)); this.q.setFromEuler(this.e.set(clock * (3 + 4 * some(i, 87)) + i, a * TAU * 2 + i, clock * 2.3 + i * 2)); this.leaf.setMatrixAt(k, this.M.compose(this.p.set(x, y, z), this.q, this.s.setScalar(s))); k += 1; }
+    this.leaf.count = k; this.leaf.visible = k > 0; this.leaf.instanceMatrix.needsUpdate = true;
+  }
+  end() { this.puffs.geometry.instanceCount = this.n; this.puffs.visible = this.n > 0; this.at.needsUpdate = this.how.needsUpdate = true; }
+  remove() { for (const m of [this.puffs, this.leaf]) { m.geometry.dispose(); m.material.dispose(); m.removeFromParent(); } this.map.dispose(); }
+}
+void U; void HOME;

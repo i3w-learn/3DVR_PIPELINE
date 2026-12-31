@@ -30,7 +30,6 @@ export const HEADSET_BACK = {
   'eng-ukg-action-words': 0.6, // the two rows of ten words
   'eng-ukg-naming-words': 0.6, // the word card at the right, the four shelves at the left
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
-  'evs-nur-sunny-rainy': 1.2, // the word far to the left, the sun and the big cloud far to the right
   'evs-nur-trees': 1.0, // PLANT A TREE, SAVE TREES, the sun at the top right
   'evs-ukg-butterfly-life-cycle': 0.8, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
   'evs-ukg-our-teeth': 0.4, // VEGETABLES

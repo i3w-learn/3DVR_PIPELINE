@@ -269,3 +269,4 @@ import './hifazat.js';
 import './ghati.js';
 import './pitara.js';
 import './dukaan.js';
+import './barkha.js';
