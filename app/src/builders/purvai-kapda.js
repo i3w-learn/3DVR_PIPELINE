@@ -1,0 +1,86 @@
+/**
+ * CLOTH in the wind of "Air around us" (purvai.js): the wind sock and the washing on its line, all in one mesh.
+ *
+ * Cloth here is made of threads that hang from where it is held. Every thread is a chain whose links never change their length; each link leans as far as the
+ * wind pushes against its weight, and waves run down it from the held edge to the free one, larger the nearer the free end. So a cloth can be blown out, slack
+ * or heavy with water, but never stretched, and it is a plain sum of the second: a pause holds it, Back brings it again. Registers nothing.
+ */
+import { WAY } from './purvai-hawa.js';
+import { LINES, POLES, high } from './purvai-naksha.js';
+import { Mould } from './purvai-saancha.js';
+import { TAU, U, V, clamp, clamp01, mix, patch, picture, quiet, shady, smooth, some } from './purvai-stuff.js';
+
+/** Many sheets in one mesh: each `n` by `m` squares, `cell` its picture on textures/purvai_kapde.webp (four by two), `hue(u, v)` what it is multiplied with. */
+export class Sheets {
+  constructor() { this.list = []; this.count = 0; this.index = []; this.uv = []; this.hue = []; this.own = []; }
+  add(n, m, { cell = 7, hue = null, round = false, own = 0, thick = 1 } = {}) { const first = this.count, w = m + 1, C = new THREE.Color(); for (let i = 0; i <= n; i += 1) for (let j = 0; j <= m; j += 1) { const u = i / n, v = j / m; this.uv.push((((cell % 4) * 256 + 3 + u * 249) / 1024), 1 - (Math.floor(cell / 4) * 512 + 3 + v * 505) / 1024); C.set(hue ? hue(u, v) : '#ffffff'); this.hue.push(C.r, C.g, C.b); this.own.push(own, u, v, thick); } for (let i = 0; i < n; i += 1) for (let j = 0; j < m; j += 1) { const a = first + i * w + j, b = a + w; this.index.push(a, a + 1, b, b, a + 1, b + 1); } this.count += (n + 1) * w; const s = { n, m, first, round }; this.list.push(s); return s; }
+  mesh(material) { const g = this.g = new THREE.BufferGeometry(), at = (l, k) => new THREE.Float32BufferAttribute(l, k); this.p = new THREE.BufferAttribute(new Float32Array(this.count * 3), 3).setUsage(THREE.DynamicDrawUsage); this.q = new THREE.BufferAttribute(new Float32Array(this.count * 3), 3).setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', this.p); g.setAttribute('normal', this.q); g.setAttribute('uv', at(this.uv, 2)); g.setAttribute('color', at(this.hue, 3)); g.setAttribute('own', at(this.own, 4)); g.setIndex(this.index); const m = shady(new THREE.Mesh(g, material), true, true); m.frustumCulled = false; return m; }
+  put(s, i, j, x, y, z) { const o = (s.first + i * (s.m + 1) + j) * 3, a = this.p.array; a[o] = x; a[o + 1] = y; a[o + 2] = z; }
+  /** Its directions, from the neighbours of every corner. */
+  turned(s) { const { n, m, first, round } = s, w = m + 1, a = this.p.array, b = this.q.array, id = (i, j) => (first + i * w + j) * 3; for (let i = 0; i <= n; i += 1) for (let j = 0; j <= m; j += 1) { const i0 = i ? i - 1 : round ? n - 1 : 0, i1 = i < n ? i + 1 : round ? 1 : n, p = id(i0, j), q = id(i1, j), r = id(i, Math.max(0, j - 1)), t = id(i, Math.min(m, j + 1)), ux = a[q] - a[p], uy = a[q + 1] - a[p + 1], uz = a[q + 2] - a[p + 2], vx = a[t] - a[r], vy = a[t + 1] - a[r + 1], vz = a[t + 2] - a[r + 2], x = vy * uz - vz * uy, y = vz * ux - vx * uz, z = vx * uy - vy * ux, l = Math.hypot(x, y, z) || 1, o = id(i, j); b[o] = x / l; b[o + 1] = y / l; b[o + 2] = z / l; } }
+  done() { this.p.needsUpdate = true; this.q.needsUpdate = true; }
+}
+/** Woven cloth: light comes through it, wet it is dark and shines a little; small folds hang from where it is held while it is still. */
+export function clothStuff(map, u = {}) {
+  const m = new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: 0.88, envMapIntensity: 0.5, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide }), own = { wet: { value: 0 }, slack: { value: 1 }, spots: U.spots, ...u }; m.userData.u = own;
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, own); s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nattribute vec4 own; varying vec4 vOwn;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvOwn = own;']]);
+    s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nvarying vec4 vOwn; uniform float wet; uniform float slack; uniform sampler2D spots; float damp_;'],
+      ['#include <color_fragment>', `#include <color_fragment>
+ { float n = texture2D(spots, vOwn.yz * vec2(0.7, 0.9) + vOwn.x * 0.31).r; damp_ = vOwn.x > 0.5 ? smoothstep(-0.12, 0.12, wet * 1.5 - 0.25 - (1.0 - vOwn.z) * 0.55 - 0.35 * (n - 0.3)) : 0.0; vec3 soaked = pow(diffuseColor.rgb, vec3(1.45)) * vec3(0.44, 0.47, 0.52); diffuseColor.rgb = mix(diffuseColor.rgb * 0.86, soaked, damp_); }`],
+      ['#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, 0.42, damp_);'],
+      ['#include <normal_fragment_maps>', `if (vOwn.x > 0.5) { /* folds: drawn together at the pegs, they widen downward */ float k = vOwn.y * 31.4 + 1.6 * sin(vOwn.z * 5.0 + vOwn.x), f = cos(k) * (0.10 + 0.26 * slack) * mix(1.0, 0.45, vOwn.z) + cos(k * 1.7 + 2.0 + vOwn.z * 2.0) * 0.10; vec3 dx = dFdx(vViewPosition), dy = dFdy(vViewPosition); vec2 tx = dFdx(vOwn.yz), ty = dFdy(vOwn.yz); vec3 along = normalize(dx * ty.y - dy * tx.y + 1e-6) * sign(tx.x * ty.y - ty.x * tx.y + 1e-9); normal = normalize(normal + along * f); diffuseColor.rgb *= 0.90 + 0.13 * sin(k); }`],
+      ['#include <emissivemap_fragment>', `
+#if NUM_DIR_LIGHTS > 0
+ /* the sun comes through thin cloth */ totalEmissiveRadiance += diffuseColor.rgb * directionalLights[0].color * max(0.0, -dot(normal, directionalLights[0].direction)) * 0.15 * vOwn.w * (1.0 - 0.6 * damp_);
+#endif`]]); }; m.customProgramCacheKey = () => 'purvai-woven'; return m;
+}
+
+const ROPE = { a: V(LINES.a[0], LINES.high, LINES.a[1]), b: V(LINES.b[0], LINES.high, LINES.b[1]), sag: 0.07 }, LONG = Math.hypot(ROPE.b.x - ROPE.a.x, ROPE.b.z - ROPE.a.z), ALONG = V(ROPE.b.x - ROPE.a.x, 0, ROPE.b.z - ROPE.a.z).normalize(), OUT = V(-ALONG.z, 0, ALONG.x).multiplyScalar(-1);
+/** A place on the washing line, `s` metres from its post. */
+const rope = (s) => { const k = s / LONG; return [ROPE.a.x + (ROPE.b.x - ROPE.a.x) * k, mix(ROPE.a.y, ROPE.b.y, k) - ROPE.sag * 4 * k * (1 - k), ROPE.a.z + (ROPE.b.z - ROPE.a.z) * k]; };
+/** What hangs there: where it begins, how wide and long, its picture, how heavy when dry. `narrow(v)`: its outline. */
+const WASH = [
+  { from: 0.07, wide: 0.94, long: 1.66, cell: 0, pegs: 3, heavy: 1.0, n: 12, m: 16 },
+  { from: 1.14, wide: 0.38, long: 1.20, cell: 1, pegs: 2, heavy: 0.8, n: 8, m: 13, sleeves: 0.40, narrow: (v) => 1 + 0.32 * smooth(v * 1.1) },
+  { from: 1.68, wide: 0.29, long: 0.90, cell: 3, pegs: 2, heavy: 0.9, n: 6, m: 10 },
+];
+const SOCK = { long: 3.1, n: 24, m: 16, r0: 0.285, r1: 0.150, y: POLES.tall - 0.30 };
+export class Kapda {
+  constructor(on) {
+    this.group = new THREE.Group(); on.add(this.group); this.map = picture('purvai_kapde.webp'); this.stuff = clothStuff(this.map); const S = this.sheets = new Sheets(); this.list = WASH.map((w, i) => ({ ...w, own: i + 1, body: S.add(w.n, w.m, { cell: w.cell, own: i + 1 }), arms: w.sleeves ? [0, 1].map(() => S.add(6, 8, { cell: w.cell, own: i + 1.3, hue: (u, v) => (v > 0.86 ? '#a04a52' : '#ffffff') })) : [] }));
+    this.sock = S.add(SOCK.m, SOCK.n, { round: true, own: 0, hue: (u, v) => (Math.floor(v * 6.999) % 2 ? '#fff6e2' : '#d24a30'), thick: 1.3 }); this.mesh = S.mesh(this.stuff); this.group.add(this.mesh); this.#hard(); this.#drops(); this.hang = [];
+  }
+  get done() { return this.map.userData.ready; }
+  /** The line itself, its pegs; the ring of the sock on its swivel; the basket. */
+  #hard() {
+    const s = new Mould(), q = 12; for (let i = 0; i < q; i += 1) s.tube(rope((i / q) * LONG), rope(((i + 1) / q) * LONG), 0.0075, '#cdb98f', { across: 5, rough: 0.9 }); for (const w of WASH) for (let i = 0; i < w.pegs; i += 1) { const [x, y, z] = rope(w.from + 0.03 + (i / (w.pegs - 1)) * (w.wide - 0.06)); s.add(new THREE.BoxGeometry(0.018, 0.075, 0.026).translate(x, y - 0.014, z), i % 2 ? '#b98a4e' : '#c79a5e', { rough: 0.8 }); } this.line = s.mesh(); this.group.add(this.line);
+    const r = new Mould(); r.add(new THREE.TorusGeometry(SOCK.r0 + 0.006, 0.0095, 6, 22).rotateY(Math.PI / 2), '#8d9398', { rough: 0.35, metal: 0.7 }); r.tube([-0.12, SOCK.r0, 0], [0, SOCK.r0, 0], 0.008, '#8d9398', { rough: 0.35, metal: 0.7 }); r.tube([-0.12, -SOCK.r0, 0], [0, -SOCK.r0, 0], 0.008, '#8d9398', { rough: 0.35, metal: 0.7 }); r.tube([-0.12, -SOCK.r0, 0], [-0.12, SOCK.r0, 0], 0.011, '#8d9398', { rough: 0.35, metal: 0.7 }); this.ring = r.mesh(); this.group.add(this.ring);
+    const b = new Mould(), W = ['#b98f55', '#a77d47', '#c69d62']; for (let j = 0; j < 7; j += 1) { const y = 0.032 + j * 0.036, R = 0.20 + 0.075 * smooth(j / 6); b.add(new THREE.TorusGeometry(R, 0.021, 5, 20).rotateX(Math.PI / 2).scale(1.22, 1, 1).translate(0, y, 0), (x, yy, z) => W[(Math.floor((Math.atan2(z, x) / TAU + 1) * 26) + j) % 3], { rough: 0.9 }); } b.add(new THREE.CircleGeometry(0.2, 20).rotateX(-Math.PI / 2).scale(1.22, 1, 1).translate(0, 0.035, 0), '#8a6738', { rough: 0.95 }); this.basket = b.mesh(); this.group.add(this.basket);
+  }
+  /** Water that falls from the hems while they are wet: small long drops before the grass. */
+  #drops() { const g = new THREE.SphereGeometry(1, 4, 3), m = new THREE.MeshStandardMaterial({ color: '#cfe0e8', roughness: 0.08, transparent: true, opacity: 0.85, envMapIntensity: 1.6 }); this.rain = quiet(new THREE.InstancedMesh(g, m, 30)); this.rain.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.rain.frustumCulled = false; this.group.add(this.rain); }
+  /**
+   * `hawa`: the wind; `clock`; `wet`: 1 dripping, 0 dry; `there`: which pieces hang (0 to 1 each, falling into the basket in between); `wave`: a sleeve that
+   * waves; `lift(i)`: a finger lifts piece i; `spin`: turns the sock.
+   */
+  show(hawa, clock, { pole = POLES.near, line = true, wet = 0.85, there = [1, 1, 1], wave = 0, lift = () => 0, spin = 0, floor = 0 } = {}) {
+    const { sheets: S } = this; this.stuff.userData.u.wet.value = wet; const w0 = clamp(hawa.at(1.0, -2.4), 0, 1.6); this.stuff.userData.u.slack.value = 1 - 0.75 * smooth(w0); const E = OUT.clone().multiplyScalar(0.86); E.x += WAY[0] * 0.34; E.z += WAY[1] * 0.34; E.normalize();
+    this.list.forEach((w, n) => { if (!line) { /* folded away: every corner in one place costs nothing to look at */ for (const s of [w.body, ...w.arms]) for (let i = 0; i <= s.n; i += 1) for (let j = 0; j <= s.m; j += 1) S.put(s, i, j, 0, -30, 0); return; } const k0 = there[n], gone = 1 - k0, weight = mix(1.7, 5.2, wet) * w.heavy, hem = this.hang[n] ??= [], cols = []; const thread = (i, u, start, long, m, extra = 0, loose = 1) => { const [x, , z] = start; const dl = long / m, out = [start]; let [X, Y, Z] = start; for (let j = 1; j <= m; j += 1) { const v = j / m, W = clamp(hawa.at(x, z, 0.16 * v), 0, 1.7), much = W * W, a = Math.atan(3.6 * much / weight) + lift(n) * 0.5 * v, big = loose * Math.min(1, W * 1.3) * mix(0.78, 0.50, wet) * (0.20 + 0.80 * v ** 1.1), run = clock * (5.2 + 1.2 * loose) - v * 5.0 - u * (2.6 + 1.2 * Math.sin(clock * 0.37 + n)) + n * 1.7, idle = 0.018 * Math.sin(clock * 1.15 + n + v * 1.4) * v, b = a + idle + big * (0.72 * Math.sin(run) + 0.34 * Math.sin(run * 1.83 + u * 3.1 + 1)) + extra * v, side = 0.22 * big * Math.sin(run * 0.7 + 2.0); X += dl * (Math.sin(b) * E.x + side * ALONG.x); Y -= dl * Math.cos(b); Z += dl * (Math.sin(b) * E.z + side * ALONG.z); out.push([X, Y, Z]); } return out; };
+      const body = w.body; for (let i = 0; i <= w.n; i += 1) { const u = i / w.n, start = rope(w.from + u * w.wide), dip = 0.020 * Math.sin(Math.PI * (u * (w.pegs - 1) % 1)); start[1] -= dip + 0.004; const t = thread(i, u, start, w.long, w.m); if (w.narrow) t.forEach((p, j) => { const v = j / w.m, q = (u - 0.5) * w.wide * (w.narrow(v) - 1); p[0] += ALONG.x * q; p[2] += ALONG.z * q; }); cols.push(t); }
+      /* taken off the line it slips down into the basket */ const [bx, by, bz] = this.basketAt ?? [0, 0, 0]; const fall = (p, u, v) => { if (gone <= 0) return p; const q = smooth(clamp01(gone * 1.25 - 0.25 * (1 - v))), a = u * TAU, r = 0.13 * (0.4 + 0.6 * some(n, 3)); return [mix(p[0], bx + Math.cos(a) * r * (0.3 + v), q), mix(p[1], by + 0.14 + 0.035 * n + 0.05 * Math.sin(v * 9 + u * 5) * (1 - v * 0.4), q * q), mix(p[2], bz + Math.sin(a) * r * (0.3 + v), q)]; };
+      cols.forEach((t, i) => t.forEach((p, j) => { const [x, y, z] = fall(p, i / w.n, j / w.m); S.put(body, i, j, x, y, z); })); S.turned(body); hem.length = 0; for (let i = 0; i <= w.n; i += 2) hem.push(cols[i][w.m]);
+      w.arms.forEach((arm, side) => { /* a sleeve is a short pipe that hangs from the shoulder */ const o = side ? 1 : -1, root = cols[side ? w.n : 0][0], R = 0.058, m = arm.m, lines = thread(0, side, [root[0] + ALONG.x * o * 0.02, root[1] - 0.06, root[2] + ALONG.z * o * 0.02], w.sleeves, m, 0, 1.25), up = side ? wave : 0; let X = lines[0]; const mid = [X]; for (let j = 1; j <= m; j += 1) { const d = lines[j].map((q, c) => q - lines[j - 1][c]), v = j / m, sw = 0.55 * Math.sin(clock * 8.5 - v * 1.2) * v, l = w.sleeves / m, e = [ALONG.x * o * (0.45 + sw), 1, ALONG.z * o * (0.45 + sw)], el = Math.hypot(...e), tip = [d[0] + ALONG.x * o * l * 0.34, d[1] * 0.94, d[2] + ALONG.z * o * l * 0.34], k = up * smooth(v * 2 + 0.3); X = X.map((q, c) => q + mix(tip[c], (e[c] / el) * l, k)); mid.push(X); }
+        for (let i = 0; i <= arm.n; i += 1) { const a = (i / arm.n) * TAU, r = R * mix(1.05, 0.85, i / arm.n * 0), c = Math.cos(a), q = Math.sin(a) * mix(0.35, 0.8, Math.min(1, w0)); mid.forEach((p, j) => { const [x, y, z] = fall([p[0] + ALONG.x * r * c + OUT.x * r * q, p[1] + 0.03 * c * o * (1 - j / m), p[2] + ALONG.z * r * c + OUT.z * r * q], i / arm.n, j / m); S.put(arm, i, j, x, y, z); }); } S.turned(arm); }); });
+    this.pole = pole; this.line.visible = line; this.#sock(hawa, clock, spin); S.done(); this.#rain(clock, line ? wet : 0, there, floor);
+  }
+  #sock(hawa, clock, spin) {
+    const S = this.sheets, s = this.sock, { long, n, m, r0, r1, y } = SOCK, { pole } = this, base = high(...pole), W = clamp(hawa.at(pole[0] + 0.4, pole[1]), 0, 1.5), yaw = Math.atan2(-WAY[1], WAY[0]) + 0.10 * Math.sin(clock * 0.9) * (0.3 + W) + 0.05 * W * Math.sin(clock * 3.1) + spin, H = V(Math.cos(yaw), 0, -Math.sin(yaw)), side = V(-H.z, 0, H.x), dl = long / n; let X = pole[0] + H.x * 0.16, Y = y + base, Z = pole[1] + H.z * 0.16; const first = -mix(0.42, 0.02, smooth(W * 1.8)); this.ring.position.set(X, Y, Z); this.ring.rotation.set(0, yaw, first, 'YXZ');
+    for (let j = 0; j <= n; j += 1) { const v = j / n, here = clamp(hawa.at(pole[0] + 0.4, pole[1], 0.35 * v), 0, 1.5), /* it fills from its mouth to its end */ full = smooth(clamp01((here * 1.75 - 0.55 * v) / 0.62)), droop = mix(1.50 - 0.30 * (1 - smooth(v * 5)), 0.03 + 0.30 * v * v * (1 - smooth((here - 0.55) / 0.5)), full) + full * 0.13 * v * Math.sin(clock * 7.5 - v * 6.5) + 0.02 * Math.sin(clock * 1.2 - v * 2) * (1 - full), a = j ? droop : -first, sway = full * 0.10 * v * Math.sin(clock * 6.1 - v * 5.2 + 1); let dx = Math.cos(a), dy = -Math.sin(a); if (j) { X += dl * (dx * H.x + sway * side.x); Y += dl * dy; Z += dl * (dx * H.z + sway * side.z); const low = base + 0.09 + 0.02 * Math.sin(v * 21); if (Y < low) { /* so long that its end lies in the grass while no wind is in it */ const lift = low - Y; Y = low; dx = 1; dy = 0; const on = Math.min(lift, dl) * 0.96; X += on * (H.x * 0.94 + 0.34 * side.x * Math.sin(v * 9)); Z += on * (H.z * 0.94 + 0.34 * side.z * Math.sin(v * 9)); } }
+      const r = mix(r0, r1, v), flat = j ? 1 - full : 0, ux = -dy * H.x, uy = dx, uz = -dy * H.z; for (let i = 0; i <= m; i += 1) { const b = (i / m) * TAU, c = Math.cos(b), q = Math.sin(b), fold = 1 + 0.16 * flat * Math.sin(b * 4 + v * 5) + 0.035 * full * Math.sin(b * 3 - clock * 9 + v * 11), A = r * q * mix(1, 0.42, flat) * fold * (1 + 0.05 * full), B0 = r * c * mix(1, 1.10, flat) * fold; S.put(s, i, j, X + side.x * B0 + ux * A, Y + uy * A, Z + side.z * B0 + uz * A); } } S.turned(s); this.sockAt = [X, Y, Z];
+  }
+  #rain(clock, wet, there, floor) { const M = this.M ??= new THREE.Matrix4(), q = this.Q ??= new THREE.Quaternion(), much = clamp01((wet - 0.35) / 0.5), all = this.hang.flatMap((h, n) => (there[n] > 0.98 ? h : [])); this.rain.visible = much > 0.01 && all.length > 0; if (!this.rain.visible) return; for (let i = 0; i < 30; i += 1) { const every = 1.1 + 0.9 * some(i, 2), t = clock / every + some(i, 1), n = Math.floor(t), k = (t - n) * every, p = all[Math.floor(some(i + n * 7, 5) * all.length)], on = some(i + n * 3, 6) < much ? 1 : 0, y = p[1] - 0.012 - 4.9 * Math.max(0, k - 0.45) ** 2, r = 0.0068 * smooth(k / 0.4) * on * (y > floor + 0.02 ? 1 : 0); M.compose(V(p[0], y, p[2]), q, V(r, r * (1 + 3.2 * smooth((k - 0.45) * 3)), r)); this.rain.setMatrixAt(i, M); } this.rain.instanceMatrix.needsUpdate = true; }
+  /** Where the basket stands. */
+  basketIs(at) { this.basketAt = at; this.basket.position.set(...at); this.basket.rotation.y = 0.4; }
+  remove() { for (const m of [this.mesh, this.line, this.ring, this.basket, this.rain]) { m.geometry.dispose(); m.material.dispose(); } this.map.dispose(); this.group.removeFromParent(); }
+}
+export { SOCK, WASH, rope };

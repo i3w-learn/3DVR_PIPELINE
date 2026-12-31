@@ -293,3 +293,4 @@ import './dulaar.js';
 import './khabar.js';
 import './basera.js';
 import './vanbhoj.js';
+import './purvai.js';
