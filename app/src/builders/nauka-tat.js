@@ -1,0 +1,103 @@
+/**
+ * The banks of the river in "Three-letter words" (nauka.js): what they are made of: ground above and under the water, the steps the child sits on,
+ * reeds, grass, stone, salt. The six places themselves stand in nauka-jagah.js.
+ *
+ * The child's eyes are over x 0, z 0; the water lies at y 0. Pictures used: the grasses of panghat_grass, stone of panghat_stone, and sand, earth and grass of the app's own land.
+ * Registers nothing.
+ */
+import { L, hazed } from './nauka-gagan.js';
+import { TAU, clamp01, mix, patch, picture, quiet, ramp, shady, smooth, some } from './nauka-stuff.js';
+
+const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), C = (h) => new THREE.Color(h);
+const wave = (x, s = 0) => 0.5 * Math.sin(x * 0.71 + s) + 0.3 * Math.sin(x * 1.63 + s * 2.1 + 1) + 0.2 * Math.sin(x * 3.1 + s * 3.7);
+
+/* ------------------------------------------------------------------------------------------------- the lie of the land -- */
+/** The steps down to the water: where the front of each begins and how high it is, from the lowest up. */
+export const STEPS = [[-1.05, -0.16], [-0.62, 0.10], [-0.14, 0.32], [0.42, 0.56], [1.0, 0.80], [1.6, 1.04], [2.2, 1.28]];
+export const GHAT = { x0: -4.6, x1: 4.4, back: 5.8 };
+export const near = (x, z) => { /* our own bank beside the steps */ const out = Math.max(GHAT.x0 - x, x - GHAT.x1), k = ramp(-0.1, 0.9, out), line = -0.1 - 0.5 * wave(x, 5) - 0.32 * Math.max(0, out - 0.6), s = z - line; return k * (s > 0 ? Math.min(1.3, 0.10 + 0.42 * s ** 0.9) : -0.55 * smooth(-s / 1.7)) + (1 - k) * (z > STEPS[0][0] ? Math.min(1.12, -0.5 + Math.max(0, z - STEPS[1][0]) * 0.36) : -0.55); };
+const maps = new Map();
+const tile = (file, raw = false) => { if (!maps.has(file)) maps.set(file, picture(file, { repeat: true, raw })); return maps.get(file); };
+export const ready = () => [...maps.values()].every((m) => m.userData.ready);
+const WET = /* glsl */ `
+/* under the water the light grows green and goes out; at its edge all is dark and wet */ vec3 drowned(vec3 c, float y, vec3 v) { float way = max(0.0, -y) * (1.0 + 1.0 / max(0.22, -v.y)); return mix(c, c * exp(-way * vec3(1.9, 1.05, 1.15)) + nDeep * (1.0 - exp(-way * 1.2)) * 0.9, step(y, 0.0)); }`;
+/** Lets the river colour what stands in it. For three's own materials; `key` names the program. */
+export function wetted(m, key, k = 0.012, more = null) {
+  const own = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { own?.call(m, s, r); s.uniforms.nDeep = L.deep; s.uniforms.nLit = L.air; s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nvarying vec3 vRoom; varying vec3 vWay;'], ['#include <project_vertex>', `#include <project_vertex>\n{ vec4 w = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nw = instanceMatrix * w;\n#endif\nw = modelMatrix * w; vRoom = w.xyz; vWay = w.xyz - cameraPosition; }`]]); s.fragmentShader = patch(s.fragmentShader, [['#include <common>', `#include <common>\nvarying vec3 vRoom; varying vec3 vWay; uniform vec3 nDeep, nLit; uniform float nSea;${WET}`], ['#include <opaque_fragment>', `outgoingLight = drowned(outgoingLight, vRoom.y - nSea, normalize(vWay));\n#include <opaque_fragment>`]]); s.uniforms.nSea = SEA; more?.(s); }; return hazed(m, key, k);
+}
+/** How high the water lies in the room. */
+export const SEA = { value: 0 };
+
+/* ------------------------------------------------------------------------------------------------- the ground -- */
+function ground(high, paint) {
+  const line = (a, b, from, to, fine, grow) => { const l = []; for (let v = from; v <= to + 1e-6; v += fine) l.push(v); let s = fine; for (let v = to; v < b;) { s *= grow; v += s; l.push(Math.min(v, b)); } s = fine; for (let v = from; v > a;) { s *= grow; v -= s; l.unshift(Math.max(v, a)); } return l; };
+  const xs = line(-60, 60, -6, 6, 0.5, 1.42), zs = line(-60, 46, -12.6, -0.4, 0.46, 1.42), at = [], hue = [], index = [], n = xs.length, c = C('#fff'); for (const z of zs) for (const x of xs) { const y = high(x, z), out = Math.max(Math.abs(x), Math.abs(z)) > 30; at.push(x, out ? Math.min(y, 1.7) : y, z); paint(c, x, y, z); hue.push(c.r, c.g, c.b); } for (let j = 0; j < zs.length - 1; j += 1) for (let i = 0; i < n - 1; i += 1) { const a = j * n + i, b = a + n; index.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(hue, 3)); g.setIndex(index); g.computeVertexNormals();
+  const m = wetted(new THREE.MeshLambertMaterial({ vertexColors: true }), 'land', 0.012, (s) => { Object.assign(s.uniforms, { sand: { value: tile('sand_color.jpg') }, soil: { value: tile('earth_color.jpg') }, turf: { value: tile('grass_color.jpg') } }); s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nuniform sampler2D sand, soil, turf;'], ['#include <color_fragment>', /* glsl */ `
+{ vec2 p = vRoom.xz; float y = vRoom.y - nSea; vec3 a = texture2D(sand, p * 0.55).rgb / vec3(0.290, 0.244, 0.201), b = texture2D(soil, p * 0.42).rgb / vec3(0.324, 0.299, 0.098), t = texture2D(turf, p * 0.5).rgb / vec3(0.119, 0.154, 0.026), t2 = texture2D(turf, p * 0.09 + 0.3).rgb / vec3(0.119, 0.154, 0.026); float n = 0.5 + 0.6 * (texture2D(sand, p * 0.07).g / 0.244 - 1.0) + 0.35 * (b.g - 1.0);
+  /* colour of the corner: r how much grass, g how much sand against earth, b how bright */ vec3 c = mix(vec3(0.27, 0.185, 0.115) * mix(vec3(1.0), b, 0.8), vec3(0.60, 0.46, 0.29) * a, vColor.g); vec3 green = mix(vec3(0.115, 0.185, 0.035), vec3(0.24, 0.27, 0.06), clamp(t2.g * 0.6, 0.0, 1.0)) * mix(vec3(1.0), t, 0.75) * 1.25; c = mix(c, green, smoothstep(0.32, 0.68, vColor.r + (n - 0.5) * 0.9) * step(0.001, vColor.r)); c *= vColor.b; float edge = smoothstep(0.10, 0.0, y); c *= mix(1.0, 0.62, edge * step(-0.0001, y) + step(y, -0.0001)); diffuseColor.rgb *= c * 1.15; }`]]); });
+  const mesh = shady(new THREE.Mesh(g, m), false, true); mesh.frustumCulled = false; return mesh;
+}
+
+/* ------------------------------------------------------------------------------------------------- woods and grasses -- */
+/** Plants on flat pieces: lit softly from above, darker at the foot, in the haze of the hour. */
+function leafy(map, key, { cut = 0.45, sway = 0, soft = 0, lit = 1 } = {}) {
+  const u = { map: { value: map }, nTo: L.to, nSun: L.sun, nAir: L.air, nEarth: L.earth, nHaze: L.haze, clock: L.clock, tint: { value: C('#fff') } };
+  const m = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, transparent: soft > 0, depthWrite: !(soft > 0), fog: false, defines: { SWAY: sway.toFixed(3), LIT: lit.toFixed(2) }, vertexShader: /* glsl */ `attribute vec3 hue; attribute float foot, fade; varying float vFade; varying vec2 vAt; varying vec3 vHue, vN; varying float vFar, vFoot; uniform float clock;
+void main() { vAt = uv; vFade = fade; vHue = hue; vFoot = foot; vec4 w = vec4(position, 1.0); vec3 n = normal;
+  #ifdef USE_INSTANCING
+  w = instanceMatrix * w; n = mat3(instanceMatrix) * n;
+  #endif
+  float s = SWAY * foot * foot; w.x += s * sin(clock * 1.1 + w.x * 1.7 + w.z * 0.9); w.z += s * 0.6 * sin(clock * 0.83 + w.x * 1.1); w = modelMatrix * w; vN = normalize(mat3(modelMatrix) * n); vec4 v = viewMatrix * w; vFar = length(v.xyz); gl_Position = projectionMatrix * v; }`, fragmentShader: /* glsl */ `uniform sampler2D map; uniform vec3 nTo, nSun, nAir, nEarth, nHaze, tint; varying float vFade; varying vec2 vAt; varying vec3 vHue, vN; varying float vFar, vFoot;
+void main() { vec4 t = texture2D(map, vAt); ${soft > 0 ? 'if (t.a < 0.02) discard;' : `if (t.a < ${cut.toFixed(2)}) discard;`} vec3 n = normalize(vN), c = t.rgb * vHue * tint; float d = 0.45 + 0.55 * max(0.0, dot(n, nTo)); c *= mix(nEarth * 0.55, nAir, 0.35 + 0.65 * vFoot) + nSun * d * LIT * (0.25 + 0.75 * vFoot); c = mix(c, nHaze, 1.0 - exp(-max(0.0, vFar - 7.0) * 0.012)); gl_FragColor = vec4(c, ${soft > 0 ? 't.a * vFade' : '1.0'});
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}` }); m.userData.key = key; return m;
+}
+/** Tufts: crossed flat pieces, all in one shape. Each { x, y, z, tall, wide, turn, part [u0, v0, u1, v1], hue }. */
+export function tufts(list) {
+  const p = [], uv = [], nr = [], h = [], ft = [], index = [], c = new THREE.Color(); for (const t of list) { c.set(t.hue ?? '#fff'); for (const q of [0, 1]) { const a = t.turn + q * 1.45, dx = Math.cos(a) * t.wide * 0.5, dz = Math.sin(a) * t.wide * 0.5, o = p.length / 3, tip = (t.tip ?? 0) * (q ? -1 : 1) * t.tall; for (const [s, k] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { p.push(t.x + dx * s - dz * tip * k, t.y + t.tall * k, t.z + dz * s + dx * tip * k); uv.push(s < 0 ? t.part[0] : t.part[2], k ? t.part[3] : t.part[1]); nr.push(-Math.sin(a) * 0.3, 0.9, 0.35); h.push(c.r, c.g, c.b); ft.push(k); } index.push(o, o + 1, o + 2, o, o + 2, o + 3); } }
+  const g = new THREE.BufferGeometry(); for (const [n, a, s] of [['position', p, 3], ['uv', uv, 2], ['normal', nr, 3], ['hue', h, 3], ['foot', ft, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, s)); g.setIndex(index); return g;
+}
+/** The parts of panghat_grass.webp: thick grass, grass with ears, low fern grass, yellow, white and pink flowers. */
+export const GRASS = { thick: [0.02, 0.52, 0.49, 0.98], ears: [0.51, 0.52, 0.99, 0.99], fern: [0.02, 0.01, 0.49, 0.27], gold: [0.52, 0.27, 0.72, 0.49], white: [0.77, 0.27, 0.97, 0.49], pink: [0.54, 0.01, 0.72, 0.25] };
+
+/* ------------------------------------------------------------------------------------------------- stone -- */
+/** A worn block with soft edges, its colours at its corners; many of them become one shape (`heap`). */
+function block(out, [x, y, z], [w, h, d], { turn = 0, tone = 1, r = 0.02, seed = 1, moss = 0 }) {
+  const X = [-1, -1 + (2 * r) / w, 0, 1 - (2 * r) / w, 1], Y = [-1, 1 - (2 * r) / h, 1], Z = [-1, 1 - (2 * r) / d, 1], c = Math.cos(turn), s = Math.sin(turn), push = (a, n, k) => { const wob = 0.006 * Math.sin(a[0] * 9 + seed * 3 + a[2] * 5), px = a[0], pz = a[2]; out.p.push(x + px * c + pz * s, y + a[1] + wob, z - px * s + pz * c); out.n.push(n[0] * c + n[2] * s, n[1], -n[0] * s + n[2] * c); out.c.push(tone * k, tone * k * (1 + 0.10 * moss), tone * k * (1 - 0.14 * moss)); return out.p.length / 3 - 1; };
+  const top = [], at = (i, k) => { const q = [X[i] * w * 0.5, 0, Z[k] * d * 0.5], drop = (i === 0 || i === 4 ? r * 0.7 : 0) + (k === 2 ? r * 0.7 : 0); q[1] = h / 2 - drop; const n = [i === 0 ? -0.7 : i === 4 ? 0.7 : 0, 1, k === 2 ? 0.7 : 0], l = Math.hypot(...n); return push(q, n.map((v) => v / l), 1); }; for (let k = 0; k < 3; k += 1) top.push(X.map((_, i) => at(i, k))); for (let k = 0; k < 2; k += 1) for (let i = 0; i < 4; i += 1) out.i.push(top[k][i], top[k + 1][i], top[k][i + 1], top[k][i + 1], top[k + 1][i], top[k + 1][i + 1]); void Y;
+  const wall = (a, b, n) => { const q = [[a, h / 2 - r * 0.7], [b, h / 2 - r * 0.7], [b, -h / 2], [a, -h / 2]].map(([v, y1], k) => push([v[0], y1, v[1]], k < 2 ? n.map((e, j) => (j === 1 ? 0.5 : e * 0.86)) : n, k < 2 ? 0.96 : 0.62)); out.i.push(q[0], q[2], q[1], q[0], q[3], q[2]); }; const a = w / 2, b = d / 2; wall([-a, b], [a, b], [0, 0, 1]); wall([-a, -b], [-a, b], [-1, 0, 0]); wall([a, b], [a, -b], [1, 0, 0]);
+}
+export function stony(key = 'stone') {
+  return wetted(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, envMapIntensity: 0.5 }), key, 0.012, (s) => { s.uniforms.stone = { value: tile('panghat_stone.webp') }; s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nuniform sampler2D stone; float vWetK;'], ['#include <color_fragment>', /* glsl */ `
+{ vec3 n = abs(normalize(cross(dFdx(vRoom), dFdy(vRoom)))); vec3 q = vRoom * 0.8; vec3 t = texture2D(stone, q.xz).rgb * n.y + texture2D(stone, q.xy + 0.3).rgb * n.z + texture2D(stone, q.zy + 0.6).rgb * n.x, t2 = texture2D(stone, q.xz * 0.31 + 0.2).rgb; float y = vRoom.y - nSea; diffuseColor.rgb *= vColor * mix(vec3(0.50, 0.40, 0.31), vec3(1.12, 0.98, 0.80), smoothstep(0.16, 0.56, t.g * 0.75 + t2.g * 0.25)); /* the wet line, and moss just over it */ float wet = smoothstep(0.13, 0.02, y + 0.05 * t2.r); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.52, 0.62, 0.44), wet); vWetK = wet; }`], ['#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.9, 0.42, vWetK);']]); });
+}
+const heap = () => ({ p: [], n: [], c: [], i: [] }), made = (o) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(o.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(o.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(o.c, 3)); g.setIndex(o.i); return g; };
+/** A turned thing out of rings [radius, height], for pillars and domes. */
+function lathe(out, [x, y, z], profile, { round = 12, tone = 1, ribs = 0 } = {}) { const o = out.p.length / 3, m = profile.length; for (let i = 0; i < m; i += 1) for (let k = 0; k <= round; k += 1) { const a = (k / round) * TAU, [r, h] = profile[i], q = profile[Math.min(m - 1, i + 1)], w = profile[Math.max(0, i - 1)], dr = q[0] - w[0], dh = q[1] - w[1], l = Math.hypot(dr, dh) || 1, R = r * (1 + ribs * Math.cos(a * 8)); out.p.push(x + Math.cos(a) * R, y + h, z + Math.sin(a) * R); out.n.push((Math.cos(a) * dh) / l, -dr / l, (Math.sin(a) * dh) / l); const v = tone * (0.9 + 0.1 * Math.cos(a * 8 * (ribs ? 1 : 0))); out.c.push(v, v, v); if (i < m - 1 && k < round) { const p = o + i * (round + 1) + k; out.i.push(p, p + round + 1, p + 1, p + 1, p + round + 1, p + round + 2); } } }
+
+/** The steps under and behind the child, with a little pavilion at their top. */
+function ghat() {
+  const o = heap(); STEPS.forEach(([front, top], i) => { const next = STEPS[i + 1]?.[0] ?? front + 0.62, deep = next - front + 0.10, h = 0.30; let x = GHAT.x0 - 0.2 * (i % 2); let n = i * 31; while (x < GHAT.x1) { n += 1; const w = 0.62 + 0.62 * some(n, 1); block(o, [x + w / 2, top - h / 2 + 0.012 * (some(n, 2) - 0.5), front + deep / 2 + 0.014 * (some(n, 3) - 0.5)], [w - 0.012, h, deep], { turn: Math.PI + 0.012 * (some(n, 4) - 0.5), tone: 0.86 + 0.24 * some(n, 5), seed: n, moss: some(n, 6) * (i < 2 ? 1 : 0.4) }); x += w; } });
+  /* the flat place at the top */ const top = 1.28; for (let i = 0; i < 6; i += 1) for (let k = 0; k < 3; k += 1) { const n = i * 7 + k + 300, w = (GHAT.x1 - GHAT.x0) / 6; block(o, [GHAT.x0 + (i + 0.5) * w, top - 0.13, 3.3 + k * 1.0], [w - 0.014, 0.3, 0.99], { tone: 0.88 + 0.2 * some(n, 5), seed: n }); }
+  /* low walls at both sides, with a round top stone at the water */ for (const s of [-1, 1]) { const x = s < 0 ? GHAT.x0 - 0.16 : GHAT.x1 + 0.16; STEPS.forEach(([front, t], i) => block(o, [x, t - 0.06, front + 0.32], [0.36, 0.66, 0.66], { turn: Math.PI, tone: 0.84 + 0.18 * some(i, s + 5), seed: i })); lathe(o, [x, 0.26, -0.98], [[0.0, 0.52], [0.10, 0.50], [0.17, 0.42], [0.19, 0.32], [0.15, 0.22], [0.20, 0.17], [0.20, -0.6]], { tone: 1.02 }); }
+  /* the pavilion: four pillars, a dome with ribs */ const px = -2.3, pz = 5.0; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) lathe(o, [px + a * 0.85, top, pz + b * 0.85], [[0.17, 0], [0.17, 0.16], [0.11, 0.22], [0.10, 1.3], [0.12, 1.42], [0.19, 1.52], [0.19, 1.62]], { round: 8, tone: 1.06 }); block(o, [px, top + 1.70, pz], [2.4, 0.16, 2.4], { tone: 1.02, r: 0.03 }); block(o, [px, top + 1.70, pz], [2.4, 0.16, 2.4], { tone: 1.02, r: 0.03, turn: Math.PI }); /* the roof stone from below */ { const f = o.p.length / 3; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { o.p.push(px + a * 1.2, top + 1.625, pz + b * 1.2); o.n.push(0, -1, 0); o.c.push(0.62, 0.62, 0.62); } o.i.push(f, f + 1, f + 2, f, f + 2, f + 3); } lathe(o, [px, top + 1.78, pz], [[1.02, 0], [1.04, 0.08], [1.0, 0.36], [0.82, 0.66], [0.5, 0.9], [0.2, 1.04], [0.07, 1.12], [0.12, 1.2], [0.05, 1.28], [0.0, 1.42]], { round: 24, tone: 1.12, ribs: 0.018 });
+  return made(o);
+}
+
+/* ------------------------------------------------------------------------------------------------- the places -- */
+const strew = (n, seed, fn) => { const out = []; for (let i = 0; i < n * 4 && out.length < n; i += 1) { const v = fn(some(i, seed), some(i, seed + 1), some(i, seed + 2), some(i, seed + 3), i); if (v) out.push(v); } return out; };
+
+/** A hill of loose salt: steep at its top, wide at its foot, a little uneven. */
+export function mound(o, [x, y, z], r, h, seed = 1, round = 18, rows = 6) { const f = o.p.length / 3, R = (q, a) => r * q * (1 + 0.07 * Math.sin(a * 3 + seed) + 0.04 * Math.sin(a * 5 + seed * 2.1)), H = (q) => h * (1 - q) ** 1.12 * (1 - 0.10 * Math.exp(-((q / 0.12) ** 2))); for (let i = 0; i <= rows; i += 1) for (let k = 0; k <= round; k += 1) { const q = (i / rows) ** 0.9, a = (k / round) * TAU, s = R(q, a), up = 0.74, l = Math.hypot(1, up), t = q < 0.06 ? 0.1 : 1, n = Math.hypot(t * h / r, 1); void l; o.p.push(x + Math.cos(a) * s, y + H(q), z + Math.sin(a) * s); o.n.push((Math.cos(a) * t * h / r) / n, 1 / n, (Math.sin(a) * t * h / r) / n); const v = 0.90 + 0.05 * Math.sin(a * 7 + 3 * Math.sin(q * 5) + seed) + 0.05 * Math.sin(a * 17 + 2 * Math.sin(q * 9 + a) + seed * 3) - 0.05 * Math.sin(q * 26 + 2 * Math.sin(a * 3)) * q; o.c.push(v, v, v); if (i < rows && k < round) { const p = f + i * (round + 1) + k; o.i.push(p, p + 1, p + round + 1, p + 1, p + round + 2, p + round + 1); } } return o; }
+/** Salt: a pale blue-white that never burns out, with single grains that catch the light. */
+export function salty(key) { return wetted(new THREE.MeshStandardMaterial({ vertexColors: true, color: '#c9d1da', roughness: 0.75, envMapIntensity: 0.4 }), key, 0.012, (s) => { s.uniforms.sand = { value: tile('sand_color.jpg') }; s.uniforms.nTo = L.to; s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nvarying vec3 vSalt, vLean;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvSalt = position; vLean = normalize(mat3(modelMatrix) * (objectNormal / vec3(dot(modelMatrix[0].xyz, modelMatrix[0].xyz), dot(modelMatrix[1].xyz, modelMatrix[1].xyz), dot(modelMatrix[2].xyz, modelMatrix[2].xyz))));']]); s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nuniform sampler2D sand; uniform vec3 nTo; varying vec3 vSalt, vLean;\nfloat grit(vec2 p) { vec2 i = floor(p), f = fract(p); float d = 1.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), h = fract(sin(vec2(dot(i + g, vec2(127.1, 311.7)), dot(i + g, vec2(269.5, 183.3)))) * 43758.5); d = min(d, length(g + h - f)); } return d; }'], ['#include <color_fragment>', '#include <color_fragment>\n{ float a = texture2D(sand, vSalt.xz * 1.7 + vSalt.y * 0.6).g / 0.244, b = texture2D(sand, vSalt.zy * 4.3).g / 0.244; diffuseColor.rgb *= mix(0.74, 1.08, clamp(a * b * 0.62, 0.0, 1.0)); /* grains, and blue where the light does not fall */ vec3 q = vRoom * 34.0; float fine = smoothstep(9.0, 2.5, -vViewPosition.z * -1.0); float g = min(grit(vec2(q.x + q.z * 0.3, q.y * 1.1 + q.z * 0.5)), 0.8); diffuseColor.rgb *= mix(1.0, mix(1.10, 0.80, g), fine); float sunny = smoothstep(-0.15, 0.75, dot(normalize(vLean), nTo)); diffuseColor.rgb *= mix(vec3(0.60, 0.78, 1.08), vec3(1.06, 1.03, 0.97), sunny); float y = vRoom.y - nSea; if (y < -0.012) discard; diffuseColor.rgb *= mix(0.80, 1.0, smoothstep(0.0, 0.10, y)); }'], ['#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.28, 0.85, smoothstep(0.7, 1.05, texture2D(sand, vSalt.zy * 4.3).g / 0.244));']]); }); }
+/** A rake as the people of the salt use it: a long pole, a broad board. */
+function rake(o, [x, y, z], lean, back) { const at = (k) => [x + lean * k, y + 1.5 * k, z + back * k], n = 7, f = o.p.length / 3; for (const k of [0, 1]) { const p = at(k); for (let i = 0; i <= n; i += 1) { const a = (i / n) * TAU; o.p.push(p[0] + Math.cos(a) * 0.022, p[1], p[2] + Math.sin(a) * 0.022); o.n.push(Math.cos(a), 0, Math.sin(a)); o.c.push(1.2, 1.1, 1); } } for (let i = 0; i < n; i += 1) o.i.push(f + i, f + i + n + 1, f + i + 1, f + i + 1, f + i + n + 1, f + i + n + 2); block(o, [x + lean, y + 1.5, z + back], [0.62, 0.15, 0.03], { turn: 0.2, r: 0.01 }); }
+
+/** The pictures of the ground are let go when the last place is. */
+export const freed = () => { for (const m of maps.values()) m.dispose(); maps.clear(); };
+export { arcOf, block, ghat, ground, heap, lathe, leafy, made, rake, strew, tile, wave };
+function arcOf(r, a0, a1, n) { return Array.from({ length: n + 1 }, (_, i) => { const a = mix(a0, a1, i / n) * (Math.PI / 180); return [Math.sin(a) * r, -Math.cos(a) * r]; }); }
+void M4; void Q; void E; void P; void S; void clamp01;

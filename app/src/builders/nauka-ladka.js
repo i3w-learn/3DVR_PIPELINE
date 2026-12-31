@@ -1,0 +1,48 @@
+/**
+ * The boatman's boy of "Three-letter words" (nauka.js), six years old: from a small record of what he does to his bones, his face and his eyes.
+ *
+ * The body, the head and the hair: nauka-tan.js, -chehra.js, -baal.js, -aankh.js; what hands do: nauka-haath.js. He stands on the deck of the boat and goes with it.
+ * `one()` gives him at rest; the acts (nauka-natak.js) change it. Everything is a sum of the lesson's clock. Registers nothing.
+ */
+import { iris } from './nauka-aankh.js';
+import { strands } from './nauka-baal.js';
+import { HAATH } from './nauka-haath.js';
+import { HANDS, Vyakti } from './nauka-tan.js';
+import { L } from './nauka-gagan.js';
+import { TAU, blend, clamp, clamp01, drift, mix, smooth, some } from './nauka-stuff.js';
+
+const V = (...a) => new THREE.Vector3(...a), OWN = 3;
+/** He blinks in his own time; the lids are down for a fifth of a second. */
+const blink = (clock) => { const every = 3.7, n = Math.floor(clock / every), q = (clock % every) - 0.7 - 1.4 * some(n, OWN); return q < 0 || q > 0.2 ? 0 : Math.sin((Math.PI * q) / 0.2); };
+/** At rest: stands with his feet apart, breathes, smiles. `gaze`: 'child' or a place in the set; `follow`: how far the head goes with the eyes. */
+export const one = (clock) => ({ yaw: 0, sink: 0.012, lean: 0, side: 0, swivel: 0, shift: 0, twist: 0, bow: 0, tilt: 0, turn: 0, nod: 0, hop: 0, step: 0, roll: 0.03 * drift(clock * 0.7, OWN), gaze: 'child', follow: 0.8, wide: 0.115, net: { k: 0, hoop: [0, 0.4, -3.4] }, face: { smile: 1, laugh: 0.16, glad: 0, wide: 0, oh: 0, browUp: 0.2 + 0.06 * drift(clock * 0.6, OWN + 3), shut: 0, kiss: 0, puff: 0, soft: 0 }, arms: [[], []] });
+
+export class Ladka {
+  constructor(on, { size = 1.1 } = {}) { this.shared = { iris: iris(), hairs: strands(), sun: V(-0.45, 0.62, 0.64) }; this.size = size; this.holder = new THREE.Group(); this.holder.scale.setScalar(size); on.add(this.holder); this.p = new Vyakti(this.holder, 'majhi', this.shared); this.ready = this.p.ready; }
+  get done() { return Boolean(this.p.done); }
+  /** A place of the set in his own metres, and back. */
+  own(at) { return this.p.toOwn(this.holder.worldToLocal(this.set.localToWorld(V(...at))).toArray()); }
+  ownWay(way) { const v = V(...way).transformDirection(this.set.matrixWorld), m = this.inv ??= new THREE.Matrix4(); m.copy(this.holder.matrixWorld).invert(); return this.p.wayToOwn(v.transformDirection(m).toArray()); }
+  room(at) { return this.set.worldToLocal(this.holder.localToWorld(V(...this.p.toRoom(at)))).toArray(); }
+  /**
+   * `s`: a record of `one()`; `deck`: { x, y, z, yaw } where he stands in the set, `rock` how far the deck leans. After `body` the hands may ask where things are; `rest` does arms, eyes, face.
+   */
+  body(s, deck, set, clock) {
+    if (!this.done) return; const p = this.p, h = p.info; this.set = set; this.s = s; this.clock = clock; this.holder.position.set(deck.x, deck.y + (s.hop ?? 0), deck.z); this.most = 1.16 - deck.yaw - s.yaw; this.holder.updateMatrixWorld(true); p.stands(0, 0, 0, deck.yaw + s.yaw); p.group.updateMatrixWorld(true);
+    const feet = [1, -1].map((q) => ({ at: [q * s.wide * 0.86, h.ankle + /* one step with each foot when he turns */ 0.05 * Math.max(0, q * Math.sin(s.step * TAU)), q * 0.018], toe: { yaw: q * 0.26, pitch: 0 }, knee: [q * 0.28, 0, 1] })), long = h.hip - h.ankle, breath = Math.sin(clock * 1.6); let hip = h.hip - s.sink; for (const f of feet) { const d = Math.hypot(f.at[0] - Math.sign(f.at[0]) * h.hx - s.shift, f.at[2] - (s.fore ?? 0)); hip = Math.min(hip, f.at[1] + Math.sqrt(Math.max(0.01, (long * 0.996) ** 2 - d * d))); }
+    p.pose({ hips: { at: [s.shift, hip, s.fore ?? 0], yaw: s.swivel, pitch: s.lean, roll: s.side - (deck.rock ?? 0) * 0.5 }, back: { yaw: s.twist, pitch: s.bow + 0.012 * breath, roll: s.tilt }, head: { yaw: s.turn, pitch: s.nod, roll: s.roll }, legs: feet, arms: false });
+  }
+  #spot(g) { if (typeof g === 'function') return g(); if (Array.isArray(g)) return g; if (g?.mixed) { const a = this.#spot(g.mixed[0]), b = this.#spot(g.mixed[1]); return a.map((v, q) => mix(v, b[q], g.mixed[2])); } return this.child; }
+  rest(child) {
+    if (!this.done) return; const { p, s, clock } = this; this.child = child; const at = this.own(this.#spot(s.gaze)), M = this.M ??= new THREE.Matrix4(), v = this.v ??= V(), E = p.face.head.eye, soft = (x, m) => m * Math.tanh(x / m), see = () => { v.set(...at).applyMatrix4(M.copy(p.headTo).invert()); return [E.at[0], -E.at[0]].map((x) => { const c = Math.max(0.6, v.z - E.at[2]); return [Math.atan2(v.x - x, c), Math.atan2(v.y - E.at[1], Math.hypot(v.x - x, c))]; }); };
+    v.set(...at).applyMatrix4(M.copy(p.headTo).invert()); const yaw = Math.atan2(v.x, v.z), up = Math.atan2(v.y, Math.hypot(v.x, v.z)), turn = clamp((yaw - soft(yaw, 0.18)) * s.follow, -1.05, /* never so far that only his ear is seen */ this.most), nod = clamp(-(up - soft(up, 0.14)) * s.follow * (up < 0 ? 0.6 : 1), -0.45, 0.46); p.nod({ yaw: s.turn + turn + 0.012 * drift(clock * 0.8, OWN), pitch: s.nod + nod + 0.010 * drift(clock, OWN + 1), roll: s.roll });
+    const [l, r] = see(), mid = (l[0] + r[0]) / 2, high = (l[1] + r[1]) / 2, apart = clamp((r[0] - l[0]) / 2, -0.02, 0.075), x = soft(mid, 0.34) + 0.005 * drift(clock * 3.1, OWN), y = soft(high, 0.24) + 0.003 * drift(clock * 2.7, OWN + 2), f = { ...s.face }; f.shut = Math.max(f.shut, blink(clock)); for (const e of ['glad', 'shut']) f[e] = smooth((clamp01(f[e]) - 0.28) / 0.44); f.shut *= 1 - f.glad; const open = f.laugh + f.oh; if (open > 1) { f.laugh /= open; f.oh /= open; } f.smile *= 1 - 0.62 * Math.min(1, open + f.kiss); f.shut = Math.max(f.shut, 0.26 * clamp01((-y - 0.10) / 0.22) * (1 - f.glad)); p.feel(f, [[x - apart, y], [x + apart, y]]);
+    for (const i of [0, 1]) { const h = p.hang(i), e = i ? -1 : 1; let a = { ...h, at: [h.at[0] + e * 0.012, h.at[1] + 0.003 * Math.sin(clock * 1.6), h.at[2]], lift: 0, hand: HANDS.soft }; for (const [much, how] of s.arms[i]) if (much > 0.002) a = blend(a, this.#own(typeof how === 'function' ? how() : how, i), clamp01(much)); p.reach(i, a); }
+  }
+  /** How a gesture lies in his own space: `room` given in the set, `own` in his metres, else on the chest. */
+  #own(how, i) { const { p } = this, { room, own, ...a } = how, elbow = () => p.chestWay(i ? -0.8 : 0.8, -0.8, -0.2); a.lift ??= 0; if (own) return { ...a, elbow: a.elbow ?? elbow() }; if (room) { const w = p.info.hand, along = this.ownWay(a.along), palm = this.ownWay(a.palm), at = this.own(a.at); return { hand: a.hand, lift: a.lift, at: at.map((v, q) => v - along[q] * w * (a.reach ?? 0.42) - palm[q] * w * (a.gap ?? 0.16)), along, palm, elbow: a.elbow ? p.chestWay(...a.elbow) : elbow() }; } return { ...a, at: p.onChest(...a.at).toArray(), along: p.chestWay(...a.along), palm: p.chestWay(...a.palm), elbow: p.chestWay(...(a.elbow ?? [i ? -0.8 : 0.8, -0.8, -0.2])) }; }
+  mirror(paani) { this.mirrored = () => { const f = this.p.nets.far, h = this.p; const t = [paani.twin(f[0], { hue: '#8a5636' }), paani.twin(f[1], { hue: '#d8ccb0' })]; for (const o of t) o.if = () => true; void h; }; this.ready.then(() => { if (!this.gone && this.done) this.mirrored(); }); }
+  remove() { this.gone = true; this.p.remove(); this.shared.iris.dispose?.(); this.shared.hairs.dispose?.(); this.holder.removeFromParent(); }
+}
+export { HAATH, HANDS };
+void L;
