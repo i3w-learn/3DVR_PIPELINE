@@ -785,6 +785,7 @@ No attribution is required for these. They are listed for the record.
 - Openverse — "pigeon territorial coo.wav" by 5ro4
 - Openverse — "polly.mp3" by Willfree
 - Openverse — "sheep 3.mp3" by esperar
+- Own work, made by tools/build/gharaunda-pictures.js
 - Own work, made from numbers by tools/build/dukaan-make.js (with dukaan-form.js, dukaan-heads.js, dukaan-skin.js, dukaan-hair.js, dukaan-body.js, dukaan-cloth.js), tools/build/dukaan-pictures.js and tools/build/dukaan-labels.js
 - Own work, made from numbers by tools/build/indriya-form.js, indriya-face.js, indriya-skin.js, indriya-hair.js, indriya-body.js, indriya-plants.js, indriya-cards.js and indriya-cloth.js; the garden is a blurred photograph from Poly Haven: Ninomaru Teien and Je Gray 02
 - Own work, made from numbers by tools/build/pitara-pictures.js, tools/build/pitara-car.js, tools/build/pitara-girna.js and tools/build/pitara-cards.js

@@ -1,234 +1,22 @@
 {
   "id": "evs-lkg-my-home",
   "template": "identify",
-  "stage": "gharkamre",
-  "notes": "The rooms of a home, as one girl's home and her day in it (sheet topic 101, \"My home\"). The child is put in one small set for each step and the view goes dark between them. Step 1, her house with its front off, like a doll's house, under MY HOME: she waves and holds a hand out to it, and the lamp of each room comes on in turn. Step 2, the kitchen: her mother stirs a pan on the lit burner of the gas stove. Step 3, the bedroom: she is in bed under her blanket, the night lamp on. Step 4, the bathroom: she is in the tub in foam to her shoulders, with her duck, and waves. Step 5, the sitting room: the baby on the sofa. Step 6, the same room: the grandparents and parents behind the sofa, the children on it. Each room has one soft wall colour, the same in the doll's house and inside it, and its name on the same cream board, with the Hindi under it. There is no voice for a new sentence, so each line is one recorded for another lesson: the voice says what is done in the room, and the room's name is written, not spoken. Words and layout both come from tools/build/myhome.js: change them there.",
+  "stage": "gharaunda",
+  "notes": "The rooms of a home (sheet topic 101, \"My home\"), as a house that opens (app/stages/gharaunda.json, app/src/builders/gharaunda.js). Step 1: Meena waves in the morning before her small blue house with its tiled roof; the carved door opens, then the whole front swings aside in two halves, and in each of the four rooms a light goes on. Step 2, the kitchen: mother rolls a roti by the gas stove with its blue flame; a pot steams, the roti puffs up. Step 3, the bedroom in the evening: her big sister in bed, a lamp, stars in the window; she yawns. Step 4, the bathroom: her brother, in a vest and shorts, washes the foam out of his hair with a mug and rubs it dry with a big towel. Step 5, the sitting room: the baby on the sofa beside his sister claps and plays peekaboo with a cushion. Step 6: all eight before the house at dusk; the windows light up, and a pillow, a pot and a towel fly back to their rooms. There is no voice for a new sentence, so each line is one recorded for another lesson: the voice says what is done in the room, and the name of the room is written, not spoken. After steps 2 to 6 a small question is written (never spoken) with three cards; the right one answers by itself if nobody chooses. Words, layout and times come from tools/build/myhome.js and tools/build/myhome-times.json: change them there.",
   "objects": [
     {
-      "id": "wordHomePart1",
-      "build": "letter3d",
+      "id": "homePlay",
+      "build": "gharaunda",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "MY",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#7b2fb5",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"word\":\"HOME\",\"hindi\":\"घर\",\"length\":12.5,\"at\":{\"en\":{\"name\":1.05,\"live\":1.96,\"family\":3.16},\"hi\":{\"name\":0.75,\"live\":1.68,\"family\":2.1},\"mr\":{\"name\":0.8,\"live\":2,\"family\":2.6},\"or\":{\"name\":0.85,\"live\":1.76,\"family\":2.4}}},{\"word\":\"KITCHEN\",\"hindi\":\"रसोई\",\"length\":19.2,\"at\":{\"en\":{\"name\":0.95,\"cook\":2.2},\"hi\":{\"name\":0.55,\"cook\":2.76},\"mr\":{\"name\":0.45,\"cook\":3.24},\"or\":{\"name\":0.65,\"cook\":2.73}},\"yours\":{\"en\":9,\"hi\":9,\"mr\":9,\"or\":9},\"game\":{\"cards\":[0,1,2],\"right\":0,\"en\":{\"ask\":\"Where do we cook?\",\"yes\":\"Yes! The kitchen!\",\"wrong\":\"Look again!\",\"names\":[\"Kitchen\",\"Bedroom\",\"Bathroom\",\"Sofa\",\"Pot\",\"Roof\"]},\"hi\":{\"ask\":\"हम खाना कहाँ बनाते हैं?\",\"yes\":\"हाँ! रसोई!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"रसोई\",\"सोने का कमरा\",\"स्नानघर\",\"सोफ़ा\",\"पतीला\",\"छत\"]},\"mr\":{\"ask\":\"आपण स्वयंपाक कुठे करतो?\",\"yes\":\"हो! स्वयंपाकघर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"स्वयंपाकघर\",\"झोपायची खोली\",\"न्हाणीघर\",\"सोफा\",\"पातेले\",\"छप्पर\"]},\"or\":{\"ask\":\"ଆମେ କେଉଁଠି ରାନ୍ଧୁ?\",\"yes\":\"ହଁ! ରୋଷେଇ ଘର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ରୋଷେଇ ଘର\",\"ଶୋଇବା ଘର\",\"ଗାଧୁଆ ଘର\",\"ସୋଫା\",\"ହାଣ୍ଡି\",\"ଛାତ\"]}}},{\"word\":\"BEDROOM\",\"hindi\":\"सोने का कमरा\",\"length\":20.4,\"at\":{\"en\":{\"name\":1.08,\"sleepy\":2.52},\"hi\":{\"name\":0.45,\"sleepy\":2.4},\"mr\":{\"name\":0.6,\"sleepy\":2.92},\"or\":{\"name\":0.6,\"sleepy\":2.36}},\"yours\":{\"en\":8.6,\"hi\":8.6,\"mr\":8.6,\"or\":8.6},\"game\":{\"cards\":[2,0,1],\"right\":2,\"en\":{\"ask\":\"Where do we sleep?\",\"yes\":\"Yes! The bedroom!\",\"wrong\":\"Look again!\",\"names\":[\"Kitchen\",\"Bedroom\",\"Bathroom\",\"Sofa\",\"Pot\",\"Roof\"]},\"hi\":{\"ask\":\"हम कहाँ सोते हैं?\",\"yes\":\"हाँ! सोने का कमरा!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"रसोई\",\"सोने का कमरा\",\"स्नानघर\",\"सोफ़ा\",\"पतीला\",\"छत\"]},\"mr\":{\"ask\":\"आपण कुठे झोपतो?\",\"yes\":\"हो! झोपायची खोली!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"स्वयंपाकघर\",\"झोपायची खोली\",\"न्हाणीघर\",\"सोफा\",\"पातेले\",\"छप्पर\"]},\"or\":{\"ask\":\"ଆମେ କେଉଁଠି ଶୋଉ?\",\"yes\":\"ହଁ! ଶୋଇବା ଘର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ରୋଷେଇ ଘର\",\"ଶୋଇବା ଘର\",\"ଗାଧୁଆ ଘର\",\"ସୋଫା\",\"ହାଣ୍ଡି\",\"ଛାତ\"]}}},{\"word\":\"BATHROOM\",\"hindi\":\"स्नानघर\",\"length\":19,\"at\":{\"en\":{\"name\":0.8,\"dry\":2.36,\"towel\":3.68},\"hi\":{\"name\":1.08,\"dry\":2.16,\"towel\":2.6},\"mr\":{\"name\":1.08,\"dry\":2.8,\"towel\":2.48},\"or\":{\"name\":0.92,\"dry\":2.4,\"towel\":2.9}},\"yours\":{\"en\":8.8,\"hi\":8.8,\"mr\":8.8,\"or\":8.8},\"game\":{\"cards\":[1,2,0],\"right\":1,\"en\":{\"ask\":\"Where do we take a bath?\",\"yes\":\"Yes! The bathroom!\",\"wrong\":\"Look again!\",\"names\":[\"Kitchen\",\"Bedroom\",\"Bathroom\",\"Sofa\",\"Pot\",\"Roof\"]},\"hi\":{\"ask\":\"हम कहाँ नहाते हैं?\",\"yes\":\"हाँ! स्नानघर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"रसोई\",\"सोने का कमरा\",\"स्नानघर\",\"सोफ़ा\",\"पतीला\",\"छत\"]},\"mr\":{\"ask\":\"आपण कुठे आंघोळ करतो?\",\"yes\":\"हो! न्हाणीघर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"स्वयंपाकघर\",\"झोपायची खोली\",\"न्हाणीघर\",\"सोफा\",\"पातेले\",\"छप्पर\"]},\"or\":{\"ask\":\"ଆମେ କେଉଁଠି ଗାଧାଉ?\",\"yes\":\"ହଁ! ଗାଧୁଆ ଘର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ରୋଷେଇ ଘର\",\"ଶୋଇବା ଘର\",\"ଗାଧୁଆ ଘର\",\"ସୋଫା\",\"ହାଣ୍ଡି\",\"ଛାତ\"]}}},{\"word\":\"SITTING ROOM\",\"hindi\":\"बैठक\",\"length\":18.4,\"at\":{\"en\":{\"name\":0.97,\"sits\":2.3,\"sofa\":3.2},\"hi\":{\"name\":0.75,\"sits\":2.33,\"sofa\":2.55},\"mr\":{\"name\":0.78,\"sits\":2.05,\"sofa\":2.67},\"or\":{\"name\":0.93,\"sits\":2.02,\"sofa\":2.45}},\"yours\":{\"en\":8.2,\"hi\":8.2,\"mr\":8.2,\"or\":8.2},\"game\":{\"cards\":[5,3,4],\"right\":1,\"en\":{\"ask\":\"Where is the baby?\",\"yes\":\"Yes! On the sofa!\",\"wrong\":\"Look again!\",\"names\":[\"Kitchen\",\"Bedroom\",\"Bathroom\",\"Sofa\",\"Pot\",\"Roof\"]},\"hi\":{\"ask\":\"मुन्ना कहाँ है?\",\"yes\":\"हाँ! सोफ़े पर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"रसोई\",\"सोने का कमरा\",\"स्नानघर\",\"सोफ़ा\",\"पतीला\",\"छत\"]},\"mr\":{\"ask\":\"बाळ कुठे आहे?\",\"yes\":\"हो! सोफ्यावर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"स्वयंपाकघर\",\"झोपायची खोली\",\"न्हाणीघर\",\"सोफा\",\"पातेले\",\"छप्पर\"]},\"or\":{\"ask\":\"ଛୁଆ କେଉଁଠି?\",\"yes\":\"ହଁ! ସୋଫା ଉପରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ରୋଷେଇ ଘର\",\"ଶୋଇବା ଘର\",\"ଗାଧୁଆ ଘର\",\"ସୋଫା\",\"ହାଣ୍ଡି\",\"ଛାତ\"]}}},{\"word\":\"MY FAMILY\",\"hindi\":\"मेरा परिवार\",\"length\":22.8,\"at\":{\"en\":{\"name\":1.07,\"all\":1.9,\"together\":2.45},\"hi\":{\"name\":0.75,\"all\":2.17,\"together\":2.52},\"mr\":{\"name\":1,\"all\":2.42,\"together\":3.3},\"or\":{\"name\":0.78,\"all\":1.65,\"together\":2.38}},\"yours\":{\"en\":7.6,\"hi\":7.6,\"mr\":7.6,\"or\":7.6},\"game\":{\"cards\":[0,1,2],\"right\":1,\"en\":{\"ask\":\"Where does the pillow go?\",\"yes\":\"Yes! The bedroom!\",\"wrong\":\"Look again!\",\"names\":[\"Kitchen\",\"Bedroom\",\"Bathroom\",\"Sofa\",\"Pot\",\"Roof\"]},\"hi\":{\"ask\":\"तकिया कहाँ रखें?\",\"yes\":\"हाँ! सोने का कमरा!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"रसोई\",\"सोने का कमरा\",\"स्नानघर\",\"सोफ़ा\",\"पतीला\",\"छत\"]},\"mr\":{\"ask\":\"उशी कुठे ठेवू?\",\"yes\":\"हो! झोपायची खोली!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"स्वयंपाकघर\",\"झोपायची खोली\",\"न्हाणीघर\",\"सोफा\",\"पातेले\",\"छप्पर\"]},\"or\":{\"ask\":\"ତକିଆ କେଉଁଠି ରଖିବା?\",\"yes\":\"ହଁ! ଶୋଇବା ଘର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ରୋଷେଇ ଘର\",\"ଶୋଇବା ଘର\",\"ଗାଧୁଆ ଘର\",\"ସୋଫା\",\"ହାଣ୍ଡି\",\"ଛାତ\"]}},\"tail\":2.6}]}"
       },
-      "position": "-3.105 1.01 1.62"
-    },
-    {
-      "id": "wordHome",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOME",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#7b2fb5",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-2.333 1.01 1.62"
-    },
-    {
-      "id": "hindiHome",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मेरा घर",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "-2.6 0.68 1.605"
-    },
-    {
-      "id": "wordKitchen",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KITCHEN",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e8541c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "300.05 2.25 0.14"
-    },
-    {
-      "id": "hindiKitchen",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रसोई",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "300.05 1.92 0.125"
-    },
-    {
-      "id": "wordBedroom",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BEDROOM",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#3f4fb0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "600.5 1.61 0.14"
-    },
-    {
-      "id": "hindiBedroom",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सोने का कमरा",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "600.5 1.28 0.125"
-    },
-    {
-      "id": "wordBathroom",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BATHROOM",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#0f8a8f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-300 1.59 0.14"
-    },
-    {
-      "id": "hindiBathroom",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "स्नानघर",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "-300 1.26 0.125"
-    },
-    {
-      "id": "wordLivingPart1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LIVING",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c2255c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "899.474 2.29 0.14"
-    },
-    {
-      "id": "wordLiving",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ROOM",
-        "height": 0.2,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#c2255c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "900.576 2.29 0.14"
-    },
-    {
-      "id": "hindiLiving",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बैठक",
-        "height": 0.27,
-        "bare": true,
-        "ink": "#5a3418"
-      },
-      "position": "900 1.96 0.125"
-    },
-    {
-      "id": "baby",
-      "model": "childsit",
-      "position": "900 0.44 1.325",
-      "contact": false,
-      "turn": {
-        "period": 7,
-        "swing": 9
-      }
-    },
-    {
-      "id": "grandfather",
-      "model": "realturbanman",
-      "position": "899.02 0.012 0.415",
-      "rotation": "0 8 0",
-      "arrive": "pop",
-      "contact": false
-    },
-    {
-      "id": "grandmother",
-      "model": "realgrandma",
-      "position": "899.66 0.012 0.415",
-      "rotation": "0 4 0",
-      "arrive": "pop",
-      "contact": false
-    },
-    {
-      "id": "father",
-      "model": "realman",
-      "position": "900.98 0.012 0.415",
-      "rotation": "0 -8 0",
-      "scale": "0.96 0.96 0.96",
-      "arrive": "pop",
-      "contact": false,
-      "clip": "mixamo.com",
-      "clipSpeed": 0.8
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 10000,
+      "duration": 12500,
       "script": {
         "hi": "यह मेरा घर है। मैं अपने परिवार के साथ यहाँ रहती हूँ।",
         "en": "This is my home. I live here with my family.",
@@ -237,14 +25,11 @@
       },
       "audio": "evs-lkg-my-home-s01.mp3",
       "show": [
-        "wordHomePart1",
-        "wordHome",
-        "hindiHome"
-      ],
-      "stand": "-0.2 0.3 5.075"
+        "homePlay"
+      ]
     },
     {
-      "duration": 9000,
+      "duration": 19200,
       "script": {
         "hi": "यह गैस चूल्हा है। इस पर हम खाना पकाते हैं।",
         "en": "This is a gas stove. We cook our food on it.",
@@ -253,13 +38,11 @@
       },
       "audio": "evs-lkg-my-home-s02.mp3",
       "show": [
-        "wordKitchen",
-        "hindiKitchen"
-      ],
-      "stand": "299.8 0.05 2.375"
+        "homePlay"
+      ]
     },
     {
-      "duration": 9500,
+      "duration": 20400,
       "script": {
         "hi": "सोने का समय हो गया। उसे नींद आ रही है।",
         "en": "It is bedtime. She feels sleepy.",
@@ -268,13 +51,11 @@
       },
       "audio": "evs-lkg-my-home-s03.mp3",
       "show": [
-        "wordBedroom",
-        "hindiBedroom"
-      ],
-      "stand": "600 -0.3 1.955"
+        "homePlay"
+      ]
     },
     {
-      "duration": 9000,
+      "duration": 19000,
       "script": {
         "hi": "हम रोज़ नहाते हैं और तौलिये से बदन पोंछते हैं।",
         "en": "We take a bath every day and dry ourselves with a towel.",
@@ -283,13 +64,11 @@
       },
       "audio": "evs-lkg-my-home-s04.mp3",
       "show": [
-        "wordBathroom",
-        "hindiBathroom"
-      ],
-      "stand": "-300 -0.35 2.125"
+        "homePlay"
+      ]
     },
     {
-      "duration": 10000,
+      "duration": 18400,
       "script": {
         "hi": "यह हमारा मुन्ना है। वह सोफ़े पर बैठा है।",
         "en": "This is our baby. He is sitting on the sofa.",
@@ -298,15 +77,11 @@
       },
       "audio": "evs-lkg-my-home-s05.mp3",
       "show": [
-        "wordLivingPart1",
-        "wordLiving",
-        "hindiLiving",
-        "baby"
-      ],
-      "stand": "900 -0.15 2.825"
+        "homePlay"
+      ]
     },
     {
-      "duration": 10000,
+      "duration": 22800,
       "script": {
         "hi": "यह मेरा परिवार है। हम सब साथ रहते हैं।",
         "en": "This is my family. We all live together.",
@@ -315,15 +90,8 @@
       },
       "audio": "evs-lkg-my-home-s06.mp3",
       "show": [
-        "wordLivingPart1",
-        "wordLiving",
-        "hindiLiving",
-        "baby",
-        "grandfather",
-        "grandmother",
-        "father"
-      ],
-      "stand": "900 -0.1 3.075"
+        "homePlay"
+      ]
     }
   ]
 }

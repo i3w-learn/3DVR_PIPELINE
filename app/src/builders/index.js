@@ -273,3 +273,4 @@ import './barkha.js';
 import './poshak.js';
 import './nauka.js';
 import './boond.js';
+import './gharaunda.js';
