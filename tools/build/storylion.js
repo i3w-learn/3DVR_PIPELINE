@@ -1,187 +1,131 @@
 #!/usr/bin/env node
 /**
- * The Lion and the Mouse (शेर और चूहा), acted on one plain page.
+ * The Lion and the Mouse (शेर और चूहा) as a small film in a clearing of an Indian forest on a hot golden
+ * afternoon, and its place.
  *
- *   node tools/build/storylion.js    rewrites app/stages/sherchooha.json
+ *   node tools/build/storylion.js    writes app/stages/vanraj.json
  *                                    and app/lessons/eng-lkg-story-lion-mouse.json
  *
- * A warm cream page, one low round grassy stand close to the child, one round
- * tree for shade, a pale round of light behind; and on the stand two soft toy
- * animals with feelings on their faces, a big golden lion and a little grey
- * mouse. Nothing else is there. (It was a photographed jungle, app/stages/
- * girjungle.json, with the lion a tenth of the picture high and the mouse a
- * speck in the leaves.)
+ * The place and the play are app/src/builders/vanraj.js and its helpers: an old banyan with hanging roots and a
+ * mouse's door at its foot, a flat warm rock, dry golden grass, sunlight that wanders in spots over earth and fur; a
+ * young king of a lion, huge, and a field mouse with a red thread round his neck, tiny.
  *
- * The whole play is one object, `sherchooha` (app/src/builders/sherchooha.js),
- * that stays through all thirteen steps; what it does in each step, and at
- * which word in each of the four languages, is app/src/builders/
- * sherchooha-plan.js. This file says where the play stands, writes the words,
- * and keeps the lines and their clips as they were recorded.
+ *   1 hello   he bows, and what looked like a tuft in his mane is the mouse, who waves
+ *   2 SLEEP   a yawn, a stretch like a cat, he kneads the warm rock and sinks down; a leaf goes up and down before his nose
+ *   3 UP!     out of his door, up the tail, over the back, a slide down the mane, and once more
+ *   4 ANGRY   an ear, an eye, up he goes; full cheeks and a huff; his paw comes down like a gentle cage
+ *   5 PLEASE  near: he sits on the open paw with folded hands      6 GO   the laugh shakes the leaves; the hand is laid down
+ *   7 NET     some days go by; a net of thick rope falls out of the tree on him, he pulls, it only gets tighter
+ *   8 ROAR    twice; the grass lies down, egrets rise, and at the far small door somebody listens
+ *   9 HELP    his ears turn, he runs round the rock through the grass: "I will help you!"
+ *  10 SNIP!   near: he gnaws three ropes through, each springs open on its "snip" (the one a child touches is next)
+ *  11 FREE    out he comes, the net slides off; he shakes his mane and stretches
+ *  12 THANK YOU  nose to nose; then the ride on the mane through the evening      13 BE KIND  the two in the evening, fireflies
  *
- * No hunter is ever seen: only the net. The lion's anger is a frown and a
- * puff of breath; he shows no teeth.
+ * THE GAME ("Light the firefly lamps", vanraj-khel.js): in the steps 2, 4, 7, 9 and 13 three picture cards rise when all is said; the right one fills
+ * one more lantern flower in the banyan with fireflies, and it lights by itself if nobody touches it. Its texts are GAME below: written, never spoken.
  *
- * The sheet asked for: "In a jungle, a tiny mouse bites through the net to
- * free the big lion", and the Hindi "कहानी: शेर और चूहा".
+ * The story is SPOKEN, in four languages, and every act lies on its spoken word: when each word is said stands in
+ * tools/build/lion-times.json, and nowhere else.
+ *
+ * What the voice says is written HERE, in English and Hindi; Marathi and Odia come from raw/translations/ (keyed by
+ * the English). A clip is named after its step. No hunter is ever seen: only the net.
+ *
+ * (The play of two toys that was here before, sherchooha.js on the page sherchooha.json, is still there; no lesson uses it.)
+ *
+ * The sheet asked for: "In a jungle, a tiny mouse bites through the net to free the big lion", and "कहानी: शेर और चूहा".
  */
-
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
-import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { AUDIO_DIR, ROOT, lessonFile } from '../lib/paths.js';
 
 const LESSON = 'eng-lkg-story-lion-mouse';
-const STAGE = 'sherchooha';
-const round = (v) => Number(v.toFixed(3));
+const STAGE = 'vanraj';
+const LANGS = ['en', 'hi', 'mr', 'or'];
 
-/** The one colour of the page. */
-const PAGE = '#fff1d6';
-/** The stand: where its middle is, how high its top, half its width and half its depth. */
-const STAND = { z: -2.35, high: 0.55, wide: 2.35, deep: 1.15 };
-/** How far right of the middle the play and its tree are set, so the picture is balanced with the word. */
-const PLAY_X = 0.13;
+/** What is said, the act that plays it, the word that stands in the sky and the spoken word it comes on, the least a step lasts, and how long the act goes on after the last spoken word (seconds). */
+const STEPS = [
+  { act: 'hello', least: 9, rest: 2.6, word: ['THE LION\nAND THE MOUSE', 'शेर और चूहा'], at: 'lion', say: { en: 'Hello kids! Let us hear a story. It is called The Lion and the Mouse.', hi: 'नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है शेर और चूहा।' } },
+  { act: 'sleep', least: 8, rest: 3, word: ['SLEEP', 'सोना'], at: 'sleep', say: { en: 'One hot afternoon, a big lion was sleeping under a tree in the jungle.', hi: 'एक गर्म दोपहर, जंगल में एक बड़ा शेर पेड़ के नीचे सो रहा था।' } },
+  { act: 'play', least: 9.5, rest: 6.4, word: ['UP!', 'ऊपर!'], at: 'up', say: { en: 'A little mouse came out to play. He ran up and down, right over the lion!', hi: 'एक छोटा चूहा खेलने निकला। वह शेर के ऊपर इधर-उधर दौड़ने लगा!' } },
+  { act: 'angry', least: 10, rest: 3.4, word: ['ANGRY', 'गुस्सा'], at: 'angry', say: { en: 'The lion woke up. He was angry! He caught the little mouse with his big paw.', hi: 'शेर जाग गया। उसे गुस्सा आया! उसने अपने बड़े पंजे से छोटे चूहे को पकड़ लिया।' } },
+  { act: 'please', least: 8.5, rest: 3.2, word: ['PLEASE', 'कृपया'], at: 'please', say: { en: '"Please let me go," said the mouse. "One day, I will help you."', hi: 'चूहा बोला, "कृपया मुझे छोड़ दो। एक दिन मैं तुम्हारी मदद करूँगा।"' } },
+  { act: 'laugh', least: 10, rest: 5.4, word: ['GO', 'जाओ'], at: 'go', say: { en: 'The lion laughed. "How can a little mouse help me?" But he let the mouse go.', hi: 'शेर हँसा। "एक छोटा चूहा मेरी क्या मदद करेगा?" पर उसने चूहे को छोड़ दिया।' } },
+  { act: 'net', least: 10.5, rest: 2, word: ['NET', 'जाल'], at: 'net', say: { en: 'Some days later, a hunter\'s net fell on the lion. He was caught! He could not get out.', hi: 'कुछ दिन बाद, शेर पर शिकारी का जाल गिरा। शेर फँस गया! वह बाहर नहीं निकल पाया।' } },
+  { act: 'roar', least: 7.5, rest: 3.4, word: ['ROAR', 'दहाड़'], at: 'roar1', say: { en: 'The lion roared and roared for help.', hi: 'शेर मदद के लिए ज़ोर-ज़ोर से दहाड़ने लगा।' } },
+  { act: 'help', least: 10, rest: 2, word: ['HELP', 'मदद'], at: 'help', say: { en: 'The little mouse heard him. He ran to the lion and said, "I will help you!"', hi: 'छोटे चूहे ने उसकी आवाज़ सुनी। वह दौड़कर शेर के पास आया और बोला, "मैं तुम्हारी मदद करूँगा!"' } },
+  { act: 'snip', least: 10.5, rest: 2.6, word: ['SNIP!', 'कट!'], at: 'snip1', say: { en: 'He bit the ropes with his sharp teeth. Snip, snip, snip! He made a big hole.', hi: 'उसने अपने तेज़ दाँतों से रस्सियाँ कुतर दीं। कट, कट, कट! उसने एक बड़ा छेद बना दिया।' } },
+  { act: 'free', least: 8, rest: 3.6, word: ['FREE', 'आज़ाद'], at: 'free', say: { en: 'The lion came out of the net. He was free!', hi: 'शेर जाल से बाहर आ गया। वह आज़ाद हो गया!' } },
+  { act: 'friends', least: 10, rest: 5, word: ['THANK YOU', 'धन्यवाद'], at: 'thank', say: { en: '"Thank you, little friend!" said the lion. From that day, they were good friends.', hi: 'शेर बोला, "धन्यवाद, छोटे दोस्त!" उस दिन से वे अच्छे दोस्त बन गए।' } },
+  { act: 'kind', least: 10.5, rest: 2, word: ['BE KIND', 'दया करो'], at: 'kind', say: { en: 'Be kind to everyone. No one is too small to help. A kindness is never wasted.', hi: 'सब पर दया करो। कोई भी मदद करने के लिए छोटा नहीं होता। भलाई कभी बेकार नहीं जाती।' } },
+];
 
-/* ------------------------------------------------------- the words -- */
-
-const BEATS = {
-  hello: {
-    key: 'Title', word: 'LION AND MOUSE', hindi: 'शेर और चूहा',
-    say: { en: 'Hello kids! Let us hear a story. It is called The Lion and the Mouse.', hi: 'नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है शेर और चूहा।' },
-  },
-  sleep: {
-    key: 'Sleep', word: 'SLEEP', hindi: 'सोना',
-    say: { en: 'One hot afternoon, a big lion was sleeping under a tree in the jungle.', hi: 'एक गर्म दोपहर, जंगल में एक बड़ा शेर पेड़ के नीचे सो रहा था।' },
-  },
-  mouse: {
-    key: 'Mouse', word: 'MOUSE', hindi: 'चूहा',
-    say: { en: 'A little mouse came out to play. He ran up and down, right over the lion!', hi: 'एक छोटा चूहा खेलने निकला। वह शेर के ऊपर इधर-उधर दौड़ने लगा!' },
-  },
-  angry: {
-    key: 'Angry', word: 'ANGRY', hindi: 'गुस्सा',
-    say: { en: 'The lion woke up. He was angry! He caught the little mouse with his big paw.', hi: 'शेर जाग गया। उसे गुस्सा आया! उसने अपने बड़े पंजे से छोटे चूहे को पकड़ लिया।' },
-  },
-  please: {
-    key: 'Please', word: 'PLEASE', hindi: 'कृपया',
-    say: { en: '"Please let me go," said the mouse. "One day, I will help you."', hi: 'चूहा बोला, "कृपया मुझे छोड़ दो। एक दिन मैं तुम्हारी मदद करूँगा।"' },
-  },
-  letgo: {
-    key: 'LetGo', word: 'LET GO', hindi: 'छोड़ दिया',
-    say: { en: 'The lion laughed. "How can a little mouse help me?" But he let the mouse go.', hi: 'शेर हँसा। "एक छोटा चूहा मेरी क्या मदद करेगा?" पर उसने चूहे को छोड़ दिया।' },
-  },
-  net: {
-    key: 'Net', word: 'NET', hindi: 'जाल',
-    say: { en: 'Some days later, a hunter\'s net fell on the lion. He was caught! He could not get out.', hi: 'कुछ दिन बाद, शेर पर शिकारी का जाल गिरा। शेर फँस गया! वह बाहर नहीं निकल पाया।' },
-  },
-  roar: {
-    key: 'Roar', word: 'ROAR', hindi: 'दहाड़',
-    say: { en: 'The lion roared and roared for help.', hi: 'शेर मदद के लिए ज़ोर-ज़ोर से दहाड़ने लगा।' },
-  },
-  help: {
-    key: 'Help', word: 'HELP', hindi: 'मदद',
-    say: { en: 'The little mouse heard him. He ran to the lion and said, "I will help you!"', hi: 'छोटे चूहे ने उसकी आवाज़ सुनी। वह दौड़कर शेर के पास आया और बोला, "मैं तुम्हारी मदद करूँगा!"' },
-  },
-  bite: {
-    key: 'Bite', word: 'BITE', hindi: 'कुतरना',
-    say: { en: 'He bit the ropes with his sharp teeth. Snip, snip, snip! He made a big hole.', hi: 'उसने अपने तेज़ दाँतों से रस्सियाँ कुतर दीं। कट, कट, कट! उसने एक बड़ा छेद बना दिया।' },
-  },
-  free: {
-    key: 'Free', word: 'FREE', hindi: 'आज़ाद',
-    say: { en: 'The lion came out of the net. He was free!', hi: 'शेर जाल से बाहर आ गया। वह आज़ाद हो गया!' },
-  },
-  friends: {
-    key: 'Friends', word: 'FRIENDS', hindi: 'दोस्त',
-    say: { en: '"Thank you, little friend!" said the lion. From that day, they were good friends.', hi: 'शेर बोला, "धन्यवाद, छोटे दोस्त!" उस दिन से वे अच्छे दोस्त बन गए।' },
-  },
-  moral: {
-    key: 'Moral', word: 'BE KIND', hindi: 'दयालु बनो',
-    say: { en: 'Be kind to everyone. No one is too small to help. A kindness is never wasted.', hi: 'सब पर दया करो। कोई भी मदद करने के लिए छोटा नहीं होता। भलाई कभी बेकार नहीं जाती।' },
-  },
+/**
+ * The game: what is asked in a step, what is said to the right card, and the three cards: which picture on the sheet (tools/build/vanraj-cards.js), which
+ * word. `after`: from which spoken word on, and how long after it, the question may come: when what it asks about has been seen. English, Hindi, Marathi, Odia.
+ */
+const GAME = {
+  wrong: ['Look again!', 'फिर से देखो!', 'पुन्हा बघ!', 'ପୁଣି ଦେଖ!'],
+  2: { after: ['sleep', 2.2], ask: ['Who is sleeping?', 'कौन सो रहा है?', 'कोण झोपलंय?', 'କିଏ ଶୋଇଛି?'], yes: ['Yes! The lion!', 'हाँ! शेर!', 'हो! सिंह!', 'ହଁ! ସିଂହ!'], right: 1, cards: [1, 0, 2], names: [['mouse', 'चूहा', 'उंदीर', 'ମୂଷା'], ['lion', 'शेर', 'सिंह', 'ସିଂହ'], ['deer', 'हिरन', 'हरीण', 'ହରିଣ']] },
+  4: { after: ['caught', 2.2], ask: ['How does the lion feel?', 'शेर को कैसा लग रहा है?', 'सिंहाला कसं वाटतंय?', 'ସିଂହକୁ କେମିତି ଲାଗୁଛି?'], yes: ['Yes! He is angry!', 'हाँ! उसे गुस्सा आया!', 'हो! त्याला राग आला!', 'ହଁ! ସେ ରାଗିଛି!'], right: 2, cards: [4, 5, 3], names: [['happy', 'खुश', 'आनंदी', 'ଖୁସି'], ['sleepy', 'नींद', 'झोप', 'ନିଦ'], ['angry', 'गुस्सा', 'राग', 'ରାଗ']] },
+  7: { after: ['cannot', 1.2], ask: ['What fell on the lion?', 'शेर पर क्या गिरा?', 'सिंहावर काय पडलं?', 'ସିଂହ ଉପରେ କ\'ଣ ପଡ଼ିଲା?'], yes: ['Yes! A net!', 'हाँ! जाल!', 'हो! जाळं!', 'ହଁ! ଜାଲ!'], right: 0, cards: [6, 8, 7], names: [['net', 'जाल', 'जाळं', 'ଜାଲ'], ['rain', 'बारिश', 'पाऊस', 'ବର୍ଷା'], ['leaf', 'पत्ता', 'पान', 'ପତ୍ର']] },
+  9: { after: ['end', 1.1], ask: ['Who comes to help?', 'मदद करने कौन आया?', 'मदतीला कोण आलं?', 'ସାହାଯ୍ୟ କରିବାକୁ କିଏ ଆସିଲା?'], yes: ['Yes! The little mouse!', 'हाँ! छोटा चूहा!', 'हो! छोटा उंदीर!', 'ହଁ! ଛୋଟ ମୂଷା!'], right: 2, cards: [9, 2, 1], names: [['bird', 'चिड़िया', 'पक्षी', 'ଚଢ଼େଇ'], ['deer', 'हिरन', 'हरीण', 'ହରିଣ'], ['mouse', 'चूहा', 'उंदीर', 'ମୂଷା']] },
+  13: { after: ['wasted', 2.4], ask: ['Who can help a friend?', 'दोस्त की मदद कौन कर सकता है?', 'मित्राला कोण मदत करू शकतं?', 'ସାଙ୍ଗକୁ କିଏ ସାହାଯ୍ୟ କରିପାରିବ?'], yes: ['Yes! Everyone!', 'हाँ! हम सब!', 'हो! आपण सगळे!', 'ହଁ! ଆମେ ସମସ୍ତେ!'], right: 1, cards: [11, 10, 12], names: [['big ones', 'सिर्फ़ बड़े', 'फक्त मोठे', 'ବଡ଼ମାନେ'], ['everyone', 'सब', 'सगळे', 'ସମସ୍ତେ'], ['nobody', 'कोई नहीं', 'कोणी नाही', 'କେହି ନୁହେଁ']] },
 };
+/** So long a question stands: time to look, to choose (and to choose again), before the right card lights by itself 4.5 s before the end. */
+const ASKED = 10.4;
 
-/** How long each step stays up, in ms: never shorter than it was, so every clip and every action has its time. */
-const LENGTH = { hello: 9000, sleep: 8000, mouse: 9500, angry: 10000, please: 8500, letgo: 10000, net: 10500, roar: 7500, help: 10000, bite: 10500, free: 8000, friends: 10000, moral: 10500 };
-
-/** One ink for every word, one height, one place: high on the right, clear of the tree and of both animals. */
-const INK = '#2c4f86';
-const WORD = { x: 2.08, y: 2.84, hindi: 2.42, z: -2.85, tall: 0.31, widest: 2.2, deep: 0.03 };
-
-const font = await loadFont();
-const tables = await loadTables();
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
-const objects = [];
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-/** A step's word: solid letters, and its Hindi under them in the same ink. */
-function word(beat) {
-  const parts = beat.word.split(' ');
-  const wide = (one) => 1 / letterHeight(font, one, Infinity, 1);
-  const GAP = 0.5;
-  const perMetre = parts.reduce((sum, one) => sum + wide(one), 0) + GAP * (parts.length - 1);
-  const height = Math.min(WORD.tall, Math.floor((WORD.widest / perMetre) * 100) / 100);
-  let left = WORD.x - (perMetre * height) / 2;
-  const made = parts.map((one, i) => {
-    const width = wide(one) * height;
-    const spot = [round(left + width / 2), WORD.y, WORD.z];
-    left += width + GAP * height;
-    return {
-      id: parts.length > 1 ? `word${beat.key}${i + 1}` : `word${beat.key}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: one, height, depth: WORD.deep, drop: 0, color: INK, float: false, shadow: false, spacing: 0.1, halo: 0 },
-      position: at(...spot),
-    };
-  });
-  made.push({
-    id: `hindi${beat.key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: beat.hindi, height: 0.4, bare: true, ink: INK },
-    position: at(WORD.x, WORD.hindi, WORD.z),
-  });
-  objects.push(...made);
-  return made.map((one) => one.id);
-}
-
-/* ------------------------------------------------------- the lesson -- */
-
-const PLAY = {
-  id: 'play', build: 'sherchooha', contact: false,
-  params: { lion: 0.96, mouse: 1.12 },
-  position: at(PLAY_X, STAND.high, STAND.z),
-  sound: 'bigroar.mp3',
-};
-objects.push(PLAY);
-for (const [name, beat] of Object.entries(BEATS)) step(beat.say, LENGTH[name], { show: [...word(beat), PLAY.id] });
+/** When each word is spoken, and how long each clip is. */
+const TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'build', 'lion-times.json'), 'utf8'));
+const r2 = (n) => Math.round(n * 100) / 100, two = (n) => String(n).padStart(2, '0'), run = promisify(execFile);
+const HEARD = await Promise.all(STEPS.map((_, i) => Promise.all(LANGS.map(async (lang) => Number((await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s${two(i + 1)}.mp3`)])).stdout)))));
+/** A step lasts as long as it always did, and at least until its longest clip has been heard and its act is over. */
+const lengthOf = (i) => r2(Math.max(STEPS[i].least, Math.max(...HEARD[i]) + STEPS[i].rest, ...Object.values(yours(i) ?? {}).map((v) => v + ASKED)));
+/** The second at which the question comes, in each language: when all has been said, and what it asks about has been seen. */
+function yours(i) { const g = GAME[i + 1]; if (!g) return undefined; const [word, late] = g.after, at = TIMES[`s${two(i + 1)}`]; return Object.fromEntries(LANGS.map((lang, l) => [lang, r2(Math.max(HEARD[i][l] + 0.35, (at[word]?.[lang] ?? HEARD[i][l]) + late))])); }
+/** What a step knows of the game. */
+function game(i) { const g = GAME[i + 1]; return g && { right: g.right, cards: g.cards, ...Object.fromEntries(LANGS.map((lang, l) => [lang, { ask: g.ask[l], yes: g.yes[l], wrong: GAME.wrong[l], names: g.names.map((w) => w[l]) }])) }; }
 
 const stage = {
   id: STAGE,
   _comment:
-    'The place of The Lion and the Mouse: a plain warm page, one low round grassy stand close to the child and one round tree on it. ' +
-    'The lion, the mouse, the net and the pale round of light behind them are the lesson\'s. WRITTEN BY tools/build/storylion.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.5 },
-  sun: { position: '-2.2 8 5', color: '#fff4e0', intensity: 1.0, _comment: 'High and in front, a little from the left: both faces are lit, and a soft shadow falls behind them.' },
-  light: { sky: '#ffffff', ground: '#f6e2c0', intensity: 0.6 },
+    'A clearing in an Indian forest on a hot golden afternoon, for the story "The Lion and the Mouse". Ground, rock, banyan, grass, hills and sky are all the play\'s own ' +
+    '(app/src/builders/vanraj.js and its helpers), and so is how the light changes. WRITTEN BY tools/build/storylion.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.4, _comment: 'Only for the shine on a wet nose and in eyes: the sky that is seen is the play\'s.' },
+  sun: { position: '-5.2 7.6 4.0', color: '#ffd291', intensity: 3.35, _comment: 'High on the left and a little before the picture: faces are in it, and shadows fall to the right, away from us.' },
+  light: { sky: '#d3cfc4', ground: '#b07a42', intensity: 0.8 },
   shadows: true,
-  shadow: { extent: 7, mapSize: 2048, centre: at(0, 0.5, STAND.z), contact: 0.3, contactLift: 0.012 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#8a6a3a', strength: 0.25 } },
-    { build: 'sherstand', position: at(0, 0, STAND.z), contact: false, params: { wide: STAND.wide, deep: STAND.deep, high: STAND.high, tree: { x: round(-1.5 + PLAY_X), y: 0, z: -0.6 } }, _comment: 'The stand and its one tree.' },
-  ],
+  shadow: { extent: 3.4, mapSize: 2048, centre: '0.3 0.8 -2.4', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null), { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
+const plan = { steps: STEPS.map(({ act, word, at }, i) => ({ number: i + 1, act, word, length: lengthOf(i), at: TIMES[`s${two(i + 1)}`], yours: yours(i), game: game(i), wordAt: TIMES[`s${two(i + 1)}`][at], clip: Object.fromEntries(LANGS.map((lang, l) => [lang, r2(HEARD[i][l])])) })) };
+const play = { id: 'play', build: 'vanraj', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0', sound: 'bigroar.mp3' };
+STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i) * 1000), { show: [play.id] }));
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'The Lion and the Mouse, acted on one plain page by two soft toy animals who stay through all thirteen steps (`sherchooha`; its score, timed to the words in each language, is app/src/builders/sherchooha-plan.js). ' +
-    'The lion falls asleep under his tree; the mouse runs up his back, over his mane and down his nose; the lion wakes, frowns, and lays a big paw over him; the mouse begs, and a thought shows a tiny mouse helping a lion; the lion laughs and lifts his paw. ' +
-    'The light goes down and up for "some days later"; a net drops from the tree (no hunter is seen); he pushes, he roars twice; the mouse hears, runs in, and bites three ropes at "Snip, snip, snip!"; a hole opens, the lion steps out and stretches, bows his head in thanks, and the mouse rides on his mane; they sit side by side in golden light. ' +
-    'One word a step in one place, solid letters with the Hindi under them. Covers the sheet\'s "Story: The Lion and the Mouse" and the Hindi "कहानी: शेर और चूहा".',
-  objects,
+    'The Lion and the Mouse, one beat of the story a step, as one small film in a clearing of an Indian forest on a hot golden afternoon (app/stages/vanraj.json, app/src/builders/vanraj.js). ' +
+    'A huge young lion greets with the tiny mouse in his mane; he stretches and falls asleep on his warm rock; the mouse runs up his tail and slides down his mane; the lion wakes, puffs up his cheeks and lays his paw round him like a cage; the mouse begs on the open paw; the lion laughs and lets him go; ' +
+    'a net falls (no hunter is seen), he roars, the mouse hears, comes and bites three ropes through; he is free, they are friends; the last step is the moral: be kind to everyone. ' +
+    'Each act lies on its spoken word in every language (tools/build/lion-times.json). In every step something answers a touch; in the tenth each rope a child touches is bitten through next. After the steps 2, 4, 7, 9 and 13 three picture cards ask one small thing, and each right one lights a firefly lamp in the tree. ' +
+    'Covers the sheet\'s "Story: The Lion and the Mouse" and the Hindi "कहानी: शेर और चूहा". Words, layout and times come from tools/build/storylion.js: change them there.',
+  objects: [play],
   steps,
 };
+for (const [i, s] of steps.entries()) {
+  const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || before.audio !== s.audio)) throw new Error(`step ${i + 1} would change what is said`);
+  if (s.duration < STEPS[i].least * 1000 - 1) throw new Error(`step ${i + 1} would be shorter than it was`);
+}
+await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${stage.props.length} props`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

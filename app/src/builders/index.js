@@ -250,3 +250,4 @@ import './jalrani.js';
 import './angna.js';
 import './phulwari.js';
 import './chauka.js';
+import './vanraj.js';
