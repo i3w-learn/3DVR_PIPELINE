@@ -1,1495 +1,50 @@
 {
   "id": "gk-lkg-pets-care",
   "template": "identify",
-  "stage": "petghar",
-  "notes": "Pets and their care as a little play on a plain warm page (app/src/builders/petnatak.js): one girl and her five pets at home, on one low round stand close to the child, a pale house of light behind. Every pet is made by hand in one soft-toy style: a dog, a round grey cat, a rabbit with long ears, a green parrot with a red beak on its perch, a goldfish in a round glass bowl. Hello, and the five come to her one by one. Then one pet a step, each coming to the front and doing what is said: the DOG licks her hand and barks, the CAT says meow and rubs against her leg, the RABBIT hops three hops to her carrot, the PARROT flies a loop from its perch and says hello, the FISH swims round its bowl; the ones already met wait in a row at the back. Then the care, each seen done: FOOD poured into the dog's bowl and a pinch for the fish, WATER poured into the cat's dish, the cloudy green fish bowl wiped CLEAN and filled with fresh water, a WALK with the dog on his lead round the flower bed, the cat stroked GENTLY till its eyes close, the poorly dog at the VET, who listens to his chest and puts a plaster on his paw; and last all five round her and a hug for the dog. One name over each step, in solid letters with its Hindi on a card, always in the same place. The words are what the lesson has always said, so the clips are the old ones. Words and layout come from tools/build/petscare.js: change them there.",
+  "stage": "dulaar",
+  "notes": "Pets and how we care for them as one small film before a sunny house with a verandah and a garden, one day long (app/stages/dulaar.json, app/src/builders/dulaar.js). Each step is a scene with only who is named: the DOG runs in and is stroked, the CAT comes along the bench and rubs along the girl, the RABBIT hops to its carrot, the PARROT flies and talks, the FISH comes to the glass. Then the care: each gets its FOOD, WATER from a jug, a CLEAN house with fresh straw, a WALK on the lead, a GENTLE hand, the VET with stethoscope and bandage, and in the evening LOVE. Small questions, in writing only, with three picture cards; the right one lights by itself after a while and hangs a name tag on the board. Each act lies on its spoken word in every language (tools/build/pets-times.json). Pets, children and board answer when they are touched. Covers the sheet's LKG G.K. \"Pets and their care\". Words, layout and times come from tools/build/petscare.js: change them there.",
   "objects": [
     {
       "id": "petPlay",
-      "build": "petnatak",
+      "build": "dulaar",
       "contact": false,
       "params": {
-        "acts": "hello dog cat rabbit parrot fish food water clean walk gentle vet love",
-        "stand": 0.5,
-        "wide": 1.6,
-        "deep": 1
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"word\":[\"PETS\",\"पालतू जानवर\"],\"length\":10,\"at\":{\"en\":{\"hello\":0.44,\"pets\":2.4,\"home\":4.04,\"word\":2.4},\"hi\":{\"hello\":0.3,\"pets\":2.44,\"home\":5.26,\"word\":2.44},\"mr\":{\"hello\":0.26,\"pets\":2.62,\"home\":5.82,\"word\":2.62},\"or\":{\"hello\":0.32,\"pets\":2.46,\"home\":6.66,\"word\":2.46}}},{\"number\":2,\"act\":\"dog\",\"word\":[\"DOG\",\"कुत्ता\"],\"length\":7.5,\"at\":{\"en\":{\"name\":1,\"friend\":1.74,\"woof\":3.5,\"word\":1},\"hi\":{\"name\":0.5,\"friend\":1.38,\"woof\":3.54,\"word\":0.5},\"mr\":{\"name\":0.5,\"friend\":2.3,\"woof\":5.1,\"word\":0.5},\"or\":{\"name\":0.72,\"friend\":1.68,\"woof\":3.28,\"word\":0.72}}},{\"number\":3,\"act\":\"cat\",\"word\":[\"CAT\",\"बिल्ली\"],\"length\":7,\"at\":{\"en\":{\"name\":0.95,\"meow\":2.4,\"word\":0.95},\"hi\":{\"name\":0.5,\"meow\":2.28,\"word\":0.5},\"mr\":{\"name\":0.55,\"meow\":3.02,\"word\":0.55},\"or\":{\"name\":0.8,\"meow\":2.7,\"word\":0.8}}},{\"number\":4,\"act\":\"rabbit\",\"word\":[\"RABBIT\",\"खरगोश\"],\"length\":17.4,\"at\":{\"en\":{\"name\":0.95,\"hops\":2.1,\"carrot\":3.6,\"ask\":7.4,\"word\":0.95},\"hi\":{\"name\":0.5,\"hops\":2.45,\"carrot\":3.85,\"ask\":7.6,\"word\":0.5},\"mr\":{\"name\":0.5,\"hops\":2.45,\"carrot\":3.95,\"ask\":7.8,\"word\":0.5},\"or\":{\"name\":0.7,\"hops\":2.2,\"carrot\":3.75,\"ask\":7.8,\"word\":0.7}},\"game\":{\"cards\":[\"bone\",\"carrot\",\"shoe\"],\"right\":1,\"ask\":{\"en\":\"What does the rabbit love?\",\"hi\":\"खरगोश को क्या पसंद है?\",\"mr\":\"सशाला काय आवडतं?\",\"or\":\"ଠେକୁଆକୁ କଣ ଭଲ ଲାଗେ?\"}}},{\"number\":5,\"act\":\"parrot\",\"word\":[\"PARROT\",\"तोता\"],\"length\":7.5,\"at\":{\"en\":{\"name\":0.95,\"fly\":2.1,\"talk\":3.5,\"word\":0.95},\"hi\":{\"name\":0.5,\"fly\":1.6,\"talk\":3.38,\"word\":0.5},\"mr\":{\"name\":0.5,\"fly\":1.9,\"talk\":3.5,\"word\":0.5},\"or\":{\"name\":0.7,\"fly\":1.82,\"talk\":3.2,\"word\":0.7}}},{\"number\":6,\"act\":\"fish\",\"word\":[\"FISH\",\"मछली\"],\"length\":16.2,\"at\":{\"en\":{\"name\":1,\"water\":2.2,\"bowl\":3.05,\"ask\":6.4,\"word\":1},\"hi\":{\"name\":0.5,\"water\":1.54,\"bowl\":2.76,\"ask\":6.6,\"word\":0.5},\"mr\":{\"name\":0.5,\"water\":1.62,\"bowl\":2.6,\"ask\":6.4,\"word\":0.5},\"or\":{\"name\":0.7,\"water\":1.72,\"bowl\":2.64,\"ask\":6.4,\"word\":0.7}},\"game\":{\"cards\":[\"water\",\"tree\",\"bag\"],\"right\":0,\"ask\":{\"en\":\"Where does the fish live?\",\"hi\":\"मछली कहाँ रहती है?\",\"mr\":\"मासा कुठे राहतो?\",\"or\":\"ମାଛ କେଉଁଠି ରହେ?\"}}},{\"number\":7,\"act\":\"food\",\"word\":[\"FOOD\",\"खाना\"],\"length\":17,\"at\":{\"en\":{\"name\":1,\"ask\":6.9,\"word\":1},\"hi\":{\"name\":1.44,\"ask\":6.9,\"word\":1.44},\"mr\":{\"name\":1.56,\"ask\":6.9,\"word\":1.56},\"or\":{\"name\":1.8,\"ask\":7.4,\"word\":1.8}},\"game\":{\"cards\":[\"fish\",\"rabbit\",\"dog\"],\"right\":2,\"ask\":{\"en\":\"Whose food is this?\",\"hi\":\"यह किसका खाना है?\",\"mr\":\"हे कोणाचं खाणं आहे?\",\"or\":\"ଏହା କାହାର ଖାଦ୍ୟ?\"}}},{\"number\":8,\"act\":\"water\",\"word\":[\"WATER\",\"पानी\"],\"length\":16.8,\"at\":{\"en\":{\"name\":2.3,\"ask\":7.2,\"word\":2.3},\"hi\":{\"name\":3.44,\"ask\":7.2,\"word\":3.44},\"mr\":{\"name\":3.94,\"ask\":7.2,\"word\":3.94},\"or\":{\"name\":3.5,\"ask\":7.2,\"word\":3.5}},\"game\":{\"cards\":[\"tea\",\"glass\",\"paint\"],\"right\":1,\"ask\":{\"en\":\"What do pets drink?\",\"hi\":\"पालतू क्या पीते हैं?\",\"mr\":\"पाळीव प्राणी काय पितात?\",\"or\":\"ପୋଷା ପ୍ରାଣୀ କଣ ପିଅନ୍ତି?\"}}},{\"number\":9,\"act\":\"clean\",\"word\":[\"CLEAN\",\"सफ़ाई\"],\"length\":9,\"at\":{\"en\":{\"name\":2.08,\"word\":2.08},\"hi\":{\"name\":1.78,\"word\":1.78},\"mr\":{\"name\":2.54,\"word\":2.54},\"or\":{\"name\":2.16,\"word\":2.16}}},{\"number\":10,\"act\":\"walk\",\"word\":[\"WALK\",\"सैर\"],\"length\":10.5,\"at\":{\"en\":{\"name\":1.42,\"word\":1.42},\"hi\":{\"name\":1.38,\"word\":1.38},\"mr\":{\"name\":1.46,\"word\":1.46},\"or\":{\"name\":1.52,\"word\":1.52}}},{\"number\":11,\"act\":\"gentle\",\"word\":[\"GENTLE\",\"प्यार से\"],\"length\":8.5,\"at\":{\"en\":{\"name\":0.7,\"word\":0.7},\"hi\":{\"name\":0.3,\"word\":0.3},\"mr\":{\"name\":0.3,\"word\":0.3},\"or\":{\"name\":0.32,\"word\":0.32}}},{\"number\":12,\"act\":\"vet\",\"word\":[\"VET\",\"पशु डॉक्टर\"],\"length\":19.75,\"at\":{\"en\":{\"name\":2.4,\"ask\":8.6,\"word\":2.4},\"hi\":{\"name\":2.74,\"ask\":8.6,\"word\":2.74},\"mr\":{\"name\":3.3,\"ask\":9.21,\"word\":3.3},\"or\":{\"name\":4.7,\"ask\":10.15,\"word\":4.7}},\"game\":{\"cards\":[\"vet\",\"baker\",\"barber\"],\"right\":0,\"ask\":{\"en\":\"Who helps a sick pet?\",\"hi\":\"बीमार पालतू की मदद कौन करता है?\",\"mr\":\"आजारी प्राण्याला कोण मदत करतं?\",\"or\":\"ଅସୁସ୍ଥ ପୋଷା ପ୍ରାଣୀକୁ କିଏ ସାହାଯ୍ୟ କରେ?\"}}},{\"number\":13,\"act\":\"love\",\"word\":[\"LOVE\",\"प्यार\"],\"length\":8.5,\"at\":{\"en\":{\"name\":0.46,\"word\":0.46},\"hi\":{\"name\":1.2,\"word\":1.2},\"mr\":{\"name\":1.1,\"word\":1.1},\"or\":{\"name\":1.5,\"word\":1.5}}}],\"game\":{\"names\":{\"en\":{\"carrot\":\"CARROT\",\"bone\":\"BONE\",\"shoe\":\"SHOE\",\"water\":\"WATER\",\"tree\":\"TREE\",\"bag\":\"BAG\",\"dog\":\"DOG\",\"rabbit\":\"RABBIT\",\"fish\":\"FISH\",\"tea\":\"TEA\",\"paint\":\"PAINT\",\"vet\":\"VET\",\"baker\":\"BAKER\",\"barber\":\"BARBER\",\"glass\":\"WATER\"},\"hi\":{\"carrot\":\"गाजर\",\"bone\":\"हड्डी\",\"shoe\":\"जूता\",\"water\":\"पानी\",\"tree\":\"पेड़\",\"bag\":\"थैला\",\"dog\":\"कुत्ता\",\"rabbit\":\"खरगोश\",\"fish\":\"मछली\",\"tea\":\"चाय\",\"paint\":\"रंग\",\"vet\":\"पशु डॉक्टर\",\"baker\":\"हलवाई\",\"barber\":\"नाई\",\"glass\":\"पानी\"},\"mr\":{\"carrot\":\"गाजर\",\"bone\":\"हाड\",\"shoe\":\"बूट\",\"water\":\"पाणी\",\"tree\":\"झाड\",\"bag\":\"पिशवी\",\"dog\":\"कुत्रा\",\"rabbit\":\"ससा\",\"fish\":\"मासा\",\"tea\":\"चहा\",\"paint\":\"रंग\",\"vet\":\"पशुवैद्य\",\"baker\":\"बेकर\",\"barber\":\"न्हावी\",\"glass\":\"पाणी\"},\"or\":{\"carrot\":\"ଗାଜର\",\"bone\":\"ହାଡ଼\",\"shoe\":\"ଜୋତା\",\"water\":\"ପାଣି\",\"tree\":\"ଗଛ\",\"bag\":\"ବ୍ୟାଗ\",\"dog\":\"କୁକୁର\",\"rabbit\":\"ଠେକୁଆ\",\"fish\":\"ମାଛ\",\"tea\":\"ଚା\",\"paint\":\"ରଙ୍ଗ\",\"vet\":\"ପଶୁ ଡାକ୍ତର\",\"baker\":\"ବେକର\",\"barber\":\"ବାରିକ\",\"glass\":\"ପାଣି\"}}}}"
       },
-      "position": "0 0.5 -2.25"
+      "position": "0 0 0"
     },
     {
-      "id": "wordPets",
-      "build": "letter3d",
+      "id": "dogCall",
+      "build": "dulaar-call",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "PETS",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "at": 5.3
       },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.4,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.6199999999999999,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.7999999999999998,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0.5 -2",
+      "sound": "dog.mp3"
     },
     {
-      "id": "hindiPets",
-      "build": "glyph",
+      "id": "catCall",
+      "build": "dulaar-call",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "पालतू जानवर",
-        "height": 0.345,
-        "card": "#fffdf3"
+        "at": 3.4
       },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.65,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.8699999999999999,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.05,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0.5 -2",
+      "sound": "cat.mp3"
     },
     {
-      "id": "wordDog",
-      "build": "letter3d",
+      "id": "parrotCall",
+      "build": "dulaar-call",
       "contact": false,
       "castShadow": false,
       "params": {
-        "char": "DOG",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "at": 5
       },
-      "position": "0 2.315 -2.67",
-      "sound": "dog.mp3",
-      "perform": {
-        "exact": true,
-        "calls": 5.3,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.9199999999999999,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiDog",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कुत्ता",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.95,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.17,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordCat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CAT",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "sound": "cat.mp3",
-      "perform": {
-        "exact": true,
-        "calls": 3.4,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.9199999999999999,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiCat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बिल्ली",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.95,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.17,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordRabbit",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RABBIT",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.9199999999999999,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiRabbit",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "खरगोश",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.95,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.17,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordParrot",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PARROT",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "sound": "parrot.mp3",
-      "perform": {
-        "exact": true,
-        "calls": 5,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.9199999999999999,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiParrot",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तोता",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.95,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.17,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordFish",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FISH",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.9199999999999999,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.1,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiFish",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मछली",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.95,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.17,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.35,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordFood",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FOOD",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.8,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.02,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.2000000000000002,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiFood",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "खाना",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.05,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.27,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.4500000000000002,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordWater",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WATER",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.9,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.12,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiWater",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पानी",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.15,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.37,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.55,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordClean",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CLEAN",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.9,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.12,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiClean",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सफ़ाई",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.15,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.37,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.55,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordWalk",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WALK",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.5,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.72,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.9,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiWalk",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सैर",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.75,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 1.97,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.15,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordGentle",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GENTLE",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.72,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiGentle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "प्यार से",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.75,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.97,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.15,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordVet",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "VET",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.52,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.6999999999999997,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiVet",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पशु डॉक्टर",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.55,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 2.77,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 2.9499999999999997,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordLove",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LOVE",
-        "height": 0.26,
-        "depth": 0.036,
-        "drop": 0,
-        "color": "#2b4fa8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.315 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.3,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.52,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.7,
-            "at": [
-              0,
-              2.315,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiLove",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "प्यार",
-        "height": 0.345,
-        "card": "#fffdf3"
-      },
-      "position": "0 1.92 -2.67",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.55,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.77,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.9500000000000001,
-            "at": [
-              0,
-              1.92,
-              -2.67
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0.5 -2",
+      "sound": "parrot.mp3"
     }
   ],
   "steps": [
@@ -1503,9 +58,7 @@
       },
       "audio": "gk-lkg-pets-care-s01.mp3",
       "show": [
-        "petPlay",
-        "wordPets",
-        "hindiPets"
+        "petPlay"
       ]
     },
     {
@@ -1519,8 +72,7 @@
       "audio": "gk-lkg-pets-care-s02.mp3",
       "show": [
         "petPlay",
-        "wordDog",
-        "hindiDog"
+        "dogCall"
       ]
     },
     {
@@ -1534,12 +86,11 @@
       "audio": "gk-lkg-pets-care-s03.mp3",
       "show": [
         "petPlay",
-        "wordCat",
-        "hindiCat"
+        "catCall"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 17400,
       "script": {
         "hi": "यह खरगोश है। खरगोश फुदकता है, और उसे गाजर बहुत पसंद है।",
         "en": "This is a rabbit. A rabbit hops, and it loves carrots.",
@@ -1548,9 +99,7 @@
       },
       "audio": "gk-lkg-pets-care-s04.mp3",
       "show": [
-        "petPlay",
-        "wordRabbit",
-        "hindiRabbit"
+        "petPlay"
       ]
     },
     {
@@ -1564,12 +113,11 @@
       "audio": "gk-lkg-pets-care-s05.mp3",
       "show": [
         "petPlay",
-        "wordParrot",
-        "hindiParrot"
+        "parrotCall"
       ]
     },
     {
-      "duration": 7000,
+      "duration": 16200,
       "script": {
         "hi": "यह मछली है। यह पानी में, मछली के बर्तन में रहती है।",
         "en": "This is a fish. It lives in water, in a fish bowl.",
@@ -1578,13 +126,11 @@
       },
       "audio": "gk-lkg-pets-care-s06.mp3",
       "show": [
-        "petPlay",
-        "wordFish",
-        "hindiFish"
+        "petPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 17000,
       "script": {
         "hi": "पालतू जानवरों को खाना चाहिए। अपने पालतू को रोज़ खाना दो।",
         "en": "Pets need food. Give your pet its food every day.",
@@ -1593,13 +139,11 @@
       },
       "audio": "gk-lkg-pets-care-s07.mp3",
       "show": [
-        "petPlay",
-        "wordFood",
-        "hindiFood"
+        "petPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 16800,
       "script": {
         "hi": "अपने पालतू को पीने के लिए ताज़ा, साफ़ पानी दो।",
         "en": "Give your pet fresh, clean water to drink.",
@@ -1608,9 +152,7 @@
       },
       "audio": "gk-lkg-pets-care-s08.mp3",
       "show": [
-        "petPlay",
-        "wordWater",
-        "hindiWater"
+        "petPlay"
       ]
     },
     {
@@ -1623,9 +165,7 @@
       },
       "audio": "gk-lkg-pets-care-s09.mp3",
       "show": [
-        "petPlay",
-        "wordClean",
-        "hindiClean"
+        "petPlay"
       ]
     },
     {
@@ -1638,9 +178,7 @@
       },
       "audio": "gk-lkg-pets-care-s10.mp3",
       "show": [
-        "petPlay",
-        "wordWalk",
-        "hindiWalk"
+        "petPlay"
       ]
     },
     {
@@ -1653,13 +191,11 @@
       },
       "audio": "gk-lkg-pets-care-s11.mp3",
       "show": [
-        "petPlay",
-        "wordGentle",
-        "hindiGentle"
+        "petPlay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 19750,
       "script": {
         "hi": "जब पालतू बीमार हो, तो हम उसे पशु डॉक्टर के पास ले जाते हैं।",
         "en": "When a pet is sick, we take it to the vet. A vet is a doctor for animals.",
@@ -1668,9 +204,7 @@
       },
       "audio": "gk-lkg-pets-care-s12.mp3",
       "show": [
-        "petPlay",
-        "wordVet",
-        "hindiVet"
+        "petPlay"
       ]
     },
     {
@@ -1683,9 +217,7 @@
       },
       "audio": "gk-lkg-pets-care-s13.mp3",
       "show": [
-        "petPlay",
-        "wordLove",
-        "hindiLove"
+        "petPlay"
       ]
     }
   ]
