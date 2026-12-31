@@ -283,3 +283,4 @@ import './baramda.js';
 import './talaiya.js';
 import './tekri.js';
 import './yatra.js';
+import './chowk.js';
