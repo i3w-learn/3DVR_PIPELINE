@@ -301,3 +301,4 @@ import './dharohar.js';
 import './muskaan.js';
 import './savera.js';
 import './kumhaar.js';
+import './kiwaad.js';
