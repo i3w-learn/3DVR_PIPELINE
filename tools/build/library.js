@@ -125,8 +125,9 @@ async function catalogueFiles(dir, rawDir) {
   for (const file of files) {
     const { size } = await fs.stat(file);
     const name = path.basename(file);
-    const stem = name.split('.')[0].split('_')[0];
-    const sidecar = sidecars[stem];
+    const whole = name.split('.')[0];
+    // A picture's own note wins over the note of its family.
+    const sidecar = sidecars[whole] ?? sidecars[whole.split('_')[0]];
 
     records[name] = {
       file: relativeToAssets(file),
