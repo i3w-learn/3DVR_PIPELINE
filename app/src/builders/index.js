@@ -310,3 +310,4 @@ import './kinara.js';
 import './baoli.js';
 import './thos.js';
 import './paimana.js';
+import './goonj.js';
