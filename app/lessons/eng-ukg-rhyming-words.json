@@ -1,126 +1,17 @@
 {
   "id": "eng-ukg-rhyming-words",
   "template": "identify",
-  "stage": "tukrail",
-  "notes": "Rhyming words as a toy train on a plain pale page (app/stages/tukrail.json): a small engine with a smiling driver and six open wagons, each one colour, each carrying one rhyme as a little picture. \"Hello kids!\": the whole train rolls in small on two tracks under the lesson's name; at \"Listen: cat, mat!\" the first wagon comes to the front, life-size, and its two words come up and flash their end. Then a pair a step, its wagon in the middle with a round of light behind it and the wagons either side washed pale: a cat hops onto a mat and settles; a frog hops onto a log; a goat jumps into a boat that rocks; a bee flies round a tree and lands on a blossom; a mouse runs into a house and looks out of the window; a duck waddles up beside a truck. Over the wagon its two words in solid small letters, the beginning dark and the end they share (-at, -og, -oat, -ee, -ouse, -uck) in the wagon's bright colour in both: each comes up as its thing is named, hops when it is said again, and at \"rhyme\" the two ends swell together and the two riders bounce. The Hindi of each thing is painted on the wagon under it. After the line the animal makes its own sound, and the train rolls on by one wagon. Last, all six: the train stands small on its two tracks, each wagon lights and hops as its pair is said, and at \"Well done, kids!\" the engine toots hearts of steam and the train rolls away. Everything is drawn by `rhymetrain` (app/src/builders/rhymetrain.js); the lesson's own objects are only the round of light of each step, which also carries that step's sound. Words, colours and the moments things happen at all come from tools/build/rhymingwords.js: change them there.",
+  "stage": "tukbandi",
+  "notes": "Rhyming words, a little wooden theatre on a river bank. For each pair the red curtain opens on a short comedy in which the two things meet: the cat turns three times on the mat and falls asleep, and the mat rolls itself up round it; the frog runs on the turning log until it falls in; the goat eats the rope of its boat and drifts away; the bee wipes its feet before its hole in the tree and puts out the light; the mouse shuts its door and there is music; the duck stops a truck with one wing for her five children. A girl and a boy see it, join in and laugh. After each of the first five pairs three picture cards ask what rhymes; each has its own tone. At the end all six pairs stand along the bank, each acts once more at its words, and everybody bows. Over it the two words stand one under the other, their equal ends in one column and one colour; at \"rhyme\" both ends light, swing and ring with one tone.",
   "objects": [
     {
-      "id": "glow1",
-      "build": "rhymeglow",
+      "id": "tukbandiPlay",
+      "build": "tukbandi",
       "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
       "params": {
-        "radius": 1.26,
-        "color": "#ffffff",
-        "strength": 1,
-        "from": "en:4.91 hi:6.49 mr:6.21 or:4.95",
-        "until": "999"
-      }
-    },
-    {
-      "id": "glow2",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
-      "params": {
-        "radius": 1.26,
-        "color": "#ffffff",
-        "strength": 1,
-        "from": "0.15",
-        "until": "10.2"
+        "plan": "{\"steps\":[{\"kind\":\"hello\",\"length\":10.5,\"pair\":{\"a\":\"cat\",\"b\":\"mat\",\"cut\":[1,1]},\"say\":{\"en\":{\"listen\":4.46,\"c1\":5.34,\"c2\":5.9,\"end\":7},\"hi\":{\"listen\":6.04,\"c1\":6.94,\"c2\":7.6,\"end\":8.8},\"mr\":{\"listen\":5.76,\"c1\":6.66,\"c2\":7.28,\"end\":8.6},\"or\":{\"listen\":4.96,\"c1\":5.62,\"c2\":5.86,\"end\":7.2}}},{\"kind\":\"cat\",\"length\":24.6,\"pair\":{\"a\":\"cat\",\"b\":\"mat\",\"cut\":[1,1]},\"noise\":\"cat.mp3\",\"yours\":{\"en\":10,\"hi\":12.2,\"mr\":14.4,\"or\":12.9},\"game\":{\"cards\":[3,1,7],\"right\":1,\"en\":{\"ask\":\"What rhymes with CAT?\",\"yes\":\"Yes! CAT, MAT!\",\"wrong\":\"Listen once more!\",\"names\":{\"1\":\"MAT\",\"3\":\"LOG\",\"7\":\"TREE\"}},\"hi\":{\"ask\":\"CAT से किसकी तुक मिलती है?\",\"yes\":\"हाँ! CAT, MAT!\",\"wrong\":\"फिर से सुनो!\",\"names\":{\"1\":\"MAT\",\"3\":\"LOG\",\"7\":\"TREE\"}},\"mr\":{\"ask\":\"CAT शी कशाचे यमक जुळते?\",\"yes\":\"हो! CAT, MAT!\",\"wrong\":\"पुन्हा ऐक!\",\"names\":{\"1\":\"MAT\",\"3\":\"LOG\",\"7\":\"TREE\"}},\"or\":{\"ask\":\"CAT ସହ କାହାର ମିଳ ଅଛି?\",\"yes\":\"ହଁ! CAT, MAT!\",\"wrong\":\"ଆଉଥରେ ଶୁଣ!\",\"names\":{\"1\":\"MAT\",\"3\":\"LOG\",\"7\":\"TREE\"}}},\"say\":{\"en\":{\"a\":0.62,\"b\":1.28,\"w1\":2.1,\"w2\":2.66,\"r\":3.36,\"ring\":4.2,\"e\":4.8,\"noise\":5.15,\"r2\":3.86},\"hi\":{\"a\":0.28,\"b\":1.64,\"w1\":4.1,\"w2\":4.58,\"r\":5.28,\"ring\":6.24,\"e\":7,\"noise\":7.35,\"r2\":5.98},\"mr\":{\"a\":0.2,\"b\":2.32,\"w1\":4.88,\"w2\":5.2,\"r\":6.02,\"ring\":8.2,\"e\":9.2,\"noise\":9.55,\"r2\":6.96},\"or\":{\"a\":0.34,\"b\":2.08,\"w1\":3.94,\"w2\":4.8,\"r\":5.54,\"ring\":6.7,\"e\":7.7,\"noise\":8.05,\"r2\":6.1}}},{\"kind\":\"frog\",\"length\":25.5,\"pair\":{\"a\":\"frog\",\"b\":\"log\",\"cut\":[2,1]},\"noise\":\"frog.mp3\",\"yours\":{\"en\":9.7,\"hi\":13.4,\"mr\":15.3,\"or\":12.9},\"game\":{\"cards\":[5,11,3],\"right\":2,\"en\":{\"ask\":\"What rhymes with FROG?\",\"yes\":\"Yes! FROG, LOG!\",\"wrong\":\"Listen once more!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"11\":\"TRUCK\"}},\"hi\":{\"ask\":\"FROG से किसकी तुक मिलती है?\",\"yes\":\"हाँ! FROG, LOG!\",\"wrong\":\"फिर से सुनो!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"11\":\"TRUCK\"}},\"mr\":{\"ask\":\"FROG शी कशाचे यमक जुळते?\",\"yes\":\"हो! FROG, LOG!\",\"wrong\":\"पुन्हा ऐक!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"11\":\"TRUCK\"}},\"or\":{\"ask\":\"FROG ସହ କାହାର ମିଳ ଅଛି?\",\"yes\":\"ହଁ! FROG, LOG!\",\"wrong\":\"ଆଉଥରେ ଶୁଣ!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"11\":\"TRUCK\"}}},\"say\":{\"en\":{\"a\":0.62,\"b\":1.24,\"w1\":1.94,\"w2\":2.48,\"r\":3.22,\"ring\":4.18,\"e\":4.5,\"noise\":4.85,\"r2\":3.86},\"hi\":{\"a\":0.3,\"b\":2.02,\"w1\":4.78,\"w2\":5.42,\"r\":6.12,\"ring\":7.34,\"e\":8.2,\"noise\":8.55,\"r2\":7.06},\"mr\":{\"a\":0.32,\"b\":2.36,\"w1\":4.98,\"w2\":5.74,\"r\":6.82,\"ring\":8.94,\"e\":10.1,\"noise\":10.45,\"r2\":7.74},\"or\":{\"a\":0.38,\"b\":2.18,\"w1\":4.7,\"w2\":5.64,\"r\":6.38,\"ring\":6.92,\"e\":7.7,\"noise\":8.05,\"r2\":6.66}}},{\"kind\":\"goat\",\"length\":24.3,\"pair\":{\"a\":\"goat\",\"b\":\"boat\",\"cut\":[1,1]},\"noise\":\"goat.mp3\",\"yours\":{\"en\":10.6,\"hi\":14.1,\"mr\":13.5,\"or\":12.4},\"game\":{\"cards\":[5,7,10],\"right\":0,\"en\":{\"ask\":\"What rhymes with GOAT?\",\"yes\":\"Yes! GOAT, BOAT!\",\"wrong\":\"Listen once more!\",\"names\":{\"5\":\"BOAT\",\"7\":\"TREE\",\"10\":\"DUCK\"}},\"hi\":{\"ask\":\"GOAT से किसकी तुक मिलती है?\",\"yes\":\"हाँ! GOAT, BOAT!\",\"wrong\":\"फिर से सुनो!\",\"names\":{\"5\":\"BOAT\",\"7\":\"TREE\",\"10\":\"DUCK\"}},\"mr\":{\"ask\":\"GOAT शी कशाचे यमक जुळते?\",\"yes\":\"हो! GOAT, BOAT!\",\"wrong\":\"पुन्हा ऐक!\",\"names\":{\"5\":\"BOAT\",\"7\":\"TREE\",\"10\":\"DUCK\"}},\"or\":{\"ask\":\"GOAT ସହ କାହାର ମିଳ ଅଛି?\",\"yes\":\"ହଁ! GOAT, BOAT!\",\"wrong\":\"ଆଉଥରେ ଶୁଣ!\",\"names\":{\"5\":\"BOAT\",\"7\":\"TREE\",\"10\":\"DUCK\"}}},\"say\":{\"en\":{\"a\":0.6,\"b\":1.24,\"w1\":1.86,\"w2\":2.38,\"r\":3.66,\"ring\":4.66,\"e\":5,\"noise\":5.35,\"r2\":4.4},\"hi\":{\"a\":0.32,\"b\":1.94,\"w1\":5.18,\"w2\":5.84,\"r\":6.6,\"ring\":7.68,\"e\":8.5,\"noise\":8.85,\"r2\":7.42},\"mr\":{\"a\":0.36,\"b\":2.4,\"w1\":4.08,\"w2\":4.92,\"r\":5.74,\"ring\":7.02,\"e\":7.9,\"noise\":8.25,\"r2\":6.04},\"or\":{\"a\":0.4,\"b\":1.68,\"w1\":3.2,\"w2\":3.68,\"r\":4.36,\"ring\":6.04,\"e\":6.8,\"noise\":7.15,\"r2\":5.54}}},{\"kind\":\"bee\",\"length\":23.6,\"pair\":{\"a\":\"bee\",\"b\":\"tree\",\"cut\":[1,2]},\"noise\":\"bee.mp3\",\"yours\":{\"en\":9.6,\"hi\":12.3,\"mr\":13.4,\"or\":11.2},\"game\":{\"cards\":[9,0,7],\"right\":2,\"en\":{\"ask\":\"What rhymes with BEE?\",\"yes\":\"Yes! BEE, TREE!\",\"wrong\":\"Listen once more!\",\"names\":{\"0\":\"CAT\",\"7\":\"TREE\",\"9\":\"HOUSE\"}},\"hi\":{\"ask\":\"BEE से किसकी तुक मिलती है?\",\"yes\":\"हाँ! BEE, TREE!\",\"wrong\":\"फिर से सुनो!\",\"names\":{\"0\":\"CAT\",\"7\":\"TREE\",\"9\":\"HOUSE\"}},\"mr\":{\"ask\":\"BEE शी कशाचे यमक जुळते?\",\"yes\":\"हो! BEE, TREE!\",\"wrong\":\"पुन्हा ऐक!\",\"names\":{\"0\":\"CAT\",\"7\":\"TREE\",\"9\":\"HOUSE\"}},\"or\":{\"ask\":\"BEE ସହ କାହାର ମିଳ ଅଛି?\",\"yes\":\"ହଁ! BEE, TREE!\",\"wrong\":\"ଆଉଥରେ ଶୁଣ!\",\"names\":{\"0\":\"CAT\",\"7\":\"TREE\",\"9\":\"HOUSE\"}}},\"say\":{\"en\":{\"a\":0.64,\"b\":1.2,\"w1\":1.8,\"w2\":2.38,\"r\":3.22,\"ring\":4.08,\"e\":4.4,\"noise\":4.75,\"r2\":3.74},\"hi\":{\"a\":0.3,\"b\":2.2,\"w1\":4.72,\"w2\":5.02,\"r\":5.86,\"ring\":6.22,\"e\":7.1,\"noise\":7.45,\"r2\":6.06},\"mr\":{\"a\":0.3,\"b\":2.06,\"w1\":3.94,\"w2\":4.68,\"r\":5.36,\"ring\":7.34,\"e\":8.2,\"noise\":8.55,\"r2\":6.24},\"or\":{\"a\":0.34,\"b\":2.14,\"w1\":3.5,\"w2\":3.94,\"r\":4.66,\"ring\":5.28,\"e\":6,\"noise\":6.35,\"r2\":5}}},{\"kind\":\"mouse\",\"length\":27.4,\"pair\":{\"a\":\"mouse\",\"b\":\"house\",\"cut\":[1,1]},\"yours\":{\"en\":11.3,\"hi\":13,\"mr\":17.2,\"or\":13.3},\"game\":{\"cards\":[3,9,5],\"right\":1,\"en\":{\"ask\":\"What rhymes with MOUSE?\",\"yes\":\"Yes! MOUSE, HOUSE!\",\"wrong\":\"Listen once more!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"9\":\"HOUSE\"}},\"hi\":{\"ask\":\"MOUSE से किसकी तुक मिलती है?\",\"yes\":\"हाँ! MOUSE, HOUSE!\",\"wrong\":\"फिर से सुनो!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"9\":\"HOUSE\"}},\"mr\":{\"ask\":\"MOUSE शी कशाचे यमक जुळते?\",\"yes\":\"हो! MOUSE, HOUSE!\",\"wrong\":\"पुन्हा ऐक!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"9\":\"HOUSE\"}},\"or\":{\"ask\":\"MOUSE ସହ କାହାର ମିଳ ଅଛି?\",\"yes\":\"ହଁ! MOUSE, HOUSE!\",\"wrong\":\"ଆଉଥରେ ଶୁଣ!\",\"names\":{\"3\":\"LOG\",\"5\":\"BOAT\",\"9\":\"HOUSE\"}}},\"say\":{\"en\":{\"a\":0.54,\"b\":1.28,\"w1\":1.94,\"w2\":2.62,\"r\":3.08,\"ring\":4.14,\"e\":4.9,\"noise\":5.25,\"r2\":3.78},\"hi\":{\"a\":0.32,\"b\":2.3,\"w1\":3.64,\"w2\":4.28,\"r\":4.98,\"ring\":5.8,\"e\":6.6,\"noise\":6.95,\"r2\":5.56},\"mr\":{\"a\":0.2,\"b\":1.86,\"w1\":3.68,\"w2\":4.52,\"r\":5.5,\"ring\":9.86,\"e\":10.8,\"noise\":11.15,\"r2\":7.48},\"or\":{\"a\":0.32,\"b\":1.76,\"w1\":3.36,\"w2\":4.18,\"r\":4.58,\"ring\":6.24,\"e\":6.9,\"noise\":7.25,\"r2\":5.64}}},{\"kind\":\"duck\",\"length\":16.6,\"pair\":{\"a\":\"duck\",\"b\":\"truck\",\"cut\":[1,2]},\"noise\":\"duck.mp3\",\"say\":{\"en\":{\"a\":0.62,\"b\":1.6,\"w1\":2.34,\"w2\":3.04,\"r\":3.86,\"ring\":5.72,\"e\":6,\"noise\":6.35,\"r2\":5.44},\"hi\":{\"a\":0.3,\"b\":2.14,\"w1\":3.32,\"w2\":3.84,\"r\":4.54,\"ring\":6.98,\"e\":7.8,\"noise\":8.15,\"r2\":5.12},\"mr\":{\"a\":0.22,\"b\":1.7,\"w1\":3.34,\"w2\":4.06,\"r\":4.8,\"ring\":6.86,\"e\":7.7,\"noise\":8.05,\"r2\":5.8},\"or\":{\"a\":0.38,\"b\":1.86,\"w1\":3.28,\"w2\":3.94,\"r\":4.48,\"ring\":6.34,\"e\":7.1,\"noise\":7.45,\"r2\":5.5}}},{\"kind\":\"bye\",\"length\":14.5,\"noise\":\"trainhorn.mp3\",\"say\":{\"en\":{\"a\":0.42,\"b\":0.84,\"w1\":0.42,\"w2\":0.84,\"e\":8.8,\"ring\":1000000,\"pairs\":[[0.42,0.84],[1.58,2.02],[2.72,3.34],[3.98,4.4],[4.88,5.42],[6.06,6.6]],\"well\":7.06,\"end\":8.8,\"noise\":9.15},\"hi\":{\"a\":0.28,\"b\":0.86,\"w1\":0.28,\"w2\":0.86,\"e\":9.5,\"ring\":1000000,\"pairs\":[[0.28,0.86],[1.52,1.76],[4.8,5.52],[5.8,6],[6.24,6.84],[7.2,7.66]],\"well\":8.56,\"end\":9.5,\"noise\":9.85},\"mr\":{\"a\":0.2,\"b\":0.72,\"w1\":0.2,\"w2\":0.72,\"e\":8.3,\"ring\":1000000,\"pairs\":[[0.2,0.72],[1.78,2.6],[3.02,3.4],[3.78,4.04],[4.3,5.1],[5.5,6.2]],\"well\":7.16,\"end\":8.3,\"noise\":8.65},\"or\":{\"a\":0.34,\"b\":0.84,\"w1\":0.34,\"w2\":0.84,\"e\":7.7,\"ring\":1000000,\"pairs\":[[0.34,0.84],[1.32,1.86],[2.72,3.36],[3.7,4.22],[4.42,5.08],[5.66,6.32]],\"well\":6.84,\"end\":7.7,\"noise\":8.05}}}]}"
       },
-      "sound": "cat.mp3"
-    },
-    {
-      "id": "glow3",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
-      "params": {
-        "radius": 1.26,
-        "color": "#fef0e6",
-        "strength": 1,
-        "from": "0.15",
-        "until": "10.7"
-      },
-      "sound": "frog.mp3"
-    },
-    {
-      "id": "glow4",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
-      "params": {
-        "radius": 1.26,
-        "color": "#f2ecf9",
-        "strength": 1,
-        "from": "0.15",
-        "until": "10.2"
-      },
-      "sound": "goat.mp3"
-    },
-    {
-      "id": "glow5",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
-      "params": {
-        "radius": 1.26,
-        "color": "#fdedf2",
-        "strength": 1,
-        "from": "0.15",
-        "until": "10.2"
-      },
-      "sound": "bee.mp3"
-    },
-    {
-      "id": "glow6",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
-      "params": {
-        "radius": 1.26,
-        "color": "#eaf5ec",
-        "strength": 1,
-        "from": "0.15",
-        "until": "11.7"
-      }
-    },
-    {
-      "id": "glow7",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "0 1.08 -3.4",
-      "params": {
-        "radius": 1.26,
-        "color": "#fceaea",
-        "strength": 1,
-        "from": "0.15",
-        "until": "10.3"
-      },
-      "sound": "duck.mp3"
-    },
-    {
-      "id": "glow8",
-      "build": "rhymeglow",
-      "contact": false,
-      "castShadow": false,
-      "position": "-0.05 1.5 -3.4",
-      "params": {
-        "radius": 3.4,
-        "color": "#ffffff",
-        "strength": 0.75,
-        "from": "0.15",
-        "until": "999"
-      },
-      "sound": "trainhorn.mp3"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -134,11 +25,11 @@
       },
       "audio": "eng-ukg-rhyming-words-s01.mp3",
       "show": [
-        "glow1"
+        "tukbandiPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 24600,
       "script": {
         "hi": "कैट यानी बिल्ली, मैट यानी चटाई। कैट, मैट! कैट और मैट की तुक मिलती है।",
         "en": "A cat on a mat. Cat, mat! Cat and mat rhyme.",
@@ -147,11 +38,11 @@
       },
       "audio": "eng-ukg-rhyming-words-s02.mp3",
       "show": [
-        "glow2"
+        "tukbandiPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 25500,
       "script": {
         "hi": "फ्रॉग यानी मेंढक, लॉग यानी लकड़ी का लट्ठा। फ्रॉग, लॉग! फ्रॉग और लॉग की तुक मिलती है।",
         "en": "A frog on a log. Frog, log! Frog and log rhyme.",
@@ -160,11 +51,11 @@
       },
       "audio": "eng-ukg-rhyming-words-s03.mp3",
       "show": [
-        "glow3"
+        "tukbandiPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 24300,
       "script": {
         "hi": "गोट यानी बकरी, बोट यानी नाव। गोट, बोट! गोट और बोट की तुक मिलती है।",
         "en": "A goat in a boat. Goat, boat! Goat and boat rhyme.",
@@ -173,11 +64,11 @@
       },
       "audio": "eng-ukg-rhyming-words-s04.mp3",
       "show": [
-        "glow4"
+        "tukbandiPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 23600,
       "script": {
         "hi": "बी यानी मधुमक्खी, ट्री यानी पेड़। बी, ट्री! बी और ट्री की तुक मिलती है।",
         "en": "A bee in a tree. Bee, tree! Bee and tree rhyme.",
@@ -186,11 +77,11 @@
       },
       "audio": "eng-ukg-rhyming-words-s05.mp3",
       "show": [
-        "glow5"
+        "tukbandiPlay"
       ]
     },
     {
-      "duration": 13000,
+      "duration": 27400,
       "script": {
         "hi": "माउस यानी चूहा, हाउस यानी घर। माउस, हाउस! माउस और हाउस की तुक मिलती है।",
         "en": "A mouse in a house. Mouse, house! Mouse and house rhyme.",
@@ -199,11 +90,11 @@
       },
       "audio": "eng-ukg-rhyming-words-s06.mp3",
       "show": [
-        "glow6"
+        "tukbandiPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 16600,
       "script": {
         "hi": "डक यानी बत्तख, ट्रक यानी ट्रक। डक, ट्रक! डक और ट्रक की तुक मिलती है।",
         "en": "A duck and a truck. Duck, truck! Duck and truck rhyme.",
@@ -212,7 +103,7 @@
       },
       "audio": "eng-ukg-rhyming-words-s07.mp3",
       "show": [
-        "glow7"
+        "tukbandiPlay"
       ]
     },
     {
@@ -225,7 +116,7 @@
       },
       "audio": "eng-ukg-rhyming-words-s08.mp3",
       "show": [
-        "glow8"
+        "tukbandiPlay"
       ]
     }
   ]
