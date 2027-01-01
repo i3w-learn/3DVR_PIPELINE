@@ -302,3 +302,4 @@ import './muskaan.js';
 import './savera.js';
 import './kumhaar.js';
 import './kiwaad.js';
+import './tinka.js';
