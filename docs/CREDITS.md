@@ -925,6 +925,7 @@ Their authors must be credited wherever this application is distributed.
 
 No attribution is required for these. They are listed for the record.
 
+- 3DVR pipeline project — shabd: computed by tools/build/munder-shabd.js after the outlines of whole words in Noto Sans Devanagari; photos: pictures of the lesson's own scene by tools/build/munder-cards.js, with photographs by Poly Haven (CC0) and the Moon by NASA (public domain) seen in them
 - A garden meadow of Poly Haven (Meadow), put out of focus; everything else is own work, made from numbers
 - Carol Stripling — "Baa! Baa! Black Sheep", from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Carol Stripling — "Dickory Dock", from the LibriVox recording of The Baby's Songbook by Walter Crane

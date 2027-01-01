@@ -305,3 +305,4 @@ import './kiwaad.js';
 import './tinka.js';
 import './nazara.js';
 import './kaanch.js';
+import './munder.js';
