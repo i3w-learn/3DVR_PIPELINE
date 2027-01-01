@@ -83,6 +83,18 @@ Their authors must be credited wherever this application is distributed.
 - **jellyfish** — Poly Pizza — "Jellyfish" by Poly by Google
 - **kangaroo** — Poly Pizza — "Kangaroo" by Poly by Google
 - **kite** — Poly Pizza — "Kite" by Poly by Google
+- **kumhaarbear** — Sketchfab — "Realistic Animated Bear 3D Model" by WildMesh 3D
+- **kumhaarcoconut** — Sketchfab — "coconut" by viettextures
+- **kumhaarcoconuthalf** — Sketchfab — "coconut Half _ANIL" by aniljaco
+- **kumhaardamru** — Sketchfab — "Damru - 3d model - Small Two Headed Drum - India" by Perfect 3D Assets
+- **kumhaardhol** — Sketchfab — "Bihu Dhol" by Dangor maina
+- **kumhaarelephant** — Sketchfab — "African Elephant" by jimmyho905
+- **kumhaarfruitbowl** — Sketchfab — "Fruit Bowl" by Meerschaum Digital
+- **kumhaarfruitcart** — Sketchfab — "Low Poly African Market Cart–Fruit Vendor Stall" by KidBi-Gaming
+- **kumhaarlion** — Sketchfab — "realistic Lion 3d model" by Tarun.Teja
+- **kumhaarmelonslice** — Sketchfab — "slice of watermelon" by sv1nks
+- **kumhaarthali** — Sketchfab — "Indian Thali ( FREE )" by rajatnidaria
+- **kumhaaryak** — Sketchfab — "yak" by toro ardido modelos 3d
 - **ladybug** — Poly Pizza — "Ladybug" by Poly by Google
 - **lion** — Poly Pizza — "Lion" by Poly by Google
 - **monkey** — Poly Pizza — "monkey" by Poly by Google
@@ -247,7 +259,7 @@ Their authors must be credited wherever this application is distributed.
 - **realegg** — Sketchfab — "Egg" by Bandit
 - **realeggplant** — Sketchfab — "Eggplant" by negar
 - **realeleloco** — Sketchfab — "Train | Locomotive, Electric locomotive VL60" by Nikcore
-- **realelephant** — Sketchfab — "African Elephant"
+- **realelephant** — Sketchfab — "African Elephant" by jimmyho905
 - **realenvelope** — Sketchfab — "Envelope" by DrewA
 - **realfairstall** — Sketchfab — "Medieval Stall" by andrea.chierchia
 - **realfairtent** — Sketchfab — "Vintage Circus Tent" by Evan16
@@ -316,7 +328,7 @@ Their authors must be credited wherever this application is distributed.
 - **realhoney** — Sketchfab — "CC0 - Honey Pot" by plaggy
 - **realhoneybee** — Sketchfab — "Bee (Low Poly)" by EsiHere
 - **realhoopstand** — Sketchfab — "Basketball Hoop Panel" by Nimrod Assaf
-- **realhorse** — Sketchfab — "Horse" (28 clips)
+- **realhorse** — Sketchfab — "Horse" (28 clips) by Henry S
 - **realhouseboat** — Sketchfab — "Houseboat" by neutralize
 - **realhousefly** — Sketchfab — "Fly" by victorberdugo1
 - **realhouseflylight** — Sketchfab — "Fly" by victorberdugo1
@@ -958,6 +970,7 @@ No attribution is required for these. They are listed for the record.
 - Own work, made from numbers by tools/build/pitara-pictures.js, tools/build/pitara-car.js, tools/build/pitara-girna.js and tools/build/pitara-cards.js
 - Own work, made from numbers by tools/build/poshak-sew.js, poshak-cloth.js, poshak-print.js, poshak-saree.js, poshak-form.js, poshak-face.js, poshak-skin.js, poshak-hair.js, poshak-body.js and poshak-aangan.js; the cards are photographs of it by poshak-cards.js
 - Own work, made from numbers by tools/build/rasoighar-make.js (with -form, -heads, -skin, -hair, -body, -cloth, -net, -people) and tools/build/rasoighar-pictures.js
+- Own work, written by tools/build/kumhaar-akshar.js from the outlines of Noto Sans Devanagari (Google, SIL Open Font License 1.1)
 - Own work: photographs of this project's own three-dimensional things, taken by tools/build/road-cards.js; the bend of the road, the bucket and the cap are modelled in that script.
 - Poly Haven (polyhaven.com) — Herringbone Parquet (Jenelle van Heerden, Sergej Majboroda), Oak Veneer 01 (Jenelle van Heerden), painted_plaster_wall (photographed surfaces, all CC0), and the far view behind the windows, a small blurred piece of the photograph "Ninomaru Teien" by Poly Haven (CC0), https://polyhaven.com/a/ninomaru_teien; everything else made by this project
 - Poly Haven (polyhaven.com): red_sandstone_pavement, white_rough_plaster, sandstone_cracks, weathered_brown_planks, and the bark of the neem out of the sheet of barks of evs-nur-trees (japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore; all CC0) — photographed surfaces; everything else made by this project

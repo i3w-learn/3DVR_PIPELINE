@@ -1,0 +1,27 @@
+/**
+ * The long skirt of hair at the belly, the legs and the throat of the yak of "व्यंजन" (kumhaar-cheez.js), and the trunk that the elephant lifts. (jhaalar: fringe.)
+ *
+ * The hair is a few hundred thin sheets that hang from the skin where it looks to the side; each is cut into strands by a small picture made of numbers. Registers nothing.
+ */
+import { V } from './kumhaar-karigar.js';
+import { clamp01, mix, numbers, quiet, some } from './kumhaar-stuff.js';
+
+/** Hangs hair on `mesh` (laid out in metres, its foot at 0), `high` tall. */
+export function jhaalar(on, mesh, high, bin) {
+  const g = mesh.geometry, p = g.attributes.position, n = g.attributes.normal, ix = g.index, T = ix ? ix.count / 3 : p.count / 3, at = (i) => (ix ? ix.getX(i) : i), a = V(), b = V(), c = V(), m = V(), N = V(), spots = []; let sum = 0;
+  for (let t = 0; t < T; t += 1) { const [i, j, k] = [at(t * 3), at(t * 3 + 1), at(t * 3 + 2)]; a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, j); c.fromBufferAttribute(p, k); m.copy(a).add(b).add(c).divideScalar(3); N.set(n.getX(i) + n.getX(j) + n.getX(k), n.getY(i) + n.getY(j) + n.getY(k), n.getZ(i) + n.getZ(j) + n.getZ(k)).normalize(); const y = m.y / high; if (y < 0.20 || y > 0.56 || Math.abs(N.y) > 0.65) continue; const big = b.clone().sub(a).cross(c.clone().sub(a)).length(); sum += big * (y < 0.42 ? 1.6 : 0.7); spots.push([sum, m.clone(), N.clone(), y]); }
+  const P = [], Q = [], U = [], C = [], dark = new THREE.Color('#120c09'), pale = new THREE.Color('#33241a'), hue = new THREE.Color(), side = V(), out = V(), MANY = 420; for (let q = 0; q < MANY && spots.length; q += 1) { const want = ((q + some(q, 1)) / MANY) * sum, s = spots.find((o) => o[0] >= want) ?? spots.at(-1), [, o, w, y] = s, long = high * (0.19 + 0.09 * some(q, 2)) * mix(1.1, 0.8, clamp01((y - 0.25) / 0.3)), wide = high * (0.036 + 0.026 * some(q, 3)); out.set(w.x, 0, w.z).normalize(); side.set(out.z, 0, -out.x).multiplyScalar(wide); const foot = Math.max(high * 0.075, o.y - long), sway = (some(q, 4) - 0.5) * 0.35 * wide; hue.copy(dark).lerp(pale, 0.15 + 0.6 * some(q, 5) ** 2); const cell = Math.floor(some(q, 6) * 4) / 4, X = [[-0.5, 0], [0.5, 0], [-0.5, 1], [0.5, 1]].map(([u, v]) => [o.x + side.x * u + out.x * (0.004 + 0.022 * v) * 1 + side.x * sway * v * 8, mix(o.y + 0.012, foot, v), o.z + side.z * u + out.z * (0.004 + 0.022 * v) + side.z * sway * v * 8, cell + (u + 0.5) * 0.25, 1 - v]); for (const k of [0, 2, 1, 1, 2, 3]) { P.push(X[k][0], X[k][1], X[k][2]); Q.push(w.x, 0.35, w.z); U.push(X[k][3], X[k][4]); const e = 0.7 + 0.5 * (1 - X[k][4]); C.push(hue.r * e, hue.g * e, hue.b * e); } }
+  const f = new THREE.BufferGeometry(); for (const [k, l, z] of [['position', P, 3], ['normal', Q, 3], ['uv', U, 2], ['color', C, 3]]) f.setAttribute(k, new THREE.Float32BufferAttribute(l, z)); const map = numbers(256, 128, (u, v) => { const x = u * 4, k = Math.floor(x), h = (x - k) * 26, i = Math.floor(h), own = some(i + k * 31, 7), end = 0.06 + 0.62 * own ** 1.5, d = Math.abs(h - i - 0.5 - 0.25 * Math.sin(v * 5 + own * 9)), rim = Math.min(1, Math.min(x - k, 1 - x + k) * 14); return [0.75 + 0.5 * own, 0.75 + 0.5 * own, 0.75 + 0.5 * own, clamp01((v - end) * 5) * clamp01((1.0 - 0.42 * some(i + k * 57, 3) - v) * 9) * clamp01((0.62 - d) * 4) * rim]; }, { srgb: false });
+  const stuff = new THREE.MeshStandardMaterial({ map, alphaTest: 0.42, side: THREE.DoubleSide, vertexColors: true, roughness: 0.75, envMapIntensity: 0.6 }); bin.push(f, map, stuff); const hair = quiet(new THREE.Mesh(f, stuff), true); hair.frustumCulled = false; on.add(hair); return hair;
+}
+
+/** How far each of the twelve joints of a trunk turns when it is held up to trumpet, from the head to the tip (in all about 165 degrees). */
+const BEND = [0.14, 0.27, 0.38, 0.40, 0.38, 0.33, 0.28, 0.24, 0.18, 0.12, 0.05, 0.0];
+/** The joints of the trunk under `root`, and which way it goes up: about the axis from ear to ear. */
+export function soond(root) { const bones = [], ends = {}; root.traverse((b) => { const k = /^RigTrunk(\d+)_/.exec(b.name); if (k) bones[Number(k[1]) - 1] = b; if (/^RigTail1_/.test(b.name)) ends.tail = b; if (/^RigHead_/.test(b.name)) ends.head = b; }); return bones.length === 12 && ends.tail ? { bones, ...ends, q: new THREE.Quaternion(), w: new THREE.Quaternion(), a: V(), b: V() } : null; }
+/** Before the walk moves the bones they go back to where the walk had put them: it writes only what has changed. */
+export function rests(s) { s.bones.forEach((b, i) => { if (s.was) b.quaternion.copy(s.was[i]); }); }
+/** Lifts it by `k` (0 to 1), over what its walk does with it. Gives back where its tip is, in the room of `on`. */
+export function lifts(s, k, on, sway = 0) {
+  s.was ??= s.bones.map(() => new THREE.Quaternion()); s.bones.forEach((b, i) => s.was[i].copy(b.quaternion)); s.head.updateWorldMatrix(true, true); s.tail.updateWorldMatrix(true, false); s.a.setFromMatrixPosition(s.head.matrixWorld); s.b.setFromMatrixPosition(s.tail.matrixWorld); const ahead = s.a.clone().sub(s.b); ahead.y = 0; ahead.normalize(); const axis = V(0, -1, 0).cross(ahead).normalize(); for (const [i, b] of s.bones.entries()) { b.getWorldQuaternion(s.w); const own = axis.clone().applyQuaternion(s.w.invert()); b.quaternion.multiply(s.q.setFromAxisAngle(own, BEND[i] * k + sway * (i / 11) * k)); b.updateWorldMatrix(false, false); } const tip = V().setFromMatrixPosition(s.bones[11].matrixWorld); return on.worldToLocal(tip);
+}
