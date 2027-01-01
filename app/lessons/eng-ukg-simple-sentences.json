@@ -1,20 +1,17 @@
 {
   "id": "eng-ukg-simple-sentences",
   "template": "identify",
-  "stage": "vakyapage",
-  "notes": "UKG English \"Simple sentences\", on one calm pale blue page (app/stages/vakyapage.json). The written sentence is what is taught: big solid letters, each word on its own tile, always in one place over one low stand, the capital and the full stop in red. As the voice says each word its tile hops in; when the line is read again each tile lights and lifts in turn, as a finger moves under the words, and once more slowly after the voice for the class to read alone. Under it a small play shows what it says: the cat walks in and sits; the girl looks under her hand, a bird lands and she points; the boy runs across; the sun rises and glows and the girl fans herself; two children throw and catch a ball; a camel walks across. Step 3 shows the two rules: the T comes down big and gold beside a small t, and the full stop grows and bounces. The last step has all six sentences: the capitals light together, the full stops bounce together, and everyone waves. When each word is said, in each language, is `SAID` in tools/build/sentences.js: change it there. The play is app/src/builders/vakyanatak.js.",
+  "stage": "baoli",
+  "notes": "UKG English \"Simple sentences\", in an old step well in the desert, one day from morning to evening (app/stages/baoli.json, app/src/builders/baoli.js). On the beam of a gate the words of a sentence stand up one by one, each as it is spoken: thick stone letters in the forms children learn, the capital of gold. Then a round red stone drops in, the full stop, and only then the sentence comes true: the cat sits, a bird comes, the boy runs, the sun is hot, three friends play ball, the camel walks. Step 3 shows the capital and the stop alone and big. After the second reading the red stone lies on the low wall and waits for a touch; it goes back by itself. When each word is said, in each language: tools/build/sentences-times.json. Words, times and layout come from tools/build/sentences.js: change them there.",
   "objects": [
     {
       "id": "vakyaPlay",
-      "build": "vakyanatak",
+      "build": "baoli",
       "contact": false,
       "params": {
-        "parts": "[{\"act\":\"hello\",\"words\":[\"The\",\"cat\",\"sits\"],\"when\":{\"en\":{\"few\":2.2,\"whole\":3.56,\"read\":[4.9,5.35,5.8]},\"hi\":{\"few\":1.5,\"whole\":3.1,\"read\":[6.15,6.6,7.05]},\"mr\":{\"few\":1.92,\"whole\":3.55,\"read\":[7.15,7.6,8.05]},\"or\":{\"few\":2.43,\"whole\":4.3,\"read\":[8.16,8.61,9.06]}}},{\"act\":\"cat\",\"words\":[\"The\",\"cat\",\"sits\"],\"when\":{\"en\":[[0.2,0.52,0.78],[2.68,2.84,3.08],[5.08,5.63,6.18]],\"hi\":[[0.3,0.48,0.74],[3.08,3.58,4.08],[6.08,6.63,7.18]],\"mr\":[[0.2,0.48,0.72],[3.43,3.93,4.43],[6.43,6.98,7.53]],\"or\":[[0.32,0.74,0.97],[3.88,4.38,4.88],[6.88,7.43,7.98]]}},{\"act\":\"rules\",\"words\":[\"The\",\"cat\",\"sits\"],\"when\":{\"en\":{\"capital\":2.34,\"stop\":4.68},\"hi\":{\"capital\":1.74,\"stop\":3.66},\"mr\":{\"capital\":2.3,\"stop\":4.4},\"or\":{\"capital\":1.3,\"stop\":4.04}}},{\"act\":\"bird\",\"words\":[\"I\",\"see\",\"a\",\"bird\"],\"when\":{\"en\":[[0.25,0.6,0.84,1.02],[3.22,3.42,3.62,3.82],[5.82,6.37,6.92,7.47]],\"hi\":[[0.31,0.48,0.7,0.86],[3.94,4.44,4.94,5.44],[7.44,7.99,8.54,9.09]],\"mr\":[[0.21,0.36,0.62,0.86],[4.22,4.72,5.22,5.72],[7.72,8.27,8.82,9.37]],\"or\":[[0.32,0.52,0.94,1.16],[4.57,5.07,5.57,6.07],[8.07,8.62,9.17,9.72]]}},{\"act\":\"boy\",\"words\":[\"The\",\"boy\",\"runs\"],\"when\":{\"en\":[[0.2,0.52,0.8],[2.94,3.1,3.36],[5.36,5.91,6.46]],\"hi\":[[0.26,0.42,0.7],[3.15,3.65,4.15],[6.15,6.7,7.25]],\"mr\":[[0.24,0.44,0.7],[3.47,3.97,4.47],[6.47,7.02,7.57]],\"or\":[[0.32,0.62,0.95],[3.66,4.16,4.66],[6.66,7.21,7.76]]}},{\"act\":\"sun\",\"words\":[\"The\",\"sun\",\"is\",\"hot\"],\"when\":{\"en\":[[0.2,0.54,0.9,1.14],[3.05,3.2,3.5,3.74],[5.74,6.29,6.84,7.39]],\"hi\":[[0.27,0.42,0.66,0.9],[3.07,3.57,4.07,4.57],[6.57,7.12,7.67,8.22]],\"mr\":[[0.21,0.42,0.85,1.06],[3.93,4.43,4.93,5.43],[7.43,7.98,8.53,9.08]],\"or\":[[0.31,0.58,1.08,1.36],[3.83,4.33,4.83,5.33],[7.33,7.88,8.43,8.98]]}},{\"act\":\"ball\",\"words\":[\"We\",\"play\",\"ball\"],\"when\":{\"en\":[[0.24,0.56,0.85],[2.95,3.15,3.38],[5.38,5.93,6.48]],\"hi\":[[0.31,0.47,0.7],[3.33,3.83,4.33],[6.33,6.88,7.43]],\"mr\":[[0.2,0.53,0.72],[3.51,4.01,4.51],[6.51,7.06,7.61]],\"or\":[[0.32,0.76,0.97],[3.76,4.26,4.76],[6.76,7.31,7.86]]}},{\"act\":\"camel\",\"words\":[\"The\",\"camel\",\"walks\"],\"when\":{\"en\":[[0.24,0.52,0.82],[2.82,3.06,3.34],[5.34,5.89,6.44]],\"hi\":[[0.3,0.45,0.84],[3.37,3.87,4.37],[6.37,6.92,7.47]],\"mr\":[[0.2,0.46,0.94],[3.5,4,4.5],[6.5,7.05,7.6]],\"or\":[[0.32,0.76,1.26],[3.77,4.27,4.77],[6.77,7.32,7.87]]}},{\"act\":\"list\",\"when\":{\"en\":{\"capital\":0.36,\"stop\":2.12,\"well\":3.78},\"hi\":{\"capital\":0.74,\"stop\":2.55,\"well\":3.99},\"mr\":{\"capital\":1.3,\"stop\":3.45,\"well\":4.65},\"or\":{\"capital\":1,\"stop\":2.8,\"well\":4.04}}}]",
-        "stand": 0.4,
-        "wide": 1.7,
-        "deep": 0.5
+        "plan": "{\"lines\":[[\"The\",\"cat\",\"sits\"],[\"I\",\"see\",\"a\",\"bird\"],[\"The\",\"boy\",\"runs\"],[\"The\",\"sun\",\"is\",\"hot\"],[\"We\",\"play\",\"ball\"],[\"The\",\"camel\",\"walks\"]],\"steps\":[{\"number\":1,\"act\":\"hello\",\"length\":12,\"line\":4,\"words\":[\"We\",\"play\",\"ball\"],\"at\":{\"en\":{\"few\":2.2,\"whole\":3.56,\"read\":4.9},\"hi\":{\"few\":1.5,\"whole\":3.1,\"read\":6.15},\"mr\":{\"few\":1.92,\"whole\":3.55,\"read\":7.15},\"or\":{\"few\":2.43,\"whole\":4.3,\"read\":8.16}}},{\"number\":2,\"act\":\"cat\",\"length\":12,\"line\":0,\"words\":[\"The\",\"cat\",\"sits\"],\"at\":{\"en\":{\"read1\":[0.38,0.52,0.86],\"read2\":[2.68,2.84,3.08],\"end\":4.1},\"hi\":{\"read1\":[0.3,0.52,0.78],\"mean\":1.38,\"end\":2.53},\"mr\":{\"read1\":[0.2,0.48,0.76],\"mean\":1.5,\"end\":2.88},\"or\":{\"read1\":[0.32,0.72,0.97],\"mean\":1.85,\"end\":3.33}}},{\"number\":3,\"act\":\"rules\",\"length\":10,\"line\":0,\"words\":[\"The\",\"cat\",\"sits\"],\"at\":{\"en\":{\"capital\":2.34,\"stop\":4.68},\"hi\":{\"capital\":1.74,\"stop\":3.66},\"mr\":{\"capital\":2.3,\"stop\":4.4},\"or\":{\"capital\":1.3,\"stop\":4.04}}},{\"number\":4,\"act\":\"bird\",\"length\":22.5,\"line\":1,\"words\":[\"I\",\"see\",\"a\",\"bird\"],\"at\":{\"en\":{\"read1\":[0.38,0.52,0.7,0.84],\"read2\":[3.22,3.42,3.62,3.82],\"end\":4.8},\"hi\":{\"read1\":[0.31,0.48,0.7,0.86],\"mean\":1.45,\"end\":3.39},\"mr\":{\"read1\":[0.21,0.38,0.62,0.86],\"mean\":1.8,\"end\":3.67},\"or\":{\"read1\":[0.32,0.54,0.94,1.12],\"mean\":1.85,\"end\":4.02}},\"game\":{\"right\":1,\"x\":0.1,\"hide\":[3],\"cards\":[\"ball\",\"bird\",\"cat\"],\"en\":{\"ask\":\"Which word is missing?\",\"yes\":\"Yes! I see a bird.\",\"wrong\":\"Look again. What does the girl see?\"},\"hi\":{\"ask\":\"कौन-सा शब्द छूट गया है?\",\"yes\":\"हाँ! I see a bird.\",\"wrong\":\"फिर देखो। लड़की क्या देख रही है?\"},\"mr\":{\"ask\":\"कोणता शब्द राहिला आहे?\",\"yes\":\"हो! I see a bird.\",\"wrong\":\"पुन्हा पाहा. मुलगी काय पाहते आहे?\"},\"or\":{\"ask\":\"କେଉଁ ଶବ୍ଦଟି ନାହିଁ?\",\"yes\":\"ହଁ! I see a bird.\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ। ଝିଅଟି କ’ଣ ଦେଖୁଛି?\"}}},{\"number\":5,\"act\":\"boy\",\"length\":25,\"line\":2,\"words\":[\"The\",\"boy\",\"runs\"],\"at\":{\"en\":{\"read1\":[0.38,0.52,0.8],\"read2\":[2.94,3.1,3.36],\"end\":4.71},\"hi\":{\"read1\":[0.26,0.42,0.7],\"mean\":1.25,\"end\":2.6},\"mr\":{\"read1\":[0.24,0.42,0.7],\"mean\":1.5,\"end\":2.92},\"or\":{\"read1\":[0.32,0.62,0.95],\"mean\":1.7,\"end\":3.11}},\"game\":{\"right\":2,\"x\":0.34,\"kind\":\"pictures\",\"cards\":[\"cat\",\"sun\",\"boy\"],\"en\":{\"ask\":\"Which picture goes with the sentence?\",\"yes\":\"Yes! The boy runs.\",\"wrong\":\"Read it again. Who runs?\"},\"hi\":{\"ask\":\"इस वाक्य का चित्र कौन-सा है?\",\"yes\":\"हाँ! The boy runs.\",\"wrong\":\"फिर पढ़ो। कौन दौड़ता है?\"},\"mr\":{\"ask\":\"या वाक्याचे चित्र कोणते?\",\"yes\":\"हो! The boy runs.\",\"wrong\":\"पुन्हा वाचा. कोण धावतो?\"},\"or\":{\"ask\":\"ଏହି ବାକ୍ୟର ଚିତ୍ର କେଉଁଟି?\",\"yes\":\"ହଁ! The boy runs.\",\"wrong\":\"ଆଉ ଥରେ ପଢ। କିଏ ଦୌଡ଼େ?\"}}},{\"number\":6,\"act\":\"sun\",\"length\":23,\"line\":3,\"words\":[\"The\",\"sun\",\"is\",\"hot\"],\"at\":{\"en\":{\"read1\":[0.38,0.54,0.9,1.14],\"read2\":[3.05,3.2,3.5,3.74],\"end\":4.86},\"hi\":{\"read1\":[0.27,0.42,0.7,0.9],\"mean\":1.4,\"end\":2.52},\"mr\":{\"read1\":[0.21,0.42,0.85,1],\"mean\":1.5,\"end\":3.38},\"or\":{\"read1\":[0.31,0.58,1.08,1.36],\"mean\":2,\"end\":3.28}},\"game\":{\"right\":2,\"x\":-0.19,\"hide\":\"stop\",\"cards\":[\"sun\",\"is\",\"hot\"],\"en\":{\"ask\":\"After which word does the full stop go?\",\"yes\":\"Yes! The full stop goes at the end.\",\"wrong\":\"Look for the last word.\"},\"hi\":{\"ask\":\"पूर्ण विराम किस शब्द के बाद आएगा?\",\"yes\":\"हाँ! पूर्ण विराम अंत में आता है।\",\"wrong\":\"आख़िरी शब्द ढूँढो।\"},\"mr\":{\"ask\":\"पूर्णविराम कोणत्या शब्दानंतर येईल?\",\"yes\":\"हो! पूर्णविराम शेवटी येतो.\",\"wrong\":\"शेवटचा शब्द शोधा.\"},\"or\":{\"ask\":\"ପୂର୍ଣ୍ଣଚ୍ଛେଦ କେଉଁ ଶବ୍ଦ ପରେ ଆସିବ?\",\"yes\":\"ହଁ! ପୂର୍ଣ୍ଣଚ୍ଛେଦ ଶେଷରେ ଆସେ।\",\"wrong\":\"ଶେଷ ଶବ୍ଦଟି ଖୋଜ।\"}}},{\"number\":7,\"act\":\"ball\",\"length\":25,\"line\":4,\"words\":[\"We\",\"play\",\"ball\"],\"at\":{\"en\":{\"read1\":[0.38,0.56,0.85],\"read2\":[2.95,3.15,3.38],\"end\":4.47},\"hi\":{\"read1\":[0.31,0.52,0.74],\"mean\":1.45,\"end\":2.78},\"mr\":{\"read1\":[0.2,0.53,0.76],\"mean\":1.3,\"end\":2.96},\"or\":{\"read1\":[0.32,0.78,0.99],\"mean\":1.75,\"end\":3.21}},\"game\":{\"right\":0,\"x\":0,\"rows\":1,\"hide\":\"cap\",\"cards\":[\"W\",\"e\",\"b\"],\"en\":{\"ask\":\"Which is the capital letter?\",\"yes\":\"Yes! W is a capital letter.\",\"wrong\":\"Look at the start of the sentence.\"},\"hi\":{\"ask\":\"बड़ा अक्षर कौन-सा है?\",\"yes\":\"हाँ! W बड़ा अक्षर है।\",\"wrong\":\"वाक्य की शुरुआत देखो।\"},\"mr\":{\"ask\":\"मोठे अक्षर कोणते?\",\"yes\":\"हो! W हे मोठे अक्षर आहे.\",\"wrong\":\"वाक्याची सुरुवात पाहा.\"},\"or\":{\"ask\":\"ବଡ଼ ଅକ୍ଷର କେଉଁଟି?\",\"yes\":\"ହଁ! W ବଡ଼ ଅକ୍ଷର।\",\"wrong\":\"ବାକ୍ୟର ଆରମ୍ଭ ଦେଖ।\"}}},{\"number\":8,\"act\":\"camel\",\"length\":23.5,\"line\":5,\"words\":[\"The\",\"camel\",\"walks\"],\"at\":{\"en\":{\"read1\":[0.38,0.52,0.84],\"read2\":[2.82,3.06,3.34],\"end\":4.69},\"hi\":{\"read1\":[0.3,0.48,0.86],\"mean\":1.7,\"end\":2.82},\"mr\":{\"read1\":[0.2,0.46,0.94],\"mean\":1.7,\"end\":2.95},\"or\":{\"read1\":[0.32,0.76,1.26],\"mean\":1.95,\"end\":3.22}},\"game\":{\"right\":0,\"x\":-0.66,\"hide\":[1],\"cards\":[\"camel\",\"boy\",\"sun\"],\"en\":{\"ask\":\"Which word comes next?\",\"yes\":\"Yes! The camel walks.\",\"wrong\":\"Look again. Who walks?\"},\"hi\":{\"ask\":\"आगे कौन-सा शब्द आएगा?\",\"yes\":\"हाँ! The camel walks.\",\"wrong\":\"फिर देखो। कौन चल रहा है?\"},\"mr\":{\"ask\":\"पुढे कोणता शब्द येईल?\",\"yes\":\"हो! The camel walks.\",\"wrong\":\"पुन्हा पाहा. कोण चालते आहे?\"},\"or\":{\"ask\":\"ଆଗକୁ କେଉଁ ଶବ୍ଦ ଆସିବ?\",\"yes\":\"ହଁ! The camel walks.\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ। କିଏ ଚାଲୁଛି?\"}}},{\"number\":9,\"act\":\"all\",\"length\":11,\"line\":0,\"words\":[\"The\",\"cat\",\"sits\"],\"at\":{\"en\":{\"capital\":0.36,\"stop\":2.12,\"well\":3.78},\"hi\":{\"capital\":0.74,\"stop\":2.55,\"well\":3.99},\"mr\":{\"capital\":1.3,\"stop\":3.45,\"well\":4.65},\"or\":{\"capital\":1,\"stop\":2.8,\"well\":4.04}}}]}"
       },
-      "position": "0 0.4 -2.3"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -32,7 +29,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 12000,
       "script": {
         "hi": "The cat sits. — बिल्ली बैठी है।",
         "en": "The cat sits. Read it with me: the cat sits.",
@@ -58,7 +55,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 22500,
       "script": {
         "hi": "I see A bird. — मुझे एक चिड़िया दिखती है।",
         "en": "I see a bird. Read it with me: I see a bird.",
@@ -71,7 +68,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 25000,
       "script": {
         "hi": "The boy runs. — लड़का दौड़ता है।",
         "en": "The boy runs. Read it with me: the boy runs.",
@@ -84,7 +81,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 23000,
       "script": {
         "hi": "The sun is hot. — सूरज गरम है।",
         "en": "The sun is hot. Read it with me: the sun is hot.",
@@ -97,7 +94,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 25000,
       "script": {
         "hi": "We play ball. — हम गेंद खेलते हैं।",
         "en": "We play ball. Read it with me: we play ball.",
@@ -110,7 +107,7 @@
       ]
     },
     {
-      "duration": 12000,
+      "duration": 23500,
       "script": {
         "hi": "The camel walks. — ऊँट चलता है।",
         "en": "The camel walks. Read it with me: the camel walks.",
@@ -123,7 +120,7 @@
       ]
     },
     {
-      "duration": 8000,
+      "duration": 11000,
       "script": {
         "hi": "शुरू में बड़ा अक्षर, अंत में पूर्ण विराम। शाबाश बच्चो!",
         "en": "Capital letter at the start, full stop at the end. Well done, kids!",

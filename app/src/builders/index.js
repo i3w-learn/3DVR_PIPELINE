@@ -307,3 +307,4 @@ import './nazara.js';
 import './kaanch.js';
 import './munder.js';
 import './kinara.js';
+import './baoli.js';

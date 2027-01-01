@@ -1057,6 +1057,7 @@ No attribution is required for these. They are listed for the record.
 ## Own work and other sources
 
 - "Jack and Jill", from the LibriVox recording of The Baby's Opera (Walter Crane) (Public domain)
+- Made for this project from numbers alone: tools/build/baoli-make.js; girl, boy, cat and parakeet are this project's own work of the note dulaar, the second boy of the note dhalaan, the camel of the notes yatra and basera (own work)
 - Made for this project — painted out of numbers by tools/build/amrai-baag.js and tools/build/amrai-genda.js; the monkey's body by tools/build/amrai-bandar.js; the pictures on the cards, and Bandar Mama as the brass plate shows him, taken by tools/build/amrai-cards.js (Own work)
 - Made for this project — painted out of numbers by tools/build/ghati-pictures.js, tools/build/ghati-pahad.js and tools/build/ghati-deodar.js (Own work)
 - NASA, public domain, worked on by this project (tools/build/antriksh-pictures.js); the rest worked out from numbers by this project (Public domain)

@@ -28,6 +28,7 @@ export const HEADSET_BACK = {
   'eng-nur-rhyme-hickory': 0.4, // the boy at the left while the mouse runs up the clock
   'eng-nur-rhyme-jackjill': 0.4, // the two children in the hay at the left, the little tree at the right
   'eng-ukg-naming-words': 0.2, // the left edge of the album, the third card
+  'eng-ukg-simple-sentences': 0.3, // the capital of "The camel walks."
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
   'evs-ukg-butterfly-life-cycle': 0.2, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
   'evs-ukg-types-of-houses': 0.4, // the houseboat to its bow, the grown one at the right
