@@ -669,6 +669,37 @@ goes to GitHub.
   first in `remove()`: everything is then made in the dark before step 1. The component's `tick` must be a pure sum of the
   lesson's clock. Measure it: no task over 0.3 s after step 1 begins.
 
+### VR friendly: a must before a lesson is handed over
+
+The owner asked for this in plain words: "not too near my eyes and not too far from my eyes". Measure it in the lens view, never in
+the flat page. The lens view is a local server: `PORT=4994 TARGET=http://localhost:<lesson port> node <main checkout>/.work/vrview/server.mjs`.
+
+- DISTANCE. The taught thing, its word and the cards stand 1.0 to 3.0 m from the eyes (best 1.3 to 2.5 m), straight ahead: within
+  15° to the side, between 20° below and 10° above the eye. Nothing nearer than 0.75 m. `scripts/distance.mjs` prints every step.
+- WHOLE IN THE LENS. Cards and words at most 0.95 of the rim (`scripts/lenscards.mjs`). Look at a lens picture of EVERY step.
+- THE ROOM STANDS UPRIGHT. Never tip or roll the set to show a table top: lay the thing on a slanted board. The child's own view never
+  moves or zooms by itself: bring the thing nearer, or change the place in a short soft dark blink.
+- THE POINTER ENDS AT 40 m. A windmill, cart or tree farther away cannot be touched in a headset though the mouse reaches it.
+  `tick(sec, eye)` of `phulwari-touch.js` brings its touch ball to 30 m in the same line of sight; check with `scripts/farray.mjs`.
+- WEIGHT counts both eyes and the shadow: at most 168,000 triangles and 150 draw calls an eye through one whole unbroken play.
+- All of this is a picture on a Mac, not a headset. Say "not tried in a headset".
+
+### Sound under the voice
+
+- A lesson with only a voice is silent between its lines, and the owner noticed. Every lesson without a song of its own gets soft
+  music: `music: musicOf('<id>')` in its build tool, and its id in `tools/lib/lesson-music.js`. Leave it out where sounds are taught.
+- The tunes are our own, made by `tools/build/background-music.js` with CC0 notes. Check with `scripts/musicplay.mjs`: it must play,
+  go round, stop at Pause and come back at Resume. Safari stays silent until the page is clicked once.
+
+### Small faults found late
+
+- Dark `still.mjs` pictures: the opening fade is caught. Take them with `shoot.mjs`.
+- A rope, string or handle must be tied to the true moving end, worked out each frame, or it comes loose when the thing swings.
+- A floating board needs a post or a string; a bird must grip its branch; stray hairs are read as cracks.
+- A touch that gets no answer in `clicks.mjs`: try it again later in the step before calling it a fault; the thing may be moving.
+- One fault under load is not a fault yet: play the old and the new version side by side, then believe it.
+- Own work is written "own work" in a licence note, not "CC0"; a mixed note names both.
+
 ## 9. Doing many lessons at once
 
 One agent per lesson, each in its own worktree on its own port, each given the full brief in

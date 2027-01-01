@@ -1,0 +1,10 @@
+// node musicplay.mjs <base .../app/> <ids,comma> : does the soft music really sound, go round, hold at Pause, come back, and stay under the voice?
+import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire(path.join(process.cwd(), 'package.json'))('playwright-core');
+const [base, ids] = process.argv.slice(2), b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] });
+for (const id of ids.split(',')) { const c = await b.newContext({ viewport: { width: 900, height: 600 } }), p = await c.newPage(), bad = []; p.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) bad.push(r.url().split('/').pop()); }); p.on('pageerror', (e) => bad.push(e.message));
+  await p.goto(`${base}?role=teacher&lesson=${id}&lang=hi`); await p.waitForFunction(() => document.querySelector('#position')?.textContent.includes('/'), null, { timeout: 60000 }); await p.mouse.click(450, 200); await p.waitForTimeout(3500);
+  const look = () => p.evaluate(() => { const g = (q) => { const s = document.querySelector(q)?.components?.sound, a = s?.pool?.children?.[0]; return { on: Boolean(a?.isPlaying), loop: a?.getLoop?.(), volume: a ? Math.round(a.getVolume() * 100) / 100 : null, file: (s?.data?.src ?? '').split('/').pop(), engine: a?.context?.state, positional: a?.type }; }; return { music: g('#music'), voice: g('#voice') }; });
+  const hit = (w) => p.evaluate((q) => [...document.querySelectorAll('button')].find((x) => x.textContent.includes(q))?.click(), w);
+  const on = await look(); await hit('Pause'); await p.waitForTimeout(500); const held = await look(); await hit('Resume'); await p.waitForTimeout(800); const back = await look(); await hit('Next'); await p.waitForTimeout(1500); const next = await look();
+  console.log(id, JSON.stringify(on), '| paused', held.music.on, '| resumed', back.music.on, '| next step', next.music.on, '| faults', bad.join(',') || 'none'); await c.close(); }
+await b.close();
