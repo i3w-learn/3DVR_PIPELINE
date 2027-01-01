@@ -31,7 +31,7 @@ export const HEADSET_BACK = {
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
   'evs-ukg-butterfly-life-cycle': 0.2, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
   'evs-ukg-types-of-houses': 0.4, // the houseboat to its bow, the grown one at the right
-  'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND
+  'gk-ukg-land-water-forms': 0.2, // the grandfather at the right, the carpet whole
   'hin-nur-kavita-hathi': 0.2, // the third card, the wide lines of the whole song
   'hin-nur-kavita-machhli': 0.6, // the first letter of each line
   'hin-ukg-anusvar-chandrabindu': 0.6, // the girl at the left

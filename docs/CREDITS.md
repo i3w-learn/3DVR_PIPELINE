@@ -100,6 +100,16 @@ Their authors must be credited wherever this application is distributed.
 - **monkey** — Poly Pizza — "monkey" by Poly by Google
 - **motorcycle** — Poly Pizza — "Motorcycle" by Poly by Google
 - **mouse** — Poly Pizza — "Mouse" by Poly by Google
+- **nazarabaaz** — Sketchfab — "animated EAGLE" by Asim3d
+- **nazarabail** — Sketchfab — "Zebu Bull" by Mily
+- **nazaraboat** — Sketchfab — "Old Rowboat" by TooManyDemons
+- **nazaracamel** — Sketchfab — "Camel" by eb78
+- **nazarakabutar** — Sketchfab — "Pigeon" by kenchoo
+- **nazarakisan** — Sketchfab — "Indian Old man" by Yash.
+- **nazaraminar** — Sketchfab — "Phare de Ouistreham LOWPOLY" by Vlasov Daniil
+- **nazaraship** — Sketchfab — "Cargo Ship - V2 PBR" by akbunnyz
+- **nazaratota** — Sketchfab — "parrot rebuilt" by kenchoo
+- **nazarawhale** — Sketchfab — "Ballena" by pepetrincado
 - **nest** — Poly Pizza — "Birds nest" by Poly by Google
 - **owl** — Poly Pizza — "Great horned owl" by Poly by Google
 - **panda** — Poly Pizza — "Panda" by Poly by Google
@@ -995,6 +1005,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Haven — painted_plaster_wall, red_plaster_weathered, yellow_plaster, red_bricks_04, marble_01, white_sandstone_blocks_02, red_sandstone_pavement, blue_painted_planks, wood_shutter, painted_metal_shutter, clay_roof_tiles_02, concrete_floor_worn_001, pavement_06, asphalt_floor, corrugated_iron_02, gravel_floor, dirt_floor (all CC0)
 - Poly Haven: artist_workshop by Oliksiy Yakovlyev (tonemapped picture)
 - Poly Haven: bamboo_veneer (Jenelle van Heerden), bamboo_wall_02 and clay_plaster (Amal Kumar), clay_floor_001 and wood_table_worn (Dimitrios Savva, Rico Cilliers), reed_roof_03 (Rob Tuytel), 1k photo textures; everything else drawn by this project
+- Poly Haven: cliff_side, rock_face_03, aerial_rocks_02, rocky_terrain_02, aerial_grass_rock, snow_field_aerial, aerial_beach_01, old_sandstone_02, red_sandstone_pavement (photo textures) and kloofendal_48d_partly_cloudy_puresky (sky photograph); everything else drawn by this project
 - Poly Haven: japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore, dirt_floor, thatch_roof_angled (1k photo textures); everything else drawn by this project
 - Poly Haven: japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore, dirt_floor, thatch_roof_angled (1k photo textures); everything else made from numbers by this project (tools/build/subah-*.js)
 - Poly Haven: oak_wood_planks and wood_floor_worn by Dimitrios Savva; wood_table_worn by Dimitrios Savva and Rico Cilliers; plastered_wall_04 by Rob Tuytel; brick_wall_09 by Rob Tuytel and Matterfield; dark_wood by Dario Barresi, Dimitrios Savva and Rico Cilliers; HDRI meadow_2 by Sergej Majboroda (its tonemapped picture, blurred, behind the window); everything else made in this project
