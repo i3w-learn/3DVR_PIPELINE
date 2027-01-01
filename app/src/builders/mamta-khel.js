@@ -16,7 +16,7 @@ import { after, clamp01, during, mix, pop } from './mamta-stuff.js';
 
 const still = (m) => { m.userData.castShadow = false; m.userData.receiveShadow = false; return m; };
 /** The row: its middle card, how far apart, how large; in the glasses it stands nearer to the middle, where the round rim cuts nothing. */
-const ROW = { x: -1.165, y: 2.12, z: -1.60, gap: 0.665, size: 0.96, ask: 0.445 }, WORN = { x: -0.74, y: 1.94, z: -1.95, gap: 0.665, size: 0.94, ask: 0.445 }, BESIDE = { ...WORN, x: -1.07, size: 0.87 }; // beside the tall cow it stands further to the left
+const ROW = { x: -1.165, y: 2.12, z: -1.60, gap: 0.665, size: 0.96, ask: 0.445 }, WORN = { x: -0.74, y: 1.94, z: -1.95, gap: 0.665, size: 0.94, ask: 0.445 }; // the play says where it stands in each step (`worn` and `sign`, mamta-acts.js)
 const R = 0.205, RISE = 0.5, OPEN = 1.1, FLY = 0.35, FLIGHT = 1.15, INK = '#4a1f16', NAMES = ['cow', 'ewe', 'dog', 'cat', 'hen'], A = new THREE.Vector3(), B = new THREE.Vector3();
 
 export class MaaKhel extends Khel {
@@ -51,7 +51,7 @@ export class MaaKhel extends Khel {
   get asking() { return this.playing && this.open(this.step.game.right); }
   /** How much of the air over the yard belongs to the game just now: then the written words go. */
   get here() { return this.playing ? during(this.last, this.yours - 0.35, this.right + 1.75, 0.4) : 0; }
-  get row() { if (!this.worn) return ROW; const r = this.step?.game?.cards?.[this.step.game.right] === 'cow' ? BESIDE : WORN; return { ...r, y: r.y + (this.up ?? 0) }; }
+  get row() { if (!this.worn) return ROW; const [, , x = WORN.x, y = WORN.y, size = WORN.size] = this.sign ?? []; return { ...WORN, x, size, y: y + (this.up ?? 0) }; }
   at(i) { const r = this.row; return [r.x + (i - 1) * r.gap * r.size, r.y, r.z]; }
 
   /** `home`: the place in the room where the flowers open. */

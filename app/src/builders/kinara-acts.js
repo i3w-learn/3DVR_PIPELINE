@@ -15,7 +15,8 @@ import { after, arc, blend, clamp01, during, mix, pop, smooth } from './kinara-s
 export const JOY = { smile: 1.1, glad: 0.02, browUp: 0.32, wide: 0.45 }, WATCH = { smile: 1.0, browUp: 0.30, wide: 0.5 }, WONDER = { smile: 0.55, oh: 0.40, browUp: 0.75, wide: 0.9 }, LAUGH = { laugh: 0.95, smile: 0.45, glad: 0.10, browUp: 0.32, wide: 0.2 };
 const V = (a) => new THREE.Vector3(...a);
 /** The flat picture: where the eye is in the set, how long the lens is (pixels for a metre one metre off, in a picture 1280 wide), at which height the horizon lies. In a headset the eye is at one place. */
-export const VIEW = { wide: { at: [0, 1.16, -0.5], F: 1000, line: 215 }, crab: { at: [SLAB.x + 0.06, 1.2, -1.85], F: 1040, line: 54 }, shells: { at: [SLAB.x + 0.01, 1.15, -2.02], F: 1230, line: -4 } }, WORN = [0.16, 1.15, -1.80];
+export const VIEW = { wide: { at: [0, 1.16, -0.5], F: 1000, line: 215 }, crab: { at: [SLAB.x + 0.06, 1.2, -1.85], F: 1040, line: 54 }, shells: { at: [SLAB.x + 0.01, 1.15, -2.02], F: 1230, line: -4 } }, /** In a headset: where the child's eyes are on the shore; the taught near thing is straight ahead, 1.3 to 2.2 m away. Before the crab and the shells the child sits down on the sand (the eyes are lower), at the boat they stand before its bow. The place changes only in the dark blink between two steps. */
+  WORN = { wide: [0.10, 1.15, -2.02], boat: [-1.20, 1.15, -2.00], crab: [SLAB.x + 0.12, 0.86, SLAB.z + 1.56], shells: [SLAB.x + 0.04, 0.86, SLAB.z + 1.44] };
 /** What is far, by where it stands in the wide picture: [pixel, metres away]. */
 const OUT = (px, d) => [((px - 640) / 1000) * d, 0, -0.5 - d];
 export const FAR = { sail: OUT(848, 44), light: OUT(950, 112), ships: [350, 450, 550, 646, 738].map((px) => OUT(px, 150)) };
@@ -28,7 +29,9 @@ export class Acts {
   step(i) { return this.plan.steps[i]; }
   at(i, name) { return this.step(i).at[name][this.lang] ?? this.step(i).at[name].en; }
   view(i) { return { thiscrab: 'crab', theseshells: 'shells' }[this.step(i)?.act] ?? 'wide'; }
-  cuts(a, b) { return this.view(a) !== this.view(b); }
+  /** The place of the child in a headset. */
+  seat(i) { return this.step(i)?.act === 'thisboat' ? 'boat' : this.view(i); }
+  cuts(a, b) { return this.worn ? this.seat(a) !== this.seat(b) : this.view(a) !== this.view(b); }
 
   /* ------------------------------------------------ hands and bodies */
   own(p, a) { return { at: p.toRoom(a.at), along: p.wayToRoom(a.along), palm: p.wayToRoom(a.palm), elbow: p.wayToRoom(a.elbow), hand: a.hand, lift: a.lift ?? 0 }; }
@@ -47,7 +50,7 @@ export class Acts {
   /* ------------------------------------------------ one moment */
   /** `right`: the second in which the question of this step was answered, or nothing. */
   scene(i, t, P, clock, right = null) {
-    const s = this.step(i), L = s.long, END = s.length, act = s.act, w = (n) => this.at(i, n), view = this.worn ? 'worn' : this.view(i), eye = this.worn ? WORN : VIEW[view].at, child = [eye[0], eye[1], eye[2]], M = P.mahi, B = P.bittu, q = { words: [], lit: { boat: 0, crab: 0, shells: 0, sail: 0, light: 0, ships: 0 }, light: { at: FAR.light, k: 0 }, sail: { at: FAR.sail, k: 0 }, ships: null, shells: Array(7).fill(null), pail: null, crab: null }, UP = new THREE.Quaternion();
+    const s = this.step(i), L = s.long, END = s.length, act = s.act, w = (n) => this.at(i, n), view = this.worn ? 'worn' : this.view(i), eye = this.worn ? WORN[this.seat(i)] : VIEW[view].at, child = [eye[0], eye[1], eye[2]], M = P.mahi, B = P.bittu, q = { words: [], lit: { boat: 0, crab: 0, shells: 0, sail: 0, light: 0, ships: 0 }, light: { at: FAR.light, k: 0 }, sail: { at: FAR.sail, k: 0 }, ships: null, shells: Array(7).fill(null), pail: null, crab: null }, UP = new THREE.Quaternion();
     const body = (who, home, more = {}) => { const [x, z, yaw] = home, o = { stand: [x, ground(x, z) - 0.004, z, yaw], hips: { at: [0, -0.004, 0] }, back: { pitch: 0.03 }, look: child, feel: { ...WATCH }, ...more }, p = P[who]; if (p?.done) { p.stands(...o.stand); o.legs = this.legs(p); o.arms = [0, 1].map((k) => this.hang(p, k)); } q[who] = o; return o; };
     const word = (key, from, litAt = null) => q.words.push({ key, k: clamp01((t - from + 0.06) / 0.32), lit: litAt === null ? 0 : during(t, litAt - 0.04, litAt + 0.9, 0.16, 0.4) });
     /* the two gestures of Mahi: `a` how far her hand lies on the near thing, `b` how far she points */ const near = (o, k, at, along, hand, pat = 0) => { if (!M.done || k <= 0) return; M.stands(...o.stand); o.arms[hand] = blend(o.arms[hand], this.lies('mahi', M, hand, at, along, 0.05 * pat + 0.10 * arc(clamp01(k)) * (k < 1 ? 1 : 0)), smooth(k)); };
@@ -105,7 +108,7 @@ export class Acts {
       if (B.done) { carry(b, 1); b.arms[0] = blend(b.arms[0], this.lies('bittu', B, 0, [SLAB.x - SLAB.a + 0.10, SLAB.top, SLAB.z - 0.12], [0.75, 0, 0.5], 0.05 * pats(c)), nA); b.arms[0] = blend(b.arms[0], this.points(B, 0, sailAt), fA); b.look = fA > 0.5 ? blend(child, yonder, during(t, d, e + 0.3, 0.3)) : child; b.feel = blend(JOY, LAUGH, after(t, z, 0.3)); fun(b, B, 'cheer', z + 0.1, { hand: 0 }); fun(b, B, 'hop', z + 2.0, { hand: 0 }); fun(b, B, 'wave', z + 4.1, { mirror: true, hand: 0 }); }
       q.words.push({ key: 'this', k: clamp01((t - a + 0.06) / 0.32) * (1 - after(t, c - 0.02, 0.12)), lit: 0 }); word('these', c); q.words.push({ key: 'that', k: clamp01((t - d + 0.06) / 0.32) * (1 - after(t, e - 0.02, 0.12)), lit: 0 }); word('those', e);
     }
-    /* the shore keeps what it was given: the crab sits at the end of the rock, and when the lighthouse has been seen it walks off sideways; at the very end it is back */ if (act === 'thatlight') { const k = clamp01((t - END + 2.9) / 2.8); q.crab = k > 0 ? goes(k) : sits({ walk: SLAB.x + 0.43 }); } if (act === 'thoseships') three();
+    /* the shore keeps what it was given: the crab sits at the end of the rock, and when the lighthouse has been seen it walks off sideways; at the very end it is back */ if (act === 'thatlight') { const k = clamp01((t - END + 2.9) / 2.8); q.crab = k > 0 ? goes(k) : sits({ walk: SLAB.x + 0.43 }); } if (act === 'thoseships') three(); if (this.worn && act === 'theseshells') for (const k of [1, 4]) if (q.shells[k]) q.shells[k].size *= 1.3; /* the two small ones a little larger through the lens */
     if (s.ask && t > L - 0.25) this.asked(q, { s, t, L, END, right, body: { M, B }, child, near, farOut, fun, W: { bow, BOW, sailAt, lightAt, yonder } });
     return q;
   }

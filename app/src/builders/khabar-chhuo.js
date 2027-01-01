@@ -4,7 +4,7 @@
  * The balls that a ray meets, and what was touched when, are those of phulwari-touch.js. An answer is laid on top of what is going on anyway, from nothing back
  * to nothing; the voice goes on. (chhuo: touch!)
  */
-import { BOX, RING, SETS, TABLE, TOP, round } from './khabar-acts.js';
+import { BOX, RING, SETS, TABLE, TOP, seat } from './khabar-acts.js';
 import { HAATH } from './khabar-haath.js';
 import { WHO } from './khabar-log.js';
 import { high } from './khabar-raasta.js';
@@ -19,9 +19,9 @@ export class Chhuo extends Touch {
     super(el); this.play = play;
     for (const who of WHO) this.add(who, who === 'mithi' ? 0.24 : 0.28, (out) => { const p = play.P[who], o = play.state?.props, s = play.state?.all[who]; if (!p.done || !s?.here || !p.group.visible || !p.headTo) return false; out.copy(p.onHead(0, o?.mobiles ? -0.95 : -0.5, 0.2)).applyMatrix4(p.group.matrix); play.here.localToWorld(out); return true; });
     const thing = (n, r, at) => this.add(n, r, (out) => { if (!play.state || play.peek) return false; const v = typeof at === 'function' ? at(play.state.props) : at; if (!v) return false; out.set(...v); play.here.localToWorld(out); return true; });
-    thing('box', 0.17, (o) => (o.mobiles ? null : o.turned ? [BOX.at[0], 1.0, BOX.at[2]] : [BOX.at[0] - 0.2, 0.95, BOX.at[2]])); for (const q of [0, 1]) thing(`phone${q}`, 0.17, (o) => (o.phones ? [TABLE[q][0], TOP + 0.06, TABLE[q][2]] : null)); thing('town', 0.42, [-3.55, 2.0, -3.2]); thing('hill', 0.34, (o) => (o.turned ? [3.5, 1.95, -3.4] : [2.95, 2.5, -3.4]));
-    for (const q of [0, 1]) { for (const n of ['radio', 'tv', 'laptop']) thing(`${n}${q}`, n === 'tv' ? 0.24 : 0.19, (o) => { const [x, y, z] = SETS[n][q]; return o[n] ? [x, y + (n === 'tv' ? 0.4 : 0.15), z + 0.05] : null; }); thing(`mobile${q}`, 0.13, (o) => { if (!o.mobiles) return null; const [x, y, z] = play.goods.all[`mobile${q}`].position.toArray(); return [x * 0.86 + (q ? 0.1 : 0.05), y + (q ? 0.02 : 0.07), z + 0.36]; }); const [gx, gz] = [[4.6, 3.3], [6.2, 4.6]][q]; thing(`goat${q}`, 0.4, (o) => (o.turned ? null : [gx, high(gx, gz) + 0.55, gz])); }
-    thing('paper', 0.2, (o) => (o.paper?.show > 0.5 ? play.goods.all.paper.position.toArray() : null)); thing('bus', 0.55, (o) => (o.bus ? [o.bus.at[0], o.bus.at[1] + 1.25, o.bus.at[2]] : null)); RING.all.forEach(([, , up], j) => thing(`ring${j}`, 0.17, (o) => { const [x, z] = round((j - 3) * RING.step, RING.r); return o.ring10 ? [x, RING.high + Math.max(0.1, up), z] : null; }));
+    thing('box', 0.17, (o) => (o.mobiles ? null : o.turned ? [BOX.at[0], 1.0, BOX.at[2]] : [BOX.at[0] - 0.2, 0.95, BOX.at[2]])); for (const q of [0, 1]) thing(`phone${q}`, 0.17, (o) => (o.phones ? [TABLE[q][0], TOP + 0.06, TABLE[q][2]] : null)); thing('town', 0.42, () => [-3.55 + (play.near?.town[0] ?? 0), 2.0, -3.2]); thing('hill', 0.34, (o) => (o.turned ? [3.5, 1.95, -3.4] : [2.95 + (play.near?.hill[0] ?? 0), 2.5, -3.4]));
+    for (const q of [0, 1]) { for (const n of ['radio', 'tv', 'laptop']) thing(`${n}${q}`, n === 'tv' ? 0.24 : 0.19, (o) => { const [x, y, z] = SETS[n][q]; return o[n] ? [x, y + (n === 'tv' ? 0.4 : 0.15), z + 0.05] : null; }); thing(`mobile${q}`, 0.13, (o) => { if (!o.mobiles) return null; const [x, y, z] = play.goods.all[`mobile${q}`].position.toArray(); const c = play.near?.middle ?? 0; return [c + (x - c) * 0.86 + (q ? 0.1 : 0.05), y + (q ? 0.02 : 0.07), z + 0.36]; }); const [gx, gz] = [[4.6, 3.3], [6.2, 4.6]][q]; thing(`goat${q}`, 0.4, (o) => (o.turned ? null : [gx, high(gx, gz) + 0.55, gz])); }
+    thing('paper', 0.2, (o) => (o.paper?.show > 0.5 ? play.goods.all.paper.position.toArray() : null)); thing('bus', 0.55, (o) => (o.bus ? [o.bus.at[0], o.bus.at[1] + 1.25, o.bus.at[2]] : null)); RING.all.forEach(([, , up], j) => thing(`ring${j}`, 0.17, (o) => { const [x, y, z] = seat(j); return o.ring10 ? [x, y + Math.max(0.1, up), z] : null; }));
   }
   /** Lay all answers on the state `s` of the story. */
   answer(s) {
