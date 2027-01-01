@@ -30,7 +30,6 @@ export const HEADSET_BACK = {
   'eng-ukg-naming-words': 0.2, // the left edge of the album, the third card
   'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
   'evs-ukg-butterfly-life-cycle': 0.2, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
-  'evs-ukg-our-teeth': 0.4, // VEGETABLES
   'evs-ukg-types-of-houses': 0.4, // the houseboat to its bow, the grown one at the right
   'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
   'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND

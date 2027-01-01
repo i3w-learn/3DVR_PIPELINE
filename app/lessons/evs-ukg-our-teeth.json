@@ -1,493 +1,17 @@
 {
   "id": "evs-ukg-our-teeth",
   "template": "identify",
-  "stage": "toothstudio",
-  "notes": "Our teeth, as a little play on one plain page (app/src/builders/teethplay.js): Toothy, a big friendly tooth; a large toy smile with gums and twenty teeth; a little girl; and her dentist. TEETH: Toothy runs in and waves, the smile hops in, its teeth twinkle one after another. MILK TEETH: small milk teeth glow, one wiggles twice and pops out into Toothy's hands, and a bigger, brighter tooth rises slowly into the gap. FRONT TEETH: they light up and close on Toothy's apple, which comes away with a clean bite out of it. BACK TEETH: the smile turns, the back teeth light up and grind a piece of apple to crumbs. BRUSH: the girl brushes, a big 2, a sunny morning, then a moonlit night in her night clothes, and a yawn. UP AND DOWN: Toothy brushes the smile up and down, round and round, then every tooth, each turning bright. RINSE: a glass of water, full cheeks left and right, and out into the basin, then once more, slowly. SWEETS: they rain down and lie in heaps on both sides of Toothy, a small dark hole comes, he is sad and holds his cheek. FRUIT: apple and banana dance in on the left under FRUIT and light up, carrot and cucumber on the right under VEGETABLES, the sweets are pushed off, the spot goes, he flexes his arms and jumps. DENTIST: the girl opens wide, the dentist looks with a little round mirror: thumbs up. SMILE: brush, food, smile, and everybody waves. What happens goes by the seconds each word is said in each of the four languages (`WHEN` in teethplay.js, read off the clips). The words are what the lesson has always said, so the clips are the old ones. Words and layout come from tools/build/ourteeth.js: change them there.",
+  "stage": "muskaan",
+  "notes": "A girl who has just lost a milk tooth visits a kind dentist (app/stages/muskaan.json, app/src/builders/muskaan.js). A great porcelain model of a child's twenty milk teeth shows how one falls and a larger one grows, which teeth bite and which grind; at home she brushes in the morning and at night. Words and times come from tools/build/ourteeth.js and tools/build/teeth-times.json: change them there.",
   "objects": [
     {
-      "id": "teethPlay",
-      "build": "teethplay",
+      "id": "muskaan",
+      "build": "muskaan",
       "contact": false,
       "params": {
-        "acts": "hello milk front back brush updown rinse sweets fruit dentist bye",
-        "stand": 0.45,
-        "wide": 2.05,
-        "deep": 0.76
+        "plan": "{\"steps\":[{\"word\":\"TEETH\",\"hindi\":\"दाँत\",\"length\":10.5,\"at\":{\"clinic\":{\"en\":2.5,\"hi\":1.9,\"mr\":2.1,\"or\":1.5},\"teeth\":{\"en\":5.1,\"hi\":6.05,\"mr\":7.05,\"or\":3.4},\"word\":{\"en\":3.3,\"hi\":3,\"mr\":3.2,\"or\":2.3},\"end\":{\"en\":5.44,\"hi\":8.08,\"mr\":8.92,\"or\":4.72}}},{\"word\":\"MILK/TEETH\",\"hindi\":\"दूध के दाँत\",\"length\":13,\"at\":{\"milk\":{\"en\":1.4,\"hi\":1.5,\"mr\":1.4,\"or\":1.45},\"falls\":{\"en\":4.5,\"hi\":6.55,\"mr\":5.45,\"or\":5.2},\"fresh\":{\"en\":5.5,\"hi\":8.5,\"mr\":7.2,\"or\":7.6},\"grows\":{\"en\":6.85,\"hi\":9.4,\"mr\":8.3,\"or\":9.2},\"word\":{\"en\":1.4,\"hi\":1.5,\"mr\":1.4,\"or\":1.45},\"end\":{\"en\":7.76,\"hi\":10.2,\"mr\":9.2,\"or\":9.84}}},{\"word\":\"FRONT/TEETH\",\"hindi\":\"आगे के दाँत\",\"length\":19.3,\"at\":{\"front\":{\"en\":0.6,\"hi\":0.6,\"mr\":0.6,\"or\":0.6},\"cut\":{\"en\":2.85,\"hi\":3.15,\"mr\":3.7,\"or\":3.9},\"bite\":{\"en\":3.3,\"hi\":3.45,\"mr\":5,\"or\":5},\"apple\":{\"en\":4.75,\"hi\":4.6,\"mr\":6.2,\"or\":6.5},\"word\":{\"en\":0.6,\"hi\":0.6,\"mr\":0.6,\"or\":0.6},\"end\":{\"en\":5.64,\"hi\":4.96,\"mr\":7.48,\"or\":7.6}},\"yours\":{\"en\":6.9399999999999995,\"hi\":6.35,\"mr\":8.780000000000001,\"or\":8.9},\"game\":{\"cards\":[1,0,2],\"right\":1,\"en\":{\"ask\":\"Which teeth bite the apple?\",\"yes\":\"Yes! The front teeth!\",\"wrong\":\"Look again!\",\"names\":[\"Front teeth\",\"Back teeth\",\"Tongue\",\"1\",\"2\",\"5\",\"Water\",\"Milk\",\"Juice\",\"Carrot\",\"Toffee\",\"Lollipop\",\"Dentist\",\"Driver\",\"Cook\"]},\"hi\":{\"ask\":\"कौन से दाँत सेब काटते हैं?\",\"yes\":\"हाँ! आगे के दाँत!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"आगे के दाँत\",\"दाढ़ें\",\"जीभ\",\"1\",\"2\",\"5\",\"पानी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफ़ी\",\"लॉलीपॉप\",\"दाँतों की डॉक्टर\",\"ड्राइवर\",\"रसोइया\"]},\"mr\":{\"ask\":\"कोणते दात सफरचंद चावतात?\",\"yes\":\"हो! पुढचे दात!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पुढचे दात\",\"दाढा\",\"जीभ\",\"1\",\"2\",\"5\",\"पाणी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफी\",\"लॉलीपॉप\",\"दातांच्या डॉक्टर\",\"चालक\",\"स्वयंपाकी\"]},\"or\":{\"ask\":\"କେଉଁ ଦାନ୍ତ ସେଓ କାମୁଡ଼େ?\",\"yes\":\"ହଁ! ଆଗ ଦାନ୍ତ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଆଗ ଦାନ୍ତ\",\"ପଛ ଦାନ୍ତ\",\"ଜିଭ\",\"1\",\"2\",\"5\",\"ପାଣି\",\"କ୍ଷୀର\",\"ରସ\",\"ଗାଜର\",\"ଟଫି\",\"ଲଲିପପ୍\",\"ଦାନ୍ତ ଡାକ୍ତର\",\"ଡ୍ରାଇଭର\",\"ରୋଷେୟା\"]}}},{\"word\":\"BACK/TEETH\",\"hindi\":\"दाढ़ें\",\"length\":9,\"at\":{\"back\":{\"en\":0.7,\"hi\":0.65,\"mr\":0.8,\"or\":0.6},\"chew\":{\"en\":3.6,\"hi\":4.8,\"mr\":4.8,\"or\":4.45},\"grind\":{\"en\":4.2,\"hi\":5.6,\"mr\":6,\"or\":5.6},\"word\":{\"en\":0.7,\"hi\":0.65,\"mr\":0.8,\"or\":0.6},\"end\":{\"en\":5.8,\"hi\":6.28,\"mr\":7,\"or\":6.56}}},{\"word\":\"BRUSH\",\"hindi\":\"ब्रश\",\"length\":18,\"at\":{\"two\":{\"en\":2.1,\"hi\":1.2,\"mr\":0.9,\"or\":1.1},\"morning\":{\"en\":3.2,\"hi\":3,\"mr\":3.3,\"or\":3.2},\"night\":{\"en\":4.3,\"hi\":4.1,\"mr\":4.2,\"or\":4.2},\"word\":{\"en\":0.5,\"hi\":0.5,\"mr\":0.4,\"or\":0.5},\"end\":{\"en\":6.2,\"hi\":5.56,\"mr\":5.64,\"or\":6.04}},\"yours\":{\"en\":7.6,\"hi\":6.959999999999999,\"mr\":7.039999999999999,\"or\":7.4399999999999995},\"game\":{\"cards\":[3,5,4],\"right\":2,\"en\":{\"ask\":\"How often do we brush in a day?\",\"yes\":\"Yes! Two times!\",\"wrong\":\"Look again!\",\"names\":[\"Front teeth\",\"Back teeth\",\"Tongue\",\"1\",\"2\",\"5\",\"Water\",\"Milk\",\"Juice\",\"Carrot\",\"Toffee\",\"Lollipop\",\"Dentist\",\"Driver\",\"Cook\"]},\"hi\":{\"ask\":\"हम दिन में कितनी बार ब्रश करते हैं?\",\"yes\":\"हाँ! दो बार!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"आगे के दाँत\",\"दाढ़ें\",\"जीभ\",\"1\",\"2\",\"5\",\"पानी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफ़ी\",\"लॉलीपॉप\",\"दाँतों की डॉक्टर\",\"ड्राइवर\",\"रसोइया\"]},\"mr\":{\"ask\":\"आपण दिवसातून किती वेळा ब्रश करतो?\",\"yes\":\"हो! दोन वेळा!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पुढचे दात\",\"दाढा\",\"जीभ\",\"1\",\"2\",\"5\",\"पाणी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफी\",\"लॉलीपॉप\",\"दातांच्या डॉक्टर\",\"चालक\",\"स्वयंपाकी\"]},\"or\":{\"ask\":\"ଆମେ ଦିନରେ କେତେ ଥର ବ୍ରଶ କରୁ?\",\"yes\":\"ହଁ! ଦୁଇ ଥର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଆଗ ଦାନ୍ତ\",\"ପଛ ଦାନ୍ତ\",\"ଜିଭ\",\"1\",\"2\",\"5\",\"ପାଣି\",\"କ୍ଷୀର\",\"ରସ\",\"ଗାଜର\",\"ଟଫି\",\"ଲଲିପପ୍\",\"ଦାନ୍ତ ଡାକ୍ତର\",\"ଡ୍ରାଇଭର\",\"ରୋଷେୟା\"]}}},{\"word\":\"UP AND/DOWN\",\"hindi\":\"ऊपर-नीचे\",\"length\":12.5,\"at\":{\"up\":{\"en\":1.45,\"hi\":1.95,\"mr\":2,\"or\":2.5},\"round\":{\"en\":2.55,\"hi\":3.55,\"mr\":3.1,\"or\":3.7},\"every\":{\"en\":4.45,\"hi\":5.2,\"mr\":4.4,\"or\":5},\"word\":{\"en\":1.4,\"hi\":1.8,\"mr\":1.9,\"or\":2.3},\"end\":{\"en\":5.36,\"hi\":6.64,\"mr\":5.52,\"or\":6.48}}},{\"word\":\"RINSE\",\"hindi\":\"कुल्ला\",\"length\":20.6,\"at\":{\"rinse\":{\"en\":0.95,\"hi\":1.7,\"mr\":2.35,\"or\":1.85},\"spit\":{\"en\":3.65,\"hi\":4.15,\"mr\":4.75,\"or\":4.3},\"word\":{\"en\":0.8,\"hi\":1.6,\"mr\":2.2,\"or\":1.7},\"end\":{\"en\":4.64,\"hi\":4.76,\"mr\":5.84,\"or\":5.28}},\"yours\":{\"en\":9.05,\"hi\":9.55,\"mr\":10.15,\"or\":9.7},\"game\":{\"cards\":[6,7,8],\"right\":0,\"en\":{\"ask\":\"What do we rinse with?\",\"yes\":\"Yes! Clean water!\",\"wrong\":\"Look again!\",\"names\":[\"Front teeth\",\"Back teeth\",\"Tongue\",\"1\",\"2\",\"5\",\"Water\",\"Milk\",\"Juice\",\"Carrot\",\"Toffee\",\"Lollipop\",\"Dentist\",\"Driver\",\"Cook\"]},\"hi\":{\"ask\":\"हम कुल्ला किससे करते हैं?\",\"yes\":\"हाँ! साफ़ पानी!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"आगे के दाँत\",\"दाढ़ें\",\"जीभ\",\"1\",\"2\",\"5\",\"पानी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफ़ी\",\"लॉलीपॉप\",\"दाँतों की डॉक्टर\",\"ड्राइवर\",\"रसोइया\"]},\"mr\":{\"ask\":\"आपण चूळ कशाने भरतो?\",\"yes\":\"हो! स्वच्छ पाणी!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पुढचे दात\",\"दाढा\",\"जीभ\",\"1\",\"2\",\"5\",\"पाणी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफी\",\"लॉलीपॉप\",\"दातांच्या डॉक्टर\",\"चालक\",\"स्वयंपाकी\"]},\"or\":{\"ask\":\"ଆମେ କେଉଁଥିରେ କୁଳି କରୁ?\",\"yes\":\"ହଁ! ସଫା ପାଣି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଆଗ ଦାନ୍ତ\",\"ପଛ ଦାନ୍ତ\",\"ଜିଭ\",\"1\",\"2\",\"5\",\"ପାଣି\",\"କ୍ଷୀର\",\"ରସ\",\"ଗାଜର\",\"ଟଫି\",\"ଲଲିପପ୍\",\"ଦାନ୍ତ ଡାକ୍ତର\",\"ଡ୍ରାଇଭର\",\"ରୋଷେୟା\"]}}},{\"word\":\"SWEETS\",\"hindi\":\"मिठाई\",\"length\":11.5,\"at\":{\"sweets\":{\"en\":1.35,\"hi\":1.2,\"mr\":0.6,\"or\":0.8},\"toffees\":{\"en\":1.85,\"hi\":2.2,\"mr\":1.55,\"or\":1.6},\"hurt\":{\"en\":2.3,\"hi\":3.8,\"mr\":3.3,\"or\":3.15},\"ohno\":{\"en\":3.7,\"hi\":5.6,\"mr\":4.3,\"or\":4.6},\"sad\":{\"en\":4.5,\"hi\":6.45,\"mr\":5.2,\"or\":5.7},\"word\":{\"en\":1.3,\"hi\":1.2,\"mr\":0.6,\"or\":0.8},\"end\":{\"en\":5.24,\"hi\":7.36,\"mr\":6,\"or\":6.56}}},{\"word\":\"FRUIT AND/VEGETABLES\",\"hindi\":\"फल और सब्ज़ियाँ\",\"length\":18.7,\"at\":{\"fruit\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.25,\"or\":0.4},\"veg\":{\"en\":0.95,\"hi\":0.85,\"mr\":0.95,\"or\":1.05},\"strong\":{\"en\":2.75,\"hi\":2.95,\"mr\":2.45,\"or\":2.7},\"happy\":{\"en\":4.9,\"hi\":6,\"mr\":6,\"or\":5.85},\"word\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.25,\"or\":0.4},\"end\":{\"en\":6.28,\"hi\":6.4,\"mr\":6.72,\"or\":6.32}},\"yours\":{\"en\":7.78,\"hi\":7.9,\"mr\":8.219999999999999,\"or\":7.82},\"game\":{\"cards\":[10,9,11],\"right\":1,\"en\":{\"ask\":\"What keeps teeth strong?\",\"yes\":\"Yes! The carrot!\",\"wrong\":\"Look again!\",\"names\":[\"Front teeth\",\"Back teeth\",\"Tongue\",\"1\",\"2\",\"5\",\"Water\",\"Milk\",\"Juice\",\"Carrot\",\"Toffee\",\"Lollipop\",\"Dentist\",\"Driver\",\"Cook\"]},\"hi\":{\"ask\":\"दाँतों को मज़बूत क्या रखता है?\",\"yes\":\"हाँ! गाजर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"आगे के दाँत\",\"दाढ़ें\",\"जीभ\",\"1\",\"2\",\"5\",\"पानी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफ़ी\",\"लॉलीपॉप\",\"दाँतों की डॉक्टर\",\"ड्राइवर\",\"रसोइया\"]},\"mr\":{\"ask\":\"दात मजबूत कशाने राहतात?\",\"yes\":\"हो! गाजर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पुढचे दात\",\"दाढा\",\"जीभ\",\"1\",\"2\",\"5\",\"पाणी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफी\",\"लॉलीपॉप\",\"दातांच्या डॉक्टर\",\"चालक\",\"स्वयंपाकी\"]},\"or\":{\"ask\":\"ଦାନ୍ତକୁ ମଜବୁତ କଣ ରଖେ?\",\"yes\":\"ହଁ! ଗାଜର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଆଗ ଦାନ୍ତ\",\"ପଛ ଦାନ୍ତ\",\"ଜିଭ\",\"1\",\"2\",\"5\",\"ପାଣି\",\"କ୍ଷୀର\",\"ରସ\",\"ଗାଜର\",\"ଟଫି\",\"ଲଲିପପ୍\",\"ଦାନ୍ତ ଡାକ୍ତର\",\"ଡ୍ରାଇଭର\",\"ରୋଷେୟା\"]}}},{\"word\":\"DENTIST\",\"hindi\":\"दाँतों की डॉक्टर\",\"length\":20.5,\"at\":{\"dentist\":{\"en\":1.1,\"hi\":1.4,\"mr\":1.9,\"or\":2.3},\"open\":{\"en\":3.15,\"hi\":3.5,\"mr\":2.95,\"or\":5.3},\"healthy\":{\"en\":4.55,\"hi\":5.5,\"mr\":4.35,\"or\":7.4},\"word\":{\"en\":1.1,\"hi\":1.4,\"mr\":1.8,\"or\":2.2},\"end\":{\"en\":5.08,\"hi\":6.04,\"mr\":4.8,\"or\":8.24}},\"yours\":{\"en\":7.25,\"hi\":8.2,\"mr\":7.05,\"or\":10.100000000000001},\"game\":{\"cards\":[13,14,12],\"right\":2,\"en\":{\"ask\":\"Who checks our teeth?\",\"yes\":\"Yes! The dentist!\",\"wrong\":\"Look again!\",\"names\":[\"Front teeth\",\"Back teeth\",\"Tongue\",\"1\",\"2\",\"5\",\"Water\",\"Milk\",\"Juice\",\"Carrot\",\"Toffee\",\"Lollipop\",\"Dentist\",\"Driver\",\"Cook\"]},\"hi\":{\"ask\":\"हमारे दाँत कौन देखता है?\",\"yes\":\"हाँ! दाँतों की डॉक्टर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"आगे के दाँत\",\"दाढ़ें\",\"जीभ\",\"1\",\"2\",\"5\",\"पानी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफ़ी\",\"लॉलीपॉप\",\"दाँतों की डॉक्टर\",\"ड्राइवर\",\"रसोइया\"]},\"mr\":{\"ask\":\"आपले दात कोण तपासतं?\",\"yes\":\"हो! दातांच्या डॉक्टर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पुढचे दात\",\"दाढा\",\"जीभ\",\"1\",\"2\",\"5\",\"पाणी\",\"दूध\",\"रस\",\"गाजर\",\"टॉफी\",\"लॉलीपॉप\",\"दातांच्या डॉक्टर\",\"चालक\",\"स्वयंपाकी\"]},\"or\":{\"ask\":\"ଆମ ଦାନ୍ତ କିଏ ଦେଖେ?\",\"yes\":\"ହଁ! ଦାନ୍ତ ଡାକ୍ତର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଆଗ ଦାନ୍ତ\",\"ପଛ ଦାନ୍ତ\",\"ଜିଭ\",\"1\",\"2\",\"5\",\"ପାଣି\",\"କ୍ଷୀର\",\"ରସ\",\"ଗାଜର\",\"ଟଫି\",\"ଲଲିପପ୍\",\"ଦାନ୍ତ ଡାକ୍ତର\",\"ଡ୍ରାଇଭର\",\"ରୋଷେୟା\"]}}},{\"word\":\"SMILE\",\"hindi\":\"मुस्कान\",\"length\":10,\"at\":{\"brush\":{\"en\":0.4,\"hi\":0.3,\"mr\":0.2,\"or\":0.4},\"eat\":{\"en\":1.6,\"hi\":1.85,\"mr\":1.35,\"or\":2.4},\"smile\":{\"en\":2.65,\"hi\":3.15,\"mr\":2.8,\"or\":3.8},\"bye\":{\"en\":3.3,\"hi\":4.2,\"mr\":3.85,\"or\":4.65},\"word\":{\"en\":2.55,\"hi\":3.1,\"mr\":2.7,\"or\":3.7},\"end\":{\"en\":4.92,\"hi\":5.6,\"mr\":5.28,\"or\":6.16}}}]}"
       },
-      "position": "0 0.45 -2.6"
-    },
-    {
-      "id": "numTwo",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "2",
-        "height": 0.56,
-        "depth": 0.09,
-        "drop": 0,
-        "color": "#ff5a34",
-        "float": false,
-        "shadow": false
-      },
-      "position": "0.56 0.47 -2.48"
-    },
-    {
-      "id": "wordhelloA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TEETH",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindihello",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दाँत",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordmilkA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MILK",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.53 -2.9"
-    },
-    {
-      "id": "wordmilkB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TEETH",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindimilk",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दूध के दाँत",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordfrontA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FRONT",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.53 -2.9"
-    },
-    {
-      "id": "wordfrontB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TEETH",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindifront",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आगे के दाँत",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordbackA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BACK",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.53 -2.9"
-    },
-    {
-      "id": "wordbackB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TEETH",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindiback",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दाढ़",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordbrushA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BRUSH",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindibrush",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ब्रश",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordupdownA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "UP",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.232 2.53 -2.9"
-    },
-    {
-      "id": "wordupdownB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.948 2.53 -2.9"
-    },
-    {
-      "id": "wordupdownC",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DOWN",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindiupdown",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ऊपर-नीचे",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordrinseA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RINSE",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindirinse",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कुल्ला",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordsweetsA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SWEETS",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindisweets",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मिठाई",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordfruitA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FRUIT",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.8 2.24 -2.9"
-    },
-    {
-      "id": "hindifruit",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फल",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "-1.8 1.86 -2.9"
-    },
-    {
-      "id": "wordvegA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "VEGETABLES",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.84 2.24 -2.9"
-    },
-    {
-      "id": "hindiveg",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सब्ज़ियाँ",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.84 1.86 -2.9"
-    },
-    {
-      "id": "worddentistA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DENTIST",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindidentist",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दाँतों की डॉक्टर",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
-    },
-    {
-      "id": "wordbyeA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SMILE",
-        "height": 0.23,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#e0301e",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.66 2.24 -2.9"
-    },
-    {
-      "id": "hindibye",
-      "build": "teethcard",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मुस्कान",
-        "letters": 0.23,
-        "height": 0.33,
-        "card": "#fffaf0",
-        "ink": "#5a2a22"
-      },
-      "position": "1.66 1.86 -2.9"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -501,9 +25,7 @@
       },
       "audio": "evs-ukg-our-teeth-s01.mp3",
       "show": [
-        "teethPlay",
-        "wordhelloA",
-        "hindihello"
+        "muskaan"
       ]
     },
     {
@@ -516,14 +38,11 @@
       },
       "audio": "evs-ukg-our-teeth-s02.mp3",
       "show": [
-        "teethPlay",
-        "wordmilkA",
-        "wordmilkB",
-        "hindimilk"
+        "muskaan"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 19300,
       "script": {
         "hi": "हमारे आगे के दाँत तेज़ होते हैं। वे खाना काटते हैं, जैसे यह सेब!",
         "en": "Our front teeth are sharp. They cut and bite our food, like this apple!",
@@ -532,10 +51,7 @@
       },
       "audio": "evs-ukg-our-teeth-s03.mp3",
       "show": [
-        "teethPlay",
-        "wordfrontA",
-        "wordfrontB",
-        "hindifront"
+        "muskaan"
       ]
     },
     {
@@ -548,14 +64,11 @@
       },
       "audio": "evs-ukg-our-teeth-s04.mp3",
       "show": [
-        "teethPlay",
-        "wordbackA",
-        "wordbackB",
-        "hindiback"
+        "muskaan"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 18000,
       "script": {
         "hi": "हम दिन में दो बार ब्रश करते हैं: सुबह, और रात को सोने से पहले।",
         "en": "We brush our teeth two times a day: in the morning, and at night before we sleep.",
@@ -564,10 +77,7 @@
       },
       "audio": "evs-ukg-our-teeth-s05.mp3",
       "show": [
-        "teethPlay",
-        "wordbrushA",
-        "hindibrush",
-        "numTwo"
+        "muskaan"
       ]
     },
     {
@@ -580,15 +90,11 @@
       },
       "audio": "evs-ukg-our-teeth-s06.mp3",
       "show": [
-        "teethPlay",
-        "wordupdownA",
-        "wordupdownB",
-        "wordupdownC",
-        "hindiupdown"
+        "muskaan"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 20600,
       "script": {
         "hi": "फिर हम साफ़ पानी से कुल्ला करते हैं, और पानी बाहर थूक देते हैं।",
         "en": "Then we rinse our mouth with clean water, and spit it out.",
@@ -597,9 +103,7 @@
       },
       "audio": "evs-ukg-our-teeth-s07.mp3",
       "show": [
-        "teethPlay",
-        "wordrinseA",
-        "hindirinse"
+        "muskaan"
       ]
     },
     {
@@ -612,13 +116,11 @@
       },
       "audio": "evs-ukg-our-teeth-s08.mp3",
       "show": [
-        "teethPlay",
-        "wordsweetsA",
-        "hindisweets"
+        "muskaan"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 18700,
       "script": {
         "hi": "फल और सब्ज़ियाँ हमारे दाँतों को मज़बूत रखते हैं। देखो, दाँत फिर से खुश है!",
         "en": "Fruits and vegetables keep our teeth strong. Look, the tooth is happy again!",
@@ -627,15 +129,11 @@
       },
       "audio": "evs-ukg-our-teeth-s09.mp3",
       "show": [
-        "teethPlay",
-        "wordfruitA",
-        "hindifruit",
-        "wordvegA",
-        "hindiveg"
+        "muskaan"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 20500,
       "script": {
         "hi": "हम दाँत दिखाने डॉक्टर के पास जाते हैं। मुँह खोलो! तुम्हारे दाँत स्वस्थ हैं।",
         "en": "We visit the dentist to check our teeth. Open wide! Your teeth are healthy.",
@@ -644,9 +142,7 @@
       },
       "audio": "evs-ukg-our-teeth-s10.mp3",
       "show": [
-        "teethPlay",
-        "worddentistA",
-        "hindidentist"
+        "muskaan"
       ]
     },
     {
@@ -659,9 +155,7 @@
       },
       "audio": "evs-ukg-our-teeth-s11.mp3",
       "show": [
-        "teethPlay",
-        "wordbyeA",
-        "hindibye"
+        "muskaan"
       ]
     }
   ]

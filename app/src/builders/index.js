@@ -298,3 +298,4 @@ import './chhapai.js';
 import './osara.js';
 import './baans.js';
 import './dharohar.js';
+import './muskaan.js';
