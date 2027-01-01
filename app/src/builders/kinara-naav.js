@@ -1,0 +1,57 @@
+/**
+ * The boats of "This and that" (kinara.js): a wooden fishing boat of the Konkan, painted by hand, with its nets as soft heaps, ropes, oars and corks; and its sister far out under a patched sail. (naav:
+ * boat.) Both come from one hull, so that a child sees: the same thing, once near and once far. Local: x from stern (-) to bow (+), y up, z across. Registers nothing.
+ */
+import { Heap, TAU, V, at4, clamp01, dim, lumps, mix, mix3, painted, quiet, rgb, S, shady, smooth, some } from './kinara-dher.js';
+import { lightly } from './kinara-stuff.js';
+
+const LONG = 3.7, ramp = (a, b, x) => smooth((x - a) / (b - a));
+/** Half as wide as the boat is at `t` (0 stern, 1 bow), how high its rim, how low its keel. */
+const half = (t) => (t < 0.42 ? mix(0.40, 0.60, Math.sin((t / 0.42) * Math.PI * 0.5)) : 0.60 * (1 - ((t - 0.42) / 0.58) ** 2.3) + 0.014), sheer = (t) => 0.50 + 0.29 * Math.max(0, (t - 0.42) / 0.58) ** 2 + 0.10 * Math.max(0, 0.3 - t) ** 1.2, keel = (t) => 0.02 + 0.62 * Math.max(0, (t - 0.80) / 0.20) ** 2.6 + 0.05 * Math.max(0, 0.15 - t);
+/** A place on the planks: `q` from keel (0) to rim (1), `s` which side, `o` how far inside. */
+export const plank = (t, q, s, o = 0) => { const a = q * Math.PI * 0.5, w = Math.max(0.008, half(t) - o), k = keel(t) + o * 0.9, h = sheer(t); return [(t - 0.5) * LONG + 0.34 * Math.max(0, (t - 0.72) / 0.28) ** 2 * q ** 1.3, k + (h - k) * (1 - Math.cos(a) ** 1.18), s * w * Math.sin(a) ** 0.72]; };
+const C = { low: rgb('#6b2a22'), blue: rgb('#1c6f9f'), deep: rgb('#124c78'), cream: rgb('#f3e3c0'), red: rgb('#d24a26'), sun: rgb('#eba52c'), wood: rgb('#a06a3c'), dark: rgb('#5b3a22'), green: rgb('#2b8a6c') };
+
+/** The hull with all that is fast to it. `fine`: how many pieces, 1 near, less for the far one. */
+export function hull(h, fine = 1) {
+  const N = Math.round(24 * fine), rows = [0, 0.10, 0.20, 0.30, 0.392, 0.40, 0.48, 0.56, 0.64, 0.700, 0.708, 0.735, 0.743, 0.80, 0.86, 0.915, 0.922, 0.96, 1], M = rows.length - 1;
+  const hue = (t, q, s) => { let c = q < 0.396 ? C.low : q < 0.704 ? C.blue : q < 0.739 ? C.cream : q < 0.918 ? C.red : C.sun; const plankN = Math.floor(q * 7.2), worn = 0.90 + 0.16 * some(plankN + (s > 0 ? 9 : 0), 5) - 0.16 * smooth(1 - Math.abs(((q * 7.2) % 1) - 0.02) / 0.10), chip = smooth((lumps(t * 26, q * 60 + s * 9, 3) - 0.72) / 0.14) * smooth((0.80 - q) / 0.35); c = dim(c, worn * (0.92 + 0.14 * lumps(t * 7, q * 9 + s, 8))); return mix3(c, dim(C.wood, 0.8), chip * 0.55); };
+  for (const s of [1, -1]) {
+    h.sheet(N, M, (u, v) => plank(u, rows[0] + (() => { const k = v * M, i = Math.min(M - 1, Math.floor(k)); return mix(rows[i], rows[i + 1], k - i); })(), s), (u, v) => hue(u, (() => { const k = v * M, i = Math.min(M - 1, Math.floor(k)); return mix(rows[i], rows[i + 1], k - i); })() - 0.002, s), (u, v) => [u * 2.6, v * 0.9 + s * 0.3], s < 0);
+    h.sheet(N, Math.round(5 * fine), (u, v) => plank(Math.min(0.985, u), 0.06 + 0.94 * v, s, 0.034), (u, v) => dim(mix3(C.wood, C.green, ramp(0.55, 0.62, v) * 0.75), mix(0.45, 0.95, v)), (u, v) => [u * 2.6, v * 0.9 + 3], s > 0);
+    h.tube(Array.from({ length: Math.round(18 * fine) + 1 }, (_, i) => { const p = plank(i / Math.round(18 * fine), 1, s, 0.012); return [p[0], p[1] + 0.010, p[2], 0.030]; }), fine < 1 ? 4 : 7, (a, k) => dim(C.wood, 0.95 + 0.2 * lumps(k * 30, a * 3, 2)), 1); /* a rubbing strake */ h.tube(Array.from({ length: Math.round(18 * fine) + 1 }, (_, i) => { const p = plank(0.01 + 0.97 * (i / Math.round(18 * fine)), 0.722, s, -0.008); return [...p, 0.017]; }), fine < 1 ? 3 : 4, C.cream);
+  }
+  /* stern board */ h.sheet(8, 6, (u, v) => { const p = plank(0, v, 1); return [p[0] - 0.004, p[1], p[2] * (u * 2 - 1)]; }, (u, v) => (v > 0.80 ? C.sun : v > 0.45 ? C.red : C.low), (u, v) => [u, v * 0.4], true);
+  /* the high post of the bow, carved round at its head */ { const p = plank(1, 1, 1), q = plank(0.995, 0.35, 1), r = plank(0.97, 0.05, 1); h.tube([[r[0], r[1] - 0.01, 0, 0.030], [q[0] + 0.015, q[1], 0, 0.036], [p[0] + 0.02, p[1], 0, 0.040], [p[0] + 0.050, p[1] + 0.07, 0, 0.036], [p[0] + 0.060, p[1] + 0.115, 0, 0.032]], fine < 1 ? 6 : 10, C.sun); h.ball([p[0] + 0.062, p[1] + 0.135, 0], [0.046, 0.040, 0.046], C.red, fine < 1 ? 8 : 14, fine < 1 ? 5 : 9); }
+}
+const NET = [[-0.62, 0.30, 0.00, 0.40, 0.34, 0.26], [-0.05, 0.28, 0.05, 0.36, 0.32, 0.22]];
+function gear(h) {
+  /* ribs, floor boards, three seats, a small deck at the bow */ for (const t of [0.16, 0.30, 0.44, 0.58, 0.70]) h.tube(Array.from({ length: 11 }, (_, i) => { const q = i / 5 - 1; return [...plank(t, Math.max(0.10, Math.abs(q)), q < 0 ? -1 : 1, 0.052), 0.017]; }), 5, dim(C.wood, 0.8));
+  for (let i = 0; i < 5; i += 1) h.block([-0.30, 0.105, (i - 2) * 0.125], [2.3, 0.022, 0.115], dim(C.wood, 0.62 + 0.2 * some(i, 3)), { grain: 0, r: 0.006 }); for (const [x, w] of [[-1.20, 0.82], [-0.32, 1.12], [0.52, 1.02]]) h.block([x, 0.40, 0], [0.20, 0.034, w], (p) => dim(C.wood, 0.95 + 0.1 * lumps(p[2] * 9, x, 3)), { grain: 2, r: 0.008 });
+  for (let i = 0; i < 7; i += 1) { const x = 0.98 + i * 0.112, t = x / LONG + 0.5, w = Math.max(0.05, half(Math.min(0.98, t + 0.015)) * 2 - 0.09); h.block([x + 0.03, sheer(t) - 0.075, 0], [0.104, 0.026, w], dim(C.green, 0.8 + 0.25 * some(i, 7)), { grain: 2, r: 0.006 }); }
+  /* nets: soft heaps, folds that run round them, cork floats on their lines */ const sea = rgb('#3f9a8d'), rope = rgb('#d9b878'), leaf = rgb('#e88f3a'); NET.forEach(([x, y, z, a, b, c], n) => { const own = n ? leaf : sea; h.sheet(28, 9, (u, v) => { const q = u * TAU, r = v ** 0.8, f = 1 + 0.10 * Math.sin(q * 3 + n * 2) + 0.045 * Math.sin(q * 11 + v * 9 + n), hy = (1 - v ** 2.6) * (0.78 + 0.34 * lumps(u * 5, v * 3 + n * 4, 6)) + 0.05 * Math.sin(v * 15 + 1.4 * Math.sin(q * 2)) * (1 - v); return [x + Math.sin(q) * a * r * f, y - 0.16 + c * 1.15 * hy, z + Math.cos(q) * b * r * f]; }, (u, v) => { const k = 0.62 + 0.30 * Math.sin(v * 30 + 2.2 * Math.sin(u * TAU * 2) + 3 * lumps(u * 6, v * 5, 4)) * 0.5 + 0.34 * lumps(u * 34, v * 20, 3); return dim(own, k + 0.18 * (1 - v)); }, (u, v) => [u * 3, v], true); for (let i = 0; i < 9; i += 1) { const q = i * 0.7 + n, r = 0.62 + 0.25 * Math.sin(i * 1.7), hy = (1 - r ** 2.6) * 1.0; h.ball([x + Math.sin(q) * a * r, y - 0.12 + c * hy * 1.15, z + Math.cos(q) * b * r], [0.040, 0.030, 0.030], i % 3 ? C.cream : C.red, 7, 4); } });
+  /* a coil of rope on the bow deck, its end hanging over the rim */ for (let k = 0; k < 3; k += 1) { const r = 0.105 - 0.012 * k; h.tube(Array.from({ length: 15 }, (_, i) => { const a = i / 14 * TAU; return [1.16 + Math.sin(a) * r, 0.700 + k * 0.026 + 0.004 * Math.sin(a * 3), Math.cos(a) * r, 0.014]; }), 5, (a, v) => dim(rope, 0.75 + 0.3 * ((v * 40) % 1))); }
+  /* two oars laid over the seats */ for (const s of [1, -1]) { h.tube([[-1.55, 0.50, s * 0.30, 0.019], [0.2, 0.445, s * 0.33, 0.021], [0.85, 0.52, s * 0.27, 0.017]], 7, dim(C.wood, 1.15)); h.under(at4([-1.80, 0.515, s * 0.295], [0, 0, -0.03]), (q) => q.block([0, 0, 0], [0.52, 0.018, 0.125], C.red, { r: 0.008 })); }
+  /* a row of painted petals along the red, and an eye of the sea at each side of the bow */ for (const s of [1, -1]) { for (let i = 0; i < 24; i += 1) { const t = 0.045 + i * 0.034, a = plank(t, 0.765, s, -0.004), b = plank(t, 0.895, s, -0.004), o = h.size, w = 0.036, col = i % 2 ? C.sun : C.cream; for (const [x, l] of [[0, 0], [-1, 0.45], [-0.6, 0.8], [0, 1], [0.6, 0.8], [1, 0.45]]) h.corner([mix(a[0], b[0], l) + x * w, mix(a[1], b[1], l), mix(a[2], b[2], l)], [0, 0.15, s], col, [0, 0]); for (let j = 1; j < 5; j += 1) if (s > 0) h.I.push(o, o + j + 1, o + j); else h.I.push(o, o + j, o + j + 1); }
+    const disc = (r, c, o, dx = 0) => { const n = h.size, m = [plank(0.905, 0.58, s, -o), plank(0.925, 0.58, s, -o), plank(0.905, 0.66, s, -o)], X = V(...m[1]).sub(V(...m[0])).normalize(), Y = V(...m[2]).sub(V(...m[0])); Y.addScaledVector(X, -Y.dot(X)).normalize(); const Nn = V().crossVectors(X, Y).multiplyScalar(s > 0 ? 1 : -1).toArray(), at = (x, y) => V(...m[0]).addScaledVector(X, x + dx).addScaledVector(Y, y).addScaledVector(V(...Nn), o).toArray(); h.corner(at(0, 0), Nn, c, [0, 0]); for (let i = 0; i <= 20; i += 1) { const a = (i / 20) * TAU; h.corner(at(Math.cos(a) * r[0], Math.sin(a) * r[1]), Nn, c, [0, 0]); } for (let i = 1; i <= 20; i += 1) if (s > 0) h.I.push(n, n + i, n + i + 1); else h.I.push(n, n + i + 1, n + i); }; disc([0.115, 0.062], C.sun, 0.004); disc([0.098, 0.050], C.cream, 0.007); disc([0.040, 0.040], rgb('#1b2a3a'), 0.010, 0.012); disc([0.012, 0.012], C.cream, 0.012, 0.026); }
+}
+/** Where the near boat lies, and which way it looks; `rim(t, s)`: a place on its rim, in the set. */
+export const BERTH = { at: [-2.43, -0.10, -5.17], yaw: -0.735, roll: 0.055 };
+const berth = at4(BERTH.at, [BERTH.roll * 0.6, BERTH.yaw, 0.012]);
+export const rim = (t, s, up = 0.04) => { const p = plank(t, 1, s, 0.012); return V(p[0], p[1] + up, p[2]).applyMatrix4(berth).toArray(); };
+/** The round head of the bow post: there a hand lies. */
+export const knob = (() => { const p = plank(1, 1, 1); return V(p[0] + 0.062, p[1] + 0.175, 0).applyMatrix4(berth).toArray(); })();
+export class Naav {
+  constructor(set) {
+    const near = new Heap(); hull(near); gear(near); this.near = shady(new THREE.Mesh(near.done(), painted('naav', { rough: 0.62, grain: 0.34, glow: 'gBoat' }))); lightly(this.near, 0.88); this.near.applyMatrix4(berth); set.add(this.near); this.tris = near.I.length / 3;
+    /* its rope to a post in the sand */ const h = new Heap(), a = rim(0.93, 1, -0.02); void a;
+    const f = new Heap(); hull(f, 0.5); f.tube([[0.35, 0.3, 0, 0.045], [0.30, 4.1, 0, 0.028]], 6, dim(C.wood, 0.9)); f.tube([[-1.75, 1.05, 0.05, 0.026], [0.32, 3.25, 0.05, 0.032], [1.42, 4.42, 0.05, 0.018]], 5, C.wood); const cream = rgb('#f6e6c6'), warm = rgb('#e0562c');
+    f.sheet(18, 14, (u, v) => { const A = [-1.72, 1.10], B = [1.40, 4.36], D = [1.30, 0.80], x0 = mix(A[0], B[0], u), y0 = mix(A[1], B[1], u), k = v * (0.15 + 0.85 * 1), x = mix(x0, mix(A[0], D[0], u), k), y = mix(y0, mix(A[1] - 0.1, D[1], u), k); return [x, y, 0.07 + 0.42 * Math.sin(Math.PI * clamp01(v)) ** 0.8 * Math.sin(Math.PI * clamp01(u * 0.92 + 0.04))]; }, (u, v) => { const stripe = Math.floor(u * 6) % 2; return dim(stripe ? warm : cream, 0.90 + 0.12 * lumps(u * 9, v * 9, 2) - (Math.abs((u * 6) % 1) < 0.06 ? 0.12 : 0)); });
+    /* the fisherman at the stern, small as he is out there */ f.tube([[-1.25, 0.55, 0, 0.13], [-1.24, 0.95, 0, 0.12], [-1.20, 1.10, 0, 0.05]], 8, rgb('#3e6fb0')); f.ball([-1.18, 1.24, 0], [0.105, 0.125, 0.105], rgb('#8a5636'), 10, 7); f.ball([-1.18, 1.31, 0], [0.135, 0.075, 0.135], rgb('#e8b13a'), 10, 5); f.tube([[-1.22, 1.0, 0.1, 0.04], [-1.45, 0.82, 0.12, 0.035], [-1.70, 0.86, 0.05, 0.03]], 5, rgb('#8a5636')); f.tube([[-1.55, 0.95, 0, 0.022], [-2.15, 0.10, 0, 0.022]], 5, C.wood); void h;
+    const g = f.done(); this.far = quiet(new THREE.Mesh(g, painted('naav-far', { rough: 0.7, far: 0.0022, glow: 'gSail', two: true }))); this.far.scale.setScalar(1.38); set.add(this.far);
+  }
+  /** `at`: where the far one floats; it rocks on the swell. */
+  show(at, turn, clock, up = 0) { const m = this.far; m.position.set(at[0], at[1] + 0.05 * Math.sin(clock * 1.1) + up, at[2]); m.rotation.set(0.05 * Math.sin(clock * 0.9), turn, 0.035 * Math.sin(clock * 1.2 + 1), 'YXZ'); }
+  remove() { for (const m of [this.near, this.far]) { m.geometry.dispose(); m.material.dispose(); } }
+}
+void S;

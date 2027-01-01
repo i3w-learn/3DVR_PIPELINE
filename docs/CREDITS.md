@@ -932,6 +932,7 @@ No attribution is required for these. They are listed for the record.
 - Carol Stripling — seven old nursery songs, from the LibriVox recording of The Baby's Songbook by Walter Crane
 - Kenney — Food Kit 2.0
 - Kenney — Nature Kit 2.1
+- Made by this project, worked out from numbers by tools/build/kinara-make.js and the files it calls (kinara-body, -cloth, -file, -form, -hair, -heads, -net, -people, -skin); the cards are photographs of the lesson itself, taken by tools/build/kinara-cards.js, in which sand and rock carry pictures of Poly Haven (CC0)
 - Made for this project
 - Made for this project by its own tools, from numbers only
 - Made for this project from numbers alone: tools/build/mamta-pictures.js (far, clay, thatch); tools/build/mamta-shapes.js with mamta-clay.js, mamta-head.js, mamta-paws.js and mamta-birds.js (gai, bachhda, bhed, memna, kutta, pilla, billi, billota, murgi, chuza); tools/build/mamta-cards.js (cards)
