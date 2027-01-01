@@ -22,6 +22,7 @@
  * The girl, the place and what lives in it: app/src/builders/indriya.js and its helpers. Their shapes and pictures come from tools/build/indriya-face.js,
  * -skin.js, -hair.js, -body.js and -garden.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -86,7 +87,7 @@ STEPS.forEach(({ say }, i) => add(say, Math.round(lengthOf(i) * 1000), { show: [
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-lkg-five-senses'),
   notes:
     "The five senses, as one small story on the veranda of grandmother's garden in the morning (app/stages/indriya.json, app/src/builders/indriya.js). A small girl with two plaits sits on a wide jhoola behind a low table and fills the picture. She opens her eyes, waves, and shows five fingers: five lights come to rest on her eyes, ears, nose, mouth and hand (FIVE SENSES). " +
     'EYES: the view goes to her eyes; she looks left and right; a blue butterfly comes, is mirrored in them, and sits down on her finger. EARS: she puts her hair behind the ear and her hand beside it; a sparrow sings on the back of the jhoola, the leaves tremble, and she sways with it. ' +

@@ -11,6 +11,7 @@
  *
  * The words are written HERE, in English and Hindi (`say`); Marathi and Odia come from raw/translations/. A clip is named after its step (gk-lkg-desert-snow-animals-s03.mp3).
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -99,7 +100,7 @@ for (const [i, s] of steps.entries()) {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('gk-lkg-desert-snow-animals'),
   notes:
     'Animals of the hot desert and the cold snow as one journey (app/stages/yatra.json, app/src/builders/yatra.js). A girl and her grandfather travel with a wooden sledge. ' +
     'In the dunes of the Thar a camel rises and walks, a desert fox sleeps until night falls and then comes out, a lizard runs over the hot sand and a snake slides into the shade of the rocks. ' +

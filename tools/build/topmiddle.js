@@ -13,6 +13,7 @@
  * When each word is spoken, in each of the four languages, stands in tools/build/topmiddle-times.json; every act goes by that file. What is said and its
  * recordings are the lesson's own: they are read out of the lesson file as it stands and written back (checked below). No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
@@ -53,7 +54,7 @@ const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); if (old.s
 const play = { id: 'baramdaPlay', build: 'baramda', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 const steps = old.steps.map((was, i) => { if (was.script.en !== SAYS[i]) throw new Error(`step ${i + 1}: the lesson says "${was.script.en}", and this says "${SAYS[i]}"`); return { duration: Math.round(plan.steps[i].length * 1000), script: was.script, audio: was.audio, show: [play.id] }; });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-lkg-top-middle-bottom'),
   notes: 'Top, middle and bottom on a shoe shelf, then before, after and between on three boats, on the verandah of a wooden house at a lake after rain. The cat leaps on to the TOP board and stays there; Chiku puts his chappals on the MIDDLE board and his shoes on the BOTTOM one; each word stands beside its board, as high as the board, and the board lights up. The boats 4, 5 and 6 lie from left to right and never change places: 4 comes BEFORE five (left), 6 AFTER it (right), 5 BETWEEN (the middle). The place is app/stages/baramda.json, the play app/src/builders/baramda.js. When each word is spoken stands in tools/build/topmiddle-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/topmiddle.js: change them there. Covers the sheet\'s LKG Maths "Top, middle and bottom" and "Before, after, between".',
   objects: [play], steps,
 };

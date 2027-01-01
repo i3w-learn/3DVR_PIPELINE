@@ -20,6 +20,7 @@
  *
  * What is seen: app/src/builders/rasoighar.js and its helpers. Their shapes and pictures come from tools/build/rasoighar-make.js and rasoighar-pictures.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -90,7 +91,7 @@ STEPS.forEach(({ act, say }, i) => add(say, Math.round(longOf(i) * 1000), { show
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('gk-lkg-kitchen-things'),
   notes:
     'The things in an Indian kitchen, one at a time, as one small film in the morning (app/stages/rasoighar.json, app/src/builders/rasoighar.js). Grandmother cooks behind a stone counter in a kitchen with indigo lime wash and a door to the yard; a girl of five stands beside her on a sturdy bench, a good step from the fire; a cat sits under the window, a sparrow on its sill. ' +
     'KITCHEN: grandmother draws the curtains apart and the sun comes in; the girl waves. GAS STOVE: a knob is turned, blue flames run round the ring, a second ring warms milk. PRESSURE COOKER: rice and dal go in, the lid on; they listen; the weight leaps and whistles, the cat jumps, the girl covers her ears and laughs. ' +

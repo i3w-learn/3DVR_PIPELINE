@@ -12,6 +12,7 @@
  * The lesson's words are written HERE, in English and Hindi; Marathi and Odia come from raw/translations/. They are what the lesson has always said, so the clips
  * are the old ones. A clip is named after its step, so adding or moving a step means recording again from that step on. No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -65,7 +66,7 @@ const stage = {
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse).catch(() => null), { steps, add: step } = stepsFor(LESSON, await loadTables(), old), play = { id: 'tekriPlay', build: 'tekri', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 STEPS.forEach((s, i) => step(s.say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE, ...(old?.next ? { next: old.next } : {}),
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('gk-lkg-things-that-fly'), ...(old?.next ? { next: old.next } : {}),
   notes: 'Things that fly, one day on a green hill over a river, fields, a town with an airfield and the sea. A boy of five with paper wings on his arms and a little elephant would like to fly. BIRD: a roller beats its wings in great slow strokes, glides and lands feet first on a post. BUTTERFLY: sits on one flower, a second, a third. KITE: the wind comes over the grass, the kite climbs on its line and pulls. AEROPLANE: comes up from the airfield, faces at every window, folds its wheels and flies far away. HELICOPTER: its blades begin one by one. BALLOON: rises at each "up". ROCKET: three, two, one over the sea. NO: the little elephant runs, flaps his ears, jumps, sits down with a bump and walks proudly on. After five lines one question with three cards, and each right one folds itself into a paper bird that goes round over the tree. One name a step in one place. The place is app/stages/tekri.json, the play app/src/builders/tekri.js; when each word is spoken stands in tools/build/fly-times.json. Words, layout and times come from tools/build/thingsthatfly.js: change them there.',
   objects: [play], steps,
 };

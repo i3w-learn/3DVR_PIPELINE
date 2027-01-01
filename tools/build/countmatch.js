@@ -13,6 +13,7 @@
  * What is seen: app/src/builders/jodi.js and its helpers. Their shapes and pictures come from tools/build/jodi-make.js (children), jodi-pups.js (puppies) and
  * jodi-pictures.js (prints, leaves, the garden far behind). That the count is always true, also after touches: tools/check/jodi-pairs.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -72,7 +73,7 @@ ACTS.forEach((act, i) => add(SAY[act][1], Math.round(longOf(i) * 1000), { show: 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('math-nur-count-match'),
   notes:
     'Count and match, one for one, as one small film: a garden tea party under a flowering gulmohar, late in the afternoon (app/stages/jodi.json, app/src/builders/jodi.js). ' +
     'Every thing finds its own partner: three cups and three saucers of one glaze each; a fourth cup has no saucer ("one more"), and only after the line and its question the boy finds it in the basket; three children and three cane chairs; three bulbuls and three nests; three puppies and three bones. ' +

@@ -19,6 +19,7 @@
  * WHEN each word is said, in each language, stands in tools/build/sentences-times.json and nowhere else. What is said is written HERE in English and Hindi; Marathi
  * and Odia come from raw/translations/. The voice was recorded for these lines: they are kept word for word, and no step may be shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -90,7 +91,7 @@ for (const [i, s] of steps.entries()) { const was = old?.steps[i]; if (was && (J
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-ukg-simple-sentences'),
   notes:
     'UKG English "Simple sentences", in an old step well in the desert, one day from morning to evening (app/stages/baoli.json, app/src/builders/baoli.js). On the beam of a gate the words of a sentence stand up one by one, each as it is spoken: thick stone letters in the forms children learn, the capital of gold. ' +
     'Then a round red stone drops in, the full stop, and only then the sentence comes true: the cat sits, a bird comes, the boy runs, the sun is hot, three friends play ball, the camel walks. Step 3 shows the capital and the stop alone and big. ' +

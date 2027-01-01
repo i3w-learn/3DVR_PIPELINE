@@ -19,6 +19,7 @@
  *
  * House, garden, rooms and people: app/src/builders/gharaunda.js and its helpers.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -77,7 +78,7 @@ for (const [i, [lesson, n]] of LINES.entries()) {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-lkg-my-home'),
   notes:
     'The rooms of a home (sheet topic 101, "My home"), as a house that opens (app/stages/gharaunda.json, app/src/builders/gharaunda.js). Step 1: Meena waves in the morning before her small blue house with its tiled roof; the carved door opens, then the whole front swings aside in two halves, and in each of the four rooms a light goes on. ' +
     'Step 2, the kitchen: mother rolls a roti by the gas stove with its blue flame; a pot steams, the roti puffs up. Step 3, the bedroom in the evening: her big sister in bed, a lamp, stars in the window; she yawns. Step 4, the bathroom: her brother, in a vest and shorts, washes the foam out of his hair with a mug and rubs it dry with a big towel. Step 5, the sitting room: the baby on the sofa beside his sister claps and plays peekaboo with a cushion. Step 6: all eight before the house at dusk; the windows light up, and a pillow, a pot and a towel fly back to their rooms. ' +

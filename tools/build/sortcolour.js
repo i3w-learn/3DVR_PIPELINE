@@ -15,6 +15,7 @@
  *
  * What is seen: app/src/builders/dhulai.js and its helpers. Shapes and pictures: tools/build/dhulai-*.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -64,7 +65,7 @@ for (const i of SAY.keys()) for (const lang of LANGS) await fs.access(path.join(
 const play = { id: 'dhulai', build: 'dhulai', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 for (const [length, say] of SAY) add(say, length, { show: [play.id] });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-nur-sort-colour'),
   notes: 'Washing day in the court of an old house (app/stages/dhulai.json, app/src/builders/dhulai.js). Chhotu, his grandmother and a small dog bring in what the wind has thrown about: a red shirt, a blue bucket, a yellow towel, a red ball, a blue towel, a yellow duck; then a green tub comes on a cart for a green shirt and a green mug. Each thing waits large and near while it is named; a touch on the tub of its colour sends it there, or it goes by itself at the word; it stays to be seen over the rim. The recorded Marathi clip of step 1 stops before it names the tubs, so in Marathi they are shown just after the voice. Words and times come from tools/build/sortcolour.js and tools/build/sortcolour-times.json: change them there.',
   objects: [play], steps,
 };

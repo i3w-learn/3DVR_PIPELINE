@@ -19,6 +19,7 @@
  * Words are written HERE in English and Hindi; Marathi and Odia come from raw/translations/. A clip is named after its step.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -129,7 +130,7 @@ const plan = {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('math-ukg-number-names'),
   notes:
     'UKG Maths "Number names 1 to 20", in an old printer\'s workshop (app/stages/chhapai.json). One thing is on it, app/src/builders/chhapai.js: Munna, his aunt, a cat, an iron hand press and big wooden letters. ' +
     'Each number has three beats that follow the voice: it is said, and its figure stands on the bench with so many things in fives; it is spelled, and each wooden letter hops onto the ledge as it is named; it is said again, the press comes down and the sheet shows name, figure and leaves. ' +

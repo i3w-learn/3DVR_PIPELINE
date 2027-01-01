@@ -11,6 +11,7 @@
  * The lesson's words are written HERE, in English and Hindi (`say`); Marathi and Odia come from raw/translations/. They are what the lesson has always said, so
  * the clips are the old ones. A clip is named after its step, so adding or moving a step means recording again from that step on. No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -51,7 +52,7 @@ const stage = {
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse).catch(() => null), { steps, add: step } = stepsFor(LESSON, await loadTables(), old), play = { id: 'tukbandiPlay', build: 'tukbandi', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 STEPS.forEach((s, i) => step(s.say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE, ...(old?.next ? { next: old.next } : {}),
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('eng-ukg-rhyming-words'), ...(old?.next ? { next: old.next } : {}),
   notes: 'Rhyming words, a little wooden theatre on a river bank. For each pair the red curtain opens on a short comedy in which the two things meet: the cat turns three times on the mat and falls asleep, and the mat rolls itself up round it; the frog runs on the turning log until it falls in; the goat eats the rope of its boat and drifts away; the bee wipes its feet before its hole in the tree and puts out the light; the mouse shuts its door and there is music; the duck stops a truck with one wing for her five children. A girl and a boy see it, join in and laugh. After each of the first five pairs three picture cards ask what rhymes; each has its own tone. At the end all six pairs stand along the bank, each acts once more at its words, and everybody bows. Over it the two words stand one under the other, their equal ends in one column and one colour; at "rhyme" both ends light, swing and ring with one tone.',
   objects: [play], steps,
 };

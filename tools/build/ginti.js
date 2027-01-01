@@ -19,6 +19,7 @@
  * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file as it stands
  * and written back. No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -70,7 +71,7 @@ const steps = old.steps.map((was, i) => {
   return { duration: long, script: was.script, audio: was.audio, show: ['valley'] };
 });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('hin-lkg-ginti-1-20'),
   notes:
     'Counting to twenty in Hindi (sheet topic 118, "गिनती 1 से 20"): the morning of a small honey bee that wakes the flowers of a valley in the foothills of the Himalaya. Twenty green buds wait on four terraces, five to a row and one kind to a row (hibiscus, marigold, blue poppy, daisy). ' +
     'The sun comes down the slope and the bee with it: at each number it touches one bud, its stem stretches over the row and the flower opens large, petal by petal, at the word; the big figure with its Hindi name comes up, the row is counted with light, and the flower sinks back into its place, so that it never hides the others. The finished rows stand together as 5, 5, 5 beside it and stay in full view, also while the number is said; the girl counts along on her fingers. From row to row (snow mountains at dawn, waterfall with a rainbow, under a deodar, meadow with butterflies) the view changes in a short dark blink. A girl of five on a stone by the brook shows the number with true fingers up to ten. ' +

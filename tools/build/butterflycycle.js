@@ -13,6 +13,7 @@
  *
  * The play: app/src/builders/madar.js and its helpers. The pictures: tools/build/madar-pictures.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -71,7 +72,7 @@ const steps = old.steps.map((was, i) => { if (!was.script.en.startsWith(STEPS[i]
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-ukg-butterfly-life-cycle'),
   notes:
     'The life of a butterfly on one milkweed bush by a garden pond, seen as in a nature film: the world soft and calm, the one small living thing near, large and sharp (sheet topic UKG EVS "Life cycle of a butterfly"). When something happens the bush comes near and grows, and goes back after it; the view of the child never moves. A girl of five lies in the grass with a magnifying glass and watches. ' +
     'A plain tiger flies in and lands (LIFE CYCLE); she bends her tail to the leaf and leaves one ribbed pearl of an egg (EGG); its top grows dark, a hole is gnawed, and a tiny pale caterpillar climbs out and eats its shell (CATERPILLAR); striped now, it bites clean rounds out of the edge of the leaf and grows, and the leaf really gets smaller; ' +

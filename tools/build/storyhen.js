@@ -37,6 +37,7 @@
  * The sheet asked for: LKG English "Story: The Little Red Hen".
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -138,7 +139,7 @@ STEPS.forEach((s, i) => step(s.say, Math.round(plan.steps[i].length * 1000), { s
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-lkg-story-red-hen'),
   notes:
     'The Little Red Hen as one small film in a farm yard in Punjab, from sowing to harvest (app/stages/fasal.json, app/src/builders/fasal.js). A small red hen, every feather her own, with a blue checked scarf and wings that hold like hands, works on the left and in her own bed of earth in the middle; ' +
     'her three lazy, lovable friends rest on the right: a ginger cat on a string cot, a brown dog under the shisham, a white duck in a tub. The field is bare earth, then shoots, green, gold and stubble; the day goes from a cool morning to stars. ' +

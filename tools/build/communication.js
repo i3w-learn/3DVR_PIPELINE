@@ -13,6 +13,7 @@
  * After some steps one small thing is asked (GAME); it is written, never spoken.
  * Place, things and people: app/src/builders/khabar.js and its helpers.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -78,7 +79,7 @@ const tables = await loadTables(), file = lessonFile(LESSON), old = JSON.parse(a
 STEPS.forEach((s, i) => { if (LONG[i] < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); add(s.say, LONG[i], { show: [PLAY] }); });
 steps.forEach((s, i) => { const was = old.steps[i]; if (s.audio !== was.audio || JSON.stringify(s.text ?? s.say) !== JSON.stringify(was.text ?? was.say)) throw new Error(`step ${i + 1} would change what is said`); });
 const lesson = {
-  ...old, id: LESSON, template: 'identify', stage: STAGE,
+  ...old, id: LESSON, template: 'identify', stage: STAGE, music: musicOf('gk-ukg-means-of-communication'),
   notes:
     'A girl of six has lost her first tooth, and the news of it goes over a valley (app/stages/khabar.json, app/src/builders/khabar.js) to her grandmother, Nani, in every way there is. Step 1: she calls, Nani cannot hear. Step 2: the letter falls into the red box and the postman rides with it through evening, night and morning. Step 3: a small light runs along the telephone wire. Step 4: fine warm waves go from mobile to mobile while both walk. Step 5: Nani turns the knob of the radio, waves come from a tower far away, both dance. Step 6: a play of paper puppets on television, seen in both homes. Step 7: the girl\'s picture is in the newspaper. Step 8: an email is a bird of light that is there in one second. Step 9: a bus brings her; they talk face to face and hold each other. Step 10: all seven things on a low wall, each lit at its name. After steps 2, 5, 6, 7 and 8 one small thing is asked in writing; each right answer lights a part of the lamps between the houses. ' +
     'Words, layout and times come from tools/build/communication.js and tools/build/communication-times.json: change them there.',

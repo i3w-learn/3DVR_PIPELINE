@@ -12,6 +12,7 @@
  * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file as it
  * stands and written back. No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -70,7 +71,7 @@ const steps = old.steps.map((was, i) => {
   return { duration: Math.round(TIMES[i].long * 1000), script: was.script, audio: was.audio, show: ['clockDay'] };
 });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-ukg-time-oclock'),
   notes:
     "Telling the time, o'clock (sheet topic 165): one day in the square of a small hill town, before its clock tower. The deep red SHORT hand and the deep blue LONG hand are the lesson's two colours, on the dial, in the words and on the little clocks of the game. " +
     'Both hands, the wheels under the dial, the sun, the moon and the lamps follow from one single number, the hour (app/src/builders/samay-hours.js), so the dial is true at every moment and the light always says the same time as the clock. ' +

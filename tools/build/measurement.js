@@ -9,6 +9,7 @@
  * each of the four languages, is in tools/build/measurement-times.json (measured on the clips). No step is ever shorter than it was (`least`).
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -90,7 +91,7 @@ const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON
 const { steps, add } = stepsFor(LESSON, await loadTables(), old), play = { id: 'paimanaPlay', build: 'paimana', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-ukg-measurement'),
   notes:
     'A corner of a village market in the morning (app/stages/paimana.json, app/src/builders/paimana.js). A girl and her grandfather, the carpenter, measure what is there, and everything is true: five spans of her hand fill the table from edge to edge and a print of light stays of each, '
     + 'three of his fill the same table; six of her feet, heel to toe, fill the mat; the ruler lies on the plank from 0 to 100; a small round watermelon pulls one pan of a brass balance down, a feather leaves the other up, and four apples bring the beam level; four cups of water fill a glass jug mark by mark. '

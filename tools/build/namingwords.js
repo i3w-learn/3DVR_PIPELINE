@@ -14,6 +14,7 @@
  * What is said is not changed by this tool and no step is shorter than it was: both are checked below. When a word is said stands in tools/build/namingwords-times.json.
  * After steps 3, 5, 7 and 9 one small thing is asked (GAME), and after the last sentence three pictures wait to be put back (LOOSE); all that is written, never spoken. Place and people: app/src/builders/dhalaan.js and its helpers.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -63,7 +64,7 @@ const noise = (id, sound, call) => ({ id, build: STAGE, params: { call }, sound,
 const NOISES = { 4: noise('cowMoo', 'cow.mp3', 3.4), 5: noise('dogBark', 'dog.mp3', 4.45), 6: noise('schoolBell', 'templebell.mp3', 4.1) }, steps = [];
 for (const [i, s] of old.steps.entries()) { for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, s.audio)); if (s.audio !== `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`) throw new Error(`step ${i + 1} would change what is said`); if (LENGTH[i] < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); const n = NOISES[i + 1]; steps.push({ ...s, duration: LENGTH[i], show: [play.id, ...(n ? [n.id] : [])] }); }
 const lesson = {
-  ...old, stage: STAGE,
+  ...old, stage: STAGE, music: musicOf('eng-ukg-naming-words'),
   notes:
     'A girl walks to school through her hill town a little after sunrise and gathers eight names in her picture album (app/stages/dhalaan.json, app/src/builders/dhalaan.js). The album has four pages, each with its own colour and a sign that needs no letters: PERSON red, ANIMAL green, PLACE blue, THING orange. Step 1: the empty album; its pages light as people, animals, places and things are said. ' +
     'Steps 2 to 9: the teacher greets her with a book in her hands; the doctor kneels down beside her and listens to her teddy; the cow with her bell eats from her hand; the dog runs up and gives its paw; the school\'s bell swings and its door opens; the child goes through the gate into the park, the girl pushes her friend on the swing, a boy comes down the slide; the bag opens; the ball rolls and bounces. At "...is a person" the page of that kind lights; at the name the word stands in the same colour and the picture flies into the page. Step 10: the eight pictures light one after another as they are named and the real ones answer; then three pictures slip out and can be put back on their pages (touch a picture, then its page). ' +

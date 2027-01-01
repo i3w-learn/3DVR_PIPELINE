@@ -36,6 +36,7 @@
  *
  * (The street of toys that was here before, roadlife.js on the page roadcrossing.json, is still there; no lesson uses it.)
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -111,7 +112,7 @@ STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i) * 1000), { show: 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-lkg-road-safety'),
   notes:
     'Safe on the road, one beat a step, as one small film in a calm street of a small town after a morning rain (app/stages/sadak.json, app/src/builders/sadak.js). ' +
     'A girl with her school bag, her grandfather with his walking stick and a patient street dog stand at a crossing. The traffic light comes near and lights red, yellow and green on its words; ' +

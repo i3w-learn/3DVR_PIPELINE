@@ -35,6 +35,7 @@
  * raw/translations/ (keyed by the English). A clip is named after its step.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -119,7 +120,7 @@ STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i + 1) * 1000), { sh
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-lkg-story-thirsty-crow'),
   notes:
     'The Thirsty Crow, one beat of the story a step, as one small film in a village well yard in the heat of May (app/stages/dopahar.json, app/src/builders/dopahar.js). ' +
     'A house crow greets from a broken mud wall; it is hot; he flies to the tap (one drop) and to the trough (dust); a glint shows him the clay pot; he sits on its rim, and however far he stretches, his beak does not reach the water. ' +

@@ -16,6 +16,7 @@
  *
  * What is seen: app/src/builders/dukaan.js and its helpers; their shapes and pictures come from tools/build/dukaan-make.js and dukaan-pictures.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -83,7 +84,7 @@ STEPS.forEach(({ say }, i) => add(say, Math.round(LONG[i] * 1000), { show: [play
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('math-lkg-indian-coins'),
   notes:
     'Indian money, as one small film in a corner shop on a warm morning (app/stages/dukaan.json, app/src/builders/dukaan.js). The coins and notes are drawn by tools/build/rupees.js and are seen true in size to each other. ' +
     'Words, layout and times come from tools/build/coins.js and tools/build/coin-times.json: change them there.',

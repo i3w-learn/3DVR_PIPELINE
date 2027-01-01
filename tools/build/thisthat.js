@@ -17,6 +17,7 @@
  * What is said is what it always was, so every line keeps its clip; Marathi and Odia come from raw/translations/. The seconds of all words are in tools/build/thisthat-times.json (measured on the
  * clips). No step is ever made shorter than it was (LEAST).
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -64,7 +65,7 @@ const { steps, add } = stepsFor(LESSON, await loadTables(), old), play = { id: '
 all.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 for (const [i, s] of steps.entries()) { const was = before[i]; if (was && (JSON.stringify(was.script) !== JSON.stringify(s.script) || was.audio !== s.audio)) throw new Error(`step ${i + 1} would change what is said`); if (s.duration < LEAST[i] * 1000 - 1) throw new Error(`step ${i + 1} would be shorter than it was`); }
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('eng-ukg-this-that'),
   notes: 'An early morning on a shore (app/stages/kinara.json, app/src/builders/kinara.js). A girl of six and her little brother with his bucket are the measure of near and far: near things she lays her hand on, far things are out over the water, and she goes on her toes, stretches her arm and points. THIS: a painted fishing boat on the sand, a crab on a flat stone. THAT: a boat under sail, a lighthouse with its turning light. THESE: seven shells laid bare by the foam. THOSE: five ships one after another. THIS and THESE always stand large and warm at one place near us, THAT and THOSE blue at one place out over the sea, each with its small Hindi word. After five of the steps a question waits for the child: a thing shines, and of two cards, a hand that lies on a thing and a finger that points far out, one has the right word; it lights by itself after a while. At the end each thing lights up at its word. The words are what the lesson has always said, so the clips are the old ones. Words, layout and times come from tools/build/thisthat.js and tools/build/thisthat-times.json: change them there.',
   objects: [play], steps,
 };

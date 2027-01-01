@@ -11,6 +11,7 @@
  *
  * Words in English and Hindi here; Marathi and Odia from raw/translations/.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -81,7 +82,7 @@ STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-ukg-sun-moon-earth'),
   notes:
     'A girl of six, Tara, and her grandfather on the roof of their house in the evening, over a small town and under the Milky Way (app/stages/antriksh.json, app/src/builders/antriksh.js). They look up, and the sky comes down to them: Sun, Earth and Moon float in the dark over the terrace and light their faces. ' +
     'The Sun alone, with loops of fire at "ball of fire"; its light runs to the Earth, and the two warm their hands in its heat; the Earth from near, with one warm light where we live; India turned to face us, under a soft warm light and with no border drawn; three calm turns, west to east, and the girl turns with it; the side towards the Sun has day, bright and with a kite over our country; then the same Earth turns away from the Sun and has night, with the lights of its towns; the Moon, near, and then twice round the Earth; the Moon dark until the Sun\'s light reaches it. ' +

@@ -28,6 +28,7 @@
  * English). A clip is named after its step. The voice was recorded for these lines: they are kept word for word.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -109,7 +110,7 @@ for (const [i, s] of steps.entries()) {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-lkg-animal-babies'),
   notes:
     'Animals and their babies as one small film in an Indian farm yard at the first sun after light rain (app/stages/mamta.json, app/src/builders/mamta.js). ' +
     'First the yard wakes and five babies look out of five hiding places: straw, shed, brass bucket, basket, leaf. ' +

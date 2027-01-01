@@ -15,6 +15,7 @@
  * (eng-ukg-action-words-s01.mp3 …) still belong to them. Marathi and Odia come from raw/translations/, as they do for every lesson.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -106,7 +107,7 @@ for (const s of STEPS) step(s.say, s.length, { show: [play.id] });
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-ukg-action-words'),
   notes:
     'Action words as one flowing morning by a village pond (app/src/builders/subah.js): a boy runs along the path, his sister jumps, he walks, both clap, she waves; a duck swims, a kingfisher flies; he eats a banana and sleeps under the mango tree; she reads. ' +
     'Each movement is true, with weight, wind-up, contact and follow-through, and goes on as long as its word stands. The sun climbs from gold to noon shade. ' +

@@ -25,6 +25,7 @@
  *
  * The room and all that is in it: app/src/builders/pitara.js and its helpers. Their shapes and pictures come from tools/build/pitara-*.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -91,7 +92,7 @@ STEPS.forEach(({ say }, i) => add(say, Math.round(lengthOf(i) * 1000), { show: [
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-nur-my-toys'),
   notes:
     'My toys, as one small story in a child\'s room in the morning (app/stages/pitara.json, app/src/builders/pitara.js). The child is as small as a toy and sits on the floor before the toy chest; a boy of about four sits at the right, his puppy at the left, and a door stands open to a roof terrace. The boy lifts the lid, light comes out and the toys look over the edge. ' +
     'BALL bounces at the very words, lower each time, and rolls out. TOP is wound with its cord and thrown, hums, leans and falls. TRAIN goes round the chest on tin rails and puffs at each "choo". CAR races the puppy. BLOCKS are put one on another, and afterwards the puppy\'s tail knocks them over. TEDDY is hugged, his fur gives. The DOLL gets her cap. DRUM is beaten at each "dum". BALLOON goes up a step at each "up". KITE flies over the terrace. On the last step all ten stand round the boy and each hops as it is named. ' +

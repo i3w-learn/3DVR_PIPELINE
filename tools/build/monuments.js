@@ -16,6 +16,7 @@
  * WHEN each word is said is in TIMES, for each language, read off the clips. Buildings, places and children: app/src/builders/dharohar.js and its helpers.
  * The words are written HERE in English and Hindi (`say`); Marathi and Odia come from raw/translations/.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -74,7 +75,7 @@ const stage = {
 const file = lessonFile(LESSON), old = JSON.parse(await fs.readFile(file, 'utf8')), { steps, add } = stepsFor(LESSON, await loadTables(), old), play = { id: 'dharoharPlay', build: 'dharohar', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 for (const [i, s] of STEPS.entries()) { add(s.say, lengths[i], { show: [play.id] }); const now = steps[i], was = old.steps[i]; now.duration = lengths[i]; for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, now.audio)); if (now.audio !== was.audio || JSON.stringify(now.script) !== JSON.stringify(was.script)) throw new Error(`step ${i + 1} would change what is said`); if (now.duration < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); }
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('gk-ukg-monuments'),
   notes:
     'Monuments of India at their true size (app/stages/dharohar.json, app/src/builders/dharohar.js). A girl of six and her little brother go through an album at a small station at dawn; its five brown pictures come awake. Then each place itself: the TAJ MAHAL at first sun, pink and then white at "white marble", its picture in the long pool until a drop falls; ' +
     'the QUTUB MINAR in the morning, light climbing it at "up, up, up", the boy looking so high that his hat falls; INDIA GATE in a calm afternoon, a marigold laid on a low stone (no flame: it was moved in January 2022); the CHARMINAR in the evening, light running up its four minarets as they are counted; the GATEWAY OF INDIA at sunset with wooden boats and lanterns. ' +

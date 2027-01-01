@@ -15,6 +15,7 @@
  * steps 3, 5, 7, 9 and 11 the word is missing in the sentence and three look-alikes wait (GAME); that is written, never spoken. Place, people, animals:
  * app/src/builders/savera.js and its helpers.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -53,7 +54,7 @@ const stage = {
 const play = { id: 'sightPlay', build: STAGE, contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' }, steps = [];
 for (const [i, s] of old.steps.entries()) { for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, s.audio)); if (s.audio !== `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`) throw new Error(`step ${i + 1} would change what is said`); if (LENGTH[i] < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); steps.push({ ...s, duration: LENGTH[i], show: [play.id] }); }
 const lesson = {
-  ...old, stage: STAGE,
+  ...old, stage: STAGE, music: musicOf('eng-ukg-sight-words'),
   notes:
     'One fresh morning on the way to school (app/stages/savera.json, app/src/builders/savera.js). A wide green notice board always hangs at the same place. On it stands the sentence that is said; every word lights as the voice says it. At "Read the word" the little word leaves the sentence, whose gap stays to be seen, grows large, stands still and goes home; then the same word, chalked on the lane, begins to glow. ' +
     'Each sentence happens: a red ball rolls out of the gate, the cat turns once and lies down on the mat, the dog runs, the girl jumps over a puddle, the two look up at their kite, they clap, they go through the gate of the school, the bag stands on the bench, they wave, a paper plane flies. In the last step the ten words stand on two boards and each lights as it is read. ' +

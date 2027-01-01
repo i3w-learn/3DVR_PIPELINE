@@ -16,6 +16,7 @@
  *
  * (Two older places of this lesson are still in the app: app/stages/kakshamanch.json with kakshanatak.js, and app/stages/gaonshala.json with classthings.js and classthings-plan.js.)
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -141,7 +142,7 @@ for (const i of STEPS.keys()) for (const lang of LANGS) await fs.access(path.joi
 const play = { id: 'khadiya', build: 'khadiya', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 for (const { length, say } of STEPS) add(say, length, { show: [play.id] });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('eng-nur-classroom-things'),
   notes: 'Twelve things of a village school room in the morning sun (app/stages/khadiya.json, app/src/builders/khadiya.js), each alone and near at its name and then in use by a teacher in a cotton sari, a girl and a boy: blackboard, chalk (A, B, C at their sounds), duster, desk, bench, school bag, book, pencil, eraser, clock, dustbin, fan. Words and times come from tools/build/classthings.js: change them there.',
   objects: [play], steps,
 };

@@ -15,6 +15,7 @@
  * The words are written HERE, in English and Hindi (`say`); Marathi and Odia come from raw/translations/. The clips exist: no spoken word may change, and no step
  * may become shorter than it was. When each word is spoken: tools/build/solids-times.json.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -88,7 +89,7 @@ for (const [i, s] of steps.entries()) {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('math-ukg-3d-shapes'),
   notes:
     'The five 3D shapes as a small film on the morning of a birthday (app/stages/thos.json, app/src/builders/thos.js): a girl of six, her brother and a puppy at a long table, and five heavy wooden blocks. ' +
     'Each block comes up and turns once, becomes its real thing in one soft change (dice, gift box, ball, drum, party hat), and then shows what it is: six faces light and are counted, two cubes together are one cuboid, the ball rolls and bounces, both ends of the cylinder leave the same round in dough, the point of the cone pricks a soap bubble. ' +

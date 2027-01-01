@@ -35,6 +35,7 @@
  * raw/translations/ (keyed by the English). A clip is named after its step.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -109,7 +110,7 @@ STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i + 1) * 1000), { sh
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-lkg-story-greedy-dog'),
   notes:
     'The Greedy Dog, one beat of the story a step, as one small film at a clear stream in a hill village late in the afternoon (app/stages/puliya.json, app/src/builders/puliya.js). ' +
     'A young village dog greets from a small plank bridge; he is hungry, finds an empty pot and a leaf; he digs out a great white bone and dances with it; he carries it over the bridge, looks down, and another dog with a bone looks up. ' +

@@ -14,6 +14,7 @@
  * in tools/build/trees-times.json. The village, the trees and the people: app/src/builders/chhaon.js and its helpers; their shapes and pictures: tools/build/chhaon-*.js
  * (trees: chhaon-trees.js; leaves: chhaon-leaf.js, chhaon-spray.js; bark: chhaon-bark.js; ground: chhaon-land.js; people: chhaon-make.js).
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -81,7 +82,7 @@ for (const [i, s] of STEPS.entries()) add(s.say, lengthOf(i), { show: [play.id] 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-nur-trees'),
   notes: 'A grandfather with his stick and a girl of five walk down the lane of their village, round a pond, from tree to tree; a small squirrel runs ahead up every one (app/src/builders/chhaon.js). Six trees, each known by its own shape, bark, leaf and fruit. '
     + '1: morning; over the pond stand the six trees. 2: he shakes a bough of the mango tree, a ripe one falls into her hands and she bites into it. 3: a neem twig each; both brush their teeth and show them. 4: out of the white heat into the cool shade of the banyan; she swings on a hanging root, low, and he holds her. 5: a coconut glides down a rope into his hands; he opens it and she drinks through a straw. 6: he breaks off a banana, she peels and eats it, the peel goes into the basket; a leaf is their umbrella. 7: two nests of mynas; the mother brings a fig for three chicks. 8: the girl plants a small mango tree, presses the earth and waters it; days pass and it grows. 9: all six trees in half a ring, lit when fruit, shade and fresh air are named. After 2, 3, 5, 7 and 8 one question with three pictures; each right answer opens a flower. '
     + 'Covers the sheet\'s Nursery EVS "Trees around us" and the trees half of UKG EVS "Save water, save trees". Words, times and the place come from tools/build/trees.js and tools/build/trees-times.json: change them there.',

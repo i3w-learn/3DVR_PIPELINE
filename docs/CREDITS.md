@@ -1126,6 +1126,7 @@ No attribution is required for these. They are listed for the record.
 - This project — worked out from numbers; no photograph and no model of others is in it
 - This project, own work, but the barks in the far trees are Poly Haven: japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark (CC0), and the grass on one answer card is a piece of ambientCG — Grass004 (CC0)
 - VS Chamber Orchestra: Community Edition — harp, cellos, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
+- VS Chamber Orchestra: Community Edition — harp, flute, violins, plucked cellos, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, plucked cellos and violin, flute, glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, cellos and glockenspiel (Versilian Studios)
 - VS Chamber Orchestra: Community Edition — harp, violins, plucked cellos and violin, flute (Versilian Studios)

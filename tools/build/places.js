@@ -14,6 +14,7 @@
  * After steps 3, 4, 5, 6 and 9 one small thing is asked (GAME); it is written, never spoken.
  * Street, places and people: app/src/builders/nukkad.js and its helpers.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -56,7 +57,7 @@ const stage = {
 const play = { id: 'placesPlay', build: 'nukkad', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' }, steps = [];
 for (const [i, s] of old.steps.entries()) { for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, s.audio)); if (s.audio !== `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`) throw new Error(`step ${i + 1} would change what is said`); if (LEAST[i] < s.duration) throw new Error(`step ${i + 1} would be shorter than it was`); steps.push({ ...s, duration: LEAST[i], show: [play.id] }); }
 const lesson = {
-  ...old, stage: STAGE,
+  ...old, stage: STAGE, music: musicOf('gk-lkg-places-around-us'),
   notes:
     'A walk through one little old town (app/stages/nukkad.json, app/src/builders/nukkad.js): a girl, her grandfather and a letter for mother. Step 1: morning in the street, she waves and shows her letter. Step 2, the hospital: white, with a green plus; the doctor puts a bandage on a boy\'s arm and he laughs; the ambulance comes at its word. Step 3, the police station: the officer holds back a van and lets them cross. ' +
     'Step 4, the post office: the letter falls into the round red box. Step 5, the bank: at a counter the coins come out of her clay pig one by one, each turns once and flies into the safe; its iron door shuts, the wheel turns. Step 6, the school: the bell swings, children run out, one reads, two play ball. Step 7, the temple, seen from outside, no figure of a god: shoes off, she rings the bell, folds her hands, lays down a marigold. Step 8, the park: she swings, two others slide. ' +

@@ -12,6 +12,7 @@
  * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was. When a word is said, in each language, stands in
  * tools/build/describingwords-times.json. Meadow, animals and people: app/src/builders/vanbhoj.js and its helpers; their shapes and pictures: tools/build/vanbhoj-*.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -78,7 +79,7 @@ const play = { id: 'vanbhojPlay', build: 'vanbhoj', contact: false, params: { pl
 STEPS.forEach((s, i) => { if (old?.steps?.[i] && (old.steps[i].script.en !== s.say.en || old.steps[i].script.hi !== s.say.hi)) throw new Error(`step ${i + 1}: what is said must stay as it is`); if (old?.steps?.[i] && lengthOf(i) < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); add(s.say, lengthOf(i), { show: [play.id] }); });
 
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('eng-ukg-describing-words'),
   notes: 'A picnic at the edge of an open animal park (app/src/builders/vanbhoj.js). Each describing word is seen by comparing: a grown elephant beside a girl of six, a mouse in her palm, a giraffe whose neck goes up out of her reach, a red apple between green leaves, tea that steams, ice cream in cold mist, a pillow that gives way, a stone that does not, and the girl herself, happy. The solid word does what it says at the moment the voice says it. Written by tools/build/describingwords.js.',
   objects: [play], steps,
 };

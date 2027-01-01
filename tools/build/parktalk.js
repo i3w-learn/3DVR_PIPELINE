@@ -11,6 +11,7 @@
  * What is said is not changed by this tool and no step is shorter than it was: both are checked below. When each thing is said, in each language, stands in
  * parktalk-times.json. Place, people, water and physics: app/src/builders/upvan.js and its helpers.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -42,7 +43,7 @@ const play = { id: 'parkPlay', build: STAGE, contact: false, params: { plan: JSO
 if (old.steps.length !== STEPS.length) throw new Error('the lesson has another number of steps');
 for (const [i, s] of old.steps.entries()) { for (const lang of LANGS) { await fs.access(path.join(AUDIO_DIR, lang, s.audio)); if (!TIMES[STEPS[i][0]][lang]) throw new Error(`step ${i + 1}: no times for ${lang}`); } if (s.audio !== `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`) throw new Error(`step ${i + 1} would change what is said`); if (LENGTH[i] < STEPS[i][3]) throw new Error(`step ${i + 1} would be shorter than it was`); steps.push({ ...s, duration: LENGTH[i], show: [play.id] }); }
 const lesson = {
-  ...old, stage: STAGE,
+  ...old, stage: STAGE, music: musicOf('eng-lkg-picture-talk-park'),
   notes:
     'One living city park in the golden hour after rain (app/stages/upvan.json, app/src/builders/upvan.js). Eight things are there from the first second and never stand still. At "What do you see?" nothing is pointed out; at "I see a ..." the child sits close to that thing, the word comes, and the thing does what the voice says at the moment it is said. ' +
     'SWING: a true pendulum under an old banyan bough, the girl stretches and folds her legs. SLIDE: four rungs up, he sits down, and goes faster and faster into the sand. SEESAW: a heavy boy and a light girl; who is low pushes off. FOUNTAIN: the jet climbs, falls and splashes, a small rainbow stands in the spray. ICE CREAM: scoop, cone, the first lick, a white nose. DOG: it sniffs and pulls, the lead hangs in its bow. GARDENER: drops run from her can over the flowers. KITE: the line bows, the tail draws loops. In the last step each is named once more, shines and waves, and the pigeons fly up. After swing, seesaw, fountain, dog and kite the child may find that thing among three pictures of the park; the right card answers by itself. ' +

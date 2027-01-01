@@ -13,6 +13,7 @@
  *
  * What is seen: app/src/builders/chowk.js and its helpers. Shapes and pictures: tools/build/chowk-make.js, chowk-pictures.js, chowk-cards.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -74,7 +75,7 @@ for (const [i, s] of STEPS.entries()) if (!s.things) for (const lang of LANGS) a
 const play = { id: 'chowkPlay', build: 'chowk', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id], ...(STEPS[i].things ? { audio: undefined } : {}) }));
 const lesson = {
-  id: LESSON, template: old?.template ?? 'identify', stage: STAGE,
+  id: LESSON, template: old?.template ?? 'identify', stage: STAGE, music: musicOf('gk-lkg-who-am-i'),
   notes: 'A round town square in morning light (app/stages/chowk.json, app/src/builders/chowk.js). Didi and her small brother Munna go from door to door with a basket of flowers. Each helper has a riddle, in which nothing is spoken (the teacher reads it): somebody moves behind the frosted pane, three things come out from under their covers, three faces ask "Who am I?". Then the door opens and the helper works: the doctor listens to Munna\'s chest, the teacher writes a letter, the police officer stops a car so that the children cross, the farmer pulls a carrot, the firefighter puts a small fire out, the postman brings a letter. At the end each gets a flower: thank you. Words, layout and times come from tools/build/whoami.js and tools/build/whoami-times.json: change them there.',
   objects: [play], steps,
 };

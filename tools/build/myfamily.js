@@ -23,6 +23,7 @@
  *
  * People, room and what they do: app/src/builders/kutumb.js and its helpers. Shapes and pictures: tools/build/kutumb-make.js, kutumb-ghar-pictures.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -85,7 +86,7 @@ STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-nur-my-family'),
   notes:
     'Meena shows the class her family, in the sitting room of her home, open to a small court, in the last warm sun of the day (app/stages/kutumb.json, app/src/builders/kutumb.js). She is alone, waves, lays her hand on her heart, and shows the large empty frame on the wall (MY FAMILY). ' +
     'Then one after the other they come right up to the child, and Meena stands beside them. MOTHER brings flowers from the court, takes Meena\'s cheek in her hand and strokes her hair. FATHER lifts her high, swings her, and she sits on his arm. GRANDMOTHER has strung jasmine and puts it into her hair. GRANDFATHER lets his paper sink, looks over his glasses, winks and has a sweet for her. Her BROTHER Raju runs in with a paper plane, throws it and stumbles into her arms. Her big SISTER Rani shows how much taller she is, and they clap hands. The BABY sits on the sofa behind a cushion that falls. ' +

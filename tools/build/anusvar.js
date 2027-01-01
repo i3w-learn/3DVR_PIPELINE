@@ -11,6 +11,7 @@
  * the lesson file as it stands and written back (checked below). No step is shorter than it was. The solid words come from tools/build/munder-shabd.js, the play is
  * app/src/builders/munder.js with its helpers. (The page before this one was app/stages/binduman.json with app/src/builders/anusvarnatak.js; those files are kept.)
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -59,7 +60,7 @@ const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); if (old.s
 const play = { id: 'munderPlay', build: 'munder', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 const steps = old.steps.map((was, i) => { if (was.script.en !== STEPS[i].say) throw new Error(`step ${i + 1}: the lesson says "${was.script.en}", and this says "${STEPS[i].say}"`); const q = STEPS[i], whole = [...DOTS, ...MOONS].find((x) => x.thing === q.thing)?.word; if (whole && !was.script.hi.startsWith(whole)) throw new Error(`step ${i + 1}: the lesson does not say ${whole}`); const duration = Math.round(plan.steps[i].length * 1000); if (duration < LEAST[i]) throw new Error(`step ${i + 1} would be too short`); return { duration, script: was.script, audio: was.audio, show: [play.id] }; });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE, link: false, ...(old.next ? { next: old.next } : {}),
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('hin-ukg-anusvar-chandrabindu'), link: false, ...(old.next ? { next: old.next } : {}),
   notes: 'The Hindi nose marks, अनुस्वार (ं) and चंद्रबिंदु (ँ), on the roof of a house in a desert town, from the golden evening to the night. A pearl of light lives in a clay lamp; the thin crescent carries a pearl of its own. Each word stands first without its mark, in dull stone, and the thing it names sleeps, grey. At "see the dot on top" the pearl goes in one calm bow and settles over its letter: the word lights in gold, the thing wakes and acts. A touch on the pearl or the word sends it off at once. Five times the child is asked (after the words for monkey, fan, camel and flute, and at the end): dot or moon dot, or which word has the moon dot; a wrong card shakes its head and the round stays open, the right one sends its mark to the word, and lights a lamp for good; left alone, it answers itself. Two cloths sort six of the words by their marks, each lit as it is said; at the end grandmother and grandfather come and paper lamps rise. In steps 2 and 8 the girl and her mother lay a finger to the nose and hum. Every word is made of the whole word as the browser writes it, so each mark is exactly where the font puts it (tools/build/munder-shabd.js). The place is app/stages/munder.json, the play app/src/builders/munder.js; when each word is spoken stands in tools/build/anusvar-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/anusvar.js: change them there.',
   objects: [play], steps,
 };

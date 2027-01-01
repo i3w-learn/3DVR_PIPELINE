@@ -12,6 +12,7 @@
  *
  * What is seen: app/src/builders/boond.js and its helpers. Shapes and pictures: tools/build/boond-make.js, boond-ghar-pictures.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -68,7 +69,7 @@ for (const [i] of STEPS.entries()) for (const lang of LANGS) await fs.access(pat
 const play = { id: 'waterPlay', build: 'boond', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON, template: old?.template ?? 'identify', stage: STAGE,
+  id: LESSON, template: old?.template ?? 'identify', stage: STAGE, music: musicOf('evs-lkg-save-water'),
   notes: 'A day in a sunny yard (app/stages/boond.json, app/src/builders/boond.js). A drop of clear water with a gentle face comes out of the brass tap and goes with Gudiya, her small brother Chhotu and their Nani: they drink, cook, bathe the puppy, wash and water the plants. Then a bucket runs over and the glass of the tank goes down; the tap is closed, a dripping one is mended, a bucket and a mug take the place of the hose; peels go into the GREEN bin, paper into the BLUE one. Words, layout and times come from tools/build/savewater.js and tools/build/savewater-times.json: change them there.',
   objects: [play], steps,
 };

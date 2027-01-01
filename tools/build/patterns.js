@@ -13,6 +13,7 @@
  * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file as it
  * stands and written back. No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -64,7 +65,7 @@ const steps = old.steps.map((was, i) => {
   return { duration: Math.round(TIMES[i].long * 1000), script: was.script, audio: was.audio, show: ['patternDay'] };
 });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-nur-patterns'),
   notes:
     'Patterns (Nursery Maths "Simple patterns", LKG and UKG Maths "Patterns"): the morning before Diwali in the courtyard of an old haveli, where everything is a pattern: arch, pillar, arch, pillar; a light tile, a dark tile. A girl and her small brother lay rows for the festival on a long stone bench with six round hollows. ' +
     'Step 1, a light runs along the arches, the tiles and the lamps, again and again. 2, balls of painted wood roll to their places, red, blue. 3, clay pots, big, small. 4, apple, banana. 5, flowers, orange, red, red. 6, toys, teddy, car, duck. 7, stairs of blocks, one to five. 8, a marigold garland, orange, yellow, and all the lamps burn. ' +

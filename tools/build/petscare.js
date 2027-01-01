@@ -23,6 +23,7 @@
  * What the voice says is written HERE, in English and Hindi; Marathi and Odia come from raw/translations/ (keyed by the English). The voice was recorded for
  * these lines: they are kept word for word.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -113,7 +114,7 @@ for (const [i, s] of steps.entries()) {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('gk-lkg-pets-care'),
   notes:
     'Pets and how we care for them as one small film before a sunny house with a verandah and a garden, one day long (app/stages/dulaar.json, app/src/builders/dulaar.js). ' +
     'Each step is a scene with only who is named: the DOG runs in and is stroked, the CAT comes along the bench and rubs along the girl, the RABBIT hops to its carrot, the PARROT flies and talks, the FISH comes to the glass. Then the care: each gets its FOOD, WATER from a jug, a CLEAN house with fresh straw, a WALK on the lead, a GENTLE hand, the VET with stethoscope and bandage, and in the evening LOVE. ' +

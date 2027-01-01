@@ -34,6 +34,7 @@
  * written back (checked below). No step is shorter than it was. (The toy hill before this one was app/stages/dinraat.json
  * with app/src/builders/dinraat.js; those files are kept.)
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -114,7 +115,7 @@ const steps = old.steps.map((was, i) => { if (was.script.en !== SAYS[i]) throw n
 steps.forEach((s, i) => { const p = plan.steps[i]; p.length = s.duration / 1000; if (p.hours && (p.hours[0][1] !== p.from || p.hours.at(-1)[1] !== p.to || p.hours.at(-1)[0] > p.length)) throw new Error(`step ${i + 1}: its hours do not go from ${p.from} to ${p.to} within ${p.length} s`); }); play.params.plan = JSON.stringify(plan);
 
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('evs-nur-day-night'),
   notes: 'One whole day by a small lake below a hill house in the mountains, without a cut: before dawn a girl and her little brother sit in one shawl and wait for the light (DAY AND NIGHT); the sun lifts over the ridge, the mist glows, the rooster crows and the lotus opens (MORNING); its light walks over the land and gives everything its colour (SUN); a wide blue sky with clouds and a kite (DAY); they play with a ball and their calf by the shore (PLAY); the sun goes down into its path of light (EVENING); the blue falls and the window glows (NIGHT); the moon makes a silver road (MOON); the stars (STARS); they sleep (SLEEP); and the first ray wakes the girl (MORNING). The sky stands twice, above and in the water. The place is app/stages/jheel.json, the play app/src/builders/jheel.js. When each word is spoken stands in tools/build/daynight-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/daynight.js: change them there.',
   objects: [play], steps,
 };

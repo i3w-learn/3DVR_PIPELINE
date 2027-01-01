@@ -31,6 +31,7 @@
  * back (checked below). No step is shorter than it was. (The low stand before this one was app/stages/kapdemanch.json with app/src/builders/kapdeplay.js;
  * those files are kept.)
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -101,7 +102,7 @@ const play = { id: 'clothesPlay', build: 'poshak', contact: false, params: { pla
 const steps = old.steps.map((was, i) => { if (was.script.en !== SAYS[i]) throw new Error(`step ${i + 1}: the lesson says "${was.script.en}", and this says "${SAYS[i]}"`); return { duration: Math.round(plan.steps[i].length * 1000), script: was.script, audio: was.audio, show: [play.id] }; });
 
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('evs-nur-clothes'),
   notes: 'Washing day in a courtyard in the hills: a girl, her brother and their mother. Each piece of clothing hangs on the line first, big, and is named; then the wind takes it, a child stands in a swirl of petals, wears it and does what it is for: T-SHIRT (they kick a ball), FROCK (she turns and it swings), KURTA (lamps, marigolds, a sweet for his sister), SAREE (long red silk, then mother in it), UNIFORM (bags and water bottles). Then the same courtyard lives through SUMMER (light cotton, a hat, cool water), WINTER (the first snow; SWEATER and cap, a small snowman) and RAIN (RAINCOAT and umbrella, the puddle), and at the end the three seasons stand side by side, each with its clothes. After five of the lines three pictures ask which clothes fit, and each right answer pins a small flag on the line. Clothes, people, tree, sun, clouds and puddle answer a touch. The name stands on a cloth on the same line, in large English letters with the Hindi word small under it. Covers the sheet\'s LKG GK "Our clothes" and UKG EVS "Seasons and clothes". Words, times and the place come from tools/build/clothes.js: change them there. What is said and its recordings are as they were.',
   objects: [play], steps,
 };

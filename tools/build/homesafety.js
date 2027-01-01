@@ -12,6 +12,7 @@
  * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file as it stands and written back. No step
  * is shorter than it was. THE SAFE WAY IS WHAT IS SHOWN: nobody, not even the kitten, ever touches a hot, sharp or live thing, and nobody is hurt or afraid.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -67,7 +68,7 @@ const stage = {
 const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); if (old.steps.length !== STEPS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are ${STEPS.length} here`);
 const steps = old.steps.map((was, i) => { if (was.script.en !== STEPS[i].en) throw new Error(`${LESSON} step ${i + 1}: the lesson says "${was.script.en}", and this says "${STEPS[i].en}"`); if (TIMES[i].long < LEAST[i]) throw new Error(`${LESSON} step ${i + 1} would be shorter than it was`); return { duration: Math.round(TIMES[i].long * 1000), script: was.script, audio: was.audio, show: ['flat'] }; });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('evs-lkg-home-safety'),
   notes: 'Safe at home (sheet: Nursery "Safe and unsafe things at home", LKG "Safety at home"): a boy of five in a towel cape, his kitten, Mummy and Papa, in their own flat, one room a step. 1, he waves, the badge with the star comes, seven stars wait on the wall. 2 HOT, Mummy irons, the kitten is curious, he takes it into his arms and steps away. 3 PLUG SOCKET, Mummy shuts its lid and the small light in it goes calm. 4 KNIFE, only Papa cuts; it goes back into its block high up; the boy washes tomatoes. 5 SCISSORS lie closed; he gives them to Mummy handle first, she cuts a star, he sticks it on. 6 MEDICINE and sweets look alike: Papa takes the bottle, gives one spoon, shuts the cupboard. 7 BALCONY, both feet on the floor, his hand in Mummy\'s, he looks at a kite in the free air above the rail. 8 WET FLOOR, slow steps with open arms beside a pool that mirrors door, lamp and boy; the kitten slides softly on its bottom; Papa mops. 9 SAFE, seven stars, all on the sofa. After 2, 4, 6, 7 and 8 one question with three picture cards (GAME). ' +
     'The safe way is what is shown: nobody ever touches a hot, sharp or live thing. The words said are kept from the lesson as it stands; the layout comes from tools/build/homesafety.js: change it there.',
   objects: [{ id: 'flat', build: 'hifazat', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } }], steps,

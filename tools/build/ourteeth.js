@@ -7,6 +7,7 @@
  * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was: both are checked below. When a word is said, in each language, stands in
  * tools/build/teeth-times.json; every act goes by that. What is seen: app/src/builders/muskaan.js and its helpers. Shapes and pictures: tools/build/muskaan-*.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -73,7 +74,7 @@ for (const i of STEPS.keys()) for (const lang of LANGS) await fs.access(path.joi
 const play = { id: 'muskaan', build: 'muskaan', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 for (const [length, , , say] of STEPS) add(say, length, { show: [play.id] });
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('evs-ukg-our-teeth'),
   notes: 'A girl who has just lost a milk tooth visits a kind dentist (app/stages/muskaan.json, app/src/builders/muskaan.js). A great porcelain model of a child\'s twenty milk teeth shows how one falls and a larger one grows, which teeth bite and which grind; at home she brushes in the morning and at night. Words and times come from tools/build/ourteeth.js and tools/build/teeth-times.json: change them there.',
   objects: [play], steps,
 };

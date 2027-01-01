@@ -7,6 +7,7 @@
  * One play (app/src/builders/kiwaad.js and its helpers) does everything; what it needs to know stands here: what is said, which thing belongs to which gate, how long each step is, and the seconds at which each of the
  * four voices says a name, a letter, A or AN (tools/build/aan-times.json, measured in the clips). The words said are what the lesson has always said, so the clips are the old ones; no step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -61,7 +62,7 @@ if (old) for (const [i, s] of steps.entries()) { const o = old.steps[i]; if (JSO
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-ukg-a-an'),
   ...(old?.next ? { next: old.next } : {}),
   notes:
     '"A or an" as a play in an old carpenter\'s yard (app/src/builders/kiwaad.js): two gates, a yellow one for A, a blue one for AN, each with lanterns that carry its letters. A thing comes on the cart and does something of its own; the first letter of its word lights, ' +

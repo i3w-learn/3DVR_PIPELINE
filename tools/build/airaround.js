@@ -12,6 +12,7 @@
  * The lesson's words are written HERE, in English and Hindi (`say`); Marathi and Odia come from raw/translations/. They are what the lesson has always said, so
  * the clips are the old ones. A clip is named after its step, so adding or moving a step means recording again from that step on. No step is shorter than it was.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -65,7 +66,7 @@ const stage = {
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse).catch(() => null), { steps, add: step } = stepsFor(LESSON, await loadTables(), old), play = { id: 'purvaiPlay', build: 'purvai', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 STEPS.forEach((s, i) => step(s.say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON, template: 'identify', stage: STAGE, ...(old?.next ? { next: old.next } : {}),
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('evs-ukg-air-around-us'), ...(old?.next ? { next: old.next } : {}),
   notes: 'Air around us, one golden afternoon on a headland above a blue bay. Air cannot be seen and is never drawn; it is seen by what it moves. One number, how strongly the wind blows, goes over the meadow from left to right, and grass, hair, shirts, cloth, leaves, sail and water all ask it, so a gust reaches one thing after the other. AIR: all is still; then the first breeze comes through the grass and two children of six hold out their hands. WIND: the sock hangs limp, fills from its mouth to its end and stands out straight. KITE: climbs with each "up" on a line in the boy\'s hands. PINWHEEL: in the girl\'s hand, slow, then so fast that its colours melt into rings. CLOTHES: hang wet and heavy and drip, flap, grow light and dry; a sleeve waves. LEAVES: whirl up round the goat kid. WINDMILL: far over the bay they turn, and a lamp is lit in the cottage window. SAILBOAT: the sail fills, the boat leans and goes. BALLOON: three breaths, bigger each time. BREATHE: chests rise and fall, a feather shows it. After four lines one question with three cards; the wind tries all three and carries off the light one, and a small pinwheel stands in the meadow for each. The place is app/stages/purvai.json, the play app/src/builders/purvai.js; when each word is spoken stands in tools/build/purvai-times.json. Words, layout and times come from tools/build/airaround.js: change them there.',
   objects: [play], steps,
 };

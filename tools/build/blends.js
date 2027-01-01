@@ -16,6 +16,7 @@
  * its step (eng-ukg-blends-s04.mp3), so the sentences and their order are the ones that were recorded.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -111,7 +112,7 @@ const plan = { words: BLENDS.map((b) => b.word.toUpperCase()), things: BLENDS.ma
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-ukg-blends'),
   notes:
     'UKG English "Blends", in a glassblower\'s workshop in the evening (app/stages/kaanch.json). One thing is on it, app/src/builders/kaanch.js: a boy of six, his old grandmother the glassblower, and thick letters of coloured glass. ' +
     'Each blend has three beats that follow the voice: the two letters glow as they are named, they glide together at the blend and melt into one piece, and at the word the pair stands on the beam with the other letters beside it and the thing itself comes out of the light. ' +

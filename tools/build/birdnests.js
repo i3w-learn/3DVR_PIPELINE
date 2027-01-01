@@ -16,6 +16,7 @@
  * Before it, the lesson stood on one plain page (stage ghonslamanch, builders ghonsla*.js), and before that on a rocky path (chattanpath): both are left in place.
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -95,7 +96,7 @@ if (old) for (const [i, s] of steps.entries()) { const o = old.steps[i]; if (JSO
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('gk-ukg-birds-nests'),
   notes:
     'Birds and their nests as a walk through a golden morning (app/src/builders/tinka.js): brother and sister follow a feather from bird to bird, and every bird builds its own nest before them, fibre by fibre. ' +
     'The children look, whisper and are glad; they never climb and never touch a nest or an egg. In the free seconds after each line a straw, a stick or a blade lies glowing: touched, the bird comes for it and works it in; without a touch it comes by itself. ' +

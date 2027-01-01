@@ -36,6 +36,7 @@
  * app/src/builders/hareplay.js, which are kept.)
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -126,7 +127,7 @@ const stage = {
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-lkg-story-hare-tortoise'),
   notes:
     'The Hare and the Tortoise as a play on a sandy path at the edge of a wood, the race always seen from the side: start on the left, finish on the right, so it is plain at every moment who is ahead (app/src/builders/pagdandi.js and its helpers). ' +
     'The two come from both sides and bow; the hare bounds across and back and laughs; the tortoise sets one foot before the other and asks for a race; a snail lifts its leaf: ready, steady, go; far ahead the hare makes a bed of leaves under the old tree and sleeps; the tortoise goes past him on tiptoe, over the bridge and over the line, and a mynah lets a garland fall round his neck; the hare wakes too late; squirrels, frogs, a hedgehog and the mynah cheer, and the hare brings him a flower; and in the evening they go home together. ' +

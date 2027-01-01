@@ -35,6 +35,7 @@
  *
  * The sheet asked for: "In a jungle, a tiny mouse bites through the net to free the big lion", and "कहानी: शेर और चूहा".
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -112,7 +113,7 @@ STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i) * 1000), { show: 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-lkg-story-lion-mouse'),
   notes:
     'The Lion and the Mouse, one beat of the story a step, as one small film in a clearing of an Indian forest on a hot golden afternoon (app/stages/vanraj.json, app/src/builders/vanraj.js). ' +
     'A huge young lion greets with the tiny mouse in his mane; he stretches and falls asleep on his warm rock; the mouse runs up his tail and slides down his mane; the lion wakes, puffs up his cheeks and lays his paw round him like a cage; the mouse begs on the open paw; the lion laughs and lets him go; ' +

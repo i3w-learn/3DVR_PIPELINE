@@ -12,6 +12,7 @@
  * app/src/builders/nazara.js and its helpers. The land itself: nazara-plan.js (where all lies), nazara-bhoomi.js (rain and rivers cut it), nazara-rang.js (what it is made of), nazara-chitra.js (the picture from the fort),
  * nazara-tat.js (shores and the river's way), nazara-patthar.js (sky, stone, and the finished files), nazara-cards.js (the photographs on the cards); run in this order after a change.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -74,7 +75,7 @@ for (const [i, s] of STEPS.entries()) add(s.say, lengthOf(i), { show: [play.id] 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('gk-ukg-land-water-forms'),
   notes: 'A girl of five and her grandfather stand with the child on an old bastion of weathered stone, high on a hill (app/src/builders/nazara.js). All round lies one land as the voice describes it: snow mountains far ahead, hills to the right, a plain with fields before the fort, a desert far to the right, a river from the snow to the sea, a lake, the sea on the left with an island, the ocean beyond. On a flat screen the view turns to each form and comes nearer; in a headset the view never moves, the land is turned round the fort in the dark between two steps so that the form lies before the child. An eagle crosses before the snow and snow slides down; a light runs over the high and the lower tops; a farmer ploughs with two oxen; a camel with its rider walks along the crest of a dune; a light runs down the river to the sea, and once round the lake and the island; sailing boats, a lighthouse, a great ship and a whale. After hill, desert, lake, island and ocean one question with two or three photographs of this land. Last the five kinds of land glow gold as they are named, and the four waters blue. Words, times and the place come from tools/build/landforms.js and tools/build/landwater-times.json: change them there.',
   objects: [play],
   steps,

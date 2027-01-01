@@ -15,6 +15,7 @@
  * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was. When a word is said, in each language, stands
  * in tools/build/houses-times.json. All that is seen: app/src/builders/basera.js and its helpers; pictures: tools/build/basera-pictures.js; people: tools/build/basera-make.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -76,7 +77,7 @@ const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON
 const play = { id: 'houses', build: 'basera', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } };
 for (const [i, s] of STEPS.entries()) add(s.say, lengthOf(i), { show: [play.id] });
 const lesson = {
-  id: LESSON, template: old?.template ?? 'identify', stage: STAGE,
+  id: LESSON, template: old?.template ?? 'identify', stage: STAGE, music: musicOf('evs-ukg-types-of-houses'),
   notes: 'A girl and a boy carry a lantern made of a snail\'s shell through nine worlds and look for the house in which it may shine (app/src/builders/basera.js). Each house is large and real, is built before the child\'s eyes out of what the voice says it is made of, and then somebody lives in it. '
     + '1: a village field in the evening. 2 hut: mud on a frame of twigs, straw on the rafters. 3 pucca house: bricks and cement. 4 flats: floor on floor, a family on each. 5 houseboat on a misty lake. 6 igloo of snow blocks. 7 tent of cloth in the desert. 8 stilt house: the river rises, the floor stays dry. 9 tree house in a banyan. 10: all eight in the night; the lantern shines on the child. After 2, 3, 5, 6 and 8 three picture cards ask one small question on the screen (never spoken); each answer lights a window in the lantern, and the right one lights by itself if nobody plays. '
     + 'Words, times and the place come from tools/build/housetypes.js and tools/build/houses-times.json: change them there.',

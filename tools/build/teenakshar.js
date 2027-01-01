@@ -17,6 +17,7 @@
  * lesson's own: they are read out of the lesson file as it stands and written back (checked below). No step is shorter than it was. The play is
  * app/src/builders/nauka.js with its helpers. (The page before this one was app/stages/teenmanch.json with app/src/builders/wordjoin.js; those files are kept.)
  */
+import { musicOf } from '../lib/lesson-music.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -71,7 +72,7 @@ const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); if (old.s
 const play = { id: 'naukaPlay', build: 'nauka', contact: false, sound: 'duck.mp3', params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
 const steps = old.steps.map((was, i) => { if (was.script.en !== SAYS[i]) throw new Error(`step ${i + 1}: the lesson says "${was.script.en}", and this says "${SAYS[i]}"`); const { length } = plan.steps[i]; if (length < LEAST[i] || length < Math.max(...CLIPS[i])) throw new Error(`step ${i + 1} would be too short`); return { duration: Math.round(length * 1000), script: was.script, audio: was.audio, show: [play.id] }; });
 const lesson = {
-  id: LESSON, template: 'match', stage: STAGE, link: false, ...(old.next ? { next: old.next } : {}),
+  id: LESSON, template: 'match', stage: STAGE, music: musicOf('hin-ukg-teen-akshar'), link: false, ...(old.next ? { next: old.next } : {}),
   notes: 'Hindi words of three letters, with no matra, on a river bank. A boatman\'s boy stands at the bow of his small boat; letters of lacquered wood swim in the river. "Look: क, म, ल.": the three letters come up out of the water, each at its sound. "Together they make कमल — a lotus.": they slide together and click, a light runs along their one top line, the word lifts out of the water and the thing it names comes true under it: a lotus opens, salt trickles into a white hill and the boy tastes it, a duck comes with her young and shakes herself, an old crocodile yawns, honey runs into the boy\'s hand, a palace lights its windows. The boy fishes every letter out with his net. After each word one letter is missing and the child finds it; at the end all six words hang there with their things. Nothing is ringed. Runs on into the words of four letters. The place is app/stages/nauka.json, the play app/src/builders/nauka.js; when each letter is spoken stands in tools/build/teenakshar-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/teenakshar.js: change them there.',
   objects: [play], steps,
 };

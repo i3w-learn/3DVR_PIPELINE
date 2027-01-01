@@ -13,6 +13,7 @@
  * four languages, are in tools/build/skipcount-times.json (measured on the clips). No step is ever made shorter than it was (LEAST).
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -80,7 +81,7 @@ const plan = { eye: 1.2, names: Object.fromEntries(Object.entries(WORDS).map(([n
 const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null); old?.steps?.forEach((s, i) => { s.duration = LEAST[i] * 1000; });
 const { steps, add } = stepsFor(LESSON, await loadTables(), old), play = { id: 'osaraPlay', build: 'osara', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' }; all.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON, template: old?.template ?? 'identify', stage: STAGE,
+  id: LESSON, template: old?.template ?? 'identify', stage: STAGE, music: musicOf('math-ukg-skip-counting'),
   notes: 'The porch of a village school on the morning of its fair (app/stages/osara.json, app/src/builders/osara.js). A hoopoe jumps along a path of number stones, from each number that is said to the next, over the pale ones that are skipped, and lands at the word; with each jump exactly one more comes: a pair of chappals on the rack (2 … 20), a painted handprint on the white wall (5 … 50), a ten-rupee note on the board of the fair stall (10 … 100). All that was counted stays in sight. Each run opens with what one group is and closes with the whole run said in one breath. Covers the sheet\'s UKG Maths "Skip counting". Words, layout and times come from tools/build/skipcount.js and tools/build/skipcount-times.json: change them there.',
   objects: [play], steps,
 };

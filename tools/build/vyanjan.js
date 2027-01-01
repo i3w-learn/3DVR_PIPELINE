@@ -13,6 +13,7 @@
  *
  * What is seen: app/src/builders/kumhaar.js and its helpers. The letters' outlines and strokes: tools/build/kumhaar-akshar.js.
  */
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -61,7 +62,7 @@ const stage = {
   start: { position: `0 ${EYE} 0`, facing: 0 }, props: [],
 };
 const lesson = {
-  id: ID, template: 'identify', stage: STAGE, next: NEXT,
+  id: ID, template: 'identify', stage: STAGE, music: musicOf('hin-ukg-vyanjan'), next: NEXT,
   notes: 'The 33 Hindi consonants in the yard of a potter and a sign painter (app/stages/kumhaar.json, app/src/builders/kumhaar.js). Each letter is pressed in a tile of wet clay; grandmother writes it with a long brush in the order of its strokes, the head line last; it dries, grows thick and hops out. At its word the thing comes onto the potter\'s wheel and does one quick act, its name painted under it, the first letter in the colour of its row; then the letter flies to its niche in the shelf. Morning turns to the evening of Diwali. ङ, ञ and ण have no thing: no Hindi word begins with them. Runs on into the matras. Words and times come from tools/build/vyanjan.js and tools/build/vyanjan-times.json: change them there.',
   objects: [{ id: PLAY, build: 'kumhaar', contact: false, params: { plan: JSON.stringify({ eye: EYE, steps: plan }) }, position: '0 0 0' }, ...CALLS.map(({ id, call, sound }) => ({ id, build: 'kumhaar', contact: false, castShadow: false, params: { call }, sound, position: '0 1.2 -2.2' }))], steps,
 };

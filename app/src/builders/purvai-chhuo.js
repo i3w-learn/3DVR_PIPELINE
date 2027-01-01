@@ -25,7 +25,7 @@ export class Touch {
   /** A new step: the first touch gives the first answer again. */
   fresh() { for (const t of this.things.values()) t.times = 0; }
   /** Once a frame: the balls go with their things; the light of a pointer that rests comes and goes softly. */
-  tick(sec) { this.now += sec; for (const t of this.things.values()) { t.here = t.where(t.at) !== false; if (t.here) t.el.object3D.position.copy(t.at); t.el.object3D.scale.setScalar(t.r); const to = t.here && t.over.size ? 1 : 0; t.warm += (to - t.warm) * (1 - Math.exp(-sec * 7)); if (t.list.length && this.now - t.list[0].at > OVER) t.list.shift(); } }
+  tick(sec, eye = null) { this.now += sec; for (const t of this.things.values()) { t.here = t.where(t.at) !== false; /* the ray of a headset's controller ends after 40 m: there the ball of a farther thing stands at 30 m in the same line of sight, and as much smaller (`eye`: where the eyes are, only in a headset) */ let r = t.r; if (t.here && eye) { const d = t.at.distanceTo(eye); if (d > 30) { t.at.sub(eye).multiplyScalar(30 / d).add(eye); r *= 30 / d; } } if (t.here) t.el.object3D.position.copy(t.at); t.el.object3D.scale.setScalar(r); const to = t.here && t.over.size ? 1 : 0; t.warm += (to - t.warm) * (1 - Math.exp(-sec * 7)); if (t.list.length && this.now - t.list[0].at > OVER) t.list.shift(); } }
   /** The answers a thing is giving: `each(n, t)`: n 0 the first kind, 1 the second; t the seconds since the touch, `back` seconds ago. */
   of(name, each, back = 0) { for (const { n, at } of this.things.get(name)?.list ?? []) { const t = this.now - at - back; if (t > 0 && t < OVER) each(n, t, at); } }
   warm(name) { const t = this.things.get(name); return t ? t.warm : 0; }
