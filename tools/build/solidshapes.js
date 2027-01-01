@@ -1,158 +1,88 @@
 #!/usr/bin/env node
 /**
- * Lay the "3D shapes" lesson out as a little play on one plain page.
+ * 3D shapes as a small film on the morning of a birthday, and its place.
  *
- *   node tools/build/solidshapes.js    writes app/stages/solidpage.json
- *                                      and app/lessons/math-ukg-3d-shapes.json
+ *   node tools/build/solidshapes.js     writes app/stages/thos.json and app/lessons/math-ukg-3d-shapes.json
  *
- * For the sheet's UKG maths "3D shapes". One low stand close to the child, a
- * girl on it, and one solid at a time. Each step has three sentences and so
- * three beats: the solid alone, big and turning ("This is a cube."); the real
- * thing beside it, with a see-through copy of the solid gliding over to fit
- * round it ("A dice is a cube."); and what makes it that solid, shown on the
- * solid itself ("It has six square faces."). All of it is drawn and moved by
- * app/src/builders/solidplay.js; the places, sizes and the seconds of each
- * word in each language are in solidplay-plan.js. Only the names are hung here.
+ * The place and the play are app/src/builders/thos.js and its helpers: a verandah with a long table, a girl of six whose birthday it is, her brother of four, a
+ * puppy, and five heavy wooden blocks in one clear colour each.
  *
- * It was a party hall, where the dice and the cube were a tenth of the picture
- * among windows, bunting and balloons, and nothing showed that one is the
- * other (that stage, app/stages/partyhall.json, is left as it was).
+ *   1 3D SHAPES  both wave, the five light one after the other; she lifts the cube, he the ball          2 CUBE      dice; six faces light and are counted; it slides and tips
+ *   3 CUBOID     gift box; two cubes together are as long as one cuboid; "Which shape?" a brick           4 SPHERE    ball; rolls down the plank and bounces; an orange
+ *   5 CYLINDER   drum; top and foot leave two equal rounds in dough; it rolls, it stands; a tin            6 CONE      party hat; round foot, a point that pricks a bubble; an ice cream
+ *   7 3D SHAPES  each lights at its name; the candle is blown out; a dice
  *
- * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
- * come from raw/translations/. A clip is named after its step
- * (math-ukg-3d-shapes-s03.mp3): adding or moving a step means recording
- * again from that step on.
+ * The words are written HERE, in English and Hindi (`say`); Marathi and Odia come from raw/translations/. The clips exist: no spoken word may change, and no step
+ * may become shorter than it was. When each word is spoken: tools/build/solids-times.json.
  */
-
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-
-import { KINDS, SOLIDS, SPOT } from '../../app/src/builders/solidplay-plan.js';
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { promisify } from 'node:util';
+import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
-const LESSON = 'math-ukg-3d-shapes';
-const STAGE = 'solidpage';
-const PAGE = '#cfe5f5';
+const LESSON = 'math-ukg-3d-shapes', STAGE = 'thos', LANGS = ['en', 'hi', 'mr', 'or'];
+
+/** The act that plays it, the least a step lasts (seconds), the word that stands in the picture, what is said. */
+const STEPS = [
+  { act: 'hello', least: 10.0, word: ['3D SHAPES', 'ठोस आकार'], say: { en: 'Hello kids! Today we will learn 3D shapes. We can hold them in our hands.', hi: 'नमस्ते बच्चो! आज हम ठोस आकार सीखेंगे। इन्हें हम हाथ में पकड़ सकते हैं।' } },
+  { act: 'cube', least: 10.0, word: ['CUBE', 'घन'], say: { en: 'This is a cube. A dice is a cube. It has six square faces.', hi: 'यह घन है। पासा एक घन है। इसके छह चौकोर मुख होते हैं।' } },
+  { act: 'cuboid', least: 10.0, word: ['CUBOID', 'घनाभ'], say: { en: 'This is a cuboid. A gift box is a cuboid. It is like a long box.', hi: 'यह घनाभ है। उपहार का डिब्बा एक घनाभ है। यह लंबे डिब्बे जैसा होता है।' } },
+  { act: 'sphere', least: 10.0, word: ['SPHERE', 'गोला'], say: { en: 'This is a sphere. A ball is a sphere. It is round all over, so it can roll and bounce.', hi: 'यह गोला है। गेंद एक गोला है। यह चारों ओर से गोल है, इसलिए लुढ़कती और उछलती है।' } },
+  { act: 'cylinder', least: 11.0, word: ['CYLINDER', 'बेलन'], say: { en: 'This is a cylinder. A drum is a cylinder. It is round at the top and round at the bottom.', hi: 'यह बेलन है। ढोल एक बेलन है। यह ऊपर से गोल और नीचे से भी गोल है।' } },
+  { act: 'cone', least: 10.5, word: ['CONE', 'शंकु'], say: { en: 'This is a cone. A party hat is a cone. It is round at the bottom and has a point at the top.', hi: 'यह शंकु है। पार्टी टोपी एक शंकु है। यह नीचे से गोल और ऊपर से नुकीली होती है।' } },
+  { act: 'bye', least: 10.5, word: ['3D SHAPES', 'ठोस आकार'], say: { en: 'Cube, cuboid, sphere, cylinder and cone. These are 3D shapes!', hi: 'घन, घनाभ, गोला, बेलन और शंकु। ये हैं ठोस आकार!' } },
+];
+
+/** The questions, all of their words in one place (written, never spoken): the three cards of a step and which is right. */
+const ASK = { en: 'Which shape?', hi: 'कौन-सा आकार?', mr: 'कोणता आकार?', or: 'କେଉଁ ଆକୃତି?' };
+const GAME = {
+  names: {
+    en: { cube: 'CUBE', cuboid: 'CUBOID', sphere: 'SPHERE', cylinder: 'CYLINDER', cone: 'CONE' },
+    hi: { cube: 'घन', cuboid: 'घनाभ', sphere: 'गोला', cylinder: 'बेलन', cone: 'शंकु' },
+    mr: { cube: 'घन', cuboid: 'इष्टिकाचिती', sphere: 'गोल', cylinder: 'वृत्तचिती', cone: 'शंकू' },
+    or: { cube: 'ଘନ', cuboid: 'ଆୟତଘନ', sphere: 'ଗୋଲକ', cylinder: 'ବେଲନ', cone: 'ଶଙ୍କୁ' },
+  },
+  steps: {
+    cuboid: { cards: ['cuboid', 'sphere', 'cone'], right: 0 }, sphere: { cards: ['cube', 'cone', 'sphere'], right: 2 }, cylinder: { cards: ['sphere', 'cylinder', 'cuboid'], right: 1 },
+    cone: { cards: ['cone', 'cube', 'cylinder'], right: 0 }, bye: { cards: ['cylinder', 'cube', 'sphere'], right: 1 },
+  },
+};
+/** From the question to the end of a step: time to choose, then the answer comes by itself, and its joy. */
+const ANSWERS = 7.0;
+
+const TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'build', 'solids-times.json'), 'utf8')), r2 = (n) => Math.round(n * 100) / 100, two = (n) => String(n).padStart(2, '0'), run = promisify(execFile);
+const HEARD = await Promise.all(STEPS.map((_, i) => Promise.all(LANGS.map(async (lang) => Number((await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(ROOT, 'app', 'assets', 'audio', lang, `${LESSON}-s${two(i + 1)}.mp3`)])).stdout)))));
+/** So long a scene needs after its last mark when no question follows. */
+const PLAY = { cube: 6.1 };
+const lengthOf = (i) => { const t = TIMES[`s${two(i + 1)}`]; return r2(Math.max(STEPS[i].least, Math.max(...HEARD[i]) + 1.2, t.ask ? Math.max(...Object.values(t.ask)) + ANSWERS : 0, PLAY[STEPS[i].act] ? Math.max(...Object.values(t.cut)) + PLAY[STEPS[i].act] : 0)); };
+const timesOf = (i) => Object.fromEntries(LANGS.map((lang) => [lang, Object.fromEntries(Object.entries(TIMES[`s${two(i + 1)}`]).map(([k, v]) => [k, v[lang]]))]));
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the 3D shapes lesson is played on: one soft blue all round, overhead and underfoot, and nothing in it (app/src/builders/studio.js). ' +
-    'The stand, the pale round of light, the girl and the solids are the lesson\'s own (app/src/builders/solidplay.js). ' +
-    'WRITTEN BY tools/build/solidshapes.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.42 },
-  sun: {
-    position: '-4.5 8 6.5', color: '#fff4e2', intensity: 1.35,
-    _comment: 'To the child\'s left, in front and above: the top of a solid is brightest, its front is in the light and its right side in the shade, so its form is read at once.',
-  },
-  light: { sky: '#fffaf2', ground: '#dfe6ee', intensity: 0.42 },
+  _comment: 'The verandah of a small house on the morning of a birthday, with a garden in low sun, for "3D shapes". House, garden, air, children and shapes are all the play\'s own (app/src/builders/thos.js and its helpers). WRITTEN BY tools/build/solidshapes.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.34, _comment: 'Only for the shine on polished wood, in eyes and on wet noses: the sky that is seen is the play\'s.' },
+  sun: { position: '4.4 3.1 3.6', color: '#ffc888', intensity: 2.85, _comment: 'Low and golden from the right and before: every block has a bright, a middle and a shaded side, and the shadows are long.' },
+  light: { sky: '#c8cfe0', ground: '#9a6a3c', intensity: 0.86 },
   shadows: true,
-  shadow: { extent: 4, mapSize: 2048, centre: '0 0.5 -2.4', contact: 0.3 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, strength: 0, floor: 0.1 } },
-  ],
+  shadow: { extent: 3.6, mapSize: 2048, centre: '0 0.9 -2.2', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
-/* ----------------------------------------------------------- the words -- */
+const { steps, add: step } = stepsFor(LESSON, await loadTables(), null);
+const plan = { steps: STEPS.map(({ act, word }, i) => ({ number: i + 1, act, word, length: lengthOf(i), cut: Boolean(TIMES[`s${two(i + 1)}`].cut), at: timesOf(i), ...(GAME.steps[act] ? { game: { ...GAME.steps[act], ask: ASK } } : {}) })), game: { names: GAME.names } };
+const play = { id: 'solidPlay', build: 'thos', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i) * 1000), { show: [play.id] }));
 
-const font = await loadFont();
-const tables = await loadTables();
-const r3 = (v) => Number(v.toFixed(3));
-/** Metres wide for each metre of height. */
-const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
-
-/** Several words side by side on one line, as solid letters have no space: [text, middle x], and their height. */
-function row(text, most, widest, gap = 0.5) {
-  const parts = text.split(' ');
-  const per = parts.reduce((sum, p) => sum + wide(p), 0) + gap * (parts.length - 1);
-  const height = Math.min(most, Math.floor((widest / per) * 1000) / 1000);
-  let left = -(per * height) / 2;
-  return { height, parts: parts.map((p) => { const w = wide(p) * height, mid = left + w / 2; left += w + gap * height; return [p, r3(mid)]; }) };
-}
-
-/** The one place a name hangs: over the middle of the stand, its Hindi written under it on the pale round. */
-const NAME = { z: -2.8, letters: 0.25, foot: 2.36, card: 0.34, cardFoot: 2.005, widest: 2.2 };
-
-/** A name that waits, then pops up when the voice says it. */
-const popAt = (spot, t) => ({
-  exact: true,
-  path: [
-    { t: 0, at: spot, size: 0.001 }, { t, at: spot, size: 0.001 },
-    { t: t + 0.22, at: spot, size: 1.1 }, { t: t + 0.4, at: spot, size: 1, stop: true },
-  ],
-});
-function named(key, text, hindi, color, comes) {
-  const { height, parts } = row(text, NAME.letters, NAME.widest);
-  const made = parts.map(([char, x], i) => {
-    const spot = [x, NAME.foot, NAME.z];
-    return {
-      id: `word${key}${parts.length > 1 ? 'AB'[i] : ''}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char, height, depth: r3(height * 0.14), drop: 0, color, float: false, shadow: false, spacing: SPACING },
-      position: at(...spot), perform: popAt(spot, comes),
-    };
-  });
-  // A word with marks over its line is set a little higher in its box than one without: hung lower, all clear the letters alike.
-  const spot = [0, NAME.cardFoot - (/^[\u0915-\u0939]+$/.test(hindi) ? 0 : 0.05), NAME.z];
-  made.push({
-    id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: hindi, height: NAME.card, ink: '#3a3350', bare: true }, position: at(...spot), perform: popAt(spot, comes + 0.1),
-  });
-  return made;
-}
-
-/** The things' own names, small, on the front of the stand under each thing. */
-const FRONT = 1.78; // as in solidplay.js
-const labels = KINDS.flatMap((kind) => {
-  const { height, parts } = row(SOLIDS[kind].thing, 0.115, 1);
-  const middle = SPOT.thing * FRONT / -SPOT.z;
-  return parts.map(([text, x]) => `${kind},${text},${r3(middle + x)},${height}`);
-}).join('; ');
-
-/* ----------------------------------------------------------- the lesson -- */
-
-const TITLE = '#e8541c';
-const STEPS = [
-  {
-    key: 'Hello', word: '3D SHAPES', hindi: 'ठोस आकार', color: TITLE, comes: 1.9, length: 10000,
-    say: { en: 'Hello kids! Today we will learn 3D shapes. We can hold them in our hands.', hi: 'नमस्ते बच्चो! आज हम ठोस आकार सीखेंगे। इन्हें हम हाथ में पकड़ सकते हैं।' },
-  },
-  {
-    key: 'Cube', word: 'CUBE', hindi: 'घन', color: SOLIDS.cube.color, length: 10000,
-    say: { en: 'This is a cube. A dice is a cube. It has six square faces.', hi: 'यह घन है। पासा एक घन है। इसके छह चौकोर मुख होते हैं।' },
-  },
-  {
-    key: 'Cuboid', word: 'CUBOID', hindi: 'घनाभ', color: SOLIDS.cuboid.color, length: 10000,
-    say: { en: 'This is a cuboid. A gift box is a cuboid. It is like a long box.', hi: 'यह घनाभ है। उपहार का डिब्बा एक घनाभ है। यह लंबे डिब्बे जैसा होता है।' },
-  },
-  {
-    key: 'Sphere', word: 'SPHERE', hindi: 'गोला', color: SOLIDS.sphere.color, length: 10000,
-    say: { en: 'This is a sphere. A ball is a sphere. It is round all over, so it can roll and bounce.', hi: 'यह गोला है। गेंद एक गोला है। यह चारों ओर से गोल है, इसलिए लुढ़कती और उछलती है।' },
-  },
-  {
-    key: 'Cylinder', word: 'CYLINDER', hindi: 'बेलन', color: SOLIDS.cylinder.color, length: 11000,
-    say: { en: 'This is a cylinder. A drum is a cylinder. It is round at the top and round at the bottom.', hi: 'यह बेलन है। ढोल एक बेलन है। यह ऊपर से गोल और नीचे से भी गोल है।' },
-  },
-  {
-    key: 'Cone', word: 'CONE', hindi: 'शंकु', color: SOLIDS.cone.color, length: 10500,
-    say: { en: 'This is a cone. A party hat is a cone. It is round at the bottom and has a point at the top.', hi: 'यह शंकु है। पार्टी टोपी एक शंकु है। यह नीचे से गोल और ऊपर से नुकीली होती है।' },
-  },
-  {
-    key: 'Bye', word: '3D SHAPES', hindi: 'ठोस आकार', color: TITLE, comes: 0.1, length: 10500,
-    say: { en: 'Cube, cuboid, sphere, cylinder and cone. These are 3D shapes!', hi: 'घन, घनाभ, गोला, बेलन और शंकु। ये हैं ठोस आकार!' },
-  },
-];
-
-const objects = [{ id: 'play', build: 'solidplay', contact: false, params: { labels }, position: '0 0 0' }];
-const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-for (const each of STEPS) {
-  const words = named(each.key, each.word, each.hindi, each.color, each.comes ?? 0.75);
-  objects.push(...words);
-  step(each.say, each.length, { show: ['play', ...words.map((w) => w.id)] });
+// The voice was recorded for these lines: nothing about them may change, and no step may be shorter than it ever was.
+const file = lessonFile(LESSON), old = JSON.parse(await fs.readFile(file, 'utf8').catch(() => 'null'));
+if (old && old.steps.length !== steps.length) throw new Error(`${steps.length} steps, where the voice has ${old.steps.length}`);
+for (const [i, s] of steps.entries()) {
+  const was = old?.steps[i];
+  if (was && (JSON.stringify(was.script) !== JSON.stringify(s.script) || was.audio !== s.audio)) throw new Error(`step ${i + 1} does not say what its clip says`);
+  if (s.duration < STEPS[i].least * 1000) throw new Error(`step ${i + 1} is shorter than it was`);
 }
 
 const lesson = {
@@ -160,14 +90,15 @@ const lesson = {
   template: 'identify',
   stage: STAGE,
   notes:
-    'The five 3D shapes as a little play on one plain page (app/stages/solidpage.json): a low stand, a girl, and one solid at a time. ' +
-    'Each solid floats in alone, big and turning; its real thing comes to stand beside it, just as big and the same way up (dice, gift box, ball, drum, party hat), and a see-through copy of the solid glides over and fits round it; ' +
-    'then what makes it that solid is shown: the six faces of the cube light and count to six; a cube is pulled long into the cuboid and the lid of the gift lifts; the ball rolls and bounces three times; the round top and the round bottom of the cylinder light and the girl beats the drum; the base and the point of the cone light and the hat goes on her head. ' +
-    'First the five float in and she takes the cube in her hands; last all five stand in a row over their things and each hops as it is named. ' +
-    'Drawn by app/src/builders/solidplay.js, at the seconds of each language\'s own clip (solidplay-plan.js). Words and page come from tools/build/solidshapes.js: change them there.',
-  objects,
+    'The five 3D shapes as a small film on the morning of a birthday (app/stages/thos.json, app/src/builders/thos.js): a girl of six, her brother and a puppy at a long table, and five heavy wooden blocks. ' +
+    'Each block comes up and turns once, becomes its real thing in one soft change (dice, gift box, ball, drum, party hat), and then shows what it is: six faces light and are counted, two cubes together are one cuboid, the ball rolls and bounces, both ends of the cylinder leave the same round in dough, the point of the cone pricks a soap bubble. ' +
+    'On the plank each goes as its form lets it. Small questions, in writing only, with three picture cards; the right one lights by itself after a while. At the end each shape lights at its name, and the candle is blown out. ' +
+    'Everything lies on its spoken word in every language (tools/build/solids-times.json). Blocks, children and puppy answer when they are touched. ' +
+    'Covers the sheet\'s UKG maths "3D shapes". Words, layout and times come from tools/build/solidshapes.js: change them there.',
+  objects: [play],
   steps,
 };
-await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${stage.props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps`);
+
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
