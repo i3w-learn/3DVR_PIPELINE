@@ -312,3 +312,4 @@ import './thos.js';
 import './paimana.js';
 import './goonj.js';
 import './tukbandi.js';
+import './upvan.js';
