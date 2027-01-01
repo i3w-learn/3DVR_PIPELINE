@@ -16,7 +16,8 @@ import { clamp01, smooth } from './hod-stuff.js';
 export const OVER = 4.2;
 
 export class Touch {
-  constructor(el) { this.el = el; this.now = 0; this.things = new Map(); }
+  /** `size`: how large the place is in which the things stand. */
+  constructor(el) { this.el = el; this.size = 1; this.now = 0; this.things = new Map(); }
   /** `where(out)`: the middle of the thing in the room, or false while it is not there to be touched; `r`: how wide the ball. */
   add(name, r, where) {
     const el = document.createElement('a-entity'), over = new Set(), thing = { name, r, where, el, over, warm: 0, times: 0, list: [], here: false, at: new THREE.Vector3() };
@@ -29,7 +30,7 @@ export class Touch {
   /** A new step: the first touch gives the first answer again. */
   fresh() { for (const t of this.things.values()) t.times = 0; }
   /** Once a frame: the balls go with their things; the light of a pointer that rests comes and goes softly. */
-  tick(sec) { this.now += sec; for (const t of this.things.values()) { t.here = t.where(t.at) !== false; if (t.here) t.el.object3D.position.copy(t.at); t.el.object3D.scale.setScalar(t.r); const to = t.here && t.over.size ? 1 : 0; t.warm += (to - t.warm) * (1 - Math.exp(-sec * 7)); if (t.list.length && this.now - t.list[0].at > OVER) t.list.shift(); } }
+  tick(sec) { this.now += sec; for (const t of this.things.values()) { t.here = t.where(t.at) !== false; if (t.here) t.el.object3D.position.copy(t.at); t.el.object3D.scale.setScalar(t.r * this.size); const to = t.here && t.over.size ? 1 : 0; t.warm += (to - t.warm) * (1 - Math.exp(-sec * 7)); if (t.list.length && this.now - t.list[0].at > OVER) t.list.shift(); } }
   /** The answers a thing is giving: `each(n, t)`: n 0 the first kind, 1 the second; t the seconds since the touch, `back` seconds ago. */
   of(name, each, back = 0) { for (const { n, at } of this.things.get(name)?.list ?? []) { const t = this.now - at - back; if (t > 0 && t < OVER) each(n, t, at); } }
   warm(name) { const t = this.things.get(name); return t ? t.warm : 0; }

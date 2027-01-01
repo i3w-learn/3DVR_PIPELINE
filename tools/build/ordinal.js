@@ -42,14 +42,14 @@ const PLACES = [['FIRST', 'पहला'], ['SECOND', 'दूसरा'], ['THIR
  * `lens`: the same in a headset [degrees to the right, metres over the eye, metres away, how high a letter in metres].
  */
 const place = (k, flat, lens, more) => ({ word: PLACES[k][0], small: PLACES[k][1], figure: String(k + 1), ink: INKS[k], flat, lens, ...more });
-const comes = (k, flat = [0.80, 0.155, 0.085], lens = [10, 2.3, 5.6, 0.44], more = {}) => place(k, flat, lens, { at: 'cross', again: 'name', ...more });
+const comes = (k, flat = [0.80, 0.155, 0.085], lens = [8, 1.18, 2.9, 0.22], more = {}) => place(k, flat, lens, { at: 'cross', again: 'name', ...more });
 const SIGNS = [
-  [{ word: 'RACE', small: 'दौड़', ink: INKS[0], at: 'race', flat: [0.445, 0.120, 0.079], lens: [0, 2.0, 6, 0.45] }],
-  [{ word: 'GO', small: 'दौड़ो', ink: INKS[2], at: 'go', till: 4.2, flat: [0.14, 0.12, 0.080], lens: [-18, 1.7, 6, 0.55] }],
-  [comes(0)], [comes(1, [0.80, 0.155, 0.072], [12, 2.75, 5.6, 0.42])], [comes(2, [0.54, 0.120, 0.074], [4, 2.5, 5.6, 0.36])], [comes(3, [0.545, 0.120, 0.072], [4, 2.5, 5.6, 0.36])],
-  [comes(4, [0.72, 0.108, 0.066], [12, 1.9, 5.6, 0.34], { until: 'name' }), { word: 'LAST', small: 'आख़िरी', ink: INKS[4], at: 'name', flat: [0.72, 0.110, 0.075], lens: [12, 1.9, 5.6, 0.36] }],
-  [place(0, [0.265, 0.078, 0.052], [-17, 1.75, 5, 0.28], { at: 'first', again: 'first2' }), { word: 'LAST', small: 'आख़िरी', ink: INKS[4], at: 'last', again: 'last2', flat: [0.79, 0.110, 0.076], lens: [27, 1.75, 5, 0.30] }],
-  PLACES.map((_, k) => ({ word: PLACES[k][0], small: PLACES[k][1], ink: INKS[k], at: 'each', nth: k, flat: [[0.275, 0.43, 0.58, 0.735, 0.89][k], 0.065, 0.040], lens: [[-23, -7.5, 7, 20, 33][k], 2.35, 6, 0.20] })),
+  [{ word: 'RACE', small: 'दौड़', ink: INKS[0], at: 'race', flat: [0.445, 0.120, 0.079], lens: [-4, 0.92, 2.6, 0.24] }],
+  [{ word: 'GO', small: 'दौड़ो', ink: INKS[2], at: 'go', till: 4.2, flat: [0.14, 0.12, 0.080], lens: [-18, 0.85, 2.8, 0.24] }],
+  [comes(0)], [comes(1, [0.80, 0.155, 0.072], [9, 1.25, 2.9, 0.21])], [comes(2, [0.54, 0.120, 0.074], [4, 1.1, 2.9, 0.21])], [comes(3, [0.545, 0.120, 0.072], [2, 0.95, 2.8, 0.20])],
+  [comes(4, [0.72, 0.108, 0.066], [8, 0.95, 2.9, 0.19], { until: 'name' }), { word: 'LAST', small: 'आख़िरी', ink: INKS[4], at: 'name', flat: [0.72, 0.110, 0.075], lens: [8, 0.95, 2.9, 0.22] }],
+  [place(0, [0.265, 0.078, 0.052], [-17, 1.15, 2.9, 0.17], { at: 'first', again: 'first2' }), { word: 'LAST', small: 'आख़िरी', ink: INKS[4], at: 'last', again: 'last2', flat: [0.79, 0.110, 0.076], lens: [16, 1.0, 2.9, 0.20] }],
+  PLACES.map((_, k) => ({ word: PLACES[k][0], small: PLACES[k][1], ink: INKS[k], at: 'each', nth: k, flat: [[0.275, 0.43, 0.58, 0.735, 0.89][k], 0.065, 0.040], lens: [[-26, -11.5, 0, 13.5, 25][k], [0.75, 0.99, 0.54, 0.15, -0.16][k], 2.2, 0.17] })),
 ];
 /**
  * What is asked after five of the lines (written, never spoken): three cards, which is right, in the four languages. `wait`: so long after the last word the question comes.

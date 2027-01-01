@@ -15,7 +15,7 @@ import { V, after, during, mix, picture, pop } from './hod-stuff.js';
 /** A card in units of its own: width 1, the portrait above, the word below. */
 const TALL = 0.86, WORD = 0.25, RISE = 0.55, INK = '#3b2238';
 /** Flat: [middle of the row, down (parts of the picture)], how far apart and how wide (parts of its height); headset: degrees to the right, metres over the eye, metres away, degrees apart, metres wide. */
-const ROW = { flat: { at: [0.660, 0.240], apart: 0.335, wide: 0.278, ask: 0.066, ahead: 1.1 }, lens: { deg: 1, up: 1.00, far: 2.3, apart: 18, wide: 0.66, ask: 0.44 } };
+const ROW = { flat: { at: [0.660, 0.240], apart: 0.335, wide: 0.278, ask: 0.066, ahead: 1.1 }, lens: { deg: 0, up: 0.70, far: 2.1, apart: 17.5, wide: 0.60, ask: 0.395 } };
 const round = (w, h, r, y = 0) => { const s = new THREE.Shape(), x0 = -w / 2, x1 = w / 2, y0 = y - h / 2, y1 = y + h / 2; s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r); s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1); s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return new THREE.ShapeGeometry(s, 5); };
 const plain = (color, more = {}) => new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false, ...more }), flat = (g, m, order) => { const o = new THREE.Mesh(g, m); o.renderOrder = order; o.frustumCulled = false; o.userData = { castShadow: false, receiveShadow: false }; o.castShadow = o.receiveShadow = false; return o; };
 
