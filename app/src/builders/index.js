@@ -304,3 +304,4 @@ import './kumhaar.js';
 import './kiwaad.js';
 import './tinka.js';
 import './nazara.js';
+import './kaanch.js';

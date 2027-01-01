@@ -1009,6 +1009,7 @@ No attribution is required for these. They are listed for the record.
 - Poly Haven: japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore, dirt_floor, thatch_roof_angled (1k photo textures); everything else drawn by this project
 - Poly Haven: japanese_camphor_bark, bark_willow_02, japanese_zelkova_bark, palm_tree_bark, japanese_sycamore, dirt_floor, thatch_roof_angled (1k photo textures); everything else made from numbers by this project (tools/build/subah-*.js)
 - Poly Haven: oak_wood_planks and wood_floor_worn by Dimitrios Savva; wood_table_worn by Dimitrios Savva and Rico Cilliers; plastered_wall_04 by Rob Tuytel; brick_wall_09 by Rob Tuytel and Matterfield; dark_wood by Dario Barresi, Dimitrios Savva and Rico Cilliers; HDRI meadow_2 by Sergej Majboroda (its tonemapped picture, blurred, behind the window); everything else made in this project
+- Poly Haven: oak_wood_planks and wood_floor_worn by Dimitrios Savva; wood_table_worn by Dimitrios Savva and Rico Cilliers; plastered_wall_04 by Rob Tuytel; everything else made in this project
 - Poly Pizza — "Backpack" by Quaternius
 - Poly Pizza — "Boat" by Quaternius
 - Poly Pizza — "Car" by Quaternius
