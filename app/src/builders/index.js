@@ -309,3 +309,4 @@ import './munder.js';
 import './kinara.js';
 import './baoli.js';
 import './thos.js';
+import './paimana.js';
