@@ -10,6 +10,11 @@ It was written after more than sixty lessons were rebuilt this way. Any agent or
 Read all of it before touching a file. Then read `references/critic-checklist.md`, and look at the
 pictures in `references/examples/` (listed in `references/examples.md`): they show the bar.
 
+> **TWO LOOKS. Ask which one is meant, or see what the owner asked last.** Sections 1 and 5 describe the first look,
+> a plain page with hand-made toys. Since the end of 2026 the owner wants the second: a REAL PLACE with living players, a
+> small story, things to touch and picture questions. For every lesson of the page "New lessons from the Excel sheet" read
+> `references/real-place-lessons.md` right after this file; where the two differ, that file wins. All rules of section 2 stay.
+
 ## 1. The bar
 
 The owner of this project judges every lesson by pictures of the flat teacher view, as a child or a
@@ -643,6 +648,57 @@ goes to GitHub.
 - "The narrator never started" in several steps of the browser check, or pictures one step too late, may only mean that the
   Mac was overloaded. Look at `uptime`, wait until it is quiet, and run that lesson again alone before you believe it.
 - Safari draws nothing while the lid is closed or the Mac is locked. Say that the Safari look is missing; do not guess.
+- A HINDI RHYME nobody has recorded freely: let the lesson's own Hindi voice sing it on a tune of your own. `tools/lib/hindi-rhyme.js`
+  does the work; copy `tools/build/bandar-song.js` (the richest example: long and short lines, syllables from other clips) and change
+  the table. The tune must be your own: some of these verses are also known from films, whose tunes are not free.
+  1. Look at each line: `showspectrumpic` of about a second at a time (0.05 s a grid line). Write for every syllable where its
+     consonant starts and where its vowel starts. Cut the silence inside a line out with `gap`.
+  2. The voice creaks at line ends (a crosshatched picture, pitch jumping or missing). Do not try to repair such a syllable: take the
+     same one from another language's clip, which sings the same Hindi line first (`last: [cut, [clip, from, to], ...]`). The Odia
+     voice is the clearest, but it adds a vowel to closed syllables: only use what sounds the same.
+  3. Measure the pitch of every syllable in `voice.wav` against the tune. More than half a tone off means a rough source, not a wrong
+     note. A window that begins too early measures the glide from the note before.
+  4. Measure the balance BEFORE the files are made equally loud: the voice about 10 dB over the band above 220 Hz.
+  5. The spoken meaning comes after the sung line, cut from the old clip. Look at every cut: it must lie in silence. Cuts that
+     were only reckoned lay in the middle of an "and" and of a Hindi word. `voice-look.mjs` in the kit's `scripts` prints pauses,
+     pitch and loudness.
+  6. Send the first whole song to the owner early; only a person can judge the sung words.
+- THE FIRST PICTURE. A rich lesson used to stand still for seconds when it opened, while prints, shaders and textures were
+  made, and the greeting was missed. Give the lesson's own component `getReady(how) { return getReady(this, how); }` from
+  `app/src/builders/get-ready.js` (a third argument tells when the game's small pictures are done) and set `this.gone = true`
+  first in `remove()`: everything is then made in the dark before step 1. The component's `tick` must be a pure sum of the
+  lesson's clock. Measure it: no task over 0.3 s after step 1 begins.
+
+### VR friendly: a must before a lesson is handed over
+
+The owner asked for this in plain words: "not too near my eyes and not too far from my eyes". Measure it in the lens view, never in
+the flat page. The lens view is a local server: `PORT=4994 TARGET=http://localhost:<lesson port> node <main checkout>/.work/vrview/server.mjs`.
+
+- DISTANCE. The taught thing, its word and the cards stand 1.0 to 3.0 m from the eyes (best 1.3 to 2.5 m), straight ahead: within
+  15° to the side, between 20° below and 10° above the eye. Nothing nearer than 0.75 m. `scripts/distance.mjs` prints every step.
+- WHOLE IN THE LENS. Cards and words at most 0.95 of the rim (`scripts/lenscards.mjs`). Look at a lens picture of EVERY step.
+- THE ROOM STANDS UPRIGHT. Never tip or roll the set to show a table top: lay the thing on a slanted board. The child's own view never
+  moves or zooms by itself: bring the thing nearer, or change the place in a short soft dark blink.
+- THE POINTER ENDS AT 40 m. A windmill, cart or tree farther away cannot be touched in a headset though the mouse reaches it.
+  `tick(sec, eye)` of `phulwari-touch.js` brings its touch ball to 30 m in the same line of sight; check with `scripts/farray.mjs`.
+- WEIGHT counts both eyes and the shadow: at most 168,000 triangles and 150 draw calls an eye through one whole unbroken play.
+- All of this is a picture on a Mac, not a headset. Say "not tried in a headset".
+
+### Sound under the voice
+
+- A lesson with only a voice is silent between its lines, and the owner noticed. Every lesson without a song of its own gets soft
+  music: `music: musicOf('<id>')` in its build tool, and its id in `tools/lib/lesson-music.js`. Leave it out where sounds are taught.
+- The tunes are our own, made by `tools/build/background-music.js` with CC0 notes. Check with `scripts/musicplay.mjs`: it must play,
+  go round, stop at Pause and come back at Resume. Safari stays silent until the page is clicked once.
+
+### Small faults found late
+
+- Dark `still.mjs` pictures: the opening fade is caught. Take them with `shoot.mjs`.
+- A rope, string or handle must be tied to the true moving end, worked out each frame, or it comes loose when the thing swings.
+- A floating board needs a post or a string; a bird must grip its branch; stray hairs are read as cracks.
+- A touch that gets no answer in `clicks.mjs`: try it again later in the step before calling it a fault; the thing may be moving.
+- One fault under load is not a fault yet: play the old and the new version side by side, then believe it.
+- Own work is written "own work" in a licence note, not "CC0"; a mixed note names both.
 
 ## 9. Doing many lessons at once
 

@@ -1,0 +1,39 @@
+/**
+ * THE OLD TRUNK of the woodpecker in "Birds and their nests" (tinka.js), with its hole: a real one to look at, deep, with walls of fresh pale wood, worked out in the material, so that it
+ * can grow with every peck; and what is behind the bark (a bird that has gone in) is hidden by the trunk itself. Registers nothing.
+ */
+import { TANA } from './tinka-gaon.js';
+import { sprig, solid } from './tinka-ped.js';
+import { heap, sweep } from './tinka-roop.js';
+import { TAU, mix, patch, quiet, shady, smooth, some } from './tinka-stuff.js';
+
+/** `R` how thick; `y` the middle of the hole; `h`: how far it is turned from who looks, to the right; `a` the way one looks. */
+export const HOLE = { R: 0.30, y: 1.30, h: 0.62 };
+/** The trunk's own round: which way the hole looks (an angle in the place, from +x to +z). */
+export const holeWay = (F) => { const d = F.way(Math.sin(HOLE.h), 0, Math.cos(HOLE.h)); return Math.atan2(d[2], d[0]); };
+/** A trunk as a list of numbers: at (x, z), as thick as `R`, smooth where the hole will be. */
+export function trunk(h, [x, z], R, way, { y0 = -0.2, y1 = 4.2, hole = HOLE.y, lean = 0.12 } = {}) {
+  const I = 40, J = 46, f = h.at.length / 3, P = (a, y) => { const calm = Math.exp(-(((y - hole) / 0.42) ** 2)) * smooth((Math.cos(a - way) + 0.25) / 0.9), foot = Math.exp(-Math.max(0, y) * 3.6), k = 1 + (1 - calm) * (0.05 * Math.sin(a * 3 + 1 + y * 0.8) + 0.03 * Math.sin(a * 7 + y * 2.1)) + foot * (0.55 + 0.35 * Math.sin(a * 5 + 0.6)) + (y > 2.2 ? -0.10 * (y - 2.2) / 2 : 0), up = Math.max(0, y - 2.0); return [x + Math.cos(a) * R * k + lean * up * up * 0.4, y, z + Math.sin(a) * R * k]; };
+  for (let j = 0; j <= J; j += 1) for (let i = 0; i <= I; i += 1) { const a = (i / I) * TAU, y = mix(y0, y1, j / J), p = P(a, y), e = 0.03, u = P(a + e, y).map((v, q) => v - P(a - e, y)[q]), w = P(a, y + e).map((v, q) => v - P(a, y - e)[q]), n = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]], l = Math.hypot(...n) || 1, v = 1.45 * (0.86 + 0.18 * some(Math.floor(i / 4) + j * 7, 3)) * mix(0.62, 1, smooth(y / 0.35)), moss = smooth((0.55 - y) / 0.5) * 0.35; h.at.push(...p); h.n.push(...n.map((q) => q / l)); h.uv.push((i / I) * 2, y / 0.95); h.col.push(v * (1 - 0.35 * moss), v, v * (1 - 0.5 * moss)); h.layer.push(1); if (i < I && j < J) { const o = f + j * (I + 1) + i; h.index.push(o, o + I + 1, o + 1, o + 1, o + I + 1, o + I + 2); } } return P;
+}
+/** The hole: a small piece of the trunk's round just before the bark. `size`: how wide it is, `deep`: how far in. */
+export function chhed(R) {
+  const W = 0.21, n = 14, at = [], uv = [], nn = [], index = []; for (let j = 0; j <= n; j += 1) for (let i = 0; i <= n; i += 1) { const u = (i / n * 2 - 1) * W, v = (j / n * 2 - 1) * W, a = u / R; at.push(Math.sin(a) * (R + 0.006), v, Math.cos(a) * (R + 0.006) - R); nn.push(Math.sin(a), 0, Math.cos(a)); uv.push(u, v); if (i < n && j < n) { const o = j * (n + 1) + i; index.push(o, o + 1, o + n + 2, o, o + n + 2, o + n + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nn, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index); const own = { size: { value: 0.05 }, deep: { value: 0.05 } };
+  const m = new THREE.MeshLambertMaterial(); m.userData.own = own; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, own); s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nvarying vec2 vO; varying vec3 vTo;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvO = uv; vTo = position - (inverse(modelViewMatrix) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;']]).replace('#include <common>', '#define USE_UV\n#include <common>');
+    s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nvarying vec2 vO; varying vec3 vTo; uniform float size, deep; vec3 tint_ = vec3(1.0); float inside_ = 0.0; float hh(vec2 p) { return fract(sin(dot(floor(p), vec2(12.99, 78.23))) * 43758.5); } float ss(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hh(i), hh(i + vec2(1.0, 0.0)), f.x), mix(hh(i + vec2(0.0, 1.0)), hh(i + vec2(1.0, 1.0)), f.x), f.y); }'],
+      ['#include <map_fragment>', `{ vec2 p = vO; float a = atan(p.y, p.x), r = length(p) / (1.0 + 0.05 * sin(a * 3.0 + 1.0) + 0.05 * (ss(vec2(a * 5.0 + 20.0, 3.0)) - 0.5)), rim = size * (1.26 + 0.34 * (ss(vec2(a * 6.0 + 9.0, 8.0)) - 0.5)); if (r > rim) discard; vec3 wood = vec3(0.66, 0.44, 0.235), c = wood * (0.72 + 0.42 * ss(vec2(p.x * 260.0, p.y * 38.0)));
+ if (r < size) { /* one looks in: where the look meets the wall of the hole or its end */ inside_ = 1.0; vec3 v = normalize(vTo); float in_ = max(-v.z, 0.05); vec2 w = v.xy / in_; float A = dot(w, w), B = dot(p, w), C = dot(p, p) - size * size, t = (-B + sqrt(max(B * B - A * C, 0.0))) / max(A, 1e-5), d = min(t, deep); vec2 q = p + w * d; float wall = step(t, deep), an = atan(q.y, q.x); c = wood * mix(0.55, 0.74 + 0.40 * ss(vec2(an * 16.0, d * 60.0)), wall); float light_ = exp(-d * 9.0) * mix(0.62, 1.0, smoothstep(0.02, -0.06, q.y + 0.3 * d)); c *= mix(0.06, 1.0, light_) * mix(vec3(0.75, 0.6, 0.5), vec3(1.0), light_); }
+ else c *= mix(0.80, 1.15, smoothstep(size, rim, r)); diffuseColor.rgb = c; }`]]); }; m.customProgramCacheKey = () => 'tinka-hole'; const mesh = quiet(new THREE.Mesh(g, m), true); mesh.renderOrder = 1; return mesh;
+}
+export class Tana {
+  constructor(world, wood, F) {
+    this.dispose = []; const h = heap(), [x, z] = TANA, way = this.way = holeWay(F); trunk(h, TANA, HOLE.R, way);
+    /* a dead stump of a bough to the left, a living one high up at the edge */ const L = F.way(-1, 0, 0.1), Rt = F.way(1, 0, -0.35), up = (d, k, y) => [x + d[0] * k, y, z + d[2] * k]; sweep(h, [up(L, 0.18, 1.72), up(L, 0.46, 1.96), up(L, 0.72, 2.30), up(L, 1.0, 2.7)], (t) => mix(0.115, 0.055, t), { sides: 10, layer: 1, tile: [1, 0.6], col: () => [0.9, 0.9, 0.9], cap: true }); sweep(h, [up(Rt, 0.1, 2.35), up(Rt, 0.6, 2.62), up(Rt, 1.3, 2.80), up(Rt, 2.2, 2.95)], (t) => mix(0.13, 0.035, t), { sides: 9, layer: 1, tile: [1, 0.6], col: () => [0.9, 0.9, 0.9] });
+    this.wood = shady(solid(h, wood)); world.add(this.wood); this.dispose.push(this.wood.geometry); this.hole = chhed(HOLE.R); this.hole.position.set(x + Math.cos(way) * HOLE.R, HOLE.y, z + Math.sin(way) * HOLE.R); this.hole.rotation.y = Math.PI / 2 - way; world.add(this.hole); this.dispose.push(this.hole.geometry, this.hole.material);
+    const CELLS = { neem: [1024, 0, 512, 512], neem2: [1536, 0, 512, 512] }, Q = new THREE.Quaternion(), list = []; for (let i = 0; i < 46; i += 1) { const k = mix(0.75, 2.4, some(i, 3)), p = up(Rt, k, 2.62 + 0.13 * k + 0.35 * (some(i, 4) - 0.6)), a = some(i, 5) * TAU, d = new THREE.Vector3(Math.cos(a), mix(-0.9, 0.35, some(i, 6)), Math.sin(a)).normalize(); Q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); list.push({ cell: i % 2 ? 'neem' : 'neem2', at: p, turn: Q.toArray(), size: mix(0.42, 0.62, some(i, 7)), shade: mix(0.6, 1, some(i, 8)), warm: some(i, 9) * 0.9, out: d.toArray() }); } this.leaves = sprig(list, CELLS, [1, 2]); this.leaves.material.userData.own.soft.value = 0.5; this.leaves.material.userData.own.tone.value = 0.9; world.add(this.leaves); this.dispose.push(this.leaves.geometry, this.leaves.material, this.leaves.customDepthMaterial);
+  }
+  /** `k`: how far the hole has come, 0 to 1. */
+  show(on, k = 1) { for (const m of [this.wood, this.hole, this.leaves]) m.visible = on; const o = this.hole.material.userData.own; o.size.value = mix(0.022, 0.098, k); o.deep.value = mix(0.02, 0.30, k); this.hole.visible = on && k > 0.005; }
+  remove() { for (const m of [this.wood, this.hole, this.leaves]) m.removeFromParent(); for (const d of this.dispose) d?.dispose(); }
+}

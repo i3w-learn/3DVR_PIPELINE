@@ -10,6 +10,7 @@
  * out of the last step going on (`flow`). So nothing jumps, a pause holds all still, and Back, Next and a photograph always show the same.
  */
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
 import { loadOutlines } from './letter3d.js';
 import { feel, settle, trail } from './jadu-folk.js';
 import { letGo, studioLight } from './finish-kit.js';
@@ -60,6 +61,9 @@ AFRAME.registerComponent('ghadighar', {
     });
     this.el.setObject3D('play', root);
   },
+
+  /** Prints, shaders and the game's small pictures are made in the dark, before the first word (get-ready.js). */
+  getReady(how) { return getReady(this, how, () => this.game.done); },
   remove() {
     this.gone = true; this.game.remove(); this.cat.remove(); this.stroke.remove(); this.laddoo.remove(); this.dadi.remove(); this.kids.remove(); this.mouse.remove(); this.clock.remove(); this.hall.remove(); this.light.remove();
     this.root.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const m of [o.material].flat()) { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) m?.[k]?.dispose?.(); m?.dispose?.(); } });

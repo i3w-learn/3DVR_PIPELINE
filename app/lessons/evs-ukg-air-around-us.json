@@ -1,20 +1,21 @@
 {
   "id": "evs-ukg-air-around-us",
   "template": "identify",
-  "stage": "hawaangan",
-  "notes": "Air around us, as a little play on one page of soft sky (app/src/builders/hawakhel.js): a low green stand, a pale round of light, and one girl with two plaits and a scarf. Air cannot be seen and is never drawn; it is seen by what it moves, always from the child's left to the right. 1: she shuts her eyes, the breeze lifts her plaits and scarf, she opens her arms; AIR. 2: she looks about and sees nothing, then feels it; WIND; the limp wind sock fills and stands straight out. 3: the kite lifts off and climbs in three. 4: the pinwheel in her hand starts, then spins fast. 5: wet clothes drip; they flap; the drips stop and the colours come up bright. 6: a gust takes a heap of leaves, which whirl round her while she turns. 7: far windmills turn, a light runs down the wire and the windows of a house light up. 8: the sail fills and the boat, with her in it, glides to the right. 9: three puffs into a balloon, bigger each time. 10: her chest fills and falls and her breath sends a feather off, twice; a hand on her heart. 11: everything together in the one wind; AIR. What must fall on a word falls on it in each of the four recordings (CUES in hawakhel.js). Words, names and the place all come from tools/build/airaround.js: change them there.",
+  "stage": "purvai",
+  "music": {
+    "src": "morning.mp3",
+    "volume": 0.35
+  },
+  "notes": "Air around us, one golden afternoon on a headland above a blue bay. Air cannot be seen and is never drawn; it is seen by what it moves. One number, how strongly the wind blows, goes over the meadow from left to right, and grass, hair, shirts, cloth, leaves, sail and water all ask it, so a gust reaches one thing after the other. AIR: all is still; then the first breeze comes through the grass and two children of six hold out their hands. WIND: the sock hangs limp, fills from its mouth to its end and stands out straight. KITE: climbs with each \"up\" on a line in the boy's hands. PINWHEEL: in the girl's hand, slow, then so fast that its colours melt into rings. CLOTHES: hang wet and heavy and drip, flap, grow light and dry; a sleeve waves. LEAVES: whirl up round the goat kid. WINDMILL: far over the bay they turn, and a lamp is lit in the cottage window. SAILBOAT: the sail fills, the boat leans and goes. BALLOON: three breaths, bigger each time. BREATHE: chests rise and fall, a feather shows it. After four lines one question with three cards; the wind tries all three and carries off the light one, and a small pinwheel stands in the meadow for each. The place is app/stages/purvai.json, the play app/src/builders/purvai.js; when each word is spoken stands in tools/build/purvai-times.json. Words, layout and times come from tools/build/airaround.js: change them there.",
   "objects": [
     {
-      "id": "airPlay",
-      "build": "hawakhel",
+      "id": "purvaiPlay",
+      "build": "purvai",
       "contact": false,
-      "position": "0 0 0",
       "params": {
-        "acts": "hello sock kite pinwheel clothes leaves windmill sailboat balloon breathe bye",
-        "words": "AIR|WIND|KITE|PINWHEEL|CLOTHES|LEAVES|WINDMILL|SAILBOAT|BALLOON|BREATHE|AIR",
-        "hindi": " हवा | बहती हवा | पतंग | फिरकी | कपड़े | पत्ते | पवनचक्की | पाल वाली नाव | गुब्बारा | साँस | हवा ",
-        "colours": "#1f5fd0 #0f8f96 #e02d55 #e8590c #7a3fc0 #2f8f3a #4a56c0 #d2402a #d9234a #0f8a4a #1f5fd0"
-      }
+        "plan": "{\"steps\":[{\"kind\":\"hello\",\"length\":11.5,\"word\":{\"rows\":[\"AIR\"],\"small\":\"हवा\"},\"say\":{\"en\":{\"feel\":2,\"word\":4.3,\"name\":4.3},\"hi\":{\"feel\":2.3,\"word\":5.4,\"name\":5.4},\"mr\":{\"feel\":2.4,\"word\":6.2,\"name\":6.2},\"or\":{\"feel\":2.9,\"word\":7.5,\"name\":7.5}}},{\"kind\":\"sock\",\"length\":13,\"word\":{\"rows\":[\"WIND\"],\"small\":\"बहती हवा\"},\"say\":{\"en\":{\"feel\":2.1,\"word\":4.4,\"look\":5.1,\"fills\":5.95,\"name\":4.4},\"hi\":{\"feel\":2.2,\"word\":5.25,\"look\":6.4,\"fills\":8.3,\"name\":5.25},\"mr\":{\"feel\":2.5,\"word\":5.2,\"look\":6.2,\"fills\":8.3,\"name\":5.2},\"or\":{\"feel\":3.3,\"word\":6.6,\"look\":8.2,\"fills\":10.3,\"name\":6.6}}},{\"kind\":\"kite\",\"length\":17.7,\"word\":{\"rows\":[\"KITE\"],\"small\":\"पतंग\"},\"yours\":{\"en\":6.2,\"hi\":5.5,\"mr\":6.6,\"or\":6.1},\"game\":{\"cards\":[1,0,2],\"right\":1,\"en\":{\"ask\":\"What can the wind lift?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"names\":{\"0\":\"kite\",\"1\":\"stone\",\"2\":\"house\"}},\"hi\":{\"ask\":\"हवा किसे उड़ा सकती है?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"names\":{\"0\":\"पतंग\",\"1\":\"पत्थर\",\"2\":\"घर\"}},\"mr\":{\"ask\":\"वारा कशाला उडवू शकतो?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"names\":{\"0\":\"पतंग\",\"1\":\"दगड\",\"2\":\"घर\"}},\"or\":{\"ask\":\"ପବନ କାହାକୁ ଉଡ଼ାଇପାରେ?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"names\":{\"0\":\"ଗୁଡ଼ି\",\"1\":\"ପଥର\",\"2\":\"ଘର\"}}},\"say\":{\"en\":{\"lifts\":0.8,\"up1\":1.75,\"up2\":2.7,\"high\":3.4,\"name\":0.45},\"hi\":{\"lifts\":0.55,\"up1\":1.15,\"up2\":1.8,\"high\":2.7,\"name\":0.45},\"mr\":{\"lifts\":0.8,\"up1\":1.7,\"up2\":2.7,\"high\":3.8,\"name\":0.45},\"or\":{\"lifts\":0.6,\"up1\":1.2,\"up2\":2.15,\"high\":3.3,\"name\":0.45}}},{\"kind\":\"pinwheel\",\"length\":8,\"word\":{\"rows\":[\"PINWHEEL\"],\"small\":\"फिरकी\"},\"say\":{\"en\":{\"turns\":0.8,\"round\":1.95,\"name\":0.45},\"hi\":{\"turns\":0.55,\"round\":1.35,\"name\":0.45},\"mr\":{\"turns\":0.8,\"round\":1.85,\"name\":0.45},\"or\":{\"turns\":0.75,\"round\":1.65,\"name\":0.45}}},{\"kind\":\"clothes\",\"length\":21.3,\"word\":{\"rows\":[\"CLOTHES\"],\"small\":\"कपड़े\"},\"yours\":{\"en\":7.8,\"hi\":8.6,\"mr\":8.9,\"or\":10.2},\"game\":{\"cards\":[4,5,3],\"right\":2,\"en\":{\"ask\":\"What flaps in the wind?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"names\":{\"3\":\"clothes\",\"4\":\"chair\",\"5\":\"pot\"}},\"hi\":{\"ask\":\"हवा में क्या लहराता है?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"names\":{\"3\":\"कपड़े\",\"4\":\"कुर्सी\",\"5\":\"मटका\"}},\"mr\":{\"ask\":\"वाऱ्यात काय फडफडते?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"names\":{\"3\":\"कपडे\",\"4\":\"खुर्ची\",\"5\":\"माठ\"}},\"or\":{\"ask\":\"ପବନରେ କ’ଣ ଫରଫର ଉଡ଼େ?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"names\":{\"3\":\"ଲୁଗା\",\"4\":\"ଚୌକି\",\"5\":\"ମାଠିଆ\"}}},\"say\":{\"en\":{\"flaps\":0.75,\"dry\":3.6,\"name\":0.45},\"hi\":{\"flaps\":2.3,\"dry\":4.4,\"name\":0.45},\"mr\":{\"flaps\":2.6,\"dry\":4.7,\"name\":0.45},\"or\":{\"flaps\":3.5,\"dry\":6,\"name\":0.45}}},{\"kind\":\"leaves\",\"length\":8.5,\"word\":{\"rows\":[\"LEAVES\"],\"small\":\"पत्ते\"},\"say\":{\"en\":{\"whoosh\":0.4,\"word\":1.95,\"dance\":3.2,\"name\":1.95},\"hi\":{\"whoosh\":0.3,\"word\":1.35,\"dance\":3.4,\"name\":1.35},\"mr\":{\"whoosh\":0.25,\"word\":2.1,\"dance\":4.3,\"name\":2.1},\"or\":{\"whoosh\":0.3,\"word\":2.6,\"dance\":5.3,\"name\":2.6}}},{\"kind\":\"windmill\",\"length\":10,\"word\":{\"rows\":[\"WINDMILL\"],\"small\":\"पवनचक्की\"},\"say\":{\"en\":{\"turns\":1.3,\"word\":2.6,\"light\":4.8,\"name\":2.6},\"hi\":{\"turns\":1.9,\"word\":2.1,\"light\":5.15,\"name\":2.1},\"mr\":{\"turns\":2.2,\"word\":2.9,\"light\":5.8,\"name\":2.9},\"or\":{\"turns\":3,\"word\":3.7,\"light\":7.35,\"name\":3.7}}},{\"kind\":\"sailboat\",\"length\":19,\"word\":{\"rows\":[\"SAILBOAT\"],\"small\":\"पाल वाली नाव\"},\"yours\":{\"en\":7.4,\"hi\":7.5,\"mr\":7.9,\"or\":7.7},\"game\":{\"cards\":[6,7,8],\"right\":0,\"en\":{\"ask\":\"What does the wind push?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"names\":{\"6\":\"sailboat\",\"7\":\"hill\",\"8\":\"brick\"}},\"hi\":{\"ask\":\"हवा किसे आगे बढ़ाती है?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"names\":{\"6\":\"नाव\",\"7\":\"पहाड़\",\"8\":\"ईंट\"}},\"mr\":{\"ask\":\"वारा कशाला पुढे ढकलतो?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"names\":{\"6\":\"नाव\",\"7\":\"डोंगर\",\"8\":\"वीट\"}},\"or\":{\"ask\":\"ପବନ କାହାକୁ ଆଗକୁ ଠେଲେ?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"names\":{\"6\":\"ନୌକା\",\"7\":\"ପାହାଡ଼\",\"8\":\"ଇଟା\"}}},\"say\":{\"en\":{\"push\":0.9,\"word\":2.4,\"moves\":2.8,\"name\":2.4},\"hi\":{\"push\":1,\"word\":2.3,\"moves\":2.9,\"name\":2.3},\"mr\":{\"push\":1.1,\"word\":2.6,\"moves\":3.3,\"name\":2.6},\"or\":{\"push\":1.3,\"word\":2.45,\"moves\":3.1,\"name\":2.45}}},{\"kind\":\"balloon\",\"length\":10,\"word\":{\"rows\":[\"BALLOON\"],\"small\":\"गुब्बारा\"},\"say\":{\"en\":{\"blow\":0.6,\"word\":1.6,\"big1\":3.15,\"big2\":4.15,\"name\":1.6},\"hi\":{\"blow\":0.9,\"word\":0.6,\"big1\":3.35,\"big2\":4.4,\"name\":0.6},\"mr\":{\"blow\":0.9,\"word\":0.7,\"big1\":3.5,\"big2\":4.55,\"name\":0.7},\"or\":{\"blow\":0.9,\"word\":0.7,\"big1\":3.8,\"big2\":4.85,\"name\":0.7}}},{\"kind\":\"breathe\",\"length\":20.1,\"word\":{\"rows\":[\"BREATHE\"],\"small\":\"साँस\"},\"yours\":{\"en\":7,\"hi\":7.75,\"mr\":8.45,\"or\":9},\"game\":{\"cards\":[10,9,1],\"right\":1,\"en\":{\"ask\":\"What is full of air?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"names\":{\"1\":\"stone\",\"9\":\"balloon\",\"10\":\"book\"}},\"hi\":{\"ask\":\"किसमें हवा भरी है?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"names\":{\"1\":\"पत्थर\",\"9\":\"गुब्बारा\",\"10\":\"किताब\"}},\"mr\":{\"ask\":\"कशात हवा भरली आहे?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"names\":{\"1\":\"दगड\",\"9\":\"फुगा\",\"10\":\"पुस्तक\"}},\"or\":{\"ask\":\"କେଉଁଥିରେ ପବନ ଭରା ଅଛି?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"names\":{\"1\":\"ପଥର\",\"9\":\"ବେଲୁନ୍\",\"10\":\"ବହି\"}}},\"say\":{\"en\":{\"in\":0.6,\"out\":2,\"live\":3.4,\"name\":0.45},\"hi\":{\"in\":0.8,\"out\":2.75,\"live\":4.15,\"name\":0.45},\"mr\":{\"in\":0.8,\"out\":3.2,\"live\":4.85,\"name\":0.45},\"or\":{\"in\":1,\"out\":3.6,\"live\":5.4,\"name\":0.45}}},{\"kind\":\"bye\",\"length\":9,\"word\":{\"rows\":[\"AIR\"],\"small\":\"हवा\"},\"say\":{\"en\":{\"all\":1.8,\"every\":3.7,\"name\":1.8},\"hi\":{\"all\":1.6,\"every\":4,\"name\":1.6},\"mr\":{\"all\":1.7,\"every\":4.3,\"name\":1.7},\"or\":{\"all\":2.3,\"every\":5.2,\"name\":2.3}}}]}"
+      },
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -28,7 +29,7 @@
       },
       "audio": "evs-ukg-air-around-us-s01.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
@@ -41,11 +42,11 @@
       },
       "audio": "evs-ukg-air-around-us-s02.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 17700,
       "script": {
         "hi": "हवा पतंग को ऊपर, ऊपर, आसमान में ऊँचा उठाती है!",
         "en": "The wind lifts the kite up, up, high in the sky!",
@@ -54,7 +55,7 @@
       },
       "audio": "evs-ukg-air-around-us-s03.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
@@ -67,11 +68,11 @@
       },
       "audio": "evs-ukg-air-around-us-s04.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 21300,
       "script": {
         "hi": "हवा रस्सी पर टँगे गीले कपड़ों को लहराती है और उन्हें सुखाती है।",
         "en": "The wind flaps the wet clothes on the line, and helps them dry.",
@@ -80,7 +81,7 @@
       },
       "audio": "evs-ukg-air-around-us-s05.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
@@ -93,7 +94,7 @@
       },
       "audio": "evs-ukg-air-around-us-s06.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
@@ -106,11 +107,11 @@
       },
       "audio": "evs-ukg-air-around-us-s07.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 19000,
       "script": {
         "hi": "हवा पाल को धकेलती है, और नाव पानी पर चलती है।",
         "en": "The wind pushes the sail, and the boat moves on the water.",
@@ -119,7 +120,7 @@
       },
       "audio": "evs-ukg-air-around-us-s08.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
@@ -132,11 +133,11 @@
       },
       "audio": "evs-ukg-air-around-us-s09.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 20100,
       "script": {
         "hi": "हम साँस में हवा अंदर लेते हैं, और बाहर छोड़ते हैं। जीने के लिए हमें हवा चाहिए!",
         "en": "We breathe air in, and breathe air out. We need air to live!",
@@ -145,7 +146,7 @@
       },
       "audio": "evs-ukg-air-around-us-s10.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     },
     {
@@ -158,7 +159,7 @@
       },
       "audio": "evs-ukg-air-around-us-s11.mp3",
       "show": [
-        "airPlay"
+        "purvaiPlay"
       ]
     }
   ]

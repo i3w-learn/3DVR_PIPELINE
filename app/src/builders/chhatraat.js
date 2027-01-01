@@ -20,6 +20,7 @@
  * Back, Next and a photograph always show the same.
  */
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
 import { loadOutlines } from './letter3d.js';
 import { feel, settle, trail } from './jadu-folk.js';
 import { glowStar, letGo, sprites, studioLight } from './finish-kit.js';
@@ -111,6 +112,9 @@ AFRAME.registerComponent('chhatraat', {
     });
     this.el.setObject3D('play', root);
   },
+
+  /** Prints, shaders and the game's small pictures are made in the dark, before the first word (get-ready.js). */
+  getReady(how) { return getReady(this, how, () => this.game.done); },
 
   remove() {
     this.gone = true; this.game.remove(); this.kids.remove(); this.light.remove(); this.sky.remove(); this.roof.remove(); this.star.remove(); this.gold.dispose(); this.kind.dispose(); this.sparks.mesh.removeFromParent(); this.sparks.dispose();

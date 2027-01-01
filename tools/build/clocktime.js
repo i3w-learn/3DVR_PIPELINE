@@ -1,173 +1,85 @@
 #!/usr/bin/env node
 /**
- * Lay the "telling time: o'clock" lesson out as one big kind clock on a plain
- * page, and write its place.
+ * "What time is it? O'clock" (math-ukg-time-oclock) as one day in the square of a small hill town, before its clock tower.
  *
  *   node tools/build/clocktime.js
- *     writes app/stages/ghadimanch.json and app/lessons/math-ukg-time-oclock.json
+ *     writes app/stages/samaychowk.json and app/lessons/math-ukg-time-oclock.json
  *
- * ## The clock is the thing taught
+ * Everything that is seen is built and played by `samay` (app/src/builders/samay.js and its helpers samay-*.js). Here is
+ * written what it plays: the acts, their words, the questions, and the second of every word (clock-times.json, measured on the
+ * recordings). The pictures of stone, hills and people are made by tools/build/samay-*.js.
  *
- * It was the clock of a tower eleven metres off in a town square. Now it is
- * the biggest thing there is: a round clock on a wide block, its face nearly
- * half the picture high, twelve clear numbers, a short thick red hand and a
- * long thin blue one. The page behind it is one plain colour, and that colour
- * is the time of day. All of it is drawn, and played a step a line, by
- * `ghadinatak` (app/src/builders/ghadinatak.js):
- *
- *   1 to 5    the clock alone: hello; its twelve numbers come one by one; the
- *             short hand steps from hour to hour; the long hand goes all the
- *             way round; three o'clock
- *   6 to 10   the clock moves to the child's left; the hands go to the hour,
- *             and beside it a boy does what we do then: 7 wake up and brush,
- *             8 school, 1 lunch, 4 play, 9 sleep
- *   11        both hands on twelve; he and the clock cheer
- *
- * ## The words
- *
- * Always in one place, on the block under the clock, in solid letters of one
- * height, with the Hindi on a card under them. The hour is red like the short
- * hand that shows it, and O'CLOCK is blue like the long hand that says it.
- *
- * What is said, and its recordings, are the lesson's own and are not changed
- * here: they are read out of the lesson file as it stands and written back.
- * No step is shorter than it was. A clip is named after its step
- * (math-ukg-time-oclock-s03.mp3).
+ * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file as it
+ * stands and written back. No step is shorter than it was.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, letterHeight, loadFont } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
-const LESSON = 'math-ukg-time-oclock';
-const STAGE = 'ghadimanch';
+const LESSON = 'math-ukg-time-oclock', STAGE = 'samaychowk', TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools/build/clock-times.json'), 'utf8')).steps;
 
-/** The eyes of whoever is watching on a screen, above the ground; and how far off the middle of the stand is. */
-const EYE = 1.25, AWAY = 2.5;
-/** The words on the block: the foot of the letters and of the card, how far out; where the block's middle is, alone and with the boy beside it (FACE.x in ghadinatak.js). */
-const WORD = { foot: 0.562, card: 0.306, z: 0.17, most: 0.235, widest: 2.2, gap: 0.13, hindi: 0.205, alone: 0, beside: -1.53 };
-
-const RED = '#d3121f', BLUE = '#1650cc', INK = '#26325f', TEAL = '#0b7f78';
-
-/** The steps: what the voice says, the words on the block (each its own colour), when they come, and how long the step is. */
+const NAMED = { 1: 'one', 3: 'three', 4: 'four' };
+/** Said, kindly, when a clock is chosen that is not it: the short hand tells the hour. */
+/** What the cards of step 6 show, in one short word. */
+const DOES = { en: ['Wake up', 'Sleep', 'Play'], hi: ['जागना', 'सोना', 'खेलना'], mr: ['उठणे', 'झोपणे', 'खेळणे'], or: ['ଉଠିବା', 'ଶୋଇବା', 'ଖେଳିବା'] };
+const MORNING = { en: 'Look, it is morning!', hi: 'देखो, सुबह है!', mr: 'बघा, सकाळ आहे!', or: 'ଦେଖ, ସକାଳ ହେଲାଣି!' }, MOON = { en: 'Look for the moon!', hi: 'चाँद को ढूँढो!', mr: 'चंद्र शोधा!', or: 'ଜହ୍ନକୁ ଖୋଜ!' };
+const LOOK = { en: 'Look at the red hand!', hi: 'लाल सुई को देखो!', mr: 'लाल काटा बघा!', or: 'ଲାଲ କଣ୍ଟାକୁ ଦେଖ!' };
+/** "Where is three o'clock?" and what is said when it is found, in the four languages. */
+const whereIs = (n, [hi, mr, or]) => ({ en: [`Where is ${NAMED[n]} o'clock?`, `Yes! ${n} o'clock!`], hi: [`${hi} वाली घड़ी कौन सी है?`, `हाँ! ${n} ${n === 1 ? 'बजा' : 'बजे'}!`], mr: [`${mr} घड्याळ कोणते?`, `हो! ${n} ${n === 1 ? 'वाजला' : 'वाजले'}!`], or: [`${or} ବାଜିଥିବା ଘଣ୍ଟା କେଉଁଟି?`, `ହଁ! ${n}ଟା!`] });
+/**
+ * `en`: what the voice says, only to be sure that this and the lesson are the same; `word`: the big word, its rows with r (red,
+ * the short hand) or b (blue, the long hand) or k (dark) before each; `hindi` under it; `ask`: the question of the game, three
+ * cards from left to right (an hour on a small true clock, or something one does) which of them is right, what is asked and answered (`say`), and what is said to a card that does not fit (`no`; else: look at the red hand).
+ */
 const STEPS = [
-  { words: [['CLOCK', TEAL]], hindi: 'घड़ी', when: 1.5, length: 8500, en: 'Hello kids! Look at the big clock. Today we will learn to tell the time.' },
-  { words: [['1', RED], ['TO', INK], ['12', BLUE]], hindi: '1 से 12', when: 1.4, length: 9000, en: 'A clock has twelve numbers, from one to twelve.' },
-  { words: [['SHORT', RED], ['HAND', RED]], hindi: 'छोटी सुई', when: 0.7, length: 9500, en: 'This is the short hand. It tells the hour.' },
-  { words: [['LONG', BLUE], ['HAND', BLUE]], hindi: 'बड़ी सुई', when: 0.7, length: 8000, en: 'This is the long hand. It goes all the way round.' },
-  { hour: 3, hindi: '3 बजे', when: 4.2, length: 9500, en: "The long hand is on twelve. The short hand is on three. It is three o'clock." },
-  { hour: 7, hindi: '7 बजे', when: 1.35, length: 9500, en: "It is seven o'clock. Time to wake up and brush our teeth." },
-  { hour: 8, hindi: '8 बजे', when: 1.35, length: 8500, en: "It is eight o'clock. Time to go to school." },
-  { hour: 1, hindi: '1 बजा', when: 1.35, length: 8500, en: "It is one o'clock. Time to eat lunch." },
-  { hour: 4, hindi: '4 बजे', when: 1.35, length: 8500, en: "It is four o'clock. Time to play." },
-  { hour: 9, hindi: '9 बजे', when: 1.35, length: 10500, en: "It is nine o'clock. Time to sleep. Good night!" },
-  { hour: 12, hindi: '12 बजे', when: 2.4, length: 9000, en: "Both hands are on twelve. It is twelve o'clock. Well done, kids!" },
-].map((s) => ({ ...s, words: s.words ?? [[String(s.hour), RED], ["O'CLOCK", BLUE]] }));
-
-const font = await loadFont();
-
-/* ---------------------------------------------------------------- words -- */
-
-/** Every word is the same height: that at which the longest line fits the block. */
-const HIGH = Math.min(...STEPS.map((s) => letterHeight(font, s.words.map(([w]) => w).join(''), WORD.most, WORD.widest - WORD.gap * (s.words.length - 1))));
-/** How wide a word is at that height. */
-const wide = (word) => (([...word].reduce((sum, c) => sum + font.glyphs[c].advance / font.unitsPerEm, 0) + SPACING * (word.length - 1)) * HIGH) / 0.714;
-
-/** It is not there, then it pops up at second `when`, a little past its size and back. */
-const pops = (place, when) => ({
-  exact: true,
-  path: [
-    { t: 0, at: place, size: 0.001 },
-    { t: when, at: place, size: 0.001 },
-    { t: when + 0.22, at: place, size: 1.1 },
-    { t: when + 0.4, at: place, size: 1, stop: true },
-  ],
-});
-
-function sign(step, i) {
-  const middle = i < 5 ? WORD.alone : WORD.beside, z = WORD.z - AWAY, key = `step${i + 1}`;
-  const widths = step.words.map(([w]) => wide(w));
-  let left = middle - (widths.reduce((a, b) => a + b, 0) + WORD.gap * (widths.length - 1)) / 2;
-  const things = step.words.map(([word, color], n) => {
-    const place = [left + widths[n] / 2, WORD.foot, z];
-    left += widths[n] + WORD.gap;
-    return {
-      id: `${key}Word${n + 1}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: word, height: HIGH, depth: 0.012, drop: 0, color, float: false, shadow: false, spacing: SPACING },
-      position: at(...place), perform: pops(place, step.when),
-    };
-  });
-  const card = [middle, WORD.card, z];
-  things.push({
-    id: `${key}Hindi`, build: 'glyph', contact: false, castShadow: false,
-    params: { char: step.hindi, height: WORD.hindi, card: '#ffffff' },
-    position: at(...card), perform: pops(card, step.when + 0.2),
-  });
-  return things;
-}
-
-/* ---------------------------------------------------------------- stage -- */
-
-const props = [
-  {
-    build: 'studio', position: at(0, 0, 0), contact: false, castShadow: false,
-    params: { color: '#fdeed6', radius: 45, floor: 0.1 },
-    _comment: 'The plain page. `ghadinatak` lays its own page of the hour\'s colour inside this one.',
-  },
-  {
-    build: 'ghadinatak', position: at(0, 0, -AWAY), contact: false,
-    _comment: 'The stand, the clock, the boy, and what each hour brings.',
-  },
+  { en: 'Hello kids! Look at the big clock. Today we will learn to tell the time.', word: ['k:TIME'], hindi: 'समय' },
+  { en: 'A clock has twelve numbers, from one to twelve.', word: ['k:1 to 12'], hindi: '1 से 12' },
+  { en: 'This is the short hand. It tells the hour.', word: ['r:SHORT', 'r:HAND'], hindi: 'छोटी सुई' },
+  { en: 'This is the long hand. It goes all the way round.', word: ['b:LONG', 'b:HAND'], hindi: 'बड़ी सुई' },
+  { en: "The long hand is on twelve. The short hand is on three. It is three o'clock.", word: ['r:3', "b:O'CLOCK"], hindi: '3 बजे', ask: { cards: [3, 6, 9], right: 0, say: whereIs(3, ['3 बजे', '3 वाजलेले', '3ଟା']) } },
+  { en: "It is seven o'clock. Time to wake up and brush our teeth.", word: ['r:7', "b:O'CLOCK"], hindi: '7 बजे', ask: { cards: ['wake', 'sleep', 'play'], names: DOES, right: 0, no: MORNING, say: { en: ["7 o'clock: what do we do?", 'Yes! We wake up!'], hi: ['7 बजे हम क्या करते हैं?', 'हाँ! हम जागते हैं!'], mr: ['7 वाजता आपण काय करतो?', 'हो! आपण उठतो!'], or: ['7ଟା ବେଳେ ଆମେ କ’ଣ କରୁ?', 'ହଁ! ଆମେ ଉଠୁ!'] } } },
+  { en: "It is eight o'clock. Time to go to school.", word: ['r:8', "b:O'CLOCK"], hindi: '8 बजे' },
+  { en: "It is one o'clock. Time to eat lunch.", word: ['r:1', "b:O'CLOCK"], hindi: '1 बजा', ask: { cards: [12, 1, 5], right: 1, wait: 2.7, say: whereIs(1, ['1 बजे', '1 वाजलेले', '1ଟା']) } },
+  { en: "It is four o'clock. Time to play.", word: ['r:4', "b:O'CLOCK"], hindi: '4 बजे', ask: { cards: [10, 8, 4], right: 2, wait: 2.9, say: whereIs(4, ['4 बजे', '4 वाजलेले', '4ଟା']) } },
+  { en: "It is nine o'clock. Time to sleep. Good night!", word: ['r:9', "b:O'CLOCK"], hindi: '9 बजे', ask: { cards: [8, 9, 1], badges: ['school', 'moon', 'lunch'], right: 1, no: MOON, say: { en: ['What time do we sleep?', "Yes! At 9 o'clock!"], hi: ['हम कितने बजे सोते हैं?', 'हाँ! 9 बजे!'], mr: ['आपण किती वाजता झोपतो?', 'हो! 9 वाजता!'], or: ['ଆମେ କେତେଟା ବେଳେ ଶୋଉ?', 'ହଁ! 9ଟା ବେଳେ!'] } } },
+  { en: "Both hands are on twelve. It is twelve o'clock. Well done, kids!", word: ['r:12', "b:O'CLOCK"], hindi: '12 बजे' },
 ];
+
+const plan = { steps: STEPS.map(({ word, hindi, ask }, i) => ({ act: TIMES[i].act, length: TIMES[i].long, words: TIMES[i].words, word, hindi, ...(ask && { ask: { ...ask, no: undefined, say: Object.fromEntries(Object.entries(ask.say).map(([l, two]) => [l, [...two, (ask.no ?? LOOK)[l]]])) } }) })) };
+
 const stage = {
   id: STAGE,
   _comment:
-    'The clock\'s own little stage (घड़ी मंच): a big round clock on a wide block, on one low stand in front of the child, on a plain page whose colour is the time of day. Nothing else. ' +
-    '`ghadinatak` (app/src/builders/ghadinatak.js) draws all of it and plays the lesson a line a step. The child is not moved. ' +
-    'The light written here is the day\'s; `ghadinatak` dims it for nine o\'clock at night and puts it back. ' +
-    'WRITTEN BY tools/build/clocktime.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.42, _comment: 'Kept only for its light: the page is all that is seen.' },
-  sun: { position: '-2 9 8', color: '#fff3e0', intensity: 1.15 },
-  light: { sky: '#fff8ee', ground: '#ffe9cc', intensity: 0.6, _comment: 'Soft and warm: a side in shade is still its own colour.' },
+    "The square of a small hill town with its clock tower, for \"What time is it? O'clock\". Tower, houses, tree, hills and sky are all the play's own (app/src/builders/samay.js and its helpers), because they change with the hour on the dial; " +
+    'the play also turns the colour, the strength and the direction of these lights through the day and puts them back when it ends. WRITTEN BY tools/build/clocktime.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.34, _comment: 'Only for the shine in brass, enamel and eyes: the sky that is seen is the play\'s.' },
+  sun: { position: '-4 5 5', color: '#ffe9c4', intensity: 3.4, _comment: 'Turned by the play from hour to hour.' },
+  light: { sky: '#c2d6f2', ground: '#ae9e7e', intensity: 1 },
   shadows: true,
-  shadow: { extent: 8, mapSize: 3072, centre: at(0, 0, -AWAY), contact: 0.26, contactLift: 0.014, _comment: 'The stand and all that is on it.' },
-  start: { position: at(0, EYE, 0), facing: 0 },
-  props,
+  shadow: { extent: 4.4, mapSize: 2048, centre: '0 1.4 -2.8', contact: 0 },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [],
 };
-
-/* --------------------------------------------------------------- lesson -- */
 
 const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8'));
 if (old.steps.length !== STEPS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are ${STEPS.length} here`);
-const objects = [];
 const steps = old.steps.map((was, i) => {
-  const s = STEPS[i];
-  if (was.script.en !== s.en) throw new Error(`${LESSON} step ${i + 1}: the lesson says "${was.script.en}", and this says "${s.en}"`);
-  const things = sign(s, i);
-  objects.push(...things);
-  return { duration: Math.max(was.duration, s.length), script: was.script, audio: was.audio, show: things.map((o) => o.id) };
+  if (was.script.en !== STEPS[i].en) throw new Error(`${LESSON} step ${i + 1}: the lesson says "${was.script.en}", and this says "${STEPS[i].en}"`);
+  if (TIMES[i].long * 1000 < was.duration) throw new Error(`${LESSON} step ${i + 1} would be shorter than it was`);
+  return { duration: Math.round(TIMES[i].long * 1000), script: was.script, audio: was.audio, show: ['clockDay'] };
 });
-
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-ukg-time-oclock'),
   notes:
-    "Telling the time, o'clock (sheet topic 165), with one big kind clock on a plain page whose colour is the time of day. The child is not moved. " +
-    'The clock, the boy and all he uses are drawn by `ghadinatak` (app/src/builders/ghadinatak.js), and each line is seen as it is said. The short thick hand is red and the long thin hand blue all through. ' +
-    'Step 1, the clock pops up and its hands run round to twelve. Step 2, its twelve numbers come one by one. Step 3, the short hand lights, wags and steps from hour to hour. Step 4, the long hand lights and goes once all the way round. ' +
-    "Step 5, the long hand goes to 12, the short hand to 3: 3 O'CLOCK. Then the clock moves to the child's left and a boy does what we do at each hour: 7, he wakes, stretches and brushes his teeth; 8, bag on, he waves and walks in at the school door; " +
-    '1, he eats from a thali; 4, he plays with a ball; 9, the page is night, he yawns, gets into bed and sleeps. Step 11, both hands lie on twelve, and he and the clock cheer. ' +
-    "The words are always on the block under the clock, the hour red like the short hand and O'CLOCK blue like the long one, with the Hindi on a card. " +
-    'It all runs on the lesson\'s clock: the same on every headset, still on Pause. The words said are kept from the lesson as it stands; the layout comes from tools/build/clocktime.js: change it there.',
-  objects,
-  steps,
+    "Telling the time, o'clock (sheet topic 165): one day in the square of a small hill town, before its clock tower. The deep red SHORT hand and the deep blue LONG hand are the lesson's two colours, on the dial, in the words and on the little clocks of the game. " +
+    'Both hands, the wheels under the dial, the sun, the moon and the lamps follow from one single number, the hour (app/src/builders/samay-hours.js), so the dial is true at every moment and the light always says the same time as the clock. ' +
+    'Step 1, the morning mist opens on the tower. 2, the twelve numbers light up one after the other. 3, the red hand goes from number to number and rests on each. 4, the blue hand goes once all the way round, with the myna riding on it, and the red one has gone on by one. 5, three o\'clock. ' +
+    'Then a girl lives by the clock: 7 she wakes and brushes her teeth, 8 school, 1 lunch under the tree, 4 play, 9 sleep; between them the hands run on and the day with them. 11, both hands on twelve, and everybody cheers. ' +
+    'After steps 5, 6, 8, 9 and 10 comes a question with three cards; each right answer lights a window of the tower. The words said are kept from the lesson as it stands; the layout comes from tools/build/clocktime.js: change it there.',
+  objects: [{ id: 'clockDay', build: 'samay', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } }], steps,
 };
-
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}; letters ${HIGH} m tall`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}`);

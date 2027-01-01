@@ -1,18 +1,21 @@
 {
   "id": "math-lkg-top-middle-bottom",
   "template": "identify",
-  "stage": "khaanapage",
-  "notes": "Top, middle and bottom on one big shoe rack, then before, after and between on three boats numbered 4, 5 and 6, as a small play on a plain page (app/stages/khaanapage.json). A ginger cat jumps up to the TOP shelf; a girl puts the chappals on the MIDDLE shelf and the shoes on the BOTTOM shelf; each shelf has the colour of its own word, which stands beside it and stays. The boats are alike in everything but the number and come up on the water 4 first. In a question the number it is about lights and BEFORE, AFTER or BETWEEN comes in on the middle of the water block, where it gives nothing away; the girl thinks; then the answer stands up out of the row and the word slides to under it. At the end the rack and the boats stand together and all six words light in turn. When each word is said in each language is `CUES` in app/src/builders/khaanaplay.js. The sentences are the old ones, word for word, so the clips are too. Covers the sheet's LKG Maths \"Top, middle and bottom\" and \"Before, after, between\". Words and layout come from tools/build/topmiddle.js: change them there.",
+  "stage": "baramda",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "Top, middle and bottom on a shoe shelf, then before, after and between on three boats, on the verandah of a wooden house at a lake after rain. The cat leaps on to the TOP board and stays there; Chiku puts his chappals on the MIDDLE board and his shoes on the BOTTOM one; each word stands beside its board, as high as the board, and the board lights up. The boats 4, 5 and 6 lie from left to right and never change places: 4 comes BEFORE five (left), 6 AFTER it (right), 5 BETWEEN (the middle). The place is app/stages/baramda.json, the play app/src/builders/baramda.js. When each word is spoken stands in tools/build/topmiddle-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/topmiddle.js: change them there. Covers the sheet's LKG Maths \"Top, middle and bottom\" and \"Before, after, between\".",
   "objects": [
     {
-      "id": "khaanaPlay",
-      "build": "khaanaplay",
+      "id": "baramdaPlay",
+      "build": "baramda",
       "contact": false,
-      "position": "0 0 0",
       "params": {
-        "acts": "hello top middle bottom all boats before after between bye",
-        "words": "top:TOP:ऊपर|middle:MIDDLE:बीच|bottom:BOTTOM:नीचे|before:BEFORE:पहले|after:AFTER:बाद में|between:BETWEEN:बीच में"
-      }
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"length\":8,\"times\":{\"en\":{\"word\":[2.45,3.04,3.6],\"end\":4.4},\"hi\":{\"word\":[2.1,2.68,3.28],\"end\":4.2},\"mr\":{\"word\":[2.6,3,3.72],\"end\":4.9},\"or\":{\"word\":[3.2,3.75,4.6],\"end\":5.9}}},{\"number\":2,\"act\":\"top\",\"length\":9,\"times\":{\"en\":{\"go\":0.85,\"word\":[3,4]},\"hi\":{\"go\":0.6,\"word\":[2.8,5]},\"mr\":{\"go\":0.7,\"word\":[3.6,5.32]},\"or\":{\"go\":0.9,\"word\":[3.5,5.4]}}},{\"number\":3,\"act\":\"middle\",\"length\":9,\"times\":{\"en\":{\"go\":1.15,\"word\":[1.68,3]},\"hi\":{\"go\":0.5,\"word\":[0.95,2.72]},\"mr\":{\"go\":0.3,\"word\":[0.75,3.12]},\"or\":{\"go\":0.3,\"word\":[0.75,2.68]}}},{\"number\":4,\"act\":\"bottom\",\"length\":9,\"times\":{\"en\":{\"go\":0.85,\"word\":[1.38,2.76]},\"hi\":{\"go\":0.5,\"word\":[0.95,2.88]},\"mr\":{\"go\":0.55,\"word\":[1.05,2.6]},\"or\":{\"go\":0.65,\"word\":[1.15,3.16]}}},{\"number\":5,\"act\":\"all\",\"length\":29.7,\"yours\":{\"en\":7.36,\"hi\":5.59,\"mr\":5.92,\"or\":6.59},\"rounds\":[{\"cards\":[\"cat\",\"shoes\",\"chappals\"],\"right\":0,\"en\":{\"ask\":\"What is on the top?\",\"yes\":\"Yes! The cat is on the top!\",\"wrong\":\"Look again!\",\"names\":[\"cat\",\"shoes\",\"chappals\"]},\"hi\":{\"ask\":\"सबसे ऊपर क्या है?\",\"yes\":\"हाँ! बिल्ली ऊपर है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"बिल्ली\",\"जूते\",\"चप्पलें\"]},\"mr\":{\"ask\":\"सगळ्यात वर काय आहे?\",\"yes\":\"हो! मांजर वर आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"मांजर\",\"बूट\",\"चपला\"]},\"or\":{\"ask\":\"ସବୁଠୁ ଉପରେ କ’ଣ ଅଛି?\",\"yes\":\"ହଁ! ବିରାଡ଼ି ଉପରେ ଅଛି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବିରାଡ଼ି\",\"ଜୋତା\",\"ଚପଲ\"]}},{\"cards\":[\"chappals\",\"cat\",\"shoes\"],\"right\":2,\"en\":{\"ask\":\"What is at the bottom?\",\"yes\":\"Yes! The shoes are at the bottom!\",\"wrong\":\"Look again!\",\"names\":[\"chappals\",\"cat\",\"shoes\"]},\"hi\":{\"ask\":\"सबसे नीचे क्या है?\",\"yes\":\"हाँ! जूते नीचे हैं!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चप्पलें\",\"बिल्ली\",\"जूते\"]},\"mr\":{\"ask\":\"सगळ्यात खाली काय आहे?\",\"yes\":\"हो! बूट खाली आहेत!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"चपला\",\"मांजर\",\"बूट\"]},\"or\":{\"ask\":\"ସବୁଠୁ ତଳେ କ’ଣ ଅଛି?\",\"yes\":\"ହଁ! ଜୋତା ତଳେ ଅଛି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚପଲ\",\"ବିରାଡ଼ି\",\"ଜୋତା\"]}}],\"times\":{\"en\":{\"thing\":[0.44,2.2,4],\"word\":[1.2,3.1,4.95]},\"hi\":{\"thing\":[0.28,1.44,3.36],\"word\":[0.6,1.95,3.7]},\"mr\":{\"thing\":[0.2,1.64,3.5],\"word\":[0.7,2.1,3.85]},\"or\":{\"thing\":[0.32,2.08,3.84],\"word\":[1,2.5,4.2]}}},{\"number\":6,\"act\":\"boats\",\"length\":9,\"times\":{\"en\":{\"count\":[3.24,3.76,4.5]},\"hi\":{\"count\":[3.08,3.72,4.32]},\"mr\":{\"count\":[2.92,3.48,4.4]},\"or\":{\"count\":[4.08,4.5,5]}}},{\"number\":7,\"act\":\"before\",\"length\":19.2,\"yours\":{\"en\":5.92,\"hi\":6.52,\"mr\":6.27,\"or\":6.14},\"rounds\":[{\"cards\":[4,6,3],\"right\":0,\"en\":{\"ask\":\"What comes before five?\",\"yes\":\"Yes! Four comes before five!\",\"wrong\":\"Look again!\",\"names\":[\"four\",\"six\",\"three\"]},\"hi\":{\"ask\":\"पाँच से पहले क्या आता है?\",\"yes\":\"हाँ! चार, पाँच से पहले आता है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चार\",\"छह\",\"तीन\"]},\"mr\":{\"ask\":\"पाचच्या आधी काय येते?\",\"yes\":\"हो! चार पाचच्या आधी येतो!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"चार\",\"सहा\",\"तीन\"]},\"or\":{\"ask\":\"ପାଞ୍ଚ ଆଗରୁ କ’ଣ ଆସେ?\",\"yes\":\"ହଁ! ଚାରି ପାଞ୍ଚ ଆଗରୁ ଆସେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚାରି\",\"ଛଅ\",\"ତିନି\"]}}],\"times\":{\"en\":{\"word\":[1.52,3.95],\"ref\":[[5,1.88],[5,4.32]],\"ans\":[2.6,3.16]},\"hi\":{\"word\":[0.6,4.75],\"ref\":[[5,0.28],[5,4.36]],\"ans\":[3.08,3.72]},\"mr\":{\"word\":[0.62,4.4],\"ref\":[[5,0.22],[5,4.04]],\"ans\":[2.84,3.68]},\"or\":{\"word\":[0.64,4.15],\"ref\":[[5,0.32],[5,3.76]],\"ans\":[2.88,3.35]}}},{\"number\":8,\"act\":\"after\",\"length\":19.9,\"yours\":{\"en\":5.93,\"hi\":6.85,\"mr\":7.28,\"or\":5.8},\"rounds\":[{\"cards\":[6,4,7],\"right\":0,\"en\":{\"ask\":\"What comes after five?\",\"yes\":\"Yes! Six comes after five!\",\"wrong\":\"Look again!\",\"names\":[\"six\",\"four\",\"seven\"]},\"hi\":{\"ask\":\"पाँच के बाद क्या आता है?\",\"yes\":\"हाँ! छह, पाँच के बाद आता है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"छह\",\"चार\",\"सात\"]},\"mr\":{\"ask\":\"पाचच्या नंतर काय येते?\",\"yes\":\"हो! सहा पाचच्या नंतर येतो!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"सहा\",\"चार\",\"सात\"]},\"or\":{\"ask\":\"ପାଞ୍ଚ ପରେ କ’ଣ ଆସେ?\",\"yes\":\"ହଁ! ଛଅ ପାଞ୍ଚ ପରେ ଆସେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଛଅ\",\"ଚାରି\",\"ସାତ\"]}}],\"times\":{\"en\":{\"word\":[1.35,4],\"ref\":[[5,1.8],[5,4.4]],\"ans\":[2.45,3.3]},\"hi\":{\"word\":[0.65,5.15],\"ref\":[[5,0.28],[5,4.8]],\"ans\":[3.28,4]},\"mr\":{\"word\":[0.75,5.4],\"ref\":[[5,0.32],[5,5.1]],\"ans\":[3.65,4.7]},\"or\":{\"word\":[0.68,4],\"ref\":[[5,0.32],[5,3.6]],\"ans\":[2.4,3.24]}}},{\"number\":9,\"act\":\"between\",\"length\":20,\"yours\":{\"en\":6.24,\"hi\":6.3,\"mr\":6.28,\"or\":7.37},\"rounds\":[{\"cards\":[5,7,3],\"right\":0,\"en\":{\"ask\":\"What is between four and six?\",\"yes\":\"Yes! Five is in between!\",\"wrong\":\"Look again!\",\"names\":[\"five\",\"seven\",\"three\"]},\"hi\":{\"ask\":\"चार और छह के बीच में क्या है?\",\"yes\":\"हाँ! पाँच बीच में है!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पाँच\",\"सात\",\"तीन\"]},\"mr\":{\"ask\":\"चार आणि सहाच्या मध्ये काय आहे?\",\"yes\":\"हो! पाच मध्ये आहे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पाच\",\"सात\",\"तीन\"]},\"or\":{\"ask\":\"ଚାରି ଓ ଛଅ ମଝିରେ କ’ଣ ଅଛି?\",\"yes\":\"ହଁ! ପାଞ୍ଚ ମଝିରେ ଅଛି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପାଞ୍ଚ\",\"ସାତ\",\"ତିନି\"]}}],\"times\":{\"en\":{\"word\":[1.2,4.4],\"ref\":[[4,1.7],[6,2.2]],\"ans\":[3.12,3.84]},\"hi\":{\"word\":[1.08,4.75],\"ref\":[[4,0.28],[6,0.72]],\"ans\":[3.88,4.48]},\"mr\":{\"word\":[1.4,4.65],\"ref\":[[4,0.24],[6,0.9]],\"ans\":[3.48,4.28]},\"or\":{\"word\":[1.4,5.3],\"ref\":[[4,0.32],[6,0.95]],\"ans\":[4.4,4.96]}}},{\"number\":10,\"act\":\"bye\",\"length\":8.5,\"times\":{\"en\":{\"shelf\":[2.6,3.08,3.5],\"sea\":[4.32,4.84,5.15],\"done\":5.9},\"hi\":{\"shelf\":[1.56,2.16,2.84],\"sea\":[3.88,4.48,5.08],\"done\":5.8},\"mr\":{\"shelf\":[1.84,2.56,3.48],\"sea\":[4.44,4.85,5.25],\"done\":5.9},\"or\":{\"shelf\":[1.98,2.76,3.48],\"sea\":[4.24,4.76,5.24],\"done\":6.2}}}]}"
+      },
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -26,7 +29,7 @@
       },
       "audio": "math-lkg-top-middle-bottom-s01.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
@@ -39,7 +42,7 @@
       },
       "audio": "math-lkg-top-middle-bottom-s02.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
@@ -52,7 +55,7 @@
       },
       "audio": "math-lkg-top-middle-bottom-s03.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
@@ -65,11 +68,11 @@
       },
       "audio": "math-lkg-top-middle-bottom-s04.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 29700,
       "script": {
         "hi": "बिल्ली ऊपर है। चप्पलें बीच में हैं। जूते नीचे हैं।",
         "en": "The cat is on the top. The chappals are in the middle. The shoes are at the bottom.",
@@ -78,7 +81,7 @@
       },
       "audio": "math-lkg-top-middle-bottom-s05.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
@@ -91,11 +94,11 @@
       },
       "audio": "math-lkg-top-middle-bottom-s06.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 19200,
       "script": {
         "hi": "पाँच से पहले कौन सा नंबर आता है? चार! चार, पाँच से पहले आता है।",
         "en": "Which number comes before five? Four! Four comes before five.",
@@ -104,11 +107,11 @@
       },
       "audio": "math-lkg-top-middle-bottom-s07.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 19900,
       "script": {
         "hi": "पाँच के बाद कौन सा नंबर आता है? छह! छह, पाँच के बाद आता है।",
         "en": "Which number comes after five? Six! Six comes after five.",
@@ -117,11 +120,11 @@
       },
       "audio": "math-lkg-top-middle-bottom-s08.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 20000,
       "script": {
         "hi": "चार और छह के बीच में कौन सा नंबर है? पाँच! पाँच बीच में है।",
         "en": "Which number is between four and six? Five! Five is in between.",
@@ -130,7 +133,7 @@
       },
       "audio": "math-lkg-top-middle-bottom-s09.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     },
     {
@@ -143,7 +146,7 @@
       },
       "audio": "math-lkg-top-middle-bottom-s10.mp3",
       "show": [
-        "khaanaPlay"
+        "baramdaPlay"
       ]
     }
   ]

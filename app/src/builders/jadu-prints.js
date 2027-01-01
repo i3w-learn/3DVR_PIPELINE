@@ -53,12 +53,12 @@ const dots = (color, list, size) => { const C = hex(color); return (u, v) => [..
 
 /** An eye from the front: the white, a little rosy at its edge, the ring of the iris with its fine rays and dark rim, the pupil. */
 function iris(outer, inner) {
-  const O = hex(outer), I = hex(inner), dark = blend(O, [0, 0, 0], 0.72), white = hex('#fbf8f3'), rosy = hex('#e6c3b4');
+  const O = hex(outer), I = hex(inner), dark = blend(O, [0, 0, 0], 0.72), white = hex('#fbf8f3'), rosy = hex('#e6c3b4'), lid = hex('#a98f86');
   return (u, v) => {
     const x = u * 2 - 1, y = v * 2 - 1, r = Math.hypot(x, y), t = Math.atan2(y, x), ring = 0.6;
     let c = blend(white, rosy, 0.75 * ease(0.72, 1.0, r));
     // The lid's own soft shade on the top of the ball.
-    c = blend(c, hex('#a98f86'), 0.42 * ease(0.2, 0.72, y));
+    c = blend(c, lid, 0.42 * ease(0.2, 0.72, y));
     if (r < ring + 0.05) {
       const k = r / ring, ray = 0.5 + 0.5 * Math.sin(t * 34 + 3 * Math.sin(t * 9)) * Math.sin(t * 13 + 1.3);
       let e = blend(I, O, ease(0.45, 0.95, k));
@@ -81,13 +81,23 @@ function iris(outer, inner) {
  */
 function shades({ rosy = 0.36, old = 0, stubble = 0 }) {
   const pink = hex('#ea6a55'), deep = hex('#8a4526'), grey = hex('#5e4438');
-  /** A soft line through three places. */
-  const line = (x, y, a, b, c, wide) => {
-    let best = 9;
+  /**
+   * A soft line through three places. Its ten pieces are worked out once for the whole face. A dot further from
+   * the line's own box than three times its width gets less than `lay` below takes notice of, so it is not asked.
+   */
+  const line = (a, b, c, wide) => {
+    const far = 3 * wide, xs = [a[0], b[0], c[0]], ys = [a[1], b[1], c[1]], x0 = Math.min(...xs) - far, x1 = Math.max(...xs) + far, y0 = Math.min(...ys) - far, y1 = Math.max(...ys) + far, parts = [];
     let lx = a[0], ly = a[1];
-    for (let i = 1; i <= 10; i += 1) { const t = i / 10, px = (1 - t) ** 2 * a[0] + 2 * t * (1 - t) * b[0] + t * t * c[0], py = (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * b[1] + t * t * c[1]; const ex = px - lx, ey = py - ly, k = clamp01(((x - lx) * ex + (y - ly) * ey) / (ex * ex + ey * ey)); best = Math.min(best, Math.hypot(x - lx - ex * k, y - ly - ey * k) / (wide * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(0.96, Math.max(0.04, t - 0.1 + 0.1 * k)))))); lx = px; ly = py; }
-    return Math.exp(-best * best);
+    for (let i = 1; i <= 10; i += 1) { const t = i / 10, px = (1 - t) ** 2 * a[0] + 2 * t * (1 - t) * b[0] + t * t * c[0], py = (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * b[1] + t * t * c[1]; parts.push([lx, ly, px - lx, py - ly, t]); lx = px; ly = py; }
+    return (x, y) => {
+      if (x < x0 || x > x1 || y < y0 || y > y1) return 0;
+      let best = 9;
+      for (const [fx, fy, ex, ey, t] of parts) { const k = clamp01(((x - fx) * ex + (y - fy) * ey) / (ex * ex + ey * ey)); best = Math.min(best, Math.hypot(x - fx - ex * k, y - fy - ey * k) / (wide * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(0.96, Math.max(0.04, t - 0.1 + 0.1 * k)))))); }
+      return Math.exp(-best * best);
+    };
   };
+  const over = line([0.17, 0.1], [0.36, 0.27], [0.56, 0.1], 0.03), under = line([0.2, -0.15], [0.36, -0.25], [0.55, -0.13], 0.06);
+  const smile = line([0.15, -0.23], [0.3, -0.34], [0.335, -0.55], 0.018), brows = [[0.44, 0.34], [0.53, 0.28]].map(([h, w]) => line([-w, h - 0.02], [0, h + 0.03], [w, h - 0.02], 0.013)), feet = [[0.03, 0.06], [-0.01, 0], [-0.05, -0.06]].map(([dy, up]) => line([0.6, dy], [0.66, dy + up * 0.4], [0.73, dy + up], 0.011)), bag = line([0.24, -0.2], [0.38, -0.29], [0.5, -0.2], 0.014);
   return (u, v) => {
     const x = (u * 2 - 1) * 0.92, y = (v * 2 - 1) * 0.92, X = Math.abs(x);
     let c = pink, a = 0;
@@ -107,14 +117,14 @@ function shades({ rosy = 0.36, old = 0, stubble = 0 }) {
     lay(deep, 0.1 * bell(x, y + 0.35, 0.022, 0.04));
     lay(deep, 0.24 * bell(x, y + 0.655, 0.1, 0.026));
     // Over and under the eyes, where the skin goes in.
-    lay(deep, 0.12 * line(X, y, [0.17, 0.1], [0.36, 0.27], [0.56, 0.1], 0.03));
-    lay(deep, 0.035 * line(X, y, [0.2, -0.15], [0.36, -0.25], [0.55, -0.13], 0.06));
+    lay(deep, 0.12 * over(X, y));
+    lay(deep, 0.035 * under(X, y));
     if (stubble) lay(grey, stubble * ease(-0.36, -0.52, y) * (1 - ease(0.5, 0.75, X)) * (1 - bell(x, y + 0.5, 0.2, 0.09)));
     if (old) {
-      lay(deep, 0.5 * old * line(X, y, [0.15, -0.23], [0.3, -0.34], [0.335, -0.55], 0.018));
-      for (const [h, w] of [[0.44, 0.34], [0.53, 0.28]]) lay(deep, 0.3 * old * line(x, y, [-w, h - 0.02], [0, h + 0.03], [w, h - 0.02], 0.013));
-      for (const [dy, up] of [[0.03, 0.06], [-0.01, 0], [-0.05, -0.06]]) lay(deep, 0.42 * old * line(X, y, [0.6, dy], [0.66, dy + up * 0.4], [0.73, dy + up], 0.011));
-      lay(deep, 0.12 * old * line(X, y, [0.24, -0.2], [0.38, -0.29], [0.5, -0.2], 0.014));
+      lay(deep, 0.5 * old * smile(X, y));
+      for (const brow of brows) lay(deep, 0.3 * old * brow(x, y));
+      for (const foot of feet) lay(deep, 0.42 * old * foot(X, y));
+      lay(deep, 0.12 * old * bag(X, y));
     }
     return [...c, a];
   };

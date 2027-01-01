@@ -28,7 +28,7 @@ const pop = (t, from, over = 0.4) => { const k = clamp01((t - from) / over); ret
 const still = (m) => { m.userData.castShadow = false; m.userData.receiveShadow = false; return m; };
 
 /** Three cards in one row to the right, flat to the child's eyes, below all faces. */
-const CARD = { side: 0.97, x: 0.415, y: 0.8, z: -1.42, r: 0.165, lean: -0.24, turn: -0.42 }, RISE = 0.7, LOW = { side: 0.42, x: 0.35, y: 0.66, z: -0.66, size: 0.84, lean: -0.42, turn: -0.3 }, INK = '#4a1d10', COLS = 6, ROWS = 3;
+const CARD = { side: 0.97, x: 0.415, y: 0.8, z: -1.42, r: 0.165, lean: -0.24, turn: -0.42 }, RISE = 0.7, LOW = { side: 0.33, x: 0.34, y: 0.69, z: -0.70, size: 0.82, lean: -0.42, turn: -0.3 }, INK = '#4a1d10', COLS = 6, ROWS = 3;
 /** From the card to the lamp: when the spark leaves, and how long it flies. */
 const FLY = 0.4, FLIGHT = 1.2;
 const A = new THREE.Vector3(), B = new THREE.Vector3();

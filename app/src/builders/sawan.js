@@ -21,6 +21,7 @@
  * Next and a photograph always show the same.
  */
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
 import { loadOutlines } from './letter3d.js';
 import { feel, settle, trail } from './jadu-folk.js';
 import { letGo, softDot, sprites, studioLight } from './finish-kit.js';
@@ -101,6 +102,9 @@ AFRAME.registerComponent('sawan', {
     });
     this.el.setObject3D('play', root);
   },
+
+  /** Prints, shaders and the game's small pictures are made in the dark, before the first word (get-ready.js). */
+  getReady(how) { return getReady(this, how, () => this.game.done); },
 
   remove() {
     this.gone = true; this.game.remove(); this.kids.remove(); this.shine.remove(); this.brolly.remove(); this.frog.remove(); this.rain.remove(); this.yard.remove(); this.light.remove(); this.kind.dispose(); this.under.mesh.removeFromParent(); this.under.dispose();

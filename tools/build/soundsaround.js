@@ -1,46 +1,34 @@
 #!/usr/bin/env node
 /**
- * Lay the "Sounds around me" lesson out as a guessing game on a plain page.
+ * Lay the "Sounds around me" lesson out as a guessing game with the ears in one long blue evening.
  *
- *   node tools/build/soundsaround.js   writes app/stages/sunopage.json
+ *   node tools/build/soundsaround.js   writes app/stages/goonj.json
  *                                      and app/lessons/eng-nur-sounds-around-me.json
  *
- * A listening lesson with no animals in it (they have their own lessons). Two
- * steps for each sound. First the voice says "Listen! What is that sound?": a
- * girl puts her hand to her ear, and a thing stands beside her as one flat
- * pale shape; then the real sound plays and the shape makes it. Then the voice
- * names it: the colour runs into the shape, its name stands over it in solid
- * letters with its Hindi under it, and the sound comes again with the thing
- * making it, big and close. At the end all ten stand together and light as they
- * are named.
+ * A listening lesson with no animals in it that make a sound (they have their own lessons). Two steps for each sound. First the voice says "Listen! What is that sound?": the
+ * children stand still, a hand at the ear, and the sound is seen as light that comes from where nobody sees yet what it is; then three small pictures can be chosen from. In
+ * the next step light goes on at the source, the thing is seen big, its word stands beside it, and the sound comes again with the thing making it.
  *
- * What is drawn and how it moves is app/src/builders/awaazkhel.js (the things
- * awaaz-things.js, the children awaaz-folk.js). The sounds are in
- * app/assets/sfx, each with its record in raw/sfx. WHICH sound, and at which
- * second of a step, is `SOUNDS` and `CALL` in app/src/builders/sound-plan.js,
- * as it has always been: the play moves with them.
+ * What is drawn and how it moves is app/src/builders/goonj.js and its helpers. The sounds are in app/assets/sfx, each with its record in raw/sfx. WHICH sound, and at which second of
+ * a step, is `SOUNDS` and `CALL` in app/src/builders/sound-plan.js, as it has always been.
  *
- * The lesson's words are written HERE, in English and Hindi; Marathi and Odia
- * come from raw/translations/. A clip is named after its step
- * (eng-nur-sounds-around-me-s04.mp3): adding or moving a step means recording
- * again from that step on. WHEN each word is said in each language is `WHEN`,
- * read off the clips; if a clip is recorded again, change its row.
+ * The lesson's words are written HERE, in English and Hindi; Marathi and Odia come from raw/translations/. A clip is named after its step (eng-nur-sounds-around-me-s04.mp3): adding or
+ * moving a step means recording again from that step on. WHEN each word is said in each language is `WHEN`, read off the clips; if a clip is recorded again, change its row.
  *
- * (The lesson used to be taught on the verandah of a house. That place is
- * still in the app: app/stages/awaazghar.json, soundlife.js, sound-plan.js.)
+ * (The lesson used to be taught on the verandah of a house, then on a plain page. Both are still in the app: app/stages/awaazghar.json, app/stages/sunopage.json.)
  */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { CALL, SOUNDS, TITLE_COLOUR } from '../../app/src/builders/sound-plan.js';
+import { CALL, SOUNDS } from '../../app/src/builders/sound-plan.js';
 import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
 import { at } from '../lib/shelf.js';
 
 const LESSON = 'eng-nur-sounds-around-me';
-const STAGE = 'sunopage';
-const PLAY = 'awaazPlay';
+const STAGE = 'goonj';
+const PLAY = 'goonjPlay';
 
 /** The two ways of asking, by turns, so ten sounds are not ten times the same sentence. */
 const ASK = [
@@ -69,12 +57,6 @@ const HELLO = {
 const BYE = {
   en: 'Door bell, cooker, phone, rain, car horn, temple bell, clock, train, knock and clap. Sounds are all around us!',
   hi: 'दरवाज़े की घंटी, कुकर, फ़ोन, बारिश, हॉर्न, मंदिर की घंटी, घड़ी, रेलगाड़ी, खट-खट और ताली। हमारे चारों ओर आवाज़ें हैं!',
-};
-
-/** What a thing "says", as the voice says it: two halves one over the other, and the Hindi under them. A cooker and a train say nothing in the voice; a knock and a clap are names already. */
-const SAYS = {
-  doorbell: { en: ['DING', 'DONG'], hi: 'डिंग डॉन्ग' }, phone: { en: ['TRING', 'TRING'], hi: 'ट्रिंग ट्रिंग' }, rain: { en: ['PITTER', 'PATTER'], hi: 'टप टप' },
-  horn: { en: ['BEEP', 'BEEP'], hi: 'पीं पीं' }, bell: { en: ['TING', 'TING'], hi: 'टन टन' }, clock: { en: ['TICK', 'TOCK'], hi: 'टिक टिक' },
 };
 
 /** The word over a thing, where the voice names more of it than the list in sound-plan.js does. */
@@ -112,20 +94,23 @@ const WHEN = {
   },
 };
 
+/** No step may be shorter than it was. */
+const LEAST = [11, 10.5, 10.9, 10.2, 10.6, 9.9, 10.3, 14.2, 14.6, 8.6, 8.6, 12.2, 12.6, 11.2, 11.6, 10.7, 11.1, 9.8, 10.5, 9.6, 10, 14.5];
+/** The cards of each question, and which is right. The seconds after the sound begins at which they rise; how long one may choose. */
+const GAME = { doorbell: [['phone', 'doorbell', 'cooker'], 1], cooker: [['cooker', 'phone', 'doorbell'], 0], phone: [['doorbell', 'cooker', 'phone'], 2], rain: [['rain', 'phone', 'bell'], 0], horn: [['clock', 'horn', 'rain'], 1], bell: [['cooker', 'train', 'bell'], 2], clock: [['clock', 'rain', 'horn'], 0], train: [['phone', 'train', 'knock'], 1], knock: [['bell', 'clap', 'knock'], 2], clap: [['clap', 'clock', 'train'], 0] };
+const RISE = { doorbell: 2.9, cooker: 3.6, phone: 3.9, rain: 3.4, horn: 2.6, bell: 3.6, clock: 3.4, train: 3.6, knock: 3.3, clap: 3.0 }, CHOOSE = 6.3;
+
 /* ------------------------------------------------------- the place -- */
 
 const stage = {
   id: STAGE,
   _comment:
-    'The page the "Sounds around me" lesson is played on: one soft sea green all round, overhead and underfoot, and nothing in it (app/src/builders/studio.js). The lesson stands one low wide stand in front of the child. ' +
+    'One small house at the edge of a town in a long blue evening, and all that sounds round it, for the lesson about sounds. All that is seen is the lesson\'s own (app/src/builders/goonj.js and its helpers), which also turns the light and puts it back when it ends. ' +
     'WRITTEN BY tools/build/soundsaround.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.36, _comment: 'Low: kept for a little shine on the brass and the steel; a bright sky washes the colours out.' },
-  sun: { position: '-4.5 7.5 6', color: '#fff6e8', intensity: 1.2, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and shadows fall short, back and to the right.' },
-  light: { sky: '#fffdf8', ground: '#dcebe8', intensity: 0.55 },
-  shadows: true,
-  shadow: { extent: 4, mapSize: 3072, centre: '0 0 -2.3', contact: 0.3, contactLift: 0.012 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [{ build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#a5d8d5', shade: '#3c7a7a', strength: 0 } }],
+  sky: { hdri: 'kutumb.jpg', intensity: 0.3, _comment: 'Only for the shine in eyes: the sky that is seen is the play\'s.' },
+  sun: { position: '-6 6 7', color: '#ffc88a', intensity: 3.3, _comment: 'The lamp that stands by the children. Turned by the play.' },
+  light: { sky: '#7f9fe0', ground: '#4c506c', intensity: 0.85 },
+  shadows: true, shadow: { extent: 4, mapSize: 2048, centre: '0 1 -2.5', contact: 0 }, start: { position: '0 1.15 0', facing: 0 }, props: [],
 };
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
@@ -134,52 +119,33 @@ await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
 const { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
 
-/** Where the sounds come from: the thing beside the girl. */
+/** Where the sounds come from: to the side on which the source is. */
 const FROM = [0.2, 1.25, -2.2];
 /** A body for a sound to come out of: `calls` is the second of its step at which it is made. */
-const source = (id, file, calls) => ({
-  id, build: 'soundsource', contact: false, castShadow: false, position: at(...FROM), sound: file,
-  perform: { path: [{ t: 0, at: FROM, stop: true }], calls },
-});
+const source = (id, file, calls) => ({ id, build: 'goonjsrot', contact: false, castShadow: false, position: at(...FROM), sound: file, perform: { path: [{ t: 0, at: FROM, stop: true }], calls } });
 
-const play = { id: PLAY, build: 'awaazkhel', contact: false, position: '0 0 0', params: {} };
-const objects = [play];
-const acts = [];
-/** One step: what is said, what is seen, and the sound it plays, if it plays one. */
-const add = (say, length, act, when, sound = null, made = null) => {
-  if (made) objects.push(made);
-  step(say, length, { show: [PLAY, ...(made ? [made.id] : [])] });
-  acts.push({ act, ...(sound ? { sound } : {}), length: steps[steps.length - 1].duration, at: when });
-};
+const play = { id: PLAY, build: STAGE, contact: false, position: '0 0 0', params: {} }, objects = [play], acts = [];
+/** One step: what is said, how long it takes, when its words are said, and the sound it plays, if it plays one. */
+const add = (say, length, when, made = null, more = {}) => { const n = acts.length, long = Math.max(LEAST[n], length); if (made) objects.push(made); step(say, Math.round(long * 1000), { show: [PLAY, ...(made ? [made.id] : [])] }); const real = steps.at(-1).duration / 1000; if (real < LEAST[n]) throw new Error(`step ${n + 1} would be shorter than it was`); acts.push({ length: real, at: when, ...more }); };
 
-add(HELLO, 8500, 'hello', WHEN.hello);
+add(HELLO, 11, WHEN.hello);
 SOUNDS.forEach(({ id, file, long }, i) => {
-  const key = id[0].toUpperCase() + id.slice(1);
-  add(ASK[i % 2], Math.round((CALL.listen + long + 1.6) * 1000), 'ask', WHEN.ask[i % 2], id, source(`sound${key}Listen`, file, CALL.listen));
-  add(NAME[id], Math.round((CALL.name + long + 1.4) * 1000), 'name', WHEN[id], id, source(`sound${key}Name`, file, CALL.name));
+  const key = id[0].toUpperCase() + id.slice(1), g = GAME[id], yours = CALL.listen + (RISE[id] ?? 3);
+  add(ASK[i % 2], g ? yours + CHOOSE : CALL.listen + long + 1.6, WHEN.ask[i % 2], source(`sound${key}Listen`, file, CALL.listen), g ? { yours, game: { cards: g[0], right: g[1] } } : {});
+  add(NAME[id], CALL.name + long + 1.4, WHEN[id], source(`sound${key}Name`, file, CALL.name));
 });
-add(BYE, 11000, 'bye', WHEN.bye);
+add(BYE, 14.5, WHEN.bye);
 
-play.params.plan = JSON.stringify({
-  calls: CALL,
-  signs: [{ id: 'sounds', word: 'SOUNDS', hindi: 'आवाज़ें', color: TITLE_COLOUR }, { id: 'listen', word: 'LISTEN', hindi: 'सुनो', color: TITLE_COLOUR }],
-  sounds: SOUNDS.map(({ id, word, hindi, colour }) => ({ id, word: WORDS[id] ?? word, hindi, color: colour, ...(SAYS[id] ? { says: SAYS[id] } : {}) })),
-  steps: acts,
-});
+play.params.plan = JSON.stringify({ calls: CALL, sounds: SOUNDS.map(({ id, word, hindi }) => ({ id, word: WORDS[id] ?? word, hindi })), steps: acts });
 
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE,
   notes:
-    'Sounds around me, as a guessing game on a plain page (app/stages/sunopage.json). No animals (they have their own lessons). ' +
-    'Two steps a sound: "Listen! What is that sound?" with the thing as one flat pale shape that makes the real sound; then the voice names it, the colour runs into it, its name stands over it with its Hindi, and the sound comes again with the thing making it. ' +
-    'Door bell (the girl presses its button), pressure cooker (the whistle jumps and steams), phone (the handset leaps), rain on a tin roof (falls and splashes), car horn (the car shakes at each beep), temple bell (swings), clock (the red hand jumps, the pendulum swings), train (steam from its horn, its wheels turn), a knock (a friend knocks, and the door opens), clapping (the children clap). ' +
-    'At the end all ten stand in two rows of five and each lights as it is named. ' +
-    `The sound of each step is a \`soundsource\` object with \`sound\` and \`perform.calls\`: ${CALL.listen} s into a listen step, ${CALL.name} s into a name step, after the sentence. ` +
-    'The play is app/src/builders/awaazkhel.js. Words, layout and the moments of the voice come from tools/build/soundsaround.js: change them there.',
-  objects,
-  steps,
+    'Sounds around me, as a guessing game with the ears in one long blue evening at a small house (app/stages/goonj.json, app/src/builders/goonj.js). No animals that sound (they have their own lessons). ' +
+    'Two steps a sound: "Listen! What is that sound?" with the children still, a hand at the ear, and the sound seen as light coming from where its source is; three small pictures to choose from. Then light goes on at the source, the thing is seen big, its name stands beside it with its Hindi, and the sound comes again with the thing making it. ' +
+    `The sound of each step is a \`goonjsrot\` object with \`sound\` and \`perform.calls\`: ${CALL.listen} s into a listen step, ${CALL.name} s into a name step, after the sentence. ` +
+    'Words, layout and the moments of the voice come from tools/build/soundsaround.js: change them there.',
+  objects, steps,
 };
 await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
 console.log(`${path.relative(ROOT, stageFile(STAGE))}`);

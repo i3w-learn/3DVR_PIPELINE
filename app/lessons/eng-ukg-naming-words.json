@@ -1,21 +1,25 @@
 {
   "id": "eng-ukg-naming-words",
   "template": "identify",
-  "stage": "namepage",
-  "notes": "Naming words, as a small museum on a plain page (app/stages/namepage.json, app/src/builders/namelife.js). Four kinds of names in four colours kept all through: a person pink, an animal orange, a place green, a thing blue. \"Hello kids!\": four big shelves come one by one as people, animals, places and things are said, with the soft shapes of what will stand on them, then go to the side. Then one thing at a time comes on to the stand and does what it does: the teacher writes A B C; the doctor listens to a teddy; the cow chews and moos; the dog trots in, wags and barks; the school rises and its bell rings; the park slides in, its swing swinging; the bag's flap lifts and a book looks out; the ball bounces in and rolls. At \"...is a person\" the round behind takes the kind's colour and the kind's tag lights; at \"Teacher!\" the label springs up beside it (the word in solid letters, its Hindi under it); then a small copy hops on to its kind's shelf. Last, the full shelves come back to the middle and each thing lights, hops and gets its name as it is named; at \"These are naming words!\" all eight names pop together. When each word is said was measured from the clips for each language. Words, seconds and the place come from tools/build/namingwords.js: change them there.",
+  "stage": "dhalaan",
+  "music": {
+    "src": "morning.mp3",
+    "volume": 0.35
+  },
+  "notes": "A girl walks to school through her hill town a little after sunrise and gathers eight names in her picture album (app/stages/dhalaan.json, app/src/builders/dhalaan.js). The album has four pages, each with its own colour and a sign that needs no letters: PERSON red, ANIMAL green, PLACE blue, THING orange. Step 1: the empty album; its pages light as people, animals, places and things are said. Steps 2 to 9: the teacher greets her with a book in her hands; the doctor kneels down beside her and listens to her teddy; the cow with her bell eats from her hand; the dog runs up and gives its paw; the school's bell swings and its door opens; the child goes through the gate into the park, the girl pushes her friend on the swing, a boy comes down the slide; the bag opens; the ball rolls and bounces. At \"...is a person\" the page of that kind lights; at the name the word stands in the same colour and the picture flies into the page. Step 10: the eight pictures light one after another as they are named and the real ones answer; then three pictures slip out and can be put back on their pages (touch a picture, then its page). After steps 3, 5, 7 and 9 a small question is written (never spoken) with three of the signs as cards; the right one answers by itself if nobody chooses. Words, layout and times come from tools/build/namingwords.js and tools/build/namingwords-times.json: change them there.",
   "objects": [
     {
-      "id": "namePage",
-      "build": "namelife",
+      "id": "namesPlay",
+      "build": "dhalaan",
+      "contact": false,
       "params": {
-        "plan": "{\"hindi\":[\"शिक्षिका\",\"डॉक्टर\",\"गाय\",\"कुत्ता\",\"विद्यालय\",\"पार्क\",\"बस्ता\",\"गेंद\"],\"title\":\"संज्ञा\",\"lengths\":[9.5,8,8,9.5,8.5,9.5,9,8,8,12],\"first\":{\"en\":[2.9,3.4,4.15,4.5],\"hi\":[2.3,2.8,3.55,4.15],\"mr\":[2.35,2.9,3.78,4.7],\"or\":[3.65,4.87,5.52,6.3]},\"titleAt\":{\"en\":1.6,\"hi\":1.45,\"mr\":1.7,\"or\":2.1},\"kinds\":{\"en\":[1.35,1.3,1.15,1.1,1.35,1.3,1.15,1.25],\"hi\":[1.4,1.28,1.4,1,1.4,1.1,0.9,1.2],\"mr\":[1.2,0.85,1.12,1.2,0.9,0.9,0.9,0.95],\"or\":[1.5,1,1.3,1.15,1.5,1.5,1.25,1.2]},\"names\":{\"en\":[2.05,1.95,2.12,2,2,2,1.8,1.95],\"hi\":[2.67,2.33,2.34,2.28,2.44,2.18,1.95,2.2],\"mr\":[2.62,1.5,2.22,2.62,1.4,2.8,2.28,2.34],\"or\":[2.3,2.2,2.03,2.04,2.65,3.05,2,1.87]},\"last\":{\"en\":[0.45,1.1,1.75,2.33,2.92,3.44,3.85,4.25],\"hi\":[0.28,1.2,2.02,2.66,3.38,4.37,5,5.6],\"mr\":[0.2,1.03,1.96,3.02,3.8,4.64,5.38,6.19],\"or\":[0.44,1.4,2.33,2.84,3.52,4.49,5.22,6.03]},\"end\":{\"en\":4.88,\"hi\":6.53,\"mr\":7.1,\"or\":6.93},\"calls\":{\"cow\":3.4,\"dog\":4.45,\"school\":4.1}}"
+        "plan": "{\"names\":{\"en\":[\"Person\",\"Animal\",\"Place\",\"Thing\"],\"hi\":[\"व्यक्ति\",\"जानवर\",\"जगह\",\"चीज़\"],\"mr\":[\"व्यक्ती\",\"प्राणी\",\"जागा\",\"वस्तू\"],\"or\":[\"ବ୍ୟକ୍ତି\",\"ପ୍ରାଣୀ\",\"ସ୍ଥାନ\",\"ଜିନିଷ\"]},\"steps\":[{\"word\":\"NAMING WORDS\",\"hindi\":\"संज्ञा\",\"hue\":\"#8a3ba0\",\"deep\":\"#4c1a5c\",\"length\":9.5,\"at\":{\"en\":{\"name\":1.6,\"people\":2.9,\"animals\":3.4,\"places\":4.15,\"things\":4.5},\"hi\":{\"name\":1.45,\"people\":2.3,\"animals\":2.8,\"places\":3.55,\"things\":4.15},\"mr\":{\"name\":1.7,\"people\":2.35,\"animals\":2.9,\"places\":3.78,\"things\":4.7},\"or\":{\"name\":2.1,\"people\":3.65,\"animals\":4.87,\"places\":5.52,\"things\":6.3}}},{\"word\":\"TEACHER\",\"hindi\":\"शिक्षिका\",\"hue\":\"#c62a20\",\"deep\":\"#7a1512\",\"length\":8,\"at\":{\"en\":{\"kind\":1.35,\"name\":2.05},\"hi\":{\"kind\":1.4,\"name\":2.67},\"mr\":{\"kind\":1.2,\"name\":2.62},\"or\":{\"kind\":1.5,\"name\":2.3}}},{\"word\":\"DOCTOR\",\"hindi\":\"डॉक्टर\",\"hue\":\"#c62a20\",\"deep\":\"#7a1512\",\"length\":17.5,\"at\":{\"en\":{\"kind\":1.3,\"name\":1.95},\"hi\":{\"kind\":1.28,\"name\":2.33},\"mr\":{\"kind\":0.85,\"name\":1.5},\"or\":{\"kind\":1,\"name\":2.2}},\"yours\":{\"en\":8.4,\"hi\":8.4,\"mr\":8.4,\"or\":8.4},\"game\":{\"cards\":[2,0,1],\"right\":1,\"en\":{\"ask\":\"Doctor: what is it?\",\"yes\":\"Yes! A person!\",\"wrong\":\"Look again!\",\"names\":[\"Person\",\"Animal\",\"Place\",\"Thing\"]},\"hi\":{\"ask\":\"डॉक्टर: यह क्या है?\",\"yes\":\"हाँ! व्यक्ति!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"व्यक्ति\",\"जानवर\",\"जगह\",\"चीज़\"]},\"mr\":{\"ask\":\"डॉक्टर: हे काय आहे?\",\"yes\":\"हो! व्यक्ती!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"व्यक्ती\",\"प्राणी\",\"जागा\",\"वस्तू\"]},\"or\":{\"ask\":\"ଡାକ୍ତର: ଏହା କ'ଣ?\",\"yes\":\"ହଁ! ବ୍ୟକ୍ତି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବ୍ୟକ୍ତି\",\"ପ୍ରାଣୀ\",\"ସ୍ଥାନ\",\"ଜିନିଷ\"]}}},{\"word\":\"COW\",\"hindi\":\"गाय\",\"hue\":\"#26783a\",\"deep\":\"#113f1c\",\"length\":9.5,\"at\":{\"en\":{\"kind\":1.15,\"name\":2.12},\"hi\":{\"kind\":1.4,\"name\":2.34},\"mr\":{\"kind\":1.12,\"name\":2.22},\"or\":{\"kind\":1.3,\"name\":2.03}}},{\"word\":\"DOG\",\"hindi\":\"कुत्ता\",\"hue\":\"#26783a\",\"deep\":\"#113f1c\",\"length\":18,\"at\":{\"en\":{\"kind\":1.1,\"name\":2},\"hi\":{\"kind\":1,\"name\":2.28},\"mr\":{\"kind\":1.2,\"name\":2.62},\"or\":{\"kind\":1.15,\"name\":2.04}},\"yours\":{\"en\":9,\"hi\":9,\"mr\":9,\"or\":9},\"game\":{\"cards\":[1,3,0],\"right\":0,\"en\":{\"ask\":\"Dog: what is it?\",\"yes\":\"Yes! An animal!\",\"wrong\":\"Look again!\",\"names\":[\"Person\",\"Animal\",\"Place\",\"Thing\"]},\"hi\":{\"ask\":\"कुत्ता: यह क्या है?\",\"yes\":\"हाँ! जानवर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"व्यक्ति\",\"जानवर\",\"जगह\",\"चीज़\"]},\"mr\":{\"ask\":\"कुत्रा: हे काय आहे?\",\"yes\":\"हो! प्राणी!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"व्यक्ती\",\"प्राणी\",\"जागा\",\"वस्तू\"]},\"or\":{\"ask\":\"କୁକୁର: ଏହା କ'ଣ?\",\"yes\":\"ହଁ! ପ୍ରାଣୀ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବ୍ୟକ୍ତି\",\"ପ୍ରାଣୀ\",\"ସ୍ଥାନ\",\"ଜିନିଷ\"]}}},{\"word\":\"SCHOOL\",\"hindi\":\"विद्यालय\",\"hue\":\"#1c5cab\",\"deep\":\"#0d3264\",\"length\":9.5,\"at\":{\"en\":{\"kind\":1.35,\"name\":2},\"hi\":{\"kind\":1.4,\"name\":2.44},\"mr\":{\"kind\":0.9,\"name\":1.4},\"or\":{\"kind\":1.5,\"name\":2.65}}},{\"word\":\"PARK\",\"hindi\":\"पार्क\",\"hue\":\"#1c5cab\",\"deep\":\"#0d3264\",\"length\":17.5,\"at\":{\"en\":{\"kind\":1.3,\"name\":2},\"hi\":{\"kind\":1.1,\"name\":2.18},\"mr\":{\"kind\":0.9,\"name\":2.8},\"or\":{\"kind\":1.5,\"name\":3.05}},\"yours\":{\"en\":8.4,\"hi\":8.4,\"mr\":8.4,\"or\":8.4},\"game\":{\"cards\":[0,1,2],\"right\":2,\"en\":{\"ask\":\"Park: what is it?\",\"yes\":\"Yes! A place!\",\"wrong\":\"Look again!\",\"names\":[\"Person\",\"Animal\",\"Place\",\"Thing\"]},\"hi\":{\"ask\":\"पार्क: यह क्या है?\",\"yes\":\"हाँ! जगह!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"व्यक्ति\",\"जानवर\",\"जगह\",\"चीज़\"]},\"mr\":{\"ask\":\"बाग: हे काय आहे?\",\"yes\":\"हो! जागा!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"व्यक्ती\",\"प्राणी\",\"जागा\",\"वस्तू\"]},\"or\":{\"ask\":\"ପାର୍କ: ଏହା କ'ଣ?\",\"yes\":\"ହଁ! ସ୍ଥାନ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବ୍ୟକ୍ତି\",\"ପ୍ରାଣୀ\",\"ସ୍ଥାନ\",\"ଜିନିଷ\"]}}},{\"word\":\"BAG\",\"hindi\":\"बस्ता\",\"hue\":\"#d8700a\",\"deep\":\"#7f3e04\",\"length\":8,\"at\":{\"en\":{\"kind\":1.15,\"name\":1.8},\"hi\":{\"kind\":0.9,\"name\":1.95},\"mr\":{\"kind\":0.9,\"name\":2.28},\"or\":{\"kind\":1.25,\"name\":2}}},{\"word\":\"BALL\",\"hindi\":\"गेंद\",\"hue\":\"#d8700a\",\"deep\":\"#7f3e04\",\"length\":17,\"at\":{\"en\":{\"kind\":1.25,\"name\":1.95},\"hi\":{\"kind\":1.2,\"name\":2.2},\"mr\":{\"kind\":0.95,\"name\":2.34},\"or\":{\"kind\":1.2,\"name\":1.87}},\"yours\":{\"en\":7.9,\"hi\":7.9,\"mr\":7.9,\"or\":7.9},\"game\":{\"cards\":[1,3,2],\"right\":1,\"en\":{\"ask\":\"Ball: what is it?\",\"yes\":\"Yes! A thing!\",\"wrong\":\"Look again!\",\"names\":[\"Person\",\"Animal\",\"Place\",\"Thing\"]},\"hi\":{\"ask\":\"गेंद: यह क्या है?\",\"yes\":\"हाँ! चीज़!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"व्यक्ति\",\"जानवर\",\"जगह\",\"चीज़\"]},\"mr\":{\"ask\":\"चेंडू: हे काय आहे?\",\"yes\":\"हो! वस्तू!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"व्यक्ती\",\"प्राणी\",\"जागा\",\"वस्तू\"]},\"or\":{\"ask\":\"ବଲ: ଏହା କ'ଣ?\",\"yes\":\"ହଁ! ଜିନିଷ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବ୍ୟକ୍ତି\",\"ପ୍ରାଣୀ\",\"ସ୍ଥାନ\",\"ଜିନିଷ\"]}}},{\"word\":\"NAMING WORDS\",\"hindi\":\"संज्ञा\",\"hue\":\"#8a3ba0\",\"deep\":\"#4c1a5c\",\"length\":27,\"at\":{\"en\":{\"name\":4.88,\"each\":[0.45,1.1,1.75,2.33,2.92,3.44,3.85,4.25],\"end\":4.88},\"hi\":{\"name\":6.53,\"each\":[0.28,1.2,2.02,2.66,3.38,4.37,5,5.6],\"end\":6.53},\"mr\":{\"name\":7.1,\"each\":[0.2,1.03,1.96,3.02,3.8,4.64,5.38,6.19],\"end\":7.1},\"or\":{\"name\":6.93,\"each\":[0.44,1.4,2.33,2.84,3.52,4.49,5.22,6.03],\"end\":6.93}},\"loose\":{\"which\":[2,4,7],\"from\":10.6,\"by\":[18.6,20.6,22.4],\"says\":{\"en\":{\"ask\":\"Touch a picture!\",\"page\":\"Now touch its page!\",\"wrong\":\"Look again!\",\"done\":\"Well done!\"},\"hi\":{\"ask\":\"एक तस्वीर को छुओ!\",\"page\":\"अब उसका पन्ना छुओ!\",\"wrong\":\"फिर से देखो!\",\"done\":\"शाबाश!\"},\"mr\":{\"ask\":\"एका चित्राला हात लाव!\",\"page\":\"आता त्याच्या पानाला हात लाव!\",\"wrong\":\"पुन्हा बघा!\",\"done\":\"शाब्बास!\"},\"or\":{\"ask\":\"ଗୋଟିଏ ଛବି ଛୁଅଁ!\",\"page\":\"ଏବେ ତା'ର ପୃଷ୍ଠା ଛୁଅଁ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"done\":\"ସାବାସ!\"}}}}]}"
       },
-      "position": "0 0 0",
-      "contact": false
+      "position": "0 0 0"
     },
     {
       "id": "cowMoo",
-      "build": "namelife",
+      "build": "dhalaan",
       "params": {
         "call": 3.4
       },
@@ -26,7 +30,7 @@
     },
     {
       "id": "dogBark",
-      "build": "namelife",
+      "build": "dhalaan",
       "params": {
         "call": 4.45
       },
@@ -37,7 +41,7 @@
     },
     {
       "id": "schoolBell",
-      "build": "namelife",
+      "build": "dhalaan",
       "params": {
         "call": 4.1
       },
@@ -58,7 +62,7 @@
       },
       "audio": "eng-ukg-naming-words-s01.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     },
     {
@@ -71,11 +75,11 @@
       },
       "audio": "eng-ukg-naming-words-s02.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 17500,
       "script": {
         "hi": "डॉक्टर एक व्यक्ति है। डॉक्टर!",
         "en": "The doctor is a person. Doctor!",
@@ -84,7 +88,7 @@
       },
       "audio": "eng-ukg-naming-words-s03.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     },
     {
@@ -97,12 +101,12 @@
       },
       "audio": "eng-ukg-naming-words-s04.mp3",
       "show": [
-        "namePage",
+        "namesPlay",
         "cowMoo"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 18000,
       "script": {
         "hi": "कुत्ता एक जानवर है। कुत्ता!",
         "en": "The dog is an animal. Dog!",
@@ -111,7 +115,7 @@
       },
       "audio": "eng-ukg-naming-words-s05.mp3",
       "show": [
-        "namePage",
+        "namesPlay",
         "dogBark"
       ]
     },
@@ -125,12 +129,12 @@
       },
       "audio": "eng-ukg-naming-words-s06.mp3",
       "show": [
-        "namePage",
+        "namesPlay",
         "schoolBell"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 17500,
       "script": {
         "hi": "पार्क एक जगह है। पार्क!",
         "en": "The park is a place. Park!",
@@ -139,7 +143,7 @@
       },
       "audio": "eng-ukg-naming-words-s07.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     },
     {
@@ -152,11 +156,11 @@
       },
       "audio": "eng-ukg-naming-words-s08.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 17000,
       "script": {
         "hi": "गेंद एक चीज़ है। गेंद!",
         "en": "The ball is a thing. Ball!",
@@ -165,11 +169,11 @@
       },
       "audio": "eng-ukg-naming-words-s09.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 27000,
       "script": {
         "hi": "शिक्षिका, डॉक्टर, गाय, कुत्ता, विद्यालय, पार्क, बस्ता, गेंद। ये संज्ञा शब्द हैं!",
         "en": "Teacher, doctor, cow, dog, school, park, bag, ball. These are naming words!",
@@ -178,7 +182,7 @@
       },
       "audio": "eng-ukg-naming-words-s10.mp3",
       "show": [
-        "namePage"
+        "namesPlay"
       ]
     }
   ]

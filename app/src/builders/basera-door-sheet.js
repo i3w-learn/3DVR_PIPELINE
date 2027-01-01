@@ -1,0 +1,3 @@
+/** The sheet of far trees (basera_door.webp): read by basera-door.js, which shows them, and by tools/build/basera-pictures.js, which lays them there. Registers nothing. */
+/** Where each lies on the sheet, in dots [x, y, wide, tall], and how large it is, in metres. */
+export const SHEET = [1560, 768], DOOR = { poplar1: [0, 0, 70, 384, 2.0, 10.9], poplar2: [74, 0, 70, 384, 2.0, 10.9], poplar3: [148, 0, 70, 384, 2.0, 10.9], chinar1: [222, 0, 449, 384, 10.4, 8.9], chinar2: [675, 0, 449, 384, 10.4, 8.9], mango: [1128, 0, 431, 384, 7.4, 6.6], palm1: [0, 384, 281, 384, 7.6, 10.4], palm2: [285, 384, 281, 384, 7.6, 10.4], bamboo: [570, 384, 300, 384, 7.2, 9.2], neem: [874, 384, 439, 384, 8.0, 7.0] };

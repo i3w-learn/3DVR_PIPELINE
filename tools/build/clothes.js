@@ -1,194 +1,111 @@
 #!/usr/bin/env node
 /**
- * Lay the "our clothes" lesson out as a dressing-up play on one low stand.
+ * Lay the "Our clothes" lesson out as one washing day in a courtyard, and write its place.
  *
- *   node tools/build/clothes.js     rewrites app/stages/kapdemanch.json
- *                                   and app/lessons/evs-nur-clothes.json
+ *   node tools/build/clothes.js     writes app/stages/poshak.json and app/lessons/evs-nur-clothes.json
  *
- * The lesson was first told in a hill-town lane: a small rail among brick
- * shops, one small garment on it, and a different person fetched from the
- * library for each step. A child had to find the clothes among the shops, and
- * nobody ever put anything ON.
+ * ## The cloth is the thing taught
  *
- * Now it is a play on a plain page (`kapdeplay`, app/src/builders/kapdeplay.js):
- * a low round stand close to the child, a clothes rail at one side with the
- * clothes hanging on it in order, and a boy, his sister and their mother, all
- * drawn in one hand. Each piece of clothing leaves the rail, shows itself BIG
- * to the class with its name beside it, and lands ON the one who wears it,
- * who then does what the line says:
+ * A courtyard in the hills with one big tree, and a clothes line across it. Each piece hangs there first, big, to be looked at and named; then the wind takes
+ * it, a child stands in a swirl of petals, wears it, and does what it is for. The same courtyard lives through summer, winter and rain. A girl, her
+ * brother and their mother live here. All of it is app/src/builders/poshak.js with its helpers (poshak-*.js); the clothes are sewn, painted and hung by
+ * tools/build/poshak-*.js.
  *
- *   T-SHIRT   on the boy: he and his sister kick a ball
- *   FROCK     on the girl: she twirls, and the skirt flies out
- *   KURTA     on the boy: a string of marigolds, and a diya in his hands
- *   SAREE     Mother comes; it lands on her; the children hug her
- *   UNIFORM   shirt, tie, shorts, the bag on his back; the bell rings
- * and then the PAGE changes with the season, behind the same stand:
- *   SUMMER    warm yellow, a hot sun: he fans himself, then light cotton
- *             clothes and a cap, and a glass of cool water
- *   WINTER    pale blue, snow falls: he shivers
- *   SWEATER   a sweater, a woollen cap and a muffler: warm, and snow on the cap
- *   RAIN      soft grey-blue, a cloud, rain, a puddle
- *   RAINCOAT  a yellow raincoat and gumboots; the umbrella opens, and he
- *             jumps in the puddle
- * and last, the same boy three times, each under his own bit of sky.
+ *   1  mother hangs up the washing, the children peep through it        CLOTHES
+ *   2  the boy and his sister kick a ball                               T-SHIRT
+ *   3  the girl turns, and it swings after her                          FROCK
+ *   4  lamps and marigolds; he gives his sister a sweet                 KURTA
+ *   5  long red silk in the wind, then mother in it                     SAREE
+ *   6  with bags and water bottles; the bell                            UNIFORM
+ *   7  the sun swells: light cotton, a hat, cool water                  SUMMER
+ *   8  the first flake; they shiver                                     WINTER
+ *   9  warm again: wool, a cap, a small snowman                         SWEATER
+ *   10 the cloud, the first big drops; they run under the roof          RAIN
+ *   11 out again, into the puddle                                       RAINCOAT
+ *   12 the three seasons side by side, each with its clothes            CLOTHES
  *
- * The name of each step stands in one place, over the rail: solid letters,
- * all one height, with the Hindi on a card under them.
+ * After 4, 6, 7, 9 and 11 it is the child's turn: three pictures of these clothes, which one fits?
  *
- * Covers the sheet's LKG GK "Our clothes" and UKG EVS "Seasons and clothes".
- * The lesson's words are written HERE, in English and Hindi (`say`); Marathi
- * and Odia come from raw/translations/, as they do for every lesson. What is
- * said is as it was, so its recordings still fit; no step is shorter than it
- * was.
- *
- * The lane the lesson used to stand in, app/stages/pahadibazaar.json, is left
- * as it is: nothing writes it any more.
+ * When each word is spoken, in each of the four languages, stands in tools/build/clothes-times.json (`name`: the thing of the step is named; `act`: what it
+ * is for); every act goes by that file. What is said and its recordings are the lesson's own: they are read out of the lesson file as it stands and written
+ * back (checked below). No step is shorter than it was. (The low stand before this one was app/stages/kapdemanch.json with app/src/builders/kapdeplay.js;
+ * those files are kept.)
  */
-
+import { musicOf } from '../lib/lesson-music.js';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
-import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ids, signs } from '../lib/nature.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'evs-nur-clothes';
-const STAGE = 'kapdemanch';
-
-/** The page the stand is on, before the seasons change it. */
-const PAGE = '#fdebd2';
-/** The eyes of whoever is watching on a screen, above the ground they stand on. */
-const EYE = 1.25;
-/** How far in front of the child the middle of the stand is. */
-const AWAY = 2.3;
+const LESSON = 'evs-nur-clothes', STAGE = 'poshak', LANGS = ['en', 'hi', 'mr', 'or'];
+/** What is said, in English: the lesson must agree. How long each step was before; it never gets shorter. */
+const SAYS = ['Hello kids! Today we will learn about our clothes.', 'This is a T-shirt. We wear it when we play.', 'This is a frock. Girls wear a pretty frock.', 'This is a kurta. We wear a kurta on festivals.', 'This is a saree. Mother wears a saree.', 'This is a school uniform. We wear it to school.', 'In summer the sun is hot. We wear light cotton clothes.', 'In winter it is very cold, and snow falls.', 'We wear a warm sweater and a woollen cap.', 'In the rainy season it rains a lot.', 'We wear a raincoat and carry an umbrella.', 'We wear the right clothes for every season!'];
+const LEAST = [7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8];
+const TIMES = JSON.parse(await fs.readFile(new URL('./clothes-times.json', import.meta.url), 'utf8')), at = (n) => TIMES[`s${String(n).padStart(2, '0')}`];
+const run = promisify(execFile), CLIPS = await Promise.all(SAYS.map((_, i) => Promise.all(LANGS.map((lang) => run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`)]).then(({ stdout }) => Math.round(Number(stdout) * 100) / 100)))));
 
 /**
- * Where the names are. The child stands at 0 0 0, eyes 1.25 m up, looking
- * along -z. Every name stands in the same place, over the clothes rail on the
- * child's left, as high as a head can look without tipping back (25 degrees),
- * and no wider than the rail under it.
+ * The game, "Which clothes fit?" (app/src/builders/poshak-khel.js): what is asked after five of the lines, in few and easy words, written and not spoken.
+ * `cards`: which three pictures of the sheet textures/poshak_cards.webp (tools/build/poshak-cards.js; their names stand below in the same order), `right`:
+ * which of the three fits. The words for the clothes are those of the lesson's own sentences.
  */
-const PLAN = {
-  word: { x: -1.13, y: 2.48, z: -3.2, most: 0.34, widest: 2.35 },
-  hindi: { y: 1.94, height: 0.45 },
+const NAMES = {
+  en: ['Kurta', 'Uniform', 'Raincoat', 'Saree', 'Woollen cap', 'Cotton shirt', 'Sweater', 'Mittens', 'T-shirt', 'Umbrella', 'Frock'],
+  hi: ['कुर्ता', 'वर्दी', 'रेनकोट', 'साड़ी', 'ऊनी टोपी', 'सूती कमीज़', 'स्वेटर', 'दस्ताने', 'टी-शर्ट', 'छाता', 'फ्रॉक'],
+  mr: ['कुर्ता', 'गणवेश', 'रेनकोट', 'साडी', 'लोकरीची टोपी', 'सुती शर्ट', 'स्वेटर', 'हातमोजे', 'टी-शर्ट', 'छत्री', 'फ्रॉक'],
+  or: ['କୁର୍ତ୍ତା', 'ସ୍କୁଲ ପୋଷାକ', 'ରେନକୋଟ', 'ଶାଢ଼ୀ', 'ଉଲ ଟୋପି', 'ସୂତା ସାର୍ଟ', 'ସ୍ୱେଟର', 'ଦସ୍ତାନା', 'ଟି-ସାର୍ଟ', 'ଛତା', 'ଫ୍ରକ୍'],
 };
+const AGAIN = { en: 'Hmm, look once more!', hi: 'अरे, फिर से देखो!', mr: 'अरे, पुन्हा बघ!', or: 'ଆରେ, ଆଉଥରେ ଦେଖ!' };
+const ASK = {
+  kurta: { cards: [1, 0, 2], right: 1, en: ['What for the festival?', 'Yes! The kurta!'], hi: ['त्योहार पर क्या पहनें?', 'हाँ! कुर्ता!'], mr: ['सणाला काय घालायचं?', 'हो! कुर्ता!'], or: ['ପର୍ବରେ କ\'ଣ ପିନ୍ଧିବା?', 'ହଁ! କୁର୍ତ୍ତା!'] },
+  uniform: { cards: [1, 3, 4], right: 0, en: ['What for school?', 'Yes! The uniform!'], hi: ['स्कूल में क्या पहनें?', 'हाँ! वर्दी!'], mr: ['शाळेत काय घालायचं?', 'हो! गणवेश!'], or: ['ସ୍କୁଲକୁ କ\'ଣ ପିନ୍ଧିବା?', 'ହଁ! ସ୍କୁଲ ପୋଷାକ!'] },
+  summer: { cards: [6, 7, 5], right: 2, en: ['What when it is hot?', 'Yes! Light cotton!'], hi: ['गर्मी में क्या पहनें?', 'हाँ! सूती कमीज़!'], mr: ['उन्हाळ्यात काय घालायचं?', 'हो! सुती शर्ट!'], or: ['ଗ୍ରୀଷ୍ମରେ କ\'ଣ ପିନ୍ଧିବା?', 'ହଁ! ସୂତା ସାର୍ଟ!'] },
+  sweater: { cards: [8, 6, 9], right: 1, en: ['What when it is cold?', 'Yes! The sweater!'], hi: ['सर्दी में क्या पहनें?', 'हाँ! स्वेटर!'], mr: ['थंडीत काय घालायचं?', 'हो! स्वेटर!'], or: ['ଶୀତରେ କ\'ଣ ପିନ୍ଧିବା?', 'ହଁ! ସ୍ୱେଟର!'] },
+  raincoat: { cards: [2, 10, 4], right: 0, en: ['What when it rains?', 'Yes! The raincoat!'], hi: ['बारिश में क्या पहनें?', 'हाँ! रेनकोट!'], mr: ['पावसात काय घालायचं?', 'हो! रेनकोट!'], or: ['ବର୍ଷାରେ କ\'ଣ ପିନ୍ଧିବା?', 'ହଁ! ରେନକୋଟ!'] },
+};
+const game = (act) => { if (!ASK[act]) return {}; const { cards, right, ...say } = ASK[act]; return { game: { cards, right, ...Object.fromEntries(Object.entries(say).map(([lang, [ask, yes]]) => [lang, { ask, yes, wrong: AGAIN[lang], names: NAMES[lang] }])) } }; };
 
-/* ------------------------------------------------------- the place -- */
-
-const props = [
-  {
-    build: 'studio', position: at(0, 0, 0), contact: false, castShadow: false,
-    params: { color: PAGE, radius: 45, floor: 18, shade: '#8a5a2a', strength: 0.34 },
-    _comment: 'The cream page: all there is behind and under the stand. `kapdeplay` lays its own page of the season\'s colour inside this one.',
-  },
-  {
-    build: 'kapdeplay', position: at(0, 0, -AWAY), contact: false,
-    _comment: 'The stand, the clothes rail, the boy, his sister and their mother, every piece of clothing, and the three weathers.',
-  },
+/** The steps. `yours`: when the child's turn begins (three cards; at least seven seconds to choose; the right one lights by itself 4.5 s before the end). `word`, `small`: what is printed on the cloth, and its Hindi; `hue`: the colour of its letters. */
+const STEPS = [
+  { act: 'hello', length: 9, word: 'CLOTHES', small: 'कपड़े', hue: '#b3261e' },
+  { act: 'tshirt', length: 9.5, word: 'T-SHIRT', small: 'टी-शर्ट', hue: '#0e6f86' },
+  { act: 'frock', length: 9.5, word: 'FROCK', small: 'फ्रॉक', hue: '#c01f5b' },
+  { act: 'kurta', length: 21, yours: 8.2, word: 'KURTA', small: 'कुर्ता', hue: '#b4480c' },
+  { act: 'saree', length: 10, word: 'SAREE', small: 'साड़ी', hue: '#9a1240' },
+  { act: 'uniform', length: 21, yours: 8.2, word: 'UNIFORM', small: 'स्कूल की वर्दी', hue: '#1d3f86' },
+  { act: 'summer', length: 23.2, yours: 10.3, word: 'SUMMER', small: 'गर्मी', hue: '#c8480a' },
+  { act: 'winter', length: 10.5, word: 'WINTER', small: 'सर्दी', hue: '#1b4fa0' },
+  { act: 'sweater', length: 22.6, yours: 9.6, word: 'SWEATER', small: 'स्वेटर', hue: '#b3161f' },
+  { act: 'rain', length: 10, word: 'RAIN', small: 'बारिश', hue: '#1c4f7c' },
+  { act: 'raincoat', length: 23, yours: 10.3, word: 'RAINCOAT', small: 'रेनकोट', hue: '#b06a00' },
+  { act: 'all', length: 11, word: 'CLOTHES', small: 'कपड़े', hue: '#b3261e' },
 ];
+const plan = { steps: STEPS.map((s, i) => ({ number: i + 1, ...s, length: Math.max(s.length, LEAST[i], Math.max(...CLIPS[i]) + 1), at: at(i + 1), ...game(s.act) })) };
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The little stage (मंच) of the clothes lesson: one low round stand in front of the child on a plain cream page (`studio`), a clothes rail at its left end, and nothing else. ' +
-    '`kapdeplay` (app/src/builders/kapdeplay.js) draws all of it and plays the lesson a line a step: each piece of clothing leaves the rail, shows itself big, and lands on the boy, his sister or their mother; ' +
-    'then the page itself turns yellow for summer, pale blue for winter and grey-blue for rain, with a sun, snow and rain that are drawn. ' +
-    'The child is not moved: whoever is dressed stands two metres off, nearly half the picture high, a little to the right of the middle; the name of the step is always over the rail on the left. ' +
-    'The sun is on the child\'s left and a little behind them, so the front of everything is in the light and a shadow falls to the right and away. ' +
-    'WRITTEN BY tools/build/clothes.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.6, _comment: 'Kept only for its light: the page is all that is seen.' },
-  sun: { position: '-6.5 9 7.5', color: '#fff3e0', intensity: 1.35 },
-  light: { sky: '#fff6e8', ground: '#ffe6c4', intensity: 0.85, _comment: 'Soft and warm: a side in shade is still its own colour.' },
+  _comment: 'A courtyard in the hills with one big tree, a painted wall and the veranda of a house, for "Our clothes". Everything that is seen is the play\'s own (app/src/builders/poshak.js and its helpers), because it lives through summer, winter and rain; the play also turns the colour, the strength and the direction of these lights with the season and puts them back when it ends. WRITTEN BY tools/build/clothes.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.6, _comment: 'Only for the soft light from all round and a little shine in eyes, brass and wet things: the sky that is seen is the play\'s.' },
+  sun: { position: '-4.8 13.2 5.4', color: '#fff0cf', intensity: 3.7, _comment: 'Turned by the play from season to season.' },
+  light: { sky: '#d9ecfb', ground: '#d0ad7c', intensity: 0.95 },
+  fog: { color: '#cfe0ea', near: 40, far: 400 },
   shadows: true,
-  shadow: { extent: 8, mapSize: 3072, centre: at(0, 0, -AWAY), contact: 0.26, contactLift: 0.014, _comment: 'The stand and all that is on it.' },
-  start: { position: at(0, EYE, 0), facing: 0 },
-  props,
-};
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-
-/* ------------------------------------------------------ the lesson -- */
-
-const font = await loadFont();
-const tables = await loadTables();
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
-
-/**
- * Each name is the colour of the thing it names, where that can be read on
- * its page; no two that follow one another are alike; none is yellow (the
- * card under them is).
- */
-const COLOURS = {
-  title: '#c2185b', tshirt: '#1565c0', frock: '#d81b60', kurta: '#2e7d32', saree: '#7b2cbf', uniform: '#283593',
-  summer: '#e8590c', winter: '#1d4ed8', sweater: '#c1121f', rain: '#1e40af', raincoat: '#c2410c',
+  shadow: { extent: 5.2, mapSize: 2048, centre: '0.2 0.6 -3.6', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
 
-const HELLO = { key: 'Title', word: 'CLOTHES', hindi: 'कपड़े', color: COLOURS.title, say: { en: 'Hello kids! Today we will learn about our clothes.', hi: 'नमस्ते बच्चो! आज हम अपने कपड़ों के बारे में सीखेंगे।' } };
-const STEPS = {
-  tshirt: { key: 'Tshirt', word: 'T-SHIRT', hindi: 'टी-शर्ट', say: { en: 'This is a T-shirt. We wear it when we play.', hi: 'यह टी-शर्ट है। खेलते समय हम इसे पहनते हैं।' } },
-  frock: { key: 'Frock', word: 'FROCK', hindi: 'फ्रॉक', say: { en: 'This is a frock. Girls wear a pretty frock.', hi: 'यह फ्रॉक है। लड़कियाँ सुंदर फ्रॉक पहनती हैं।' } },
-  kurta: { key: 'Kurta', word: 'KURTA', hindi: 'कुर्ता', say: { en: 'This is a kurta. We wear a kurta on festivals.', hi: 'यह कुर्ता है। त्योहार पर हम कुर्ता पहनते हैं।' } },
-  saree: { key: 'Saree', word: 'SAREE', hindi: 'साड़ी', say: { en: 'This is a saree. Mother wears a saree.', hi: 'यह साड़ी है। माँ साड़ी पहनती हैं।' } },
-  uniform: { key: 'Uniform', word: 'UNIFORM', hindi: 'स्कूल की वर्दी', say: { en: 'This is a school uniform. We wear it to school.', hi: 'यह स्कूल की वर्दी है। हम इसे पहनकर स्कूल जाते हैं।' } },
-  summer: { key: 'Summer', word: 'SUMMER', hindi: 'गर्मी', say: { en: 'In summer the sun is hot. We wear light cotton clothes.', hi: 'गर्मी में धूप तेज़ होती है। हम हल्के सूती कपड़े पहनते हैं।' } },
-  winter: { key: 'Winter', word: 'WINTER', hindi: 'सर्दी', say: { en: 'In winter it is very cold, and snow falls.', hi: 'सर्दी में बहुत ठंड होती है और बर्फ़ गिरती है।' } },
-  sweater: { key: 'Sweater', word: 'SWEATER', hindi: 'स्वेटर', say: { en: 'We wear a warm sweater and a woollen cap.', hi: 'हम गरम स्वेटर और ऊनी टोपी पहनते हैं।' } },
-  rain: { key: 'Rain', word: 'RAIN', hindi: 'बारिश', say: { en: 'In the rainy season it rains a lot.', hi: 'बरसात में खूब बारिश होती है।' } },
-  raincoat: { key: 'Raincoat', word: 'RAINCOAT', hindi: 'रेनकोट', say: { en: 'We wear a raincoat and carry an umbrella.', hi: 'हम रेनकोट पहनते हैं और छाता लेते हैं।' } },
-};
-const BYE = { en: 'We wear the right clothes for every season!', hi: 'हर मौसम में हम सही कपड़े पहनते हैं!' };
-
-/** How long a step stays up, in milliseconds; `content:timing` lengthens any its clip outlasts. */
-const LENGTH = { hello: 7000, thing: 7500, weather: 8500, bye: 8000 };
-
-// Every name is the same height: the height at which the longest of them is as wide as the rail.
-const NAMES = [['title', HELLO], ...Object.entries(STEPS)];
-const tall = Math.min(...NAMES.map(([, step]) => letterHeight(font, step.word, PLAN.word.most, PLAN.word.widest)));
-const sign = signs(font, { ...PLAN, word: { ...PLAN.word, most: tall } });
-
-const signsOf = {};
-const objects = [];
-for (const [name, step] of NAMES) {
-  signsOf[name] = sign(step.key, step.word, step.hindi, COLOURS[name]);
-  objects.push(...signsOf[name]);
-}
-// The names stand still, and are thin: they are a label on a page, not a thing in the play.
-for (const o of objects) {
-  if (o.build !== 'letter3d') continue;
-  o.params.depth = Math.max(0.04, Math.round(o.params.height * 22) / 100);
-  o.params.drop = 0;
-  o.params.float = false;
-}
-
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-step(HELLO.say, LENGTH.hello, { show: ids(signsOf.title) });
-for (const name of ['tshirt', 'frock', 'kurta', 'saree', 'uniform']) step(STEPS[name].say, LENGTH.thing, { show: ids(signsOf[name]) });
-for (const name of ['summer', 'winter', 'sweater', 'rain', 'raincoat']) step(STEPS[name].say, LENGTH.weather, { show: ids(signsOf[name]) });
-step(BYE, LENGTH.bye, { show: ids(signsOf.title) });
+const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8')); if (old.steps.length !== SAYS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are ${SAYS.length} here`);
+const play = { id: 'clothesPlay', build: 'poshak', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+const steps = old.steps.map((was, i) => { if (was.script.en !== SAYS[i]) throw new Error(`step ${i + 1}: the lesson says "${was.script.en}", and this says "${SAYS[i]}"`); return { duration: Math.round(plan.steps[i].length * 1000), script: was.script, audio: was.audio, show: [play.id] }; });
 
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'Our clothes, as a dressing-up play on one low round stand on a plain page; the child is not moved. ' +
-    'The stand, the clothes rail, the boy, his sister, their mother, every piece of clothing and the weather are drawn by `kapdeplay` (app/src/builders/kapdeplay.js), and each line is seen as it is said. ' +
-    'Step 1, the two children wave under CLOTHES, and the clothes hop along the rail. ' +
-    'Steps 2 to 6, one piece of clothing a step leaves the rail, shows itself big beside its name, and lands on its wearer: ' +
-    'T-SHIRT on the boy (he and his sister kick a ball), FROCK on the girl (she twirls and the skirt flies out), KURTA on the boy (marigolds overhead and a diya in his hands), ' +
-    'SAREE on Mother (the children hug her), UNIFORM on the boy (shirt, tie, shorts, the bag on his back; his sister rings the bell and he marches). ' +
-    'Steps 7 to 11, the page changes with the season: SUMMER (yellow, a hot sun; he fans himself, changes into light cotton and a cap, drinks water), ' +
-    'WINTER (pale blue, snow; he shivers), SWEATER (sweater, woollen cap and muffler; he is warm, snow lands on the cap), ' +
-    'RAIN (grey-blue, a cloud, rain, a puddle), RAINCOAT (yellow raincoat, gumboots, the umbrella opens and he jumps in the puddle). ' +
-    'Step 12, the same boy three times, in summer, winter and rain clothes, each under his own bit of sky, all waving. ' +
-    'Each name stands in one place over the rail, in solid letters of one height, with its Hindi on a card. ' +
-    'Covers the sheet\'s LKG GK "Our clothes" and UKG EVS "Seasons and clothes". ' +
-    'Words, layout and the place all come from tools/build/clothes.js: change them there.',
-  objects,
-  steps,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('evs-nur-clothes'),
+  notes: 'Washing day in a courtyard in the hills: a girl, her brother and their mother. Each piece of clothing hangs on the line first, big, and is named; then the wind takes it, a child stands in a swirl of petals, wears it and does what it is for: T-SHIRT (they kick a ball), FROCK (she turns and it swings), KURTA (lamps, marigolds, a sweet for his sister), SAREE (long red silk, then mother in it), UNIFORM (bags and water bottles). Then the same courtyard lives through SUMMER (light cotton, a hat, cool water), WINTER (the first snow; SWEATER and cap, a small snowman) and RAIN (RAINCOAT and umbrella, the puddle), and at the end the three seasons stand side by side, each with its clothes. After five of the lines three pictures ask which clothes fit, and each right answer pins a small flag on the line. Clothes, people, tree, sun, clouds and puddle answer a touch. The name stands on a cloth on the same line, in large English letters with the Hindi word small under it. Covers the sheet\'s LKG GK "Our clothes" and UKG EVS "Seasons and clothes". Words, times and the place come from tools/build/clothes.js: change them there. What is said and its recordings are as they were.',
+  objects: [play], steps,
 };
-await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}; names ${tall} m tall`);
+for (const [i, s] of steps.entries()) if (s.duration < LEAST[i] * 1000) throw new Error(`step ${i + 1} would be shorter than it was`);
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`); await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); ${path.relative(ROOT, stageFile(STAGE))}`);

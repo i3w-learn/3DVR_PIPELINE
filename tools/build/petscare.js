@@ -1,236 +1,130 @@
 #!/usr/bin/env node
 /**
- * Lay the pets lesson out as a little play on a plain page.
+ * Pets and how we care for them as a small film before a sunny house, one day long, and its place.
  *
- *   node tools/build/petscare.js     writes app/stages/petghar.json and
- *                                    app/lessons/gk-lkg-pets-care.json
+ *   node tools/build/petscare.js     writes app/stages/dulaar.json and app/lessons/gk-lkg-pets-care.json
  *
- * Sheet topic LKG G.K. "Pets and their care". One girl and her five pets at
- * home, on one low round stand close to the child, in front of a pale house
- * of light on a plain warm page (app/src/builders/petnatak.js). Every pet is
- * made by hand in one soft-toy style, and what the voice says is what is
- * seen:
+ * The place and the play are app/src/builders/dulaar.js and its helpers: a house with a verandah and a small garden, brother and sister, and their five pets:
+ * a brown and white dog, a striped cat, a grey rabbit, a green parrot on an open perch and a goldfish in a round bowl. Everybody is made for this lesson.
  *
- *    1 hello    she waves, and her five pets come to her one by one
- *    2 DOG      trots to the front, licks her hand, barks twice
- *    3 CAT      pads to the front, sits, says meow, rubs against her leg
- *    4 RABBIT   hops three hops to her carrot and nibbles it
- *    5 PARROT   flies a loop from its perch and back, then says hello
- *    6 FISH     swims round its bowl, bubbles rising
- *    7 FOOD     she pours the dog's food and he eats; a pinch for the fish
- *    8 WATER    she fills the cat's dish from a jug and the cat laps
- *    9 CLEAN    the fish bowl is cloudy and green; she wipes it, pours in
- *               fresh water, and it is clear; the fish looks out
- *   10 WALK     outside, the dog on his lead trots round the flower bed
- *   11 GENTLE   she sits by the cat and strokes it slowly; its eyes close
- *   12 VET      the dog is poorly; the vet listens to his chest and puts a
- *               plaster on his paw; his tail wags again
- *   13 LOVE     she sits with all five round her and hugs the dog
+ *   1 PETS     both wave; one after another the five look up          2 DOG      runs in from the garden, skids, is stroked, barks
+ *   3 CAT      along the bench, jumps down, rubs along the leg, meow  4 RABBIT   three hops, eats a carrot; "What does the rabbit love?"
+ *   5 PARROT   wings wide open, four beats, then talks                6 FISH     comes to the glass, bubbles; "Where does the fish live?"
+ *   7 FOOD     each gets its own; "Whose food is this?"               8 WATER    poured clear from a jug, the dog laps; "What do pets drink?"
+ *   9 CLEAN    old straw out, wiped, fresh straw in                  10 WALK     on the lead along the garden path; the view goes along
+ *  11 GENTLE   the hand goes with the hair                           12 VET      listens, bandages the paw; "Who helps a sick pet?"
+ *  13 LOVE     evening, lamps, all close together, the board full
  *
- * The pets already met wait in a row at the back while a new one is met.
- * Each step has one name over it, in solid letters with its Hindi on a card,
- * always in the same place and the same colour.
+ * Every act lies on its SPOKEN word, in four languages: when each word is said stands in tools/build/pets-times.json, and nowhere else. A pet's own old
+ * sound (bark, meow, squawk) is heard at the same second as ever, when its mouth opens.
  *
- * The lesson's words are written HERE, in English and Hindi (`say`), and are
- * what the lesson has always said, in the same order, so the clips recorded
- * for them (gk-lkg-pets-care-s01.mp3 …) still belong to them. Marathi and
- * Odia come from raw/translations/, as they do for every lesson.
+ * (An older play of this lesson, on the page petghar.json, is still in the history of this tool; the lesson no longer uses it.)
+ *
+ * What the voice says is written HERE, in English and Hindi; Marathi and Odia come from raw/translations/ (keyed by the English). The voice was recorded for
+ * these lines: they are kept word for word.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { AUDIO_DIR, ROOT, lessonFile } from '../lib/paths.js';
 
-const LESSON = 'gk-lkg-pets-care';
-const STAGE = 'petghar';
+const LESSON = 'gk-lkg-pets-care', STAGE = 'dulaar', LANGS = ['en', 'hi', 'mr', 'or'];
 
-const font = await loadFont();
-const tables = await loadTables();
-const r3 = (n) => Math.round(n * 1000) / 1000;
-
-/**
- * The stand: its top is 0.5 m up, its middle 2.25 m in front of the child, and
- * it is 1 m deep, so the pet being met comes to within 1.6 m. From a child's
- * eye at 1.25 m the feet on its front are then just above the bar of words a
- * teacher's flat screen has along its bottom, and its two sides are 35
- * degrees to either side (the row of met pets ends at 27).
- */
-const STAND = { x: 0, y: 0.5, z: -2.25, wide: 1.6, deep: 1.0 };
-
-/**
- * A name: solid letters that stand still, and the Hindi on a pale card under
- * them with a clear gap. Its foot is 1.92 m up over the middle of the stand,
- * so the top of the letters is 26 degrees above the child's eyes, over the
- * roof of the house of light, and nothing on the stand reaches it.
- */
-const NAME = { letters: 0.26, card: 0.345, gap: 0.05, foot: 1.92, z: STAND.z - 0.42, widest: 2.35, color: '#2b4fa8' };
-const CARD = '#fffdf3';
-
-/** How wide a word is for each metre its letters are tall. */
-const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
-
-/** A part to play that only waits, then pops up: a name comes when the voice says it. `calls` is the second its own sound is made. */
-const popAt = (spot, t, calls) => ({
-  exact: true,
-  ...(calls === undefined ? {} : { calls }),
-  path: [
-    { t: 0, at: spot, size: 0.001 },
-    { t: Math.max(0.05, t), at: spot, size: 0.001 },
-    { t: t + 0.22, at: spot, size: 1.1 },
-    { t: t + 0.4, at: spot, size: 1, stop: true },
-  ],
-});
-
-/** A name over a step: `word` in solid letters, the Hindi on its card under it. */
-function named(key, { word, hindi, comes = 0.4, sound, calls }) {
-  const height = Math.min(NAME.letters, Math.floor((NAME.widest / wide(word)) * 100) / 100);
-  const y = NAME.foot + NAME.card + NAME.gap;
-  return [
-    {
-      id: `word${key}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: word, height, depth: r3(height * 0.14), drop: 0, color: NAME.color, float: false, shadow: false, spacing: SPACING },
-      position: at(STAND.x, y, NAME.z),
-      ...(sound ? { sound } : {}),
-      perform: popAt([STAND.x, r3(y), r3(NAME.z)], comes, sound ? calls : undefined),
-    },
-    {
-      id: `hindi${key}`, build: 'glyph', contact: false, castShadow: false,
-      params: { char: hindi, height: NAME.card, card: CARD },
-      position: at(STAND.x, NAME.foot, NAME.z),
-      perform: popAt([STAND.x, r3(NAME.foot), r3(NAME.z)], comes + 0.25),
-    },
-  ];
-}
-
-/**
- * The thirteen steps: the act the play gives it, what is said, and the name
- * over it. A pet's own sound (a bark, a meow, a squawk) comes after the voice
- * has finished with it, at `calls` seconds, when the play opens its mouth.
- */
+/** The act that plays it, the least a step lasts (seconds), the word that stands in the picture, what is said. */
 const STEPS = [
-  {
-    key: 'Pets', act: 'hello', length: 10000,
-    say: { en: 'Hello kids! Today we will meet some pets. A pet is an animal that lives with us at home.', hi: 'नमस्ते बच्चो! आज हम पालतू जानवरों से मिलेंगे। पालतू जानवर हमारे साथ घर में रहते हैं।' },
-    name: { word: 'PETS', hindi: 'पालतू जानवर', comes: 1.4 },
-  },
-  {
-    key: 'Dog', act: 'dog', length: 7500,
-    say: { en: 'This is a dog. A dog is a good friend. Woof, woof!', hi: 'यह कुत्ता है। कुत्ता अच्छा दोस्त होता है। भौं, भौं!' },
-    name: { word: 'DOG', hindi: 'कुत्ता', comes: 0.7, sound: 'dog.mp3', calls: 5.3 },
-  },
-  {
-    key: 'Cat', act: 'cat', length: 7000,
-    say: { en: 'This is a cat. The cat says meow.', hi: 'यह बिल्ली है। बिल्ली म्याऊँ करती है।' },
-    name: { word: 'CAT', hindi: 'बिल्ली', comes: 0.7, sound: 'cat.mp3', calls: 3.4 },
-  },
-  {
-    key: 'Rabbit', act: 'rabbit', length: 8000,
-    say: { en: 'This is a rabbit. A rabbit hops, and it loves carrots.', hi: 'यह खरगोश है। खरगोश फुदकता है, और उसे गाजर बहुत पसंद है।' },
-    name: { word: 'RABBIT', hindi: 'खरगोश', comes: 0.7 },
-  },
-  {
-    key: 'Parrot', act: 'parrot', length: 7500,
-    say: { en: 'This is a parrot. A parrot can fly, and it can talk!', hi: 'यह तोता है। तोता उड़ सकता है, और बोल भी सकता है!' },
-    name: { word: 'PARROT', hindi: 'तोता', comes: 0.7, sound: 'parrot.mp3', calls: 5.0 },
-  },
-  {
-    key: 'Fish', act: 'fish', length: 7000,
-    say: { en: 'This is a fish. It lives in water, in a fish bowl.', hi: 'यह मछली है। यह पानी में, मछली के बर्तन में रहती है।' },
-    name: { word: 'FISH', hindi: 'मछली', comes: 0.7 },
-  },
-  {
-    key: 'Food', act: 'food', length: 10000,
-    say: { en: 'Pets need food. Give your pet its food every day.', hi: 'पालतू जानवरों को खाना चाहिए। अपने पालतू को रोज़ खाना दो।' },
-    name: { word: 'FOOD', hindi: 'खाना', comes: 0.8 },
-  },
-  {
-    key: 'Water', act: 'water', length: 10000,
-    say: { en: 'Give your pet fresh, clean water to drink.', hi: 'अपने पालतू को पीने के लिए ताज़ा, साफ़ पानी दो।' },
-    name: { word: 'WATER', hindi: 'पानी', comes: 1.9 },
-  },
-  {
-    key: 'Clean', act: 'clean', length: 9000,
-    say: { en: "Keep your pet's home clean.", hi: 'अपने पालतू का घर साफ़ रखो।' },
-    name: { word: 'CLEAN', hindi: 'सफ़ाई', comes: 1.9 },
-  },
-  {
-    key: 'Walk', act: 'walk', length: 10500,
-    say: { en: 'Take your dog for a walk every day.', hi: 'अपने कुत्ते को रोज़ सैर पर ले जाओ।' },
-    name: { word: 'WALK', hindi: 'सैर', comes: 1.5 },
-  },
-  {
-    key: 'Gentle', act: 'gentle', length: 8500,
-    say: { en: 'Be gentle. Pat your pet softly.', hi: 'प्यार से रहो। अपने पालतू को धीरे से सहलाओ।' },
-    name: { word: 'GENTLE', hindi: 'प्यार से', comes: 0.5 },
-  },
-  {
-    key: 'Vet', act: 'vet', length: 11000,
-    say: { en: 'When a pet is sick, we take it to the vet. A vet is a doctor for animals.', hi: 'जब पालतू बीमार हो, तो हम उसे पशु डॉक्टर के पास ले जाते हैं।' },
-    name: { word: 'VET', hindi: 'पशु डॉक्टर', comes: 2.3 },
-  },
-  {
-    key: 'Love', act: 'love', length: 8500,
-    say: { en: 'Love your pets, and take good care of them!', hi: 'अपने पालतू जानवरों से प्यार करो, और उनका अच्छे से ध्यान रखो!' },
-    name: { word: 'LOVE', hindi: 'प्यार', comes: 0.3 },
-  },
+  { act: 'hello', least: 10, word: ['PETS', 'पालतू जानवर'], say: { en: 'Hello kids! Today we will meet some pets. A pet is an animal that lives with us at home.', hi: 'नमस्ते बच्चो! आज हम पालतू जानवरों से मिलेंगे। पालतू जानवर हमारे साथ घर में रहते हैं।' } },
+  { act: 'dog', least: 7.5, word: ['DOG', 'कुत्ता'], say: { en: 'This is a dog. A dog is a good friend. Woof, woof!', hi: 'यह कुत्ता है। कुत्ता अच्छा दोस्त होता है। भौं, भौं!' } },
+  { act: 'cat', least: 7, word: ['CAT', 'बिल्ली'], say: { en: 'This is a cat. The cat says meow.', hi: 'यह बिल्ली है। बिल्ली म्याऊँ करती है।' } },
+  { act: 'rabbit', least: 8, word: ['RABBIT', 'खरगोश'], say: { en: 'This is a rabbit. A rabbit hops, and it loves carrots.', hi: 'यह खरगोश है। खरगोश फुदकता है, और उसे गाजर बहुत पसंद है।' } },
+  { act: 'parrot', least: 7.5, word: ['PARROT', 'तोता'], say: { en: 'This is a parrot. A parrot can fly, and it can talk!', hi: 'यह तोता है। तोता उड़ सकता है, और बोल भी सकता है!' } },
+  { act: 'fish', least: 7, word: ['FISH', 'मछली'], say: { en: 'This is a fish. It lives in water, in a fish bowl.', hi: 'यह मछली है। यह पानी में, मछली के बर्तन में रहती है।' } },
+  { act: 'food', least: 10, word: ['FOOD', 'खाना'], say: { en: 'Pets need food. Give your pet its food every day.', hi: 'पालतू जानवरों को खाना चाहिए। अपने पालतू को रोज़ खाना दो।' } },
+  { act: 'water', least: 10, word: ['WATER', 'पानी'], say: { en: 'Give your pet fresh, clean water to drink.', hi: 'अपने पालतू को पीने के लिए ताज़ा, साफ़ पानी दो।' } },
+  { act: 'clean', least: 9, word: ['CLEAN', 'सफ़ाई'], say: { en: "Keep your pet's home clean.", hi: 'अपने पालतू का घर साफ़ रखो।' } },
+  { act: 'walk', least: 10.5, word: ['WALK', 'सैर'], say: { en: 'Take your dog for a walk every day.', hi: 'अपने कुत्ते को रोज़ सैर पर ले जाओ।' } },
+  { act: 'gentle', least: 8.5, word: ['GENTLE', 'प्यार से'], say: { en: 'Be gentle. Pat your pet softly.', hi: 'प्यार से रहो। अपने पालतू को धीरे से सहलाओ।' } },
+  { act: 'vet', least: 11, word: ['VET', 'पशु डॉक्टर'], say: { en: 'When a pet is sick, we take it to the vet. A vet is a doctor for animals.', hi: 'जब पालतू बीमार हो, तो हम उसे पशु डॉक्टर के पास ले जाते हैं।' } },
+  { act: 'love', least: 8.5, word: ['LOVE', 'प्यार'], say: { en: 'Love your pets, and take good care of them!', hi: 'अपने पालतू जानवरों से प्यार करो, और उनका अच्छे से ध्यान रखो!' } },
 ];
 
-/* ----------------------------------------------------------- the place -- */
+/** The game, all of its words in one place: what is asked (written, never spoken), the names under the pictures, the three cards of a step and which is right; `more`: how much longer its step lasts. */
+const GAME = {
+  names: {
+    en: { carrot: 'CARROT', bone: 'BONE', shoe: 'SHOE', water: 'WATER', tree: 'TREE', bag: 'BAG', dog: 'DOG', rabbit: 'RABBIT', fish: 'FISH', tea: 'TEA', paint: 'PAINT', vet: 'VET', baker: 'BAKER', barber: 'BARBER', glass: 'WATER' },
+    hi: { carrot: 'गाजर', bone: 'हड्डी', shoe: 'जूता', water: 'पानी', tree: 'पेड़', bag: 'थैला', dog: 'कुत्ता', rabbit: 'खरगोश', fish: 'मछली', tea: 'चाय', paint: 'रंग', vet: 'पशु डॉक्टर', baker: 'हलवाई', barber: 'नाई', glass: 'पानी' },
+    mr: { carrot: 'गाजर', bone: 'हाड', shoe: 'बूट', water: 'पाणी', tree: 'झाड', bag: 'पिशवी', dog: 'कुत्रा', rabbit: 'ससा', fish: 'मासा', tea: 'चहा', paint: 'रंग', vet: 'पशुवैद्य', baker: 'बेकर', barber: 'न्हावी', glass: 'पाणी' },
+    or: { carrot: 'ଗାଜର', bone: 'ହାଡ଼', shoe: 'ଜୋତା', water: 'ପାଣି', tree: 'ଗଛ', bag: 'ବ୍ୟାଗ', dog: 'କୁକୁର', rabbit: 'ଠେକୁଆ', fish: 'ମାଛ', tea: 'ଚା', paint: 'ରଙ୍ଗ', vet: 'ପଶୁ ଡାକ୍ତର', baker: 'ବେକର', barber: 'ବାରିକ', glass: 'ପାଣି' },
+  },
+  steps: {
+    rabbit: { cards: ['bone', 'carrot', 'shoe'], right: 1, ask: { en: 'What does the rabbit love?', hi: 'खरगोश को क्या पसंद है?', mr: 'सशाला काय आवडतं?', or: 'ଠେକୁଆକୁ କଣ ଭଲ ଲାଗେ?' } },
+    fish: { cards: ['water', 'tree', 'bag'], right: 0, ask: { en: 'Where does the fish live?', hi: 'मछली कहाँ रहती है?', mr: 'मासा कुठे राहतो?', or: 'ମାଛ କେଉଁଠି ରହେ?' } },
+    food: { cards: ['fish', 'rabbit', 'dog'], right: 2, ask: { en: 'Whose food is this?', hi: 'यह किसका खाना है?', mr: 'हे कोणाचं खाणं आहे?', or: 'ଏହା କାହାର ଖାଦ୍ୟ?' } },
+    water: { cards: ['tea', 'glass', 'paint'], right: 1, ask: { en: 'What do pets drink?', hi: 'पालतू क्या पीते हैं?', mr: 'पाळीव प्राणी काय पितात?', or: 'ପୋଷା ପ୍ରାଣୀ କଣ ପିଅନ୍ତି?' } },
+    vet: { cards: ['vet', 'baker', 'barber'], right: 0, ask: { en: 'Who helps a sick pet?', hi: 'बीमार पालतू की मदद कौन करता है?', mr: 'आजारी प्राण्याला कोण मदत करतं?', or: 'ଅସୁସ୍ଥ ପୋଷା ପ୍ରାଣୀକୁ କିଏ ସାହାଯ୍ୟ କରେ?' } },
+  },
+};
+/** The old sounds of three of them: file and second. */
+const CALLS = { dog: ['dog.mp3', 5.3], cat: ['cat.mp3', 3.4], parrot: ['parrot.mp3', 5.0] };
+/** From the question to the end of a step: the child has time to choose, then the answer comes by itself, and all are glad. */
+const ANSWERS = 9.6;
+
+/** So long an act needs before its question may come. */
+const ENOUGH = { food: 6.9, water: 7.2, vet: 8.6 };
+
+const TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'build', 'pets-times.json'), 'utf8'));
+const r2 = (n) => Math.round(n * 100) / 100, two = (n) => String(n).padStart(2, '0'), run = promisify(execFile);
+const HEARD = await Promise.all(STEPS.map((_, i) => Promise.all(LANGS.map(async (lang) => Number((await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s${two(i + 1)}.mp3`)])).stdout)))));
+/** Where the file of times names no moment for a question, it comes when the voice has ended and the act has been seen. */
+for (const [i, s] of STEPS.entries()) { const t = TIMES[`s${two(i + 1)}`]; if (GAME.steps[s.act] && !t.ask) t.ask = Object.fromEntries(LANGS.map((lang, q) => [lang, r2(Math.max(HEARD[i][q] + 0.5, ENOUGH[s.act] ?? 0))])); }
+const asks = (n) => (GAME.steps[STEPS[n - 1].act] ? Math.max(...Object.values(TIMES[`s${two(n)}`].ask)) + ANSWERS : 0);
+const lengthOf = (n) => r2(Math.max(STEPS[n - 1].least, Math.max(...HEARD[n - 1]) + 1.2, asks(n)));
+const timesOf = (n) => Object.fromEntries(LANGS.map((lang) => { const t = TIMES[`s${two(n)}`], own = Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v[lang]])); return [lang, { ...own, word: own.name ?? own.pets }]; }));
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the pets lesson is played on: one warm colour all round, overhead and underfoot, and nothing in it. The lesson stands one low round stand in front of the child, ' +
-    'with a girl and her five pets on it and a pale house of light behind. ' +
-    'Drawn by app/src/builders/studio.js; the play is app/src/builders/petnatak.js. WRITTEN BY tools/build/petscare.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Low: it is kept for a little shine on the round heads and the wet eyes; a bright sky washes the colours out.' },
-  sun: { position: '-4.5 7.5 6', color: '#fff4e2', intensity: 1.25, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and each body throws a short shadow back and to the right across the rug.' },
-  light: { sky: '#fffaf0', ground: '#f6e2c0', intensity: 0.62 },
+  _comment: 'A small house with a verandah and a garden in the sun, for "Pets and how we care for them". House, garden, air and everybody in it are all the play\'s own (app/src/builders/dulaar.js and its helpers). WRITTEN BY tools/build/petscare.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.34, _comment: 'Only for the shine in eyes, on wet noses and on glass: the sky that is seen is the play\'s.' },
+  sun: { position: '4.7 2.9 3.4', color: '#ffd29a', intensity: 3.0, _comment: 'Low and golden from the right and before: every face is clear and has a shadow side, and the shadows are long.' },
+  light: { sky: '#bcd0ec', ground: '#9a6a3c', intensity: 0.92 },
   shadows: true,
-  shadow: { extent: 5, mapSize: 3072, centre: '0 0 -2.25', contact: 0.3, contactLift: 0.012, _comment: 'Everything is within two metres of the stand, so the shadow picture is stretched over a small box and its edges are sharp.' },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: '#ffe9c2', shade: '#9a6a3a', strength: 0 } },
-  ],
+  shadow: { extent: 4.2, mapSize: 2048, centre: '0 0.6 -2.6', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
 
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
+const { steps, add: step } = stepsFor(LESSON, await loadTables(), null);
+const plan = { steps: STEPS.map(({ act, word }, i) => ({ number: i + 1, act, word, length: lengthOf(i + 1), at: timesOf(i + 1), ...(GAME.steps[act] ? { game: GAME.steps[act] } : {}) })), game: { names: GAME.names } };
+const play = { id: 'petPlay', build: 'dulaar', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+const calls = Object.entries(CALLS).map(([act, [sound, at]]) => ({ id: `${act}Call`, build: 'dulaar-call', contact: false, castShadow: false, params: { at }, position: '0 0.5 -2', sound }));
+STEPS.forEach(({ act, say }, i) => step(say, Math.round(lengthOf(i + 1) * 1000), { show: [play.id, ...(CALLS[act] ? [`${act}Call`] : [])] }));
 
-const play = {
-  id: 'petPlay', build: 'petnatak', contact: false,
-  params: { acts: STEPS.map((s) => s.act).join(' '), stand: STAND.y, wide: STAND.wide, deep: STAND.deep },
-  position: at(STAND.x, STAND.y, STAND.z),
-};
-const objects = [play];
-
-for (const s of STEPS) {
-  const name = named(s.key, s.name);
-  objects.push(...name);
-  step(s.say, s.length, { show: [play.id, ...name.map((o) => o.id)] });
+// The voice was recorded for these lines: nothing about them may change, and no step may be shorter than it ever was.
+const file = lessonFile(LESSON), old = JSON.parse(await fs.readFile(file, 'utf8').catch(() => 'null'));
+if (old && old.steps.length !== steps.length) throw new Error(`${steps.length} steps, where the voice has ${old.steps.length}`);
+for (const [i, s] of steps.entries()) {
+  const was = old?.steps[i];
+  if (was && (JSON.stringify(was.script) !== JSON.stringify(s.script) || was.audio !== s.audio)) throw new Error(`step ${i + 1} does not say what its clip says`);
+  if (s.duration < STEPS[i].least * 1000) throw new Error(`step ${i + 1} is shorter than it was`);
 }
 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('gk-lkg-pets-care'),
   notes:
-    'Pets and their care as a little play on a plain warm page (app/src/builders/petnatak.js): one girl and her five pets at home, on one low round stand close to the child, a pale house of light behind. ' +
-    'Every pet is made by hand in one soft-toy style: a dog, a round grey cat, a rabbit with long ears, a green parrot with a red beak on its perch, a goldfish in a round glass bowl. ' +
-    'Hello, and the five come to her one by one. Then one pet a step, each coming to the front and doing what is said: the DOG licks her hand and barks, the CAT says meow and rubs against her leg, the RABBIT hops three hops to her carrot, ' +
-    'the PARROT flies a loop from its perch and says hello, the FISH swims round its bowl; the ones already met wait in a row at the back. ' +
-    'Then the care, each seen done: FOOD poured into the dog\'s bowl and a pinch for the fish, WATER poured into the cat\'s dish, the cloudy green fish bowl wiped CLEAN and filled with fresh water, ' +
-    'a WALK with the dog on his lead round the flower bed, the cat stroked GENTLY till its eyes close, the poorly dog at the VET, who listens to his chest and puts a plaster on his paw; and last all five round her and a hug for the dog. ' +
-    'One name over each step, in solid letters with its Hindi on a card, always in the same place. The words are what the lesson has always said, so the clips are the old ones. ' +
-    'Words and layout come from tools/build/petscare.js: change them there.',
-  objects,
+    'Pets and how we care for them as one small film before a sunny house with a verandah and a garden, one day long (app/stages/dulaar.json, app/src/builders/dulaar.js). ' +
+    'Each step is a scene with only who is named: the DOG runs in and is stroked, the CAT comes along the bench and rubs along the girl, the RABBIT hops to its carrot, the PARROT flies and talks, the FISH comes to the glass. Then the care: each gets its FOOD, WATER from a jug, a CLEAN house with fresh straw, a WALK on the lead, a GENTLE hand, the VET with stethoscope and bandage, and in the evening LOVE. ' +
+    'Small questions, in writing only, with three picture cards; the right one lights by itself after a while and hangs a name tag on the board. ' +
+    'Each act lies on its spoken word in every language (tools/build/pets-times.json). Pets, children and board answer when they are touched. ' +
+    'Covers the sheet\'s LKG G.K. "Pets and their care". Words, layout and times come from tools/build/petscare.js: change them there.',
+  objects: [play, ...calls],
   steps,
 };
 
 await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

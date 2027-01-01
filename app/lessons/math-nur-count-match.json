@@ -1,17 +1,21 @@
 {
   "id": "math-nur-count-match",
   "template": "identify",
-  "stage": "ginopage",
-  "notes": "Count and match, one for one, as a little play on a plain mint page (app/src/builders/ginomilao.js). The partner itself always goes to its partner, and the two of a pair wear one colour: three cups land on three saucers; a fourth cup comes and it has no saucer (\"one more\"): the 4 stands over the four cups, the 3 in front of the three saucers; three children sit down on three chairs; three birds settle in three nests; three dogs each take a bone. A small number stands over each pair as it is made. Then three apples and five samosas are counted, three number cards are shown, and the right one comes forward to stand beside them. At the end the child claps, the cups find their saucers once more, and two shoes go on two bare feet. Covers the sheet's Nursery Maths \"One-to-one matching\" and LKG Maths \"Count and match\". When each word is said, in each language, is in app/src/builders/ginomilao-plan.js; words and page come from tools/build/countmatch.js: change them there.",
+  "stage": "jodi",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "Count and match, one for one, as one small film: a garden tea party under a flowering gulmohar, late in the afternoon (app/stages/jodi.json, app/src/builders/jodi.js). Every thing finds its own partner: three cups and three saucers of one glaze each; a fourth cup has no saucer (\"one more\"), and only after the line and its question the boy finds it in the basket; three children and three cane chairs; three bulbuls and three nests; three puppies and three bones. One comes at its word, its partner at the next, they fit, a soft light lies under both and their number stands over them. Then three apples and five samosas are counted, each at its word, and of three figures on wooden plates the right one comes forward. At the end the girl puts on her shoes, left on left and right on right, and all friends sit down to eat in golden light. THE GAME: after five steps one question is written, never spoken, and three cards come up; the right one lights a paper lantern on the bough of the gulmohar, a wrong one only shakes its head, and if nobody chooses the right one lights by itself. A waiting one that is touched comes next, at its word: the pairs that stand are always as many as the number just said (tools/check/jodi-pairs.js). The hot kettle stands on a stone by itself, more than two metres from the children. Covers the sheet's Nursery Maths \"One-to-one matching\" and LKG Maths \"Count and match\". Words, layout and times come from tools/build/countmatch.js and countmatch-times.json: change them there.",
   "objects": [
     {
-      "id": "ginoMilao",
-      "build": "ginomilao",
+      "id": "gardenParty",
+      "build": "jodi",
       "contact": false,
       "params": {
-        "lengths": "9.5,14,12.5,13,13.5,13,13,12.5,13"
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"COUNT AND MATCH\",\"hindi\":\"गिनो और मिलाओ\",\"length\":9.5,\"at\":{\"names\":[\"count\",\"finds\",\"partner\"],\"en\":[2.3,4.3,4.75],\"hi\":[2.4,4.3,5.55],\"mr\":[3.2,5.05,6.3],\"or\":[2.9,5.2,6.4]}},{\"act\":\"cups\",\"word\":\"CUP AND SAUCER\",\"hindi\":\"कप और प्लेट\",\"length\":14,\"at\":{\"names\":[\"a1\",\"b1\",\"a2\",\"b2\",\"a3\",\"b3\",\"every\"],\"en\":[0.36,1.2,2.44,3.16,4.32,5.16,6.36],\"hi\":[0.28,1.08,2.2,2.92,3.84,4.8,5.72],\"mr\":[0.2,0.96,2.2,3.12,4.4,5.4,6.56],\"or\":[0.32,1.4,2.88,3.96,4.88,6.12,7.44]}},{\"act\":\"oneMore\",\"word\":\"ONE MORE\",\"hindi\":\"एक ज़्यादा\",\"length\":24.6,\"at\":{\"names\":[\"four\",\"three\",\"ohno\",\"none\",\"more\"],\"en\":[1.08,2.32,3.46,4.92,6.94],\"hi\":[0.46,3,3.7,4.4,6.46],\"mr\":[0.6,3.11,4.22,5.12,7.14],\"or\":[0.68,4.3,5.54,6.14,7.88]},\"yours\":{\"en\":9.46,\"hi\":8.3,\"mr\":9.51,\"or\":11.64},\"alone\":6.2,\"game\":{\"cards\":[1,2,3],\"right\":0,\"en\":{\"ask\":\"How many cups have no saucer?\",\"yes\":\"Yes! One cup!\",\"wrong\":\"Look again!\",\"names\":[\"one\",\"two\",\"three\"]},\"hi\":{\"ask\":\"कितने कप की प्लेट नहीं है?\",\"yes\":\"हाँ! एक कप!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"एक\",\"दो\",\"तीन\"]},\"mr\":{\"ask\":\"किती कपांना बशी नाही?\",\"yes\":\"हो! एक कप!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"एक\",\"दोन\",\"तीन\"]},\"or\":{\"ask\":\"କେତୋଟି କପ୍‌ର ପ୍ଲେଟ୍ ନାହିଁ?\",\"yes\":\"ହଁ! ଗୋଟିଏ କପ୍!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଏକ\",\"ଦୁଇ\",\"ତିନି\"]}}},{\"act\":\"chairs\",\"word\":\"CHILD AND CHAIR\",\"hindi\":\"बच्चा और कुर्सी\",\"length\":23.9,\"at\":{\"names\":[\"a1\",\"b1\",\"a2\",\"b2\",\"a3\",\"b3\",\"every\"],\"en\":[0.44,1.4,2.36,3,4.04,4.88,5.96],\"hi\":[0.28,1.08,2.08,2.96,4.64,5.72,6.96],\"mr\":[0.28,1.36,2.68,3.64,5.12,6.08,7.24],\"or\":[0.32,1.64,3.12,4.52,5.92,7.36,8.76]},\"yours\":{\"en\":9.38,\"hi\":10.1,\"mr\":10.84,\"or\":12.6},\"alone\":4.5,\"game\":{\"cards\":[\"chair\",\"bone\",\"nest\"],\"right\":0,\"en\":{\"ask\":\"What does each child need?\",\"yes\":\"Yes! A chair!\",\"wrong\":\"Look again!\",\"names\":[\"chair\",\"bone\",\"nest\"]},\"hi\":{\"ask\":\"हर बच्चे को क्या चाहिए?\",\"yes\":\"हाँ! कुर्सी!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"कुर्सी\",\"हड्डी\",\"घोंसला\"]},\"mr\":{\"ask\":\"प्रत्येक मुलाला काय हवे?\",\"yes\":\"हो! खुर्ची!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"खुर्ची\",\"हाड\",\"घरटे\"]},\"or\":{\"ask\":\"ପ୍ରତ୍ୟେକ ପିଲାକୁ କ’ଣ ଦରକାର?\",\"yes\":\"ହଁ! ଚୌକି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚୌକି\",\"ହାଡ଼\",\"ବସା\"]}}},{\"act\":\"nests\",\"word\":\"BIRD AND NEST\",\"hindi\":\"चिड़िया और घोंसला\",\"length\":13.5,\"at\":{\"names\":[\"a1\",\"b1\",\"a2\",\"b2\",\"a3\",\"b3\",\"every\"],\"en\":[0.4,1.1,2.16,3.08,4.4,5.24,6.32],\"hi\":[0.28,1.24,2.48,3.36,4.88,6.04,7.28],\"mr\":[0.24,1.32,2.8,4,5.4,6.8,8.76],\"or\":[0.32,1.52,2.84,4.04,5.64,7.12,8.72]}},{\"act\":\"bones\",\"word\":\"DOG AND BONE\",\"hindi\":\"कुत्ता और हड्डी\",\"length\":23.5,\"at\":{\"names\":[\"a1\",\"b1\",\"a2\",\"b2\",\"a3\",\"b3\",\"every\"],\"en\":[0.44,1.2,2.08,2.96,3.92,4.72,5.6],\"hi\":[0.2,1.44,2.4,3.68,5.12,6.04,6.96],\"mr\":[0.2,1.16,2.36,3.4,4.76,6.12,7.44],\"or\":[0.32,1.76,3.2,4.6,6,7.36,8.6]},\"yours\":{\"en\":8.99,\"hi\":9.86,\"mr\":10.97,\"or\":12.24},\"alone\":4.5,\"game\":{\"cards\":[1,3,5],\"right\":1,\"en\":{\"ask\":\"Three dogs. How many bones?\",\"yes\":\"Yes! Three bones!\",\"wrong\":\"Look again!\",\"names\":[\"one\",\"three\",\"five\"]},\"hi\":{\"ask\":\"तीन कुत्ते। कितनी हड्डियाँ?\",\"yes\":\"हाँ! तीन हड्डियाँ!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"एक\",\"तीन\",\"पाँच\"]},\"mr\":{\"ask\":\"तीन कुत्रे. किती हाडे?\",\"yes\":\"हो! तीन हाडे!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"एक\",\"तीन\",\"पाच\"]},\"or\":{\"ask\":\"ତିନୋଟି କୁକୁର। କେତୋଟି ହାଡ଼?\",\"yes\":\"ହଁ! ତିନୋଟି ହାଡ଼!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଏକ\",\"ତିନି\",\"ପାଞ୍ଚ\"]}}},{\"act\":\"apples\",\"word\":\"THREE\",\"hindi\":\"तीन\",\"length\":23.6,\"at\":{\"names\":[\"n1\",\"n2\",\"n3\",\"all\",\"which\",\"here\",\"number\"],\"en\":[2.12,2.58,3.08,3.52,4.52,6,6.72],\"hi\":[2.12,3.48,4.32,4.84,5.52,7.28,8.4],\"mr\":[2.16,3,3.8,4.6,7.2,9.56,10.36],\"or\":[2.32,2.8,3.52,3.9,5.04,6.96,8.16]},\"yours\":{\"en\":8.8,\"hi\":10.3,\"mr\":12.26,\"or\":10.18},\"alone\":4.5,\"game\":{\"cards\":[2,3,5],\"right\":1,\"en\":{\"ask\":\"Which number is three?\",\"yes\":\"Yes! Number three!\",\"wrong\":\"Look again!\",\"names\":[\"two\",\"three\",\"five\"]},\"hi\":{\"ask\":\"तीन कौन-सा अंक है?\",\"yes\":\"हाँ! अंक तीन!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"दो\",\"तीन\",\"पाँच\"]},\"mr\":{\"ask\":\"तीन हा अंक कोणता?\",\"yes\":\"हो! अंक तीन!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"दोन\",\"तीन\",\"पाच\"]},\"or\":{\"ask\":\"ତିନି କେଉଁ ସଂଖ୍ୟା?\",\"yes\":\"ହଁ! ସଂଖ୍ୟା ତିନି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଦୁଇ\",\"ତିନି\",\"ପାଞ୍ଚ\"]}}},{\"act\":\"samosas\",\"word\":\"FIVE\",\"hindi\":\"पाँच\",\"length\":23,\"at\":{\"names\":[\"n1\",\"n2\",\"n3\",\"n4\",\"n5\",\"all\",\"which\",\"here\",\"number\"],\"en\":[2.36,3.04,3.76,4.4,4.92,5.88,7.28,8.92,9.64],\"hi\":[1.52,2.04,2.5,3.47,4.12,4.88,5.92,7.2,8],\"mr\":[1.8,2.48,3.04,3.76,4.52,5.12,6.4,8.32,9.36],\"or\":[2.16,2.52,3.32,3.92,4.72,5.15,6.48,8.08,9.04]},\"yours\":{\"en\":11.74,\"hi\":9.9,\"mr\":11.26,\"or\":11.11},\"alone\":4.5,\"game\":{\"cards\":[5,4,3],\"right\":0,\"en\":{\"ask\":\"Which number is five?\",\"yes\":\"Yes! Number five!\",\"wrong\":\"Look again!\",\"names\":[\"five\",\"four\",\"three\"]},\"hi\":{\"ask\":\"पाँच कौन-सा अंक है?\",\"yes\":\"हाँ! अंक पाँच!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पाँच\",\"चार\",\"तीन\"]},\"mr\":{\"ask\":\"पाच हा अंक कोणता?\",\"yes\":\"हो! अंक पाँच!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पाच\",\"चार\",\"तीन\"]},\"or\":{\"ask\":\"ପାଞ୍ଚ କେଉଁ ସଂଖ୍ୟା?\",\"yes\":\"ହଁ! ସଂଖ୍ୟା ପାଞ୍ଚ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପାଞ୍ଚ\",\"ଚାରି\",\"ତିନି\"]}}},{\"act\":\"bye\",\"word\":\"ONE FOR ONE\",\"hindi\":\"एक के लिए एक\",\"length\":20.3,\"at\":{\"names\":[\"well\",\"count\",\"match\",\"shoes\",\"foot\"],\"en\":[0.32,1.36,2.3,5.2,6.56],\"hi\":[0.24,1.6,2.64,4.88,7.32],\"mr\":[0.2,2.2,3.68,6.32,9.16],\"or\":[0.32,1.88,3.36,6.48,9.28]}}]}"
       },
-      "position": "0 0.45 -2"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -25,7 +29,7 @@
       },
       "audio": "math-nur-count-match-s01.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
@@ -38,11 +42,11 @@
       },
       "audio": "math-nur-count-match-s02.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
-      "duration": 12500,
+      "duration": 24600,
       "script": {
         "hi": "अब चार कप हैं, पर प्लेट सिर्फ़ तीन। अरे! एक कप की प्लेट नहीं है। एक कप ज़्यादा है।",
         "en": "Now there are four cups, but only three saucers. Oh no! One cup has no saucer. There is one more cup.",
@@ -51,11 +55,11 @@
       },
       "audio": "math-nur-count-match-s03.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
-      "duration": 13000,
+      "duration": 23900,
       "script": {
         "hi": "एक बच्चा, एक कुर्सी। दो बच्चे, दो कुर्सियाँ। तीन बच्चे, तीन कुर्सियाँ। हर बच्चे की अपनी कुर्सी है!",
         "en": "One child, one chair. Two children, two chairs. Three children, three chairs. Every child has a chair!",
@@ -64,7 +68,7 @@
       },
       "audio": "math-nur-count-match-s04.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
@@ -77,11 +81,11 @@
       },
       "audio": "math-nur-count-match-s05.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
-      "duration": 13000,
+      "duration": 23500,
       "script": {
         "hi": "एक कुत्ता, एक हड्डी। दो कुत्ते, दो हड्डियाँ। तीन कुत्ते, तीन हड्डियाँ। हर कुत्ते की अपनी हड्डी है!",
         "en": "One dog, one bone. Two dogs, two bones. Three dogs, three bones. Every dog has its own bone!",
@@ -90,11 +94,11 @@
       },
       "audio": "math-nur-count-match-s06.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
-      "duration": 13000,
+      "duration": 23600,
       "script": {
         "hi": "चलो सेब गिनें। एक, दो, तीन। तीन सेब! तीन कौन-सा अंक है? यह रहा, अंक तीन!",
         "en": "Let us count the apples. One, two, three. Three apples! Which number is three? Here it is, number three!",
@@ -103,11 +107,11 @@
       },
       "audio": "math-nur-count-match-s07.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
-      "duration": 12500,
+      "duration": 23000,
       "script": {
         "hi": "अब समोसे गिनो। एक, दो, तीन, चार, पाँच। पाँच समोसे! पाँच कौन-सा अंक है? यह रहा, अंक पाँच!",
         "en": "Now count the samosas. One, two, three, four, five. Five samosas! Which number is five? Here it is, number five!",
@@ -116,11 +120,11 @@
       },
       "audio": "math-nur-count-match-s08.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     },
     {
-      "duration": 13000,
+      "duration": 20300,
       "script": {
         "hi": "शाबाश बच्चो! पहले गिनो, फिर एक-एक करके मिलाओ। क्या तुम अपने जूते मिला सकते हो, हर पैर के लिए एक?",
         "en": "Well done, kids! Count them, then match them, one for one. Can you match your shoes, one for each foot?",
@@ -129,7 +133,7 @@
       },
       "audio": "math-nur-count-match-s09.mp3",
       "show": [
-        "ginoMilao"
+        "gardenParty"
       ]
     }
   ]

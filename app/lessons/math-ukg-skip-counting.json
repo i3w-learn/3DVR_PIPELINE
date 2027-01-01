@@ -1,17 +1,21 @@
 {
   "id": "math-ukg-skip-counting",
   "template": "identify",
-  "stage": "skipmanch",
-  "notes": "Skip counting on a plain page (app/stages/skipmanch.json): one low stand of two steps, a smiling child on the left, a board in the middle, one big numeral on the right, and in front a track of numbers with a frog on it (app/src/builders/skipplay.js). Three runs, each on its own soft colour of page: in twos a pair of chappals is added for each number (2 … 20), in fives a painted handprint (5 … 50), in tens a ten-rupee note (10 … 100), in two rows of five. In each number's step the group flies from the child's hand and lands as the frog lands on the number, over the numbers it skips, and the numeral changes, all as the voice says the number. Each run opens with what one group is and closes with the whole run said in one breath: the groups light and the frog leaps along again in time, then the total stands big. The last step lights the three finished sets as they are named. Covers the sheet's UKG Maths \"Skip counting\". Words, times and pages come from tools/build/skipcount.js: change them there.",
+  "stage": "osara",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "The porch of a village school on the morning of its fair (app/stages/osara.json, app/src/builders/osara.js). A hoopoe jumps along a path of number stones, from each number that is said to the next, over the pale ones that are skipped, and lands at the word; with each jump exactly one more comes: a pair of chappals on the rack (2 … 20), a painted handprint on the white wall (5 … 50), a ten-rupee note on the board of the fair stall (10 … 100). All that was counted stays in sight. Each run opens with what one group is and closes with the whole run said in one breath. Covers the sheet's UKG Maths \"Skip counting\". Words, layout and times come from tools/build/skipcount.js and tools/build/skipcount-times.json: change them there.",
   "objects": [
     {
-      "id": "skipPlay",
-      "build": "skipplay",
+      "id": "osaraPlay",
+      "build": "osara",
       "contact": false,
       "params": {
-        "plan": "{\"pages\":{\"twos\":\"#fff0d4\",\"fives\":\"#deedfb\",\"tens\":\"#e2f3df\"},\"title\":\"छलांग वाली गिनती\",\"words\":{\"twos\":[\"दो\",\"चार\",\"छह\",\"आठ\",\"दस\",\"बारह\",\"चौदह\",\"सोलह\",\"अठारह\",\"बीस\"],\"fives\":[\"पाँच\",\"दस\",\"पंद्रह\",\"बीस\",\"पच्चीस\",\"तीस\",\"पैंतीस\",\"चालीस\",\"पैंतालीस\",\"पचास\"],\"tens\":[\"दस\",\"बीस\",\"तीस\",\"चालीस\",\"पचास\",\"साठ\",\"सत्तर\",\"अस्सी\",\"नब्बे\",\"सौ\"]},\"steps\":[{\"act\":\"hello\",\"page\":\"twos\",\"at\":{\"en\":[1.5,3.31,5.47,5.96,6.68],\"hi\":[1.6,2.2,4.1,5.11,6.37],\"mr\":[1.71,2.45,4.44,5.51,6.81],\"or\":[2.34,2.9,4.95,5.82,7.02]}},{\"act\":\"intro\",\"page\":\"twos\",\"part\":\"twos\",\"at\":{\"en\":[0.94,1.9,2.88,4.09],\"hi\":[0.96,1.78,2.9,4.29],\"mr\":[0.92,1.52,2.52,4.15],\"or\":[1.04,1.63,2.87,4.52]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":0,\"at\":{\"en\":[1.74],\"hi\":[1.32],\"mr\":[1.33],\"or\":[1.32]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":1,\"at\":{\"en\":[1.39],\"hi\":[1.23],\"mr\":[1.22],\"or\":[1.3]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":2,\"at\":{\"en\":[1.38],\"hi\":[1.65],\"mr\":[1.35],\"or\":[1.46]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":3,\"at\":{\"en\":[1.4],\"hi\":[1.55],\"mr\":[1.09],\"or\":[1.15]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":4,\"at\":{\"en\":[1.26],\"hi\":[1.05],\"mr\":[1.42],\"or\":[1.26]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":5,\"at\":{\"en\":[1.26],\"hi\":[1.09],\"mr\":[1.17],\"or\":[1.31]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":6,\"at\":{\"en\":[1.1],\"hi\":[1.25],\"mr\":[1.37],\"or\":[1.17]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":7,\"at\":{\"en\":[1.06],\"hi\":[1],\"mr\":[1.07],\"or\":[1.15]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":8,\"at\":{\"en\":[1.18],\"hi\":[0.85],\"mr\":[1.18],\"or\":[1.24]}},{\"act\":\"count\",\"page\":\"twos\",\"part\":\"twos\",\"i\":9,\"at\":{\"en\":[1.22],\"hi\":[1.02],\"mr\":[1.25],\"or\":[1.36]}},{\"act\":\"recap\",\"page\":\"twos\",\"part\":\"twos\",\"at\":{\"en\":[0.5,0.85,1.36,2.06,2.47,3.1,3.72,4.46,5.21,5.93,6.7],\"hi\":[0.35,0.88,1.46,2.03,2.67,3.2,3.92,4.54,5.27,6.08,6.81],\"mr\":[0.35,1,1.59,2.4,3.18,4.1,4.94,5.77,6.73,7.49,8.3],\"or\":[0.44,1.15,1.66,2.3,2.6,3.09,3.93,4.73,5.42,6.16,6.93]}},{\"act\":\"intro\",\"page\":\"fives\",\"part\":\"fives\",\"at\":{\"en\":[1.1,2.24,3.35,4.84],\"hi\":[1.1,1.84,3.4,5.37],\"mr\":[1.1,2.23,3.76,5.46],\"or\":[1.1,2.06,3.78,5.86]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":0,\"at\":{\"en\":[2.23],\"hi\":[1.69],\"mr\":[1.14],\"or\":[1.32]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":1,\"at\":{\"en\":[1.3],\"hi\":[1.11],\"mr\":[1.65],\"or\":[1.3]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":2,\"at\":{\"en\":[1.42],\"hi\":[1.33],\"mr\":[1.31],\"or\":[1.32]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":3,\"at\":{\"en\":[1.79],\"hi\":[1.46],\"mr\":[1.27],\"or\":[1.34]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":4,\"at\":{\"en\":[1.23],\"hi\":[1.09],\"mr\":[1.25],\"or\":[1.1]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":5,\"at\":{\"en\":[1.29],\"hi\":[1.04],\"mr\":[1.35],\"or\":[1.3]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":6,\"at\":{\"en\":[1.28],\"hi\":[1.36],\"mr\":[1.31],\"or\":[1.24]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":7,\"at\":{\"en\":[1.31],\"hi\":[1],\"mr\":[1.16],\"or\":[1.26]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":8,\"at\":{\"en\":[1.2],\"hi\":[0.99],\"mr\":[1.44],\"or\":[1.29]}},{\"act\":\"count\",\"page\":\"fives\",\"part\":\"fives\",\"i\":9,\"at\":{\"en\":[1.21],\"hi\":[1.06],\"mr\":[1.33],\"or\":[1.22]}},{\"act\":\"recap\",\"page\":\"fives\",\"part\":\"fives\",\"at\":{\"en\":[0.46,1.03,1.45,2.17,2.82,3.88,4.26,4.8,5.2,5.88,6.5],\"hi\":[0.31,0.99,1.47,1.93,2.4,3.2,3.76,5.32,6.14,7.05,7.84],\"mr\":[0.33,1.08,1.77,2.65,3.45,4.5,5.33,6.28,7.12,8.26,9.25],\"or\":[0.34,1.12,1.6,2.29,2.76,3.76,4.5,5.79,6.69,7.77,8.72]}},{\"act\":\"intro\",\"page\":\"tens\",\"part\":\"tens\",\"at\":{\"en\":[0.95,2.64,3.5,4.75],\"hi\":[0.95,3.2,3.76,5.7],\"mr\":[0.95,2.95,4.39,6.25],\"or\":[0.95,3.4,5,6.78]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":0,\"at\":{\"en\":[1.28],\"hi\":[1.07],\"mr\":[1.29],\"or\":[1.26]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":1,\"at\":{\"en\":[2.15],\"hi\":[1.41],\"mr\":[1.31],\"or\":[2.04]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":2,\"at\":{\"en\":[1.27],\"hi\":[1.51],\"mr\":[1.21],\"or\":[1.32]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":3,\"at\":{\"en\":[1.2],\"hi\":[1.08],\"mr\":[1.35],\"or\":[1.24]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":4,\"at\":{\"en\":[1.17],\"hi\":[1.24],\"mr\":[1.21],\"or\":[1.34]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":5,\"at\":{\"en\":[1.2],\"hi\":[1.04],\"mr\":[1.09],\"or\":[1.18]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":6,\"at\":{\"en\":[1.21],\"hi\":[0.99],\"mr\":[1.07],\"or\":[1.2]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":7,\"at\":{\"en\":[1.32],\"hi\":[1.03],\"mr\":[1.26],\"or\":[1.19]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":8,\"at\":{\"en\":[1.1],\"hi\":[1.04],\"mr\":[1.2],\"or\":[1.24]}},{\"act\":\"count\",\"page\":\"tens\",\"part\":\"tens\",\"i\":9,\"at\":{\"en\":[0.6],\"hi\":[1],\"mr\":[1.16],\"or\":[1.2]}},{\"act\":\"recap\",\"page\":\"tens\",\"part\":\"tens\",\"at\":{\"en\":[0.46,1.03,1.66,2.22,2.87,3.37,3.99,4.71,5.38,6.13,7.2],\"hi\":[0.33,0.97,1.69,2.28,3.03,3.54,4.56,5.43,6.07,6.69,7],\"mr\":[0.3,1.07,1.86,2.79,3.67,4.44,5.24,6.27,7.05,7.93,8.71],\"or\":[0.38,0.98,1.52,2.4,3.25,4.1,5.15,6.24,6.95,7.73,8.1]}},{\"act\":\"bye\",\"page\":\"twos\",\"at\":{\"en\":[3.15,3.97,4.79,5.45],\"hi\":[2.2,3.2,4.45,5.75],\"mr\":[2.18,3.07,4.35,5.6],\"or\":[2.28,3.13,4.45,5.95]}}]}"
+        "plan": "{\"eye\":1.2,\"names\":{\"2\":\"Two\",\"4\":\"Four\",\"5\":\"Five\",\"6\":\"Six\",\"8\":\"Eight\",\"10\":\"Ten\",\"12\":\"Twelve\",\"14\":\"Fourteen\",\"15\":\"Fifteen\",\"16\":\"Sixteen\",\"18\":\"Eighteen\",\"20\":\"Twenty\",\"25\":\"Twenty-five\",\"30\":\"Thirty\",\"35\":\"Thirty-five\",\"40\":\"Forty\",\"45\":\"Forty-five\",\"50\":\"Fifty\",\"60\":\"Sixty\",\"70\":\"Seventy\",\"80\":\"Eighty\",\"90\":\"Ninety\",\"100\":\"One hundred\"},\"words\":[[\"n2\",\"2\",false],[\"e2\",\"TWO\",false],[\"h2\",\"दो\",true],[\"n4\",\"4\",false],[\"e4\",\"FOUR\",false],[\"h4\",\"चार\",true],[\"n5\",\"5\",false],[\"e5\",\"FIVE\",false],[\"h5\",\"पाँच\",true],[\"n6\",\"6\",false],[\"e6\",\"SIX\",false],[\"h6\",\"छह\",true],[\"n8\",\"8\",false],[\"e8\",\"EIGHT\",false],[\"h8\",\"आठ\",true],[\"n10\",\"10\",false],[\"e10\",\"TEN\",false],[\"h10\",\"दस\",true],[\"n12\",\"12\",false],[\"e12\",\"TWELVE\",false],[\"h12\",\"बारह\",true],[\"n14\",\"14\",false],[\"e14\",\"FOURTEEN\",false],[\"h14\",\"चौदह\",true],[\"n15\",\"15\",false],[\"e15\",\"FIFTEEN\",false],[\"h15\",\"पंद्रह\",true],[\"n16\",\"16\",false],[\"e16\",\"SIXTEEN\",false],[\"h16\",\"सोलह\",true],[\"n18\",\"18\",false],[\"e18\",\"EIGHTEEN\",false],[\"h18\",\"अठारह\",true],[\"n20\",\"20\",false],[\"e20\",\"TWENTY\",false],[\"h20\",\"बीस\",true],[\"n25\",\"25\",false],[\"e25\",\"TWENTY\\nFIVE\",false],[\"h25\",\"पच्चीस\",true],[\"n30\",\"30\",false],[\"e30\",\"THIRTY\",false],[\"h30\",\"तीस\",true],[\"n35\",\"35\",false],[\"e35\",\"THIRTY\\nFIVE\",false],[\"h35\",\"पैंतीस\",true],[\"n40\",\"40\",false],[\"e40\",\"FORTY\",false],[\"h40\",\"चालीस\",true],[\"n45\",\"45\",false],[\"e45\",\"FORTY\\nFIVE\",false],[\"h45\",\"पैंतालीस\",true],[\"n50\",\"50\",false],[\"e50\",\"FIFTY\",false],[\"h50\",\"पचास\",true],[\"n60\",\"60\",false],[\"e60\",\"SIXTY\",false],[\"h60\",\"साठ\",true],[\"n70\",\"70\",false],[\"e70\",\"SEVENTY\",false],[\"h70\",\"सत्तर\",true],[\"n80\",\"80\",false],[\"e80\",\"EIGHTY\",false],[\"h80\",\"अस्सी\",true],[\"n90\",\"90\",false],[\"e90\",\"NINETY\",false],[\"h90\",\"नब्बे\",true],[\"n100\",\"100\",false],[\"e100\",\"ONE\\nHUNDRED\",false],[\"h100\",\"सौ\",true],[\"whello\",\"SKIP COUNTING\",false],[\"vhello\",\"छलांग वाली गिनती\",true],[\"wtwos\",\"CHAPPALS\",false],[\"vtwos\",\"चप्पलें\",true],[\"wfives\",\"HANDPRINT\",false],[\"vfives\",\"हाथ का छापा\",true],[\"wtens\",\"TEN\\nRUPEES\",false],[\"vtens\",\"दस रुपये\",true],[\"wbye\",\"WELL DONE\",false],[\"vbye\",\"शाबाश\",true]],\"steps\":[{\"act\":\"hello\",\"word\":\"hello\",\"at\":{\"en\":[1.5,3.31,5.47,5.96,6.68],\"hi\":[1.6,2.2,4.1,5.11,6.37],\"mr\":[1.71,2.45,4.44,5.51,6.81],\"or\":[2.34,2.9,4.95,5.82,7.02]},\"long\":10.5,\"length\":10.5},{\"act\":\"intro\",\"part\":\"twos\",\"word\":\"twos\",\"at\":{\"en\":[0.94,1.9,2.88,4.09],\"hi\":[0.96,1.78,2.9,4.29],\"mr\":[0.92,1.52,2.52,4.15],\"or\":[1.04,1.63,2.87,4.52]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"twos\",\"k\":0,\"at\":{\"en\":[1.74],\"hi\":[1.32],\"mr\":[1.33],\"or\":[1.32]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"twos\",\"k\":1,\"at\":{\"en\":[1.39],\"hi\":[1.23],\"mr\":[1.22],\"or\":[1.3]},\"long\":9.5,\"length\":9.5},{\"act\":\"count\",\"part\":\"twos\",\"k\":2,\"at\":{\"en\":[1.38],\"hi\":[1.65],\"mr\":[1.35],\"or\":[1.46]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"twos\",\"k\":3,\"at\":{\"en\":[1.4],\"hi\":[1.55],\"mr\":[1.09],\"or\":[1.15]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"twos\",\"k\":4,\"game\":{\"from\":3,\"cards\":[9,10,12],\"right\":1,\"ask\":{\"en\":\"What comes after 8?\",\"hi\":\"8 के बाद क्या आएगा?\",\"mr\":\"8 नंतर काय येईल?\",\"or\":\"8 ପରେ କ'ଣ ଆସିବ?\"}},\"at\":{\"en\":[1.26],\"hi\":[1.05],\"mr\":[1.42],\"or\":[1.26]},\"long\":3.5,\"length\":13.7},{\"act\":\"count\",\"part\":\"twos\",\"k\":5,\"at\":{\"en\":[1.26],\"hi\":[1.09],\"mr\":[1.17],\"or\":[1.31]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"twos\",\"k\":6,\"at\":{\"en\":[1.1],\"hi\":[1.25],\"mr\":[1.37],\"or\":[1.17]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"twos\",\"k\":7,\"at\":{\"en\":[1.06],\"hi\":[1],\"mr\":[1.07],\"or\":[1.15]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"twos\",\"k\":8,\"at\":{\"en\":[1.18],\"hi\":[0.85],\"mr\":[1.18],\"or\":[1.24]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"twos\",\"k\":9,\"at\":{\"en\":[1.22],\"hi\":[1.02],\"mr\":[1.25],\"or\":[1.36]},\"long\":4,\"length\":4},{\"act\":\"recap\",\"part\":\"twos\",\"game\":{\"from\":6,\"cards\":[15,18,16],\"right\":2,\"ask\":{\"en\":\"What comes after 14?\",\"hi\":\"14 के बाद क्या आएगा?\",\"mr\":\"14 नंतर काय येईल?\",\"or\":\"14 ପରେ କ'ଣ ଆସିବ?\"}},\"at\":{\"en\":[0.5,0.85,1.36,2.06,2.47,3.1,3.72,4.46,5.21,5.93,6.7],\"hi\":[0.35,0.88,1.46,2.03,2.67,3.2,3.92,4.54,5.27,6.08,6.81],\"mr\":[0.35,1,1.59,2.4,3.18,4.1,4.94,5.77,6.73,7.49,8.3],\"or\":[0.44,1.15,1.66,2.3,2.6,3.09,3.93,4.73,5.42,6.16,6.93]},\"long\":10.5,\"length\":20.7},{\"act\":\"intro\",\"part\":\"fives\",\"word\":\"fives\",\"at\":{\"en\":[1.1,2.24,3.35,4.84],\"hi\":[1.1,1.84,3.4,5.37],\"mr\":[1.1,2.23,3.76,5.46],\"or\":[1.1,2.06,3.78,5.86]},\"long\":10,\"length\":10},{\"act\":\"count\",\"part\":\"fives\",\"k\":0,\"at\":{\"en\":[2.23],\"hi\":[1.69],\"mr\":[1.14],\"or\":[1.32]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"fives\",\"k\":1,\"at\":{\"en\":[1.3],\"hi\":[1.11],\"mr\":[1.65],\"or\":[1.3]},\"long\":6.5,\"length\":6.5},{\"act\":\"count\",\"part\":\"fives\",\"k\":2,\"at\":{\"en\":[1.42],\"hi\":[1.33],\"mr\":[1.31],\"or\":[1.32]},\"long\":7,\"length\":7},{\"act\":\"count\",\"part\":\"fives\",\"k\":3,\"at\":{\"en\":[1.79],\"hi\":[1.46],\"mr\":[1.27],\"or\":[1.34]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"fives\",\"k\":4,\"at\":{\"en\":[1.23],\"hi\":[1.09],\"mr\":[1.25],\"or\":[1.1]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"fives\",\"k\":5,\"game\":{\"from\":4,\"cards\":[30,26,35],\"right\":0,\"ask\":{\"en\":\"What comes after 25?\",\"hi\":\"25 के बाद क्या आएगा?\",\"mr\":\"25 नंतर काय येईल?\",\"or\":\"25 ପରେ କ'ଣ ଆସିବ?\"}},\"at\":{\"en\":[1.29],\"hi\":[1.04],\"mr\":[1.35],\"or\":[1.3]},\"long\":4,\"length\":14.2},{\"act\":\"count\",\"part\":\"fives\",\"k\":6,\"at\":{\"en\":[1.28],\"hi\":[1.36],\"mr\":[1.31],\"or\":[1.24]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"fives\",\"k\":7,\"at\":{\"en\":[1.31],\"hi\":[1],\"mr\":[1.16],\"or\":[1.26]},\"long\":3.5,\"length\":3.5},{\"act\":\"count\",\"part\":\"fives\",\"k\":8,\"at\":{\"en\":[1.2],\"hi\":[0.99],\"mr\":[1.44],\"or\":[1.29]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"fives\",\"k\":9,\"at\":{\"en\":[1.21],\"hi\":[1.06],\"mr\":[1.33],\"or\":[1.22]},\"long\":4,\"length\":4},{\"act\":\"recap\",\"part\":\"fives\",\"game\":{\"from\":7,\"cards\":[50,41,45],\"right\":2,\"ask\":{\"en\":\"What comes after 40?\",\"hi\":\"40 के बाद क्या आएगा?\",\"mr\":\"40 नंतर काय येईल?\",\"or\":\"40 ପରେ କ'ଣ ଆସିବ?\"}},\"at\":{\"en\":[0.46,1.03,1.45,2.17,2.82,3.88,4.26,4.8,5.2,5.88,6.5],\"hi\":[0.31,0.99,1.47,1.93,2.4,3.2,3.76,5.32,6.14,7.05,7.84],\"mr\":[0.33,1.08,1.77,2.65,3.45,4.5,5.33,6.28,7.12,8.26,9.25],\"or\":[0.34,1.12,1.6,2.29,2.76,3.76,4.5,5.79,6.69,7.77,8.72]},\"long\":12,\"length\":22.2},{\"act\":\"intro\",\"part\":\"tens\",\"word\":\"tens\",\"at\":{\"en\":[0.95,2.64,3.5,4.75],\"hi\":[0.95,3.2,3.76,5.7],\"mr\":[0.95,2.95,4.39,6.25],\"or\":[0.95,3.4,5,6.78]},\"long\":11,\"length\":11},{\"act\":\"count\",\"part\":\"tens\",\"k\":0,\"at\":{\"en\":[1.28],\"hi\":[1.07],\"mr\":[1.29],\"or\":[1.26]},\"long\":7.5,\"length\":7.5},{\"act\":\"count\",\"part\":\"tens\",\"k\":1,\"at\":{\"en\":[2.15],\"hi\":[1.41],\"mr\":[1.31],\"or\":[2.04]},\"long\":6,\"length\":6},{\"act\":\"count\",\"part\":\"tens\",\"k\":2,\"at\":{\"en\":[1.27],\"hi\":[1.51],\"mr\":[1.21],\"or\":[1.32]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"tens\",\"k\":3,\"at\":{\"en\":[1.2],\"hi\":[1.08],\"mr\":[1.35],\"or\":[1.24]},\"long\":8.5,\"length\":8.5},{\"act\":\"count\",\"part\":\"tens\",\"k\":4,\"at\":{\"en\":[1.17],\"hi\":[1.24],\"mr\":[1.21],\"or\":[1.34]},\"long\":3.5,\"length\":3.5},{\"act\":\"count\",\"part\":\"tens\",\"k\":5,\"game\":{\"from\":4,\"cards\":[51,60,70],\"right\":1,\"ask\":{\"en\":\"What comes after 50?\",\"hi\":\"50 के बाद क्या आएगा?\",\"mr\":\"50 नंतर काय येईल?\",\"or\":\"50 ପରେ କ'ଣ ଆସିବ?\"}},\"at\":{\"en\":[1.2],\"hi\":[1.04],\"mr\":[1.09],\"or\":[1.18]},\"long\":4,\"length\":14.2},{\"act\":\"count\",\"part\":\"tens\",\"k\":6,\"at\":{\"en\":[1.21],\"hi\":[0.99],\"mr\":[1.07],\"or\":[1.2]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"tens\",\"k\":7,\"at\":{\"en\":[1.32],\"hi\":[1.03],\"mr\":[1.26],\"or\":[1.19]},\"long\":4,\"length\":4},{\"act\":\"count\",\"part\":\"tens\",\"k\":8,\"at\":{\"en\":[1.1],\"hi\":[1.04],\"mr\":[1.2],\"or\":[1.24]},\"long\":3.5,\"length\":3.5},{\"act\":\"count\",\"part\":\"tens\",\"k\":9,\"at\":{\"en\":[0.6],\"hi\":[1],\"mr\":[1.16],\"or\":[1.2]},\"long\":3.5,\"length\":3.5},{\"act\":\"recap\",\"part\":\"tens\",\"game\":{\"from\":7,\"cards\":[90,81,100],\"right\":0,\"ask\":{\"en\":\"What comes after 80?\",\"hi\":\"80 के बाद क्या आएगा?\",\"mr\":\"80 नंतर काय येईल?\",\"or\":\"80 ପରେ କ'ଣ ଆସିବ?\"}},\"at\":{\"en\":[0.46,1.03,1.66,2.22,2.87,3.37,3.99,4.71,5.38,6.13,7.2],\"hi\":[0.33,0.97,1.69,2.28,3.03,3.54,4.56,5.43,6.07,6.69,7],\"mr\":[0.3,1.07,1.86,2.79,3.67,4.44,5.24,6.27,7.05,7.93,8.71],\"or\":[0.38,0.98,1.52,2.4,3.25,4.1,5.15,6.24,6.95,7.73,8.1]},\"long\":11.5,\"length\":21.7},{\"act\":\"bye\",\"word\":\"bye\",\"at\":{\"en\":[3.15,3.97,4.79,5.45],\"hi\":[2.2,3.2,4.45,5.75],\"mr\":[2.18,3.07,4.35,5.6],\"or\":[2.28,3.13,4.45,5.95]},\"long\":8,\"length\":8}]}"
       },
-      "position": "0 0.55 -2.2"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -25,7 +29,7 @@
       },
       "audio": "math-ukg-skip-counting-s01.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -38,7 +42,7 @@
       },
       "audio": "math-ukg-skip-counting-s02.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -51,7 +55,7 @@
       },
       "audio": "math-ukg-skip-counting-s03.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -64,7 +68,7 @@
       },
       "audio": "math-ukg-skip-counting-s04.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -77,7 +81,7 @@
       },
       "audio": "math-ukg-skip-counting-s05.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -90,11 +94,11 @@
       },
       "audio": "math-ukg-skip-counting-s06.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
-      "duration": 3500,
+      "duration": 13700,
       "script": {
         "hi": "दस।",
         "en": "Ten.",
@@ -103,7 +107,7 @@
       },
       "audio": "math-ukg-skip-counting-s07.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -116,7 +120,7 @@
       },
       "audio": "math-ukg-skip-counting-s08.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -129,7 +133,7 @@
       },
       "audio": "math-ukg-skip-counting-s09.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -142,7 +146,7 @@
       },
       "audio": "math-ukg-skip-counting-s10.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -155,7 +159,7 @@
       },
       "audio": "math-ukg-skip-counting-s11.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -168,11 +172,11 @@
       },
       "audio": "math-ukg-skip-counting-s12.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 20700,
       "script": {
         "hi": "दो, चार, छह, आठ, दस, बारह, चौदह, सोलह, अठारह, बीस! बीस चप्पलें।",
         "en": "Two, four, six, eight, ten, twelve, fourteen, sixteen, eighteen, twenty! Twenty chappals.",
@@ -181,7 +185,7 @@
       },
       "audio": "math-ukg-skip-counting-s13.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -194,7 +198,7 @@
       },
       "audio": "math-ukg-skip-counting-s14.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -207,7 +211,7 @@
       },
       "audio": "math-ukg-skip-counting-s15.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -220,7 +224,7 @@
       },
       "audio": "math-ukg-skip-counting-s16.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -233,7 +237,7 @@
       },
       "audio": "math-ukg-skip-counting-s17.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -246,7 +250,7 @@
       },
       "audio": "math-ukg-skip-counting-s18.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -259,11 +263,11 @@
       },
       "audio": "math-ukg-skip-counting-s19.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
-      "duration": 4000,
+      "duration": 14200,
       "script": {
         "hi": "तीस।",
         "en": "Thirty.",
@@ -272,7 +276,7 @@
       },
       "audio": "math-ukg-skip-counting-s20.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -285,7 +289,7 @@
       },
       "audio": "math-ukg-skip-counting-s21.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -298,7 +302,7 @@
       },
       "audio": "math-ukg-skip-counting-s22.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -311,7 +315,7 @@
       },
       "audio": "math-ukg-skip-counting-s23.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -324,11 +328,11 @@
       },
       "audio": "math-ukg-skip-counting-s24.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 22200,
       "script": {
         "hi": "पाँच, दस, पंद्रह, बीस, पच्चीस, तीस, पैंतीस, चालीस, पैंतालीस, पचास! पचास उँगलियाँ।",
         "en": "Five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five, fifty! Fifty fingers.",
@@ -337,7 +341,7 @@
       },
       "audio": "math-ukg-skip-counting-s25.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -350,7 +354,7 @@
       },
       "audio": "math-ukg-skip-counting-s26.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -363,7 +367,7 @@
       },
       "audio": "math-ukg-skip-counting-s27.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -376,7 +380,7 @@
       },
       "audio": "math-ukg-skip-counting-s28.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -389,7 +393,7 @@
       },
       "audio": "math-ukg-skip-counting-s29.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -402,7 +406,7 @@
       },
       "audio": "math-ukg-skip-counting-s30.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -415,11 +419,11 @@
       },
       "audio": "math-ukg-skip-counting-s31.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
-      "duration": 4000,
+      "duration": 14200,
       "script": {
         "hi": "साठ।",
         "en": "Sixty.",
@@ -428,7 +432,7 @@
       },
       "audio": "math-ukg-skip-counting-s32.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -441,7 +445,7 @@
       },
       "audio": "math-ukg-skip-counting-s33.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -454,7 +458,7 @@
       },
       "audio": "math-ukg-skip-counting-s34.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -467,7 +471,7 @@
       },
       "audio": "math-ukg-skip-counting-s35.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -480,11 +484,11 @@
       },
       "audio": "math-ukg-skip-counting-s36.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 21700,
       "script": {
         "hi": "दस, बीस, तीस, चालीस, पचास, साठ, सत्तर, अस्सी, नब्बे, सौ! सौ रुपये।",
         "en": "Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred! One hundred rupees.",
@@ -493,7 +497,7 @@
       },
       "audio": "math-ukg-skip-counting-s37.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     },
     {
@@ -506,7 +510,7 @@
       },
       "audio": "math-ukg-skip-counting-s38.mp3",
       "show": [
-        "skipPlay"
+        "osaraPlay"
       ]
     }
   ]

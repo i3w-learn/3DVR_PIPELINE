@@ -1,15 +1,19 @@
 {
   "id": "gk-ukg-means-of-communication",
   "template": "identify",
-  "stage": "sandeshmanch",
-  "notes": "The means of communication as one small play on a plain pale blue page (app/stages/sandeshmanch.json): one low stand, a child, the grandmother who lives with her, and Nani, who lives far away in a little house on a hill at the right. The child has drawn a flower for Nani, and every way of sending news carries it. Letter: she writes it, folds it, drops it in the red post box, and the postman rides up the road with it to Nani. Telephone: she lifts the receiver, Nani picks up hers, and they wave. Mobile: out of her pocket, and she talks while she walks. Radio: Grandma turns the knob, notes float out and the child dances; at \"news\" both lean in and listen. Television: a newsreader, a storybook castle, a cartoon cat. Newspaper: the sun comes up, Grandma puts on her glasses and opens the paper, the child peeps over it. Computer: the child types, the letter comes out of the screen and is on Nani's in a blink. Talking: Nani walks in, big and near; they talk face to face, hug, and she is given the drawing. Last, the seven stand in a row and each lights and hops as it is named. What happens is app/src/builders/sandeshnatak.js (with sandesh-folk.js and sandesh-things.js); the words, and when the voice says each thing in each language (WHEN), come from tools/build/communication.js: change them there.",
+  "stage": "khabar",
+  "music": {
+    "src": "morning.mp3",
+    "volume": 0.35
+  },
+  "notes": "A girl of six has lost her first tooth, and the news of it goes over a valley (app/stages/khabar.json, app/src/builders/khabar.js) to her grandmother, Nani, in every way there is. Step 1: she calls, Nani cannot hear. Step 2: the letter falls into the red box and the postman rides with it through evening, night and morning. Step 3: a small light runs along the telephone wire. Step 4: fine warm waves go from mobile to mobile while both walk. Step 5: Nani turns the knob of the radio, waves come from a tower far away, both dance. Step 6: a play of paper puppets on television, seen in both homes. Step 7: the girl's picture is in the newspaper. Step 8: an email is a bird of light that is there in one second. Step 9: a bus brings her; they talk face to face and hold each other. Step 10: all seven things on a low wall, each lit at its name. After steps 2, 5, 6, 7 and 8 one small thing is asked in writing; each right answer lights a part of the lamps between the houses. Words, layout and times come from tools/build/communication.js and tools/build/communication-times.json: change them there.",
   "objects": [
     {
-      "id": "sandeshPlay",
-      "build": "sandeshnatak",
+      "id": "khabarPlay",
+      "build": "khabar",
       "contact": false,
       "params": {
-        "plan": "{\"steps\":[{\"act\":\"hello\",\"word\":\"COMMUNICATION\",\"hindi\":\"संचार के साधन\",\"color\":\"#6b3fb0\",\"at\":{\"en\":{\"send\":2.8,\"means\":5.9,\"word\":6.2},\"hi\":{\"send\":4.6,\"means\":8.1,\"word\":8.6},\"mr\":{\"send\":4.5,\"means\":9.2,\"word\":9.5},\"or\":{\"send\":5,\"means\":9.3,\"word\":9.7}}},{\"act\":\"letter\",\"word\":\"LETTER\",\"hindi\":\"पत्र\",\"color\":\"#d6336c\",\"at\":{\"en\":{\"drop\":2.2,\"postman\":3.75,\"word\":1.2},\"hi\":{\"drop\":2.6,\"postman\":4.35,\"word\":0.6},\"mr\":{\"drop\":2.2,\"postman\":4.35,\"word\":0.4},\"or\":{\"drop\":2.2,\"postman\":3.75,\"word\":0.6}}},{\"act\":\"telephone\",\"word\":\"TELEPHONE\",\"hindi\":\"टेलीफ़ोन\",\"color\":\"#d2321f\",\"at\":{\"en\":{\"lift\":0.8,\"talk\":1.6,\"far\":2.5,\"hello\":3.85,\"word\":0.7},\"hi\":{\"lift\":0.6,\"talk\":2.5,\"far\":1.4,\"hello\":4.7,\"word\":0.35},\"mr\":{\"lift\":0.6,\"talk\":2.4,\"far\":1.6,\"hello\":3.95,\"word\":0.3},\"or\":{\"lift\":0.8,\"talk\":3.2,\"far\":1.8,\"hello\":5.65,\"word\":0.4}}},{\"act\":\"mobile\",\"word\":\"MOBILE\",\"hindi\":\"मोबाइल फ़ोन\",\"color\":\"#2563c9\",\"at\":{\"en\":{\"every\":1.95,\"walk\":3.35,\"word\":0.5},\"hi\":{\"every\":2.3,\"walk\":4,\"word\":0.35},\"mr\":{\"every\":2.1,\"walk\":3.75,\"word\":0.3},\"or\":{\"every\":1.9,\"walk\":3.8,\"word\":0.4}}},{\"act\":\"radio\",\"word\":\"RADIO\",\"hindi\":\"रेडियो\",\"color\":\"#d9620c\",\"at\":{\"en\":{\"on\":0.95,\"songs\":2.95,\"news\":3.75,\"word\":1.4},\"hi\":{\"on\":1.2,\"songs\":3.2,\"news\":4,\"word\":0.95},\"mr\":{\"on\":1,\"songs\":3.55,\"news\":4.6,\"word\":0.55},\"or\":{\"on\":1.5,\"songs\":3.9,\"news\":4.75,\"word\":1.25}}},{\"act\":\"television\",\"word\":\"TELEVISION\",\"hindi\":\"टेलीविज़न\",\"color\":\"#6b46c1\",\"at\":{\"en\":{\"on\":0.9,\"news\":2.95,\"stories\":4.1,\"cartoons\":4.8,\"word\":0.9},\"hi\":{\"on\":0.4,\"news\":1.4,\"stories\":2.25,\"cartoons\":3.2,\"word\":0.35},\"mr\":{\"on\":0.3,\"news\":1.4,\"stories\":2.35,\"cartoons\":3.2,\"word\":0.3},\"or\":{\"on\":0.5,\"news\":2.1,\"stories\":2.9,\"cartoons\":3.8,\"word\":0.4}}},{\"act\":\"newspaper\",\"word\":\"NEWSPAPER\",\"hindi\":\"अख़बार\",\"color\":\"#3b4a63\",\"at\":{\"en\":{\"sun\":0.45,\"glasses\":1.4,\"paper\":2.2,\"word\":3},\"hi\":{\"sun\":0.4,\"glasses\":1.2,\"paper\":1.9,\"word\":1.9},\"mr\":{\"sun\":0.6,\"glasses\":1.4,\"paper\":2.15,\"word\":2.2},\"or\":{\"sun\":1.2,\"glasses\":2.1,\"paper\":2.75,\"word\":2.8}}},{\"act\":\"computer\",\"word\":\"COMPUTER\",\"hindi\":\"कंप्यूटर\",\"color\":\"#0b8288\",\"at\":{\"en\":{\"write\":1.5,\"send\":3.2,\"reach\":4.7,\"word\":0.8},\"hi\":{\"write\":1.3,\"send\":2.4,\"reach\":4.6,\"word\":0.4},\"mr\":{\"write\":1.5,\"send\":2.1,\"reach\":3,\"word\":0.4},\"or\":{\"write\":1.6,\"send\":3.1,\"reach\":5.9,\"word\":0.4}}},{\"act\":\"talk\",\"word\":\"TALKING\",\"hindi\":\"बातचीत\",\"color\":\"#a82f94\",\"at\":{\"en\":{\"face\":3.7,\"word\":2.5},\"hi\":{\"face\":3.2,\"word\":4.9},\"mr\":{\"face\":2.95,\"word\":4.6},\"or\":{\"face\":3.1,\"word\":4.7}}},{\"act\":\"bye\",\"word\":\"COMMUNICATION\",\"hindi\":\"संचार के साधन\",\"color\":\"#6b3fb0\",\"at\":{\"en\":{\"names\":[0.45,1.05,1.7,2.5,3,3.75,4.75],\"means\":5.9,\"word\":6.1},\"hi\":{\"names\":[0.3,0.85,1.5,2.15,2.85,3.75,4.45],\"means\":5.3,\"word\":6.1},\"mr\":{\"names\":[0.2,0.9,1.8,2.7,3.7,4.65,5.9],\"means\":7,\"word\":7.5},\"or\":{\"names\":[0.3,0.85,1.75,2.7,3.55,4.5,5.7],\"means\":6.9,\"word\":7.4}}}]}"
+        "plan": "{\"steps\":[{\"word\":\"COMMUNICATION\",\"hindi\":\"संचार के साधन\",\"length\":13.5,\"at\":{\"en\":{\"send\":2.8,\"means\":5.9,\"word\":6.2},\"hi\":{\"send\":4.6,\"means\":8.1,\"word\":8.6},\"mr\":{\"send\":4.5,\"means\":9.2,\"word\":9.5},\"or\":{\"send\":5,\"means\":9.3,\"word\":9.7}}},{\"word\":\"LETTER\",\"hindi\":\"पत्र\",\"length\":23.5,\"at\":{\"en\":{\"drop\":2.2,\"postman\":3.75,\"word\":1.2},\"hi\":{\"drop\":2.6,\"postman\":4.35,\"word\":0.6},\"mr\":{\"drop\":2.2,\"postman\":4.35,\"word\":0.4},\"or\":{\"drop\":2.2,\"postman\":3.75,\"word\":0.6}},\"yours\":{\"en\":13.6,\"hi\":13.6,\"mr\":13.6,\"or\":13.6},\"game\":{\"cards\":[1,0,2],\"right\":1,\"en\":{\"ask\":\"What do we drop in the post box?\",\"yes\":\"Yes! A letter!\",\"wrong\":\"Look again!\",\"names\":[\"Letter\",\"Ball\",\"Shoe\",\"Radio\",\"Newspaper\",\"Television\",\"Mobile\",\"Bus\",\"Email\"]},\"hi\":{\"ask\":\"लेटरबॉक्स में हम क्या डालते हैं?\",\"yes\":\"हाँ! पत्र!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पत्र\",\"गेंद\",\"जूता\",\"रेडियो\",\"अख़बार\",\"टेलीविज़न\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"mr\":{\"ask\":\"पत्रपेटीत आपण काय टाकतो?\",\"yes\":\"हो! पत्र!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पत्र\",\"चेंडू\",\"बूट\",\"रेडिओ\",\"वर्तमानपत्र\",\"टेलिव्हिजन\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"or\":{\"ask\":\"ଡାକବାକ୍ସରେ ଆମେ କ’ଣ ପକାଉ?\",\"yes\":\"ହଁ! ଚିଠି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚିଠି\",\"ବଲ୍\",\"ଜୋତା\",\"ରେଡିଓ\",\"ଖବରକାଗଜ\",\"ଟେଲିଭିଜନ\",\"ମୋବାଇଲ\",\"ବସ୍\",\"ଇମେଲ\"]}}},{\"word\":\"TELEPHONE\",\"hindi\":\"टेलीफ़ोन\",\"length\":11.5,\"at\":{\"en\":{\"lift\":0.8,\"talk\":1.6,\"far\":2.5,\"hello\":3.85,\"word\":0.7},\"hi\":{\"lift\":0.6,\"talk\":2.5,\"far\":1.4,\"hello\":4.7,\"word\":0.35},\"mr\":{\"lift\":0.6,\"talk\":2.4,\"far\":1.6,\"hello\":3.95,\"word\":0.3},\"or\":{\"lift\":0.8,\"talk\":3.2,\"far\":1.8,\"hello\":5.65,\"word\":0.4}}},{\"word\":\"MOBILE\",\"hindi\":\"मोबाइल फ़ोन\",\"length\":10.5,\"at\":{\"en\":{\"every\":1.95,\"walk\":3.35,\"word\":0.5},\"hi\":{\"every\":2.3,\"walk\":4,\"word\":0.35},\"mr\":{\"every\":2.1,\"walk\":3.75,\"word\":0.3},\"or\":{\"every\":1.9,\"walk\":3.8,\"word\":0.4}}},{\"word\":\"RADIO\",\"hindi\":\"रेडियो\",\"length\":17.5,\"at\":{\"en\":{\"on\":0.95,\"songs\":2.95,\"news\":3.75,\"word\":1.4},\"hi\":{\"on\":1.2,\"songs\":3.2,\"news\":4,\"word\":0.95},\"mr\":{\"on\":1,\"songs\":3.55,\"news\":4.6,\"word\":0.55},\"or\":{\"on\":1.5,\"songs\":3.9,\"news\":4.75,\"word\":1.25}},\"yours\":{\"en\":7.6,\"hi\":7.6,\"mr\":7.6,\"or\":7.6},\"game\":{\"cards\":[4,0,3],\"right\":2,\"en\":{\"ask\":\"What do we only listen to?\",\"yes\":\"Yes! The radio!\",\"wrong\":\"Look again!\",\"names\":[\"Letter\",\"Ball\",\"Shoe\",\"Radio\",\"Newspaper\",\"Television\",\"Mobile\",\"Bus\",\"Email\"]},\"hi\":{\"ask\":\"हम सिर्फ़ क्या सुनते हैं?\",\"yes\":\"हाँ! रेडियो!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पत्र\",\"गेंद\",\"जूता\",\"रेडियो\",\"अख़बार\",\"टेलीविज़न\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"mr\":{\"ask\":\"आपण फक्त काय ऐकतो?\",\"yes\":\"हो! रेडिओ!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पत्र\",\"चेंडू\",\"बूट\",\"रेडिओ\",\"वर्तमानपत्र\",\"टेलिव्हिजन\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"or\":{\"ask\":\"ଆମେ କେବଳ କ’ଣ ଶୁଣୁ?\",\"yes\":\"ହଁ! ରେଡିଓ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚିଠି\",\"ବଲ୍\",\"ଜୋତା\",\"ରେଡିଓ\",\"ଖବରକାଗଜ\",\"ଟେଲିଭିଜନ\",\"ମୋବାଇଲ\",\"ବସ୍\",\"ଇମେଲ\"]}}},{\"word\":\"TELEVISION\",\"hindi\":\"टेलीविज़न\",\"length\":18.5,\"at\":{\"en\":{\"on\":0.9,\"news\":2.95,\"stories\":4.1,\"cartoons\":4.8,\"word\":0.9},\"hi\":{\"on\":0.4,\"news\":1.4,\"stories\":2.25,\"cartoons\":3.2,\"word\":0.35},\"mr\":{\"on\":0.3,\"news\":1.4,\"stories\":2.35,\"cartoons\":3.2,\"word\":0.3},\"or\":{\"on\":0.5,\"news\":2.1,\"stories\":2.9,\"cartoons\":3.8,\"word\":0.4}},\"yours\":{\"en\":8.6,\"hi\":8.6,\"mr\":8.6,\"or\":8.6},\"game\":{\"cards\":[5,0,3],\"right\":0,\"en\":{\"ask\":\"Where can we see and hear stories?\",\"yes\":\"Yes! On television!\",\"wrong\":\"Look again!\",\"names\":[\"Letter\",\"Ball\",\"Shoe\",\"Radio\",\"Newspaper\",\"Television\",\"Mobile\",\"Bus\",\"Email\"]},\"hi\":{\"ask\":\"कहानियाँ कहाँ देखते और सुनते हैं?\",\"yes\":\"हाँ! टेलीविज़न पर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पत्र\",\"गेंद\",\"जूता\",\"रेडियो\",\"अख़बार\",\"टेलीविज़न\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"mr\":{\"ask\":\"गोष्टी कुठे बघतो आणि ऐकतो?\",\"yes\":\"हो! टेलिव्हिजनवर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पत्र\",\"चेंडू\",\"बूट\",\"रेडिओ\",\"वर्तमानपत्र\",\"टेलिव्हिजन\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"or\":{\"ask\":\"ଗପ କେଉଁଠି ଦେଖୁ ଓ ଶୁଣୁ?\",\"yes\":\"ହଁ! ଟେଲିଭିଜନରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚିଠି\",\"ବଲ୍\",\"ଜୋତା\",\"ରେଡିଓ\",\"ଖବରକାଗଜ\",\"ଟେଲିଭିଜନ\",\"ମୋବାଇଲ\",\"ବସ୍\",\"ଇମେଲ\"]}}},{\"word\":\"NEWSPAPER\",\"hindi\":\"अख़बार\",\"length\":17,\"at\":{\"en\":{\"sun\":0.45,\"glasses\":1.4,\"paper\":2.2,\"word\":3},\"hi\":{\"sun\":0.4,\"glasses\":1.2,\"paper\":1.9,\"word\":1.9},\"mr\":{\"sun\":0.6,\"glasses\":1.4,\"paper\":2.15,\"word\":2.2},\"or\":{\"sun\":1.2,\"glasses\":2.1,\"paper\":2.75,\"word\":2.8}},\"yours\":{\"en\":7.1,\"hi\":7.1,\"mr\":7.1,\"or\":7.1},\"game\":{\"cards\":[3,4,6],\"right\":1,\"en\":{\"ask\":\"What does Grandma read?\",\"yes\":\"Yes! The newspaper!\",\"wrong\":\"Look again!\",\"names\":[\"Letter\",\"Ball\",\"Shoe\",\"Radio\",\"Newspaper\",\"Television\",\"Mobile\",\"Bus\",\"Email\"]},\"hi\":{\"ask\":\"दादी क्या पढ़ती हैं?\",\"yes\":\"हाँ! अख़बार!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पत्र\",\"गेंद\",\"जूता\",\"रेडियो\",\"अख़बार\",\"टेलीविज़न\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"mr\":{\"ask\":\"आजी काय वाचते?\",\"yes\":\"हो! वर्तमानपत्र!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पत्र\",\"चेंडू\",\"बूट\",\"रेडिओ\",\"वर्तमानपत्र\",\"टेलिव्हिजन\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"or\":{\"ask\":\"ଜେଜେମା କ’ଣ ପଢ଼ନ୍ତି?\",\"yes\":\"ହଁ! ଖବରକାଗଜ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚିଠି\",\"ବଲ୍\",\"ଜୋତା\",\"ରେଡିଓ\",\"ଖବରକାଗଜ\",\"ଟେଲିଭିଜନ\",\"ମୋବାଇଲ\",\"ବସ୍\",\"ଇମେଲ\"]}}},{\"word\":\"COMPUTER\",\"hindi\":\"कंप्यूटर\",\"length\":19,\"at\":{\"en\":{\"write\":1.5,\"send\":3.2,\"reach\":4.7,\"word\":0.8},\"hi\":{\"write\":1.3,\"send\":2.4,\"reach\":4.6,\"word\":0.4},\"mr\":{\"write\":1.5,\"send\":2.1,\"reach\":3,\"word\":0.4},\"or\":{\"write\":1.6,\"send\":3.1,\"reach\":5.9,\"word\":0.4}},\"yours\":{\"en\":9.1,\"hi\":9.1,\"mr\":9.1,\"or\":9.1},\"game\":{\"cards\":[7,0,8],\"right\":2,\"en\":{\"ask\":\"What is there in a second?\",\"yes\":\"Yes! An email!\",\"wrong\":\"Look again!\",\"names\":[\"Letter\",\"Ball\",\"Shoe\",\"Radio\",\"Newspaper\",\"Television\",\"Mobile\",\"Bus\",\"Email\"]},\"hi\":{\"ask\":\"पल भर में क्या पहुँचता है?\",\"yes\":\"हाँ! ईमेल!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पत्र\",\"गेंद\",\"जूता\",\"रेडियो\",\"अख़बार\",\"टेलीविज़न\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"mr\":{\"ask\":\"क्षणात काय पोहोचते?\",\"yes\":\"हो! ईमेल!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पत्र\",\"चेंडू\",\"बूट\",\"रेडिओ\",\"वर्तमानपत्र\",\"टेलिव्हिजन\",\"मोबाइल\",\"बस\",\"ईमेल\"]},\"or\":{\"ask\":\"ପଲକରେ କ’ଣ ପହଞ୍ଚେ?\",\"yes\":\"ହଁ! ଇମେଲ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚିଠି\",\"ବଲ୍\",\"ଜୋତା\",\"ରେଡିଓ\",\"ଖବରକାଗଜ\",\"ଟେଲିଭିଜନ\",\"ମୋବାଇଲ\",\"ବସ୍\",\"ଇମେଲ\"]}}},{\"word\":\"TALKING\",\"hindi\":\"बातचीत\",\"length\":13,\"at\":{\"en\":{\"face\":3.7,\"word\":2.5},\"hi\":{\"face\":3.2,\"word\":4.9},\"mr\":{\"face\":2.95,\"word\":4.6},\"or\":{\"face\":3.1,\"word\":4.7}}},{\"word\":\"COMMUNICATION\",\"hindi\":\"संचार के साधन\",\"length\":12.5,\"at\":{\"en\":{\"names\":[0.45,1.05,1.7,2.5,3,3.75,4.75],\"means\":5.9,\"word\":6.1},\"hi\":{\"names\":[0.3,0.85,1.5,2.15,2.85,3.75,4.45],\"means\":5.3,\"word\":6.1},\"mr\":{\"names\":[0.2,0.9,1.8,2.7,3.7,4.65,5.9],\"means\":7,\"word\":7.5},\"or\":{\"names\":[0.3,0.85,1.75,2.7,3.55,4.5,5.7],\"means\":6.9,\"word\":7.4}}}]}"
       },
       "position": "0 0 0"
     }
@@ -25,11 +29,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s01.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 23500,
       "script": {
         "hi": "हम पत्र लिखते हैं और उसे लेटरबॉक्स में डालते हैं। डाकिया उसे दूर तक पहुँचाता है।",
         "en": "We write a letter and drop it in the post box. The postman takes it far away.",
@@ -38,11 +42,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s02.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 11500,
       "script": {
         "hi": "टेलीफ़ोन पर हम दूर बैठे किसी से बात कर सकते हैं। हैलो नानी!",
         "en": "On the telephone we can talk to someone far away. Hello, Nani!",
@@ -51,11 +55,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s03.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 10500,
       "script": {
         "hi": "मोबाइल फ़ोन हमारे साथ हर जगह जाता है। हम चलते-चलते भी बात कर सकते हैं।",
         "en": "A mobile phone goes everywhere with us. We can talk while we walk.",
@@ -64,11 +68,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s04.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 17500,
       "script": {
         "hi": "दादी रेडियो चलाती हैं। रेडियो पर हम गाने और समाचार सुनते हैं।",
         "en": "Grandma turns on the radio. We listen to songs and news on the radio.",
@@ -77,11 +81,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s05.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 18500,
       "script": {
         "hi": "टेलीविज़न पर हम समाचार, कहानियाँ और कार्टून देख और सुन सकते हैं।",
         "en": "On the television we can see and hear news, stories and cartoons.",
@@ -90,11 +94,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s06.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 17000,
       "script": {
         "hi": "दादी हर सुबह अख़बार में खबरें पढ़ती हैं।",
         "en": "Every morning, Grandma reads the news in the newspaper.",
@@ -103,11 +107,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s07.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 19000,
       "script": {
         "hi": "कंप्यूटर पर हम ईमेल लिखकर भेज सकते हैं। वह पल भर में पहुँच जाता है!",
         "en": "On a computer we can write an email and send it. It reaches in a second!",
@@ -116,11 +120,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s08.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 13000,
       "script": {
         "hi": "और सबसे आसान तरीका: हम आमने-सामने एक-दूसरे से बात करते हैं!",
         "en": "And the easiest way of all: we talk to each other, face to face!",
@@ -129,11 +133,11 @@
       },
       "audio": "gk-ukg-means-of-communication-s09.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 12500,
       "script": {
         "hi": "पत्र, टेलीफ़ोन, मोबाइल, रेडियो, टेलीविज़न, अख़बार और कंप्यूटर। ये हैं संचार के साधन!",
         "en": "Letter, telephone, mobile, radio, television, newspaper and computer. These are the means of communication!",
@@ -142,7 +146,7 @@
       },
       "audio": "gk-ukg-means-of-communication-s10.mp3",
       "show": [
-        "sandeshPlay"
+        "khabarPlay"
       ]
     }
   ]

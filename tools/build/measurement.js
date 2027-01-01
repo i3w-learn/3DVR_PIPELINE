@@ -1,128 +1,105 @@
 #!/usr/bin/env node
 /**
- * Lay the measurement lesson out as a small play on a plain page.
+ * Write "Let us measure" (math-ukg-measurement) and its place: node tools/build/measurement.js writes app/stages/paimana.json and app/lessons/math-ukg-measurement.json.
  *
- *   node tools/build/measurement.js   writes app/stages/naapmanch.json and
- *                                  app/lessons/math-ukg-measurement.json
+ * The lesson is one play, `paimana` (app/src/builders/paimana.js; paimana: a measure): a corner of a village market in the morning. A girl and her grandfather, the carpenter, measure what is there, and all
+ * of it is true: five of her spans are the table, three of his are the same table, six of her feet are the mat, the plank is the ruler's hundred, four apples are the melon, four cups are the jug.
  *
- * The lesson was first laid out in front of a market row
- * (app/stages/naapbazaar.json, still there): the table, the durrie and the
- * balance were small things among shops.
- *
- * One girl does every measuring with her own body on one low stand close to
- * the child, and every number the voice counts is one thing seen: a hand put
- * down, a foot put down, an apple on the pan, a cup poured. What is seen, and
- * WHEN (for each of the four languages), is app/src/builders/naapkhel.js.
- *
- * The words are what the lesson has always said, so the clips
- * (math-ukg-measurement-s01.mp3 …) still belong to them. English and Hindi are
- * here (`say`); Marathi and Odia come from raw/translations/.
+ * What is said is what it always was, so every line keeps its clip. English and Hindi are here (`say`), Marathi and Odia come from raw/translations/. The second of every word that something happens at, in
+ * each of the four languages, is in tools/build/measurement-times.json (measured on the clips). No step is ever shorter than it was (`least`).
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
-const LESSON = 'math-ukg-measurement';
-const STAGE = 'naapmanch';
-const PAGE = '#cfe9ea';
-/** Where a step's name stands: its foot, and the Hindi word under it (`card` is the height of the field it is written in; the letters are under half of it). */
-const SIGN = { x: -1.3, y: 2.5, z: -2.35, letters: 0.19, card: 0.48, gap: 0.035 };
-/** On the mat she walks right under the name: there it stands higher, and a little nearer the middle so the headset's lens keeps it whole. */
-const OVER = { act: 'steps', x: 0.35, y: 0.3 };
-/** The Hindi word's colour. It has no card behind it. */
-const INK = '#22303c';
+const LESSON = 'math-ukg-measurement', STAGE = 'paimana', TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'build', 'measurement-times.json'), 'utf8'));
 
+/** What is done, what is written, what is said, how long the step was at least (seconds). */
 const STEPS = [
   {
-    act: 'hello', word: 'MEASURE', hindi: 'नापना', length: 10500,
+    act: 'hello', word: 'MEASURE', hindi: 'नापना', least: 10.5,
     say: { en: 'Hello kids! Today we will measure things. How long is it? How heavy is it? How much does it hold?', hi: 'नमस्ते बच्चो! आज हम चीज़ें नापेंगे। यह कितना लंबा है? कितना भारी है? इसमें कितना आता है?' },
   },
   {
-    act: 'span', word: 'SPAN', hindi: 'बित्ता', length: 13000,
+    act: 'span', word: 'SPAN', hindi: 'बित्ता', least: 13.0,
     say: { en: 'We can measure with our hand. This is a hand span. One. Two. Three. Four. Five. The table is five spans long!', hi: 'हम अपने हाथ से नाप सकते हैं। इसे बित्ता कहते हैं। एक। दो। तीन। चार। पाँच। मेज़ पाँच बित्ते लंबी है!' },
   },
   {
-    act: 'steps', word: 'STEPS', hindi: 'कदम', length: 10500,
+    act: 'steps', word: 'STEPS', hindi: 'कदम', least: 10.5,
     say: { en: 'We can measure with our feet too. One. Two. Three. Four. Five. Six. The mat is six steps long!', hi: 'हम अपने पैरों से भी नाप सकते हैं। एक। दो। तीन। चार। पाँच। छह। चटाई छह कदम लंबी है!' },
   },
   {
-    act: 'ruler', word: 'RULER', hindi: 'स्केल', length: 12000,
+    act: 'ruler', word: 'RULER', hindi: 'स्केल', least: 12.0,
     say: { en: 'But hands and feet are not the same for everyone. So we use a ruler. The plank is one metre long!', hi: 'पर सबके हाथ-पैर एक जैसे नहीं होते। इसलिए हम स्केल से नापते हैं। यह तख़्ता एक मीटर लंबा है!' },
   },
   {
-    act: 'balance', word: 'BALANCE', hindi: 'तराज़ू', length: 12000,
+    act: 'balance', word: 'BALANCE', hindi: 'तराज़ू', least: 12.0,
     say: { en: 'This is a balance. The melon is heavy, so its side goes down. The feather is light, so its side goes up.', hi: 'यह तराज़ू है। तरबूज़ भारी है, इसलिए उसका पलड़ा नीचे जाता है। पंख हल्का है, इसलिए उसका पलड़ा ऊपर रहता है।' },
   },
   {
-    act: 'weigh', word: 'WEIGH', hindi: 'तौलना', length: 15500,
+    act: 'weigh', word: 'WEIGH', hindi: 'तौलना', least: 15.5,
     say: { en: 'How many apples weigh the same as the melon? One. Two. Three. Four. Now both sides are level. The melon weighs as much as four apples!', hi: 'कितने सेब तरबूज़ के बराबर तुलेंगे? एक। दो। तीन। चार। अब दोनों पलड़े बराबर हैं। तरबूज़ चार सेब के बराबर भारी है!' },
   },
   {
-    act: 'cups', word: 'CUPS', hindi: 'कप', length: 14500,
+    act: 'cups', word: 'CUPS', hindi: 'कप', least: 14.5,
     say: { en: 'How much water does the jug hold? Let us fill it cup by cup. One. Two. Three. Four. The jug holds four cups of water!', hi: 'जग में कितना पानी आता है? चलो इसे कप से भरें। एक। दो। तीन। चार। जग में चार कप पानी आता है!' },
   },
   {
-    act: 'bye', word: 'MEASURE', hindi: 'नापना', length: 13000,
+    act: 'bye', word: 'MEASURE', hindi: 'नापना', least: 13.0,
     say: { en: 'Spans, steps and a ruler tell us how long. A balance tells us how heavy. Cups tell us how much. Well done, kids!', hi: 'बित्ता, कदम और स्केल बताते हैं कि कितना लंबा। तराज़ू बताता है कि कितना भारी। कप बताते हैं कि कितना आता है। शाबाश बच्चो!' },
   },
 ];
-const acts = STEPS.map((s) => s.act).join(' ');
+
+/**
+ * The questions, written only, never spoken: after the words of a step, how much longer it then is, and its rounds. A card shows a thing of the lesson (`pic`) or a number (`n`); `right`: which one it is.
+ * All their words, in all four languages, are in this one table.
+ */
+const ASK = {
+  same: { en: 'What is always the same?', hi: 'हमेशा एक जैसा क्या है?', mr: 'नेहमी सारखे काय असते?', or: 'ସବୁବେଳେ ସମାନ କ\'ଣ?' },
+  heavy: { en: 'Which is heavy?', hi: 'भारी क्या है?', mr: 'जड काय आहे?', or: 'କେଉଁଟି ଓଜନିଆ?' },
+  light: { en: 'Which is light?', hi: 'हल्का क्या है?', mr: 'हलके काय आहे?', or: 'କେଉଁଟି ହାଲୁକା?' },
+  apples: { en: 'How many apples?', hi: 'कितने सेब?', mr: 'किती सफरचंदे?', or: 'କେତୋଟି ସେଓ?' },
+  cups: { en: 'How many cups?', hi: 'कितने कप?', mr: 'किती कप?', or: 'କେତେ କପ?' },
+};
+const GAMES = {
+  ruler: { more: 9.5, rounds: [{ ask: ASK.same, cards: [{ pic: 'hand' }, { pic: 'ruler' }, { pic: 'foot' }], right: 1 }] },
+  balance: { more: 16.5, rounds: [{ ask: ASK.heavy, cards: [{ pic: 'melon' }, { pic: 'feather' }], right: 0 }, { ask: ASK.light, cards: [{ pic: 'apple' }, { pic: 'feather' }, { pic: 'melon' }], right: 1 }] },
+  weigh: { more: 9.5, rounds: [{ ask: ASK.apples, cards: [{ n: 3 }, { n: 4 }, { n: 5 }], right: 1 }] },
+  cups: { more: 9.5, rounds: [{ ask: ASK.cups, cards: [{ n: 4 }, { n: 2 }, { n: 5 }], right: 0 }] },
+};
+/** A number of this lesson must be right on its cards too. */
+for (const [act, want] of [['weigh', 4], ['cups', 4]]) { const r = GAMES[act].rounds[0]; if (r.cards[r.right].n !== want) throw new Error(`the right card of ${act} is not ${want}`); }
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the measurement lesson is played on: one calm pale blue-green all round (app/src/builders/studio.js) and nothing in it. The lesson itself stands one low wide stand on it with a pale round of light behind, ' +
-    'and brings out only the things of the step. The play is app/src/builders/naapkhel.js. WRITTEN BY tools/build/measurement.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.42, _comment: 'Low: kept for a little shine on the melon and the pans; a bright sky washes the colours out.' },
-  sun: { position: '-4 7.5 6', color: '#fff4e2', intensity: 1.35, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light and every shadow falls back and to the right.' },
-  light: { sky: '#fffaf2', ground: '#e6efe6', intensity: 0.66 },
-  shadows: true,
-  shadow: { extent: 5, mapSize: 3072, centre: '0 0 -1.9', contact: 0.3, contactLift: 0.012, _comment: 'Everything is within two metres of the stand, so the shadow picture is stretched over a small box and its edges are sharp.' },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [{ build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#4d7a7c', strength: 0.25 } }],
+  _comment: 'A corner of a village market in the morning, for measuring. All that is seen is the lesson\'s own (app/src/builders/paimana.js and its helpers); its sun goes with the play. WRITTEN BY tools/build/measurement.js: change the place there, not here.',
+  sky: { hdri: 'chowk.jpg', intensity: 0.55, _comment: 'A town square in morning light, painted for this project: only for the soft light from all round and the shine in eyes, brass, glass and water.' },
+  sun: { position: '-4.2 3.25 3.3', color: '#ffd296', intensity: 3.1, _comment: 'Low and golden, from the left behind the child; the play sets it.' },
+  light: { sky: '#d3e0f4', ground: '#b08a62', intensity: 0.85 },
+  fog: { color: '#d8c6a2', near: 24, far: 95 },
+  shadows: true, shadow: { extent: 1.42, mapSize: 2048, centre: '0 0.7 -1.4', contact: 0 }, start: { position: '0 1.2 0', facing: 0 }, props: [],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+/** key, text, Hindi letters: every word and figure that is written. */
+const words = [...STEPS.slice(0, 7).flatMap((s) => [[`w${s.act}`, s.word, false], [`v${s.act}`, s.hindi, true]]), ...[1, 2, 3, 4, 5, 6].map((n) => [`n${n}`, String(n), false])];
+const plan = { eye: 1.2, words, steps: STEPS.map(({ act, least }) => ({ act, word: act === 'bye' ? 'hello' : act, at: TIMES[act], long: least, length: Math.round(10 * (least + (GAMES[act]?.more ?? 0))) / 10, ...(GAMES[act] ? { rounds: GAMES[act].rounds } : {}) })) };
 
-const play = {
-  id: 'naapPlay', build: 'naapkhel', contact: false, position: '0 0 0',
-  params: { acts, names: STEPS.map((s) => s.word).join('|'), sign: at(SIGN.x, SIGN.y, SIGN.z), letters: SIGN.letters, over: `${OVER.act} ${OVER.x} ${OVER.y}` },
-};
-const objects = [play];
-const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
-const cards = new Map();
-for (const s of STEPS) {
-  const up = s.act === OVER.act ? OVER : { x: 0, y: 0 };
-  if (!cards.has(s.hindi)) {
-    const id = `hindi${s.act[0].toUpperCase()}${s.act.slice(1)}`;
-    cards.set(s.hindi, id);
-    objects.push({
-      id, build: 'glyph', contact: false, castShadow: false, arrive: 'pop',
-      // `lead` in the word's own colour changes nothing to be seen, but has every word written by the browser, so all are one size.
-      params: { char: s.hindi, height: SIGN.card, bare: true, ink: INK, lead: INK },
-      position: at(Math.round((SIGN.x + up.x) * 1000) / 1000, Math.round((SIGN.y + up.y - SIGN.gap - SIGN.card) * 1000) / 1000, SIGN.z),
-    });
-  }
-  step(s.say, s.length, { show: [play.id, cards.get(s.hindi)] });
-}
-
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
+const { steps, add } = stepsFor(LESSON, await loadTables(), old), play = { id: 'paimanaPlay', build: 'paimana', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+STEPS.forEach(({ say }, i) => add(say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-ukg-measurement'),
   notes:
-    'Measurement as a small play on a plain page (app/stages/naapmanch.json): measuring is something a child DOES, so one built girl does all of it on one low stand, and each number counted is one thing seen. ' +
-    'The three questions come in small (plank and ruler, balance, jug and cup); her spread hand goes five times along the front of a table that is exactly five spans long; she walks heel to toe along a mat of exactly six feet; ' +
-    'her mother\'s hand needs three spans where hers needs five, so a ruler is laid along a plank that it fits end to end; a melon sinks one pan of a balance and a feather rides up on the other; four apples, side by side in one row, bring the beam level; ' +
-    'standing beside it, she fills a clear jug with four cups, mark by mark; and the three questions are lit again, one by one. The plank and ruler are drawn larger than a metre, as everything here is drawn larger than life, so that they can be read. ' +
-    'The English names and all the numbers are drawn by the play, because they come at a different second in each language (`CUES` in app/src/builders/naapkhel.js, read off the pauses in the clips); the Hindi words are objects here. ' +
-    'The words are what the lesson has always said, so the clips are the old ones. Covers the sheet\'s UKG Maths "Measurement". Words and layout come from tools/build/measurement.js: change them there.',
-  objects,
-  steps,
+    'A corner of a village market in the morning (app/stages/paimana.json, app/src/builders/paimana.js). A girl and her grandfather, the carpenter, measure what is there, and everything is true: five spans of her hand fill the table from edge to edge and a print of light stays of each, '
+    + 'three of his fill the same table; six of her feet, heel to toe, fill the mat; the ruler lies on the plank from 0 to 100; a small round watermelon pulls one pan of a brass balance down, a feather leaves the other up, and four apples bring the beam level; four cups of water fill a glass jug mark by mark. '
+    + 'The film calls it a melon in English and a watermelon in the other three languages: it is a small watermelon. After steps 4 to 7 a short question is written, never spoken, with pictures of the lesson\'s own things. '
+    + 'The words are what the lesson has always said, so the clips are the old ones. Covers the sheet\'s UKG Maths "Measurement". Words, questions and layout come from tools/build/measurement.js, times from tools/build/measurement-times.json: change them there.',
+  objects: [play], steps,
 };
-await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);
+for (const [i, s] of steps.entries()) { const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || before.audio !== s.audio)) throw new Error(`step ${i + 1} would change what is said`); if (s.duration < STEPS[i].least * 1000 - 1) throw new Error(`step ${i + 1} would be shorter than it was`); }
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.reduce((s, x) => s + x.duration, 0) / 1000} s); app/stages/${STAGE}.json`);

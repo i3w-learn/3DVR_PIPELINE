@@ -1,260 +1,86 @@
 #!/usr/bin/env node
 /**
- * Lay out the land-and-water-forms lesson: a big toy model of the land, seen
- * from the wall of a toy fort.
+ * Lays out "Land and water": a girl and her grandfather stand with the child on an old fort, high on a hill, and look at the land and the water all round.
  *
- *   node tools/build/landforms.js   writes app/stages/dhartinaksha.json
- *                                   and app/lessons/gk-ukg-land-water-forms.json
+ *   node tools/build/landforms.js     writes app/stages/nazara.json and app/lessons/gk-ukg-land-water-forms.json
  *
- * The place is one plain sky-blue page (app/src/builders/studio.js). In front
- * of the child is one model like a relief map on a sloping table: mountains
- * at the back in the middle, hills to the right, the desert at the far right,
- * the plain down in front, a river from the mountains to the sea, a lake, the
- * sea on the left with an island, and the deep blue ocean beyond it. That is
- * where the voice says each of them is.
+ * Straight ahead, far off, the snow mountains; to the right hills, and far to the right a desert; before the fort a plain with fields; a river from the snow through the plain to the sea on the left; beside it a lake; in
+ * the sea an island; and far out the ocean. On a flat screen the view turns to each and comes nearer; in a headset the view never
+ * moves, the land is turned round the fort in the dark between two steps. After hill, desert, lake, island and ocean one question with photographs of this land.
  *
- * A step names one form. Its place on the model lights up and rises, and a
- * big copy of it comes out and stands near the child with its word, and does
- * what the voice says: the mountain grows and snow settles on it, the plain
- * stretches wide and a farmer's crops spring up, a camel walks over the sand,
- * a light runs down the river to the sea, the land lights up all round the
- * lake and the water all round the island, the sea's waves spread and the
- * ocean's spread wider. In the last step the land turns gold, one form at a
- * time as it is named, and the water blue. All of it is drawn and moved by
- * app/src/builders/bhoomimodel.js.
- *
- * It was a real-looking view from a stone bastion (app/stages/burjnazara.json,
- * app/src/builders/landforms.js, both still there): each form was a small far
- * piece of a photographed-looking land, and an arrow pointed at it.
- *
- * THE WORDS ARE FIXED: the clips are recorded and cannot be made again. The
- * four languages say each word at a different second, so TIMES below has a
- * table for each, read off the clips (where each burst of sound starts).
- *
- * The words are written HERE, in English and Hindi (`say`); Marathi and Odia
- * come from raw/translations/. A clip is named after its step
- * (gk-ukg-land-water-forms-s04.mp3).
+ * THE WORDS ARE FIXED: the clips are recorded and cannot be made again, and no step may be shorter than it was. When a word is said, in each language, stands in tools/build/landwater-times.json. The place and the people:
+ * app/src/builders/nazara.js and its helpers. The land itself: nazara-plan.js (where all lies), nazara-bhoomi.js (rain and rivers cut it), nazara-rang.js (what it is made of), nazara-chitra.js (the picture from the fort),
+ * nazara-tat.js (shores and the river's way), nazara-patthar.js (sky, stone, and the finished files), nazara-cards.js (the photographs on the cards); run in this order after a change.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { SPACING, letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
+import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { n3 } from '../lib/shelf.js';
 
-const LESSON = 'gk-ukg-land-water-forms';
-const STAGE = 'dhartinaksha';
-/** The page: one soft sky colour, a little deeper than the snow and the foam. */
-const PAGE = '#b7ddf5';
+const LESSON = 'gk-ukg-land-water-forms', STAGE = 'nazara', LANGS = ['en', 'hi', 'mr', 'or'];
+const TIMES = JSON.parse(await fs.readFile(new URL('./landwater-times.json', import.meta.url), 'utf8'));
+/** The second at which the longest of the four recordings of a step ends. */
+const SAID = [10.1, 8.4, 8.8, 9.1, 12.2, 7.7, 8.3, 10.0, 8.9, 9.9, 12.0];
 
-/** When each word is said, in seconds from the start of the step, in each language. */
-const TIMES = {
-  hello: {
-    en: { land: 5.5, water: 6.6 }, hi: { land: 7.3, water: 8.0 }, mr: { land: 8.0, water: 9.0 }, or: { land: 8.0, water: 8.9 },
-  },
-  mountain: {
-    en: { look: 0.4, name: 1.3, high: 3.3, snow: 5.2 }, hi: { look: 0.3, name: 0.7, high: 3.4, snow: 5.8 },
-    mr: { look: 0.2, name: 0.8, high: 3.0, snow: 6.4 }, or: { look: 0.3, name: 0.9, high: 2.7, snow: 5.5 },
-  },
-  hill: {
-    en: { look: 0.6, name: 1.9, small: 4.3 }, hi: { look: 0.3, name: 1.8, small: 5.3 }, mr: { look: 0.3, name: 1.9, small: 7.1 }, or: { look: 0.3, name: 2.6, small: 6.1 },
-  },
-  plain: {
-    en: { look: 0.4, name: 1.5, flat: 3.0, farm: 4.7, crop: 5.2 }, hi: { look: 0.3, name: 1.1, flat: 3.0, farm: 5.2, crop: 6.1 },
-    mr: { look: 0.2, name: 1.2, flat: 3.5, farm: 6.8, crop: 7.5 }, or: { look: 0.3, name: 1.4, flat: 3.8, farm: 6.2, crop: 7.2 },
-  },
-  desert: {
-    en: { look: 0.6, name: 2.3, water: 5.1, camel: 6.5 }, hi: { look: 0.4, name: 2.3, water: 5.7, camel: 7.5 },
-    mr: { look: 0.3, name: 2.6, water: 6.5, camel: 8.6 }, or: { look: 0.3, name: 3.3, water: 7.1, camel: 9.0 },
-  },
-  river: {
-    en: { look: 0.3, name: 0.8, from: 2.2, across: 3.9, sea: 5.3, done: 6.5 }, hi: { look: 0.2, name: 0.6, from: 2.6, across: 4.1, sea: 5.5, done: 6.7 },
-    mr: { look: 0.2, name: 0.5, from: 2.4, across: 4.1, sea: 5.9, done: 7.2 }, or: { look: 0.2, name: 0.6, from: 2.4, across: 3.9, sea: 5.3, done: 6.8 },
-  },
-  lake: {
-    en: { look: 0.3, name: 0.9, water: 2.0, round: 2.9, boat: 4.5 }, hi: { look: 0.2, name: 0.6, water: 3.3, round: 1.6, boat: 4.9 },
-    mr: { look: 0.2, name: 0.5, water: 3.7, round: 1.8, boat: 5.4 }, or: { look: 0.2, name: 0.6, water: 4.1, round: 1.8, boat: 5.8 },
-  },
-  sea: {
-    en: { look: 0.5, name: 2.0, big: 3.3, salty: 5.0, boats: 6.3 }, hi: { look: 0.3, name: 2.2, big: 3.7, salty: 5.4, boats: 6.9 },
-    mr: { look: 0.3, name: 2.0, big: 3.5, salty: 6.0, boats: 7.7 }, or: { look: 0.3, name: 2.4, big: 4.3, salty: 6.7, boats: 8.0 },
-  },
-  island: {
-    en: { look: 0.3, name: 0.9, land: 2.0, round: 2.8, house: 4.6 }, hi: { look: 0.2, name: 0.6, land: 3.5, round: 1.7, house: 5.3 },
-    mr: { look: 0.2, name: 0.5, land: 3.6, round: 1.6, house: 5.2 }, or: { look: 0.2, name: 0.6, land: 3.8, round: 1.7, house: 5.6 },
-  },
-  ocean: {
-    en: { look: 0.5, name: 2.0, big: 4.2, ship: 6.5 }, hi: { look: 0.3, name: 1.5, big: 4.7, ship: 7.0 }, mr: { look: 0.3, name: 1.7, big: 4.9, ship: 7.2 }, or: { look: 0.3, name: 2.0, big: 5.2, ship: 7.0 },
-  },
-  all: {
-    en: { mountain: 0.4, hill: 1.2, plain: 1.85, desert: 2.45, island: 3.1, saysLand: 3.7, river: 4.7, lake: 5.3, sea: 6.1, ocean: 6.75, saysWater: 7.3, well: 8.3 },
-    hi: { mountain: 0.3, hill: 0.8, plain: 1.45, desert: 2.25, island: 3.4, saysLand: 4.05, river: 5.15, lake: 6.45, sea: 7.65, ocean: 8.3, saysWater: 9.1, well: 10.6 },
-    mr: { mountain: 0.2, hill: 0.85, plain: 1.45, desert: 2.25, island: 3.3, saysLand: 3.8, river: 5.1, lake: 5.9, sea: 6.75, ocean: 7.6, saysWater: 8.6, well: 9.8 },
-    or: { mountain: 0.3, hill: 1.15, plain: 1.95, desert: 3.0, island: 4.0, saysLand: 4.8, river: 5.85, lake: 6.5, sea: 7.0, ocean: 7.9, saysWater: 9.1, well: 10.05 },
-  },
-};
-
-/** The land's words are in one warm colour and the water's in one blue, from the first step to the last. */
-const LAND = '#d4581c', WATER = '#1561c4', AND = '#4a5568';
-const TITLE = { rows: [[['LAND', LAND], ['AND', AND]], [['WATER', WATER]]], hindi: 'ज़मीन और पानी' };
-const one = (word, colour, hindi) => ({ rows: [[[word, colour]]], hindi, on: 'name' });
-
-/** The steps, in order: what each one acts, its words (each comes at a word of TIMES), and what is said. */
+/** The steps, in order: what each acts, its word, the least time it may take (milliseconds), and what is said. */
 const STEPS = [
-  {
-    act: 'hello', length: 9500,
-    words: [{ ...TITLE, on: 'land' }],
-    say: {
-      en: 'Hello kids! We are standing on an old fort, high up on a hill. Look at the land and the water all around us!',
-      hi: 'नमस्ते बच्चो! हम पहाड़ी पर बने एक पुराने किले पर खड़े हैं। देखो, हमारे चारों ओर ज़मीन और पानी!',
-    },
-  },
-  {
-    act: 'mountain', length: 9000,
-    words: [one('MOUNTAIN', LAND, 'पहाड़')],
-    say: {
-      en: 'Far away are the mountains. A mountain is very, very high. Its top is covered with snow.',
-      hi: 'दूर पहाड़ हैं। पहाड़ बहुत, बहुत ऊँचा होता है। उसकी चोटी बर्फ़ से ढकी है।',
-    },
-  },
-  {
-    act: 'hill', length: 9000,
-    words: [one('HILL', LAND, 'पहाड़ी')],
-    say: {
-      en: 'Look to the right. These are hills. A hill is high land too, but smaller than a mountain.',
-      hi: 'दाईं ओर देखो। ये पहाड़ियाँ हैं। पहाड़ी भी ऊँची ज़मीन है, पर पहाड़ से छोटी।',
-    },
-  },
-  {
-    act: 'plain', length: 9000,
-    words: [one('PLAIN', LAND, 'मैदान')],
-    say: {
-      en: 'Down in front of us is a plain. The land is flat and wide. Farmers grow crops here.',
-      hi: 'हमारे सामने नीचे मैदान है। यहाँ ज़मीन समतल और चौड़ी है। किसान यहाँ फ़सल उगाते हैं।',
-    },
-  },
-  {
-    act: 'desert', length: 11000,
-    words: [one('DESERT', LAND, 'रेगिस्तान')],
-    say: {
-      en: 'Now look far to the right. This is a desert. It is dry and sandy, with very little water. A camel walks on the sand.',
-      hi: 'अब दूर दाईं ओर देखो। यह रेगिस्तान है। यह सूखा और रेतीला है, यहाँ पानी बहुत कम है। ऊँट रेत पर चलता है।',
-    },
-  },
-  {
-    act: 'river', length: 9500,
-    words: [one('RIVER', WATER, 'नदी')],
-    say: {
-      en: 'This is a river. Its water flows from the mountains, across the plain, all the way to the sea.',
-      hi: 'यह नदी है। इसका पानी पहाड़ों से निकलकर, मैदान से होते हुए, समुद्र तक बहता है।',
-    },
-  },
-  {
-    act: 'lake', length: 9000,
-    words: [one('LAKE', WATER, 'झील')],
-    say: {
-      en: 'This is a lake. It is water with land all around it. A boat floats on it.',
-      hi: 'यह झील है। इसके चारों ओर ज़मीन है, और बीच में पानी। इस पर एक नाव तैर रही है।',
-    },
-  },
-  {
-    act: 'sea', length: 10000,
-    words: [one('SEA', WATER, 'समुद्र')],
-    say: {
-      en: 'Now look to the left. This is the sea. It is very big, and its water is salty. Boats sail on it.',
-      hi: 'अब बाईं ओर देखो। यह समुद्र है। यह बहुत बड़ा है, और इसका पानी खारा है। इस पर नावें चलती हैं।',
-    },
-  },
-  {
-    act: 'island', length: 9000,
-    words: [one('ISLAND', LAND, 'द्वीप')],
-    say: {
-      en: 'This is an island. It is land with water all around it. A lighthouse stands on it.',
-      hi: 'यह द्वीप है। इसके चारों ओर पानी है, और बीच में ज़मीन। इस पर एक प्रकाश-स्तंभ खड़ा है।',
-    },
-  },
-  {
-    act: 'ocean', length: 10500,
-    words: [one('OCEAN', WATER, 'महासागर')],
-    say: {
-      en: 'Far, far away, the sea becomes an ocean. An ocean is the biggest water of all. Big ships cross it.',
-      hi: 'बहुत दूर, समुद्र महासागर बन जाता है। महासागर सबसे बड़ा जल है। बड़े जहाज़ उसे पार करते हैं।',
-    },
-  },
-  {
-    act: 'all', length: 12000,
-    words: [{ ...one('LAND', LAND, 'ज़मीन'), on: 'saysLand', off: 'river' }, { ...one('WATER', WATER, 'पानी'), on: 'saysWater', off: 'well' }, { ...TITLE, on: 'well' }],
-    say: {
-      en: 'Mountains, hills, plains, deserts and islands are land. Rivers, lakes, seas and oceans are water. Well done, kids!',
-      hi: 'पहाड़, पहाड़ी, मैदान, रेगिस्तान और द्वीप ज़मीन हैं। नदी, झील, समुद्र और महासागर पानी हैं। शाबाश बच्चो!',
-    },
-  },
+  { act: 'hello', word: 'LAND AND WATER', hindi: 'ज़मीन और पानी', length: 11500, say: { en: "Hello kids! We are standing on an old fort, high up on a hill. Look at the land and the water all around us!", hi: "नमस्ते बच्चो! हम पहाड़ी पर बने एक पुराने किले पर खड़े हैं। देखो, हमारे चारों ओर ज़मीन और पानी!" } },
+  { act: 'mountain', word: 'MOUNTAIN', hindi: 'पहाड़', length: 10000, say: { en: "Far away are the mountains. A mountain is very, very high. Its top is covered with snow.", hi: "दूर पहाड़ हैं। पहाड़ बहुत, बहुत ऊँचा होता है। उसकी चोटी बर्फ़ से ढकी है।" } },
+  { act: 'hill', word: 'HILL', hindi: 'पहाड़ी', length: 10500, say: { en: "Look to the right. These are hills. A hill is high land too, but smaller than a mountain.", hi: "दाईं ओर देखो। ये पहाड़ियाँ हैं। पहाड़ी भी ऊँची ज़मीन है, पर पहाड़ से छोटी।" } },
+  { act: 'plain', word: 'PLAIN', hindi: 'मैदान', length: 10500, say: { en: "Down in front of us is a plain. The land is flat and wide. Farmers grow crops here.", hi: "हमारे सामने नीचे मैदान है। यहाँ ज़मीन समतल और चौड़ी है। किसान यहाँ फ़सल उगाते हैं।" } },
+  { act: 'desert', word: 'DESERT', hindi: 'रेगिस्तान', length: 13500, say: { en: "Now look far to the right. This is a desert. It is dry and sandy, with very little water. A camel walks on the sand.", hi: "अब दूर दाईं ओर देखो। यह रेगिस्तान है। यह सूखा और रेतीला है, यहाँ पानी बहुत कम है। ऊँट रेत पर चलता है।" } },
+  { act: 'river', word: 'RIVER', hindi: 'नदी', water: true, length: 9500, say: { en: "This is a river. Its water flows from the mountains, across the plain, all the way to the sea.", hi: "यह नदी है। इसका पानी पहाड़ों से निकलकर, मैदान से होते हुए, समुद्र तक बहता है।" } },
+  { act: 'lake', word: 'LAKE', hindi: 'झील', water: true, length: 10000, say: { en: "This is a lake. It is water with land all around it. A boat floats on it.", hi: "यह झील है। इसके चारों ओर ज़मीन है, और बीच में पानी। इस पर एक नाव तैर रही है।" } },
+  { act: 'sea', word: 'SEA', hindi: 'समुद्र', water: true, length: 11500, say: { en: "Now look to the left. This is the sea. It is very big, and its water is salty. Boats sail on it.", hi: "अब बाईं ओर देखो। यह समुद्र है। यह बहुत बड़ा है, और इसका पानी खारा है। इस पर नावें चलती हैं।" } },
+  { act: 'island', word: 'ISLAND', hindi: 'द्वीप', length: 10500, say: { en: "This is an island. It is land with water all around it. A lighthouse stands on it.", hi: "यह द्वीप है। इसके चारों ओर पानी है, और बीच में ज़मीन। इस पर एक प्रकाश-स्तंभ खड़ा है।" } },
+  { act: 'ocean', word: 'OCEAN', hindi: 'महासागर', water: true, length: 11500, say: { en: "Far, far away, the sea becomes an ocean. An ocean is the biggest water of all. Big ships cross it.", hi: "बहुत दूर, समुद्र महासागर बन जाता है। महासागर सबसे बड़ा जल है। बड़े जहाज़ उसे पार करते हैं।" } },
+  { act: 'all', word: 'LAND AND WATER', hindi: 'ज़मीन और पानी', length: 13500, say: { en: "Mountains, hills, plains, deserts and islands are land. Rivers, lakes, seas and oceans are water. Well done, kids!", hi: "पहाड़, पहाड़ी, मैदान, रेगिस्तान और द्वीप ज़मीन हैं। नदी, झील, समुद्र और महासागर पानी हैं। शाबाश बच्चो!" } },
 ];
 
-const font = await loadFont();
-const tables = await loadTables();
-
-/* ------------------------------------------------------------ the place -- */
+/** A question takes this long: the cards rise, a child looks and chooses (about four seconds), the right one lights by itself. */
+const PLAY = 1.35 + 4.0 + 4.5;
+/** What is on the sheet of pictures (tools/build/nazara-cards.js), in its order. */
+const CARDS = ['mountain', 'hill', 'plain', 'desert', 'river', 'lake', 'sea', 'island', 'ocean'];
+/** The questions, by the number of the step. `cards`: from the left; `right`: which of them it is; `from`: the second at which it is asked. Every sentence is written on the screen, never spoken. */
+const GAME = {
+  names: { en: ['Mountain', 'Hill', 'Plain', 'Desert', 'River', 'Lake', 'Sea', 'Island', 'Ocean'], hi: ['पहाड़', 'पहाड़ी', 'मैदान', 'रेगिस्तान', 'नदी', 'झील', 'समुद्र', 'द्वीप', 'महासागर'], mr: ['पर्वत', 'टेकडी', 'मैदान', 'वाळवंट', 'नदी', 'तलाव', 'समुद्र', 'बेट', 'महासागर'], or: ['ପର୍ବତ', 'ପାହାଡ଼', 'ସମତଳ', 'ମରୁଭୂମି', 'ନଦୀ', 'ହ୍ରଦ', 'ସମୁଦ୍ର', 'ଦ୍ୱୀପ', 'ମହାସାଗର'] },
+  wrong: { en: 'Look again!', hi: 'फिर से देखो!', mr: 'पुन्हा बघा!', or: 'ପୁଣି ଦେଖ!' },
+  3: { from: 9.1, cards: ['hill', 'mountain'], right: 1, ask: { en: 'Which one is higher?', hi: 'कौन ज़्यादा ऊँचा है?', mr: 'जास्त उंच कोण?', or: 'କିଏ ଅଧିକ ଉଚ୍ଚ?' }, yes: { en: 'Yes! The mountain!', hi: 'हाँ! पहाड़!', mr: 'हो! पर्वत!', or: 'ହଁ! ପର୍ବତ!' } },
+  5: { from: 12.5, cards: ['lake', 'desert'], right: 1, ask: { en: 'Where does the camel walk?', hi: 'ऊँट कहाँ चलता है?', mr: 'उंट कुठे चालतो?', or: 'ଓଟ କେଉଁଠି ଚାଲେ?' }, yes: { en: 'Yes! In the desert!', hi: 'हाँ! रेगिस्तान में!', mr: 'हो! वाळवंटात!', or: 'ହଁ! ମରୁଭୂମିରେ!' } },
+  7: { from: 8.6, cards: ['lake', 'river'], right: 0, ask: { en: 'Which one is the lake?', hi: 'झील कौन सी है?', mr: 'तलाव कोणता?', or: 'ହ୍ରଦ କେଉଁଟି?' }, yes: { en: 'Yes! The lake!', hi: 'हाँ! झील!', mr: 'हो! तलाव!', or: 'ହଁ! ହ୍ରଦ!' } },
+  9: { from: 9.2, cards: ['lake', 'island'], right: 1, ask: { en: 'Where is the island?', hi: 'द्वीप कहाँ है?', mr: 'बेट कुठे आहे?', or: 'ଦ୍ୱୀପ କେଉଁଠି?' }, yes: { en: 'Yes! The island!', hi: 'हाँ! द्वीप!', mr: 'हो! बेट!', or: 'ହଁ! ଦ୍ୱୀପ!' } },
+  10: { from: 10.2, cards: ['ocean', 'river', 'lake'], right: 0, ask: { en: 'Which water is the biggest?', hi: 'सबसे बड़ा जल कौन सा है?', mr: 'सर्वात मोठं पाणी कोणतं?', or: 'ସବୁଠାରୁ ବଡ଼ ଜଳ କେଉଁଟି?' }, yes: { en: 'Yes! The ocean!', hi: 'हाँ! महासागर!', mr: 'हो! महासागर!', or: 'ହଁ! ମହାସାଗର!' } },
+};
+const gameOf = (n) => { const g = GAME[n]; return g ? { yours: Object.fromEntries(LANGS.map((l) => [l, g.from])), game: { cards: g.cards.map((c) => CARDS.indexOf(c)), right: g.right, ...Object.fromEntries(LANGS.map((l) => [l, { ask: g.ask[l], yes: g.yes[l], wrong: GAME.wrong[l], names: GAME.names[l] }])) } } : {}; };
+/** No step is shorter than it was; one with a question is as long as the question needs. */
+const lengthOf = (i) => Math.max(STEPS[i].length, GAME[i + 1] ? Math.ceil((GAME[i + 1].from + PLAY) * 10) * 100 : 0);
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The place the land-and-water-forms lesson is taught in ("धरती का नक्शा"): one soft sky blue all round, overhead and underfoot, and nothing in it. The lesson puts a big toy model of the land in front of the child ' +
-    '(app/src/builders/bhoomimodel.js). Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/landforms.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.3, _comment: 'Low: it only fills the shaded sides.' },
-  sun: { position: '-3 6 5', color: '#fff2dc', intensity: 1.35, _comment: 'Soft and warm, from above and in front, a little to the left: every hill has a light side and a shaded one.' },
-  light: { sky: '#f2f8ff', ground: '#d8d2c0', intensity: 0.42 },
+  _comment: 'An old bastion of weathered stone high on a hill, for "Land and water". All that is seen is the lesson\'s own (app/src/builders/nazara.js and its helpers); it also turns the sun with the view and puts it back when it ends. WRITTEN BY tools/build/landforms.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.35, _comment: 'Only for a little shine in eyes and brass: the sky that is seen is the lesson\'s.' },
+  sun: { position: '-6 8 5', color: '#ffe9c8', intensity: 3, _comment: 'Turned by the lesson.' },
+  light: { sky: '#bcd2f6', ground: '#b08a66', intensity: 0.85 },
   shadows: true,
-  shadow: { extent: 5, mapSize: 2048, centre: '0 0.8 -3', contact: 0 },
+  shadow: { extent: 4.2, mapSize: 2048, centre: '0 0.9 -2.2', contact: 0 },
   start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#27506e', strength: 0, floor: 0.1 } },
-  ],
+  props: [],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-
-/* ------------------------------------------------------------ the words -- */
-
-/** The one place of every word: on clear sky, over the sea; and how it is set, in metres. */
-const SET = { x: -2.12, y: 1.98, z: -2.6, letter: 0.25, depth: 0.03, card: 0.29, gap: 0.06, row: 0.34, spacing: SPACING };
-/** Set a row's words side by side about the middle: [word, colour] gets how far across its middle is. */
-function across(row) {
-  const wide = row.map(([text]) => SET.letter / letterHeight(font, text, Infinity, 1)), room = SET.letter * 0.5;
-  let left = -(wide.reduce((sum, w) => sum + w, 0) + room * (row.length - 1)) / 2;
-  return row.map(([text, colour], i) => { const x = left + wide[i] / 2; left += wide[i] + room; return [text, colour, Number(n3(x))]; });
-}
-
-/* ----------------------------------------------------------- the lesson -- */
-
-const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse, () => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-for (const each of STEPS) step(each.say, each.length, { show: ['landModel'] });
-
+const plan = { steps: STEPS.map((s, i) => ({ word: s.word, hindi: s.hindi, ...(s.water ? { water: true } : {}), length: lengthOf(i) / 1000, said: SAID[i], ...gameOf(i + 1), at: Object.fromEntries(Object.keys(TIMES[s.act].en).map((w) => [w, Object.fromEntries(Object.entries(TIMES[s.act]).map(([l, t]) => [l, t[w]]))])) })) };
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null), { steps, add } = stepsFor(LESSON, await loadTables(), old);
+const play = { id: 'landPlay', build: 'nazara', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } };
+for (const [i, s] of STEPS.entries()) add(s.say, lengthOf(i), { show: [play.id] });
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
-  notes:
-    'Land and water forms on one big toy model of the land, seen over the wall of a toy fort, on a plain sky-blue page (app/stages/dhartinaksha.json, app/src/builders/bhoomimodel.js). ' +
-    'The model comes up piece by piece from the back to the front, and a girl in the corner of the fort waves. Then one form a step: its place on the model lights up and rises, and a big copy of it comes near with its word and does what the voice says. ' +
-    'MOUNTAIN grows higher and higher and snow settles on it. HILL stands beside the mountain, half as high. PLAIN stretches flat and wide, and crops spring up behind a farmer. DESERT has one cactus by a tiny pool, and a camel crosses it leaving footprints. ' +
-    'RIVER: a light runs down it from the mountains, across the plain, to the sea, on the model and on the big copy together. LAKE: the land lights up all round it, and a boat bobs on it. SEA: rows of waves spread wide, a fish jumps, two boats sail. ' +
-    'ISLAND: the water lights up all round it, the opposite of the lake, and a lighthouse rises. OCEAN: row behind row of deeper blue, wider than the sea, and a big ship. Last, the land turns gold form by form as it is named (LAND), and the water blue (WATER). ' +
-    'What has been shown stays on the model, small. Every act goes by TIMES in tools/build/landforms.js, a table for each language. Words, times and layout come from there: change them there.',
-  objects: [
-    {
-      id: 'landModel', build: 'bhoomimodel', contact: false, position: '0 0 0',
-      params: {
-        page: PAGE,
-        times: JSON.stringify(TIMES),
-        lengths: JSON.stringify(steps.map((each) => each.duration / 1000)),
-        words: JSON.stringify(STEPS.flatMap(({ words }, i) => words.map((word) => ({ ...word, step: i + 1, rows: word.rows.map(across) })))),
-        set: JSON.stringify(SET),
-      },
-    },
-  ],
+  stage: STAGE, music: musicOf('gk-ukg-land-water-forms'),
+  notes: 'A girl of five and her grandfather stand with the child on an old bastion of weathered stone, high on a hill (app/src/builders/nazara.js). All round lies one land as the voice describes it: snow mountains far ahead, hills to the right, a plain with fields before the fort, a desert far to the right, a river from the snow to the sea, a lake, the sea on the left with an island, the ocean beyond. On a flat screen the view turns to each form and comes nearer; in a headset the view never moves, the land is turned round the fort in the dark between two steps so that the form lies before the child. An eagle crosses before the snow and snow slides down; a light runs over the high and the lower tops; a farmer ploughs with two oxen; a camel with its rider walks along the crest of a dune; a light runs down the river to the sea, and once round the lake and the island; sailing boats, a lighthouse, a great ship and a whale. After hill, desert, lake, island and ocean one question with two or three photographs of this land. Last the five kinds of land glow gold as they are named, and the four waters blue. Words, times and the place come from tools/build/landforms.js and tools/build/landwater-times.json: change them there.',
+  objects: [play],
   steps,
 };
-await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps (${steps.map((each) => each.duration).join(' ')})`);
+for (const [i, s] of steps.entries()) { const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || JSON.stringify(before.audio) !== JSON.stringify(s.audio))) throw new Error(`step ${i + 1} would change what is said`); if (s.duration < STEPS[i].length) throw new Error(`step ${i + 1} would be shorter than it was`); }
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);

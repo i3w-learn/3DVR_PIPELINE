@@ -1,22 +1,26 @@
 {
   "id": "math-lkg-countdown-zero",
   "template": "identify",
-  "stage": "launchsite",
-  "notes": "Counting up to ten, back from ten, and zero, on a plain page (app/stages/launchsite.json). One low stand close to the child: ten big numbers in a row, a place left for zero, and one long arrow along the front; the number being said stands very big on the left with its Hindi name; a small toy rocket stands on the right (app/src/builders/countdownplay.js). The count up comes first, in one step (asked for on 22 December 2026): each number comes up big and takes its place in the row, and a green arrow grows from left to right. \"Let us count back from ten!\": the arrow turns round. Then the count back in three steps (10 9 8; 7 6 5 4; 3 2 1): each number hops in the row as it is said and leaves when the next one is, and an orange arrow grows from right to left, to zero. At \"Zero! Blast off!\" the rocket lights, smokes and climbs until it is gone; the next step shows the empty pad: zero rockets. Then zero close by: three mangoes counted in a basket and taken out one by one, two birds that fly from their nest. The last step counts back once more, ten to zero, and the rocket flies. Covers the sheet's LKG Maths \"Counting backwards 10 to 1\" and \"Concept of zero\". Words and times come from tools/build/countdown.js: change them there.",
+  "stage": "sagartat",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "Counting up to ten, back from ten, and zero, on a beach at dawn. Tara and her little brother Chintu have built a rocket of copper, painted wood and polished metal. Eleven lamps on a beam, 0 to 10, stand before the child, and the lamp that is lit is always the number just said. One to ten: the light and a green arrow go right. \"Let us count back\": the arrow turns round and is orange. Ten to one: the light goes left, and the rocket answers each number with one more sign of life. Zero: soft fire, a rolling white cloud, a slow heavy lift, up and away over the sea, while the children hold their ears far off behind a wall of sand. Then the empty stand, an empty basket, an empty nest: zero means nothing. After five of the lines a card with a number paints a star on the stand. The place is app/stages/sagartat.json, the play app/src/builders/sagartat.js, the times tools/build/countdown-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/countdown.js: change them there.",
   "objects": [
     {
-      "id": "countPlay",
-      "build": "countdownplay",
+      "id": "countdownPlay",
+      "build": "sagartat",
       "contact": false,
       "params": {
-        "plan": "{\"steps\":[{\"act\":\"hello\",\"at\":{\"en\":[1.68,2.23],\"hi\":[1.65,2.77],\"mr\":[1.35,2.77],\"or\":[1.9,3]}},{\"act\":\"up\",\"at\":{\"en\":[0.28,0.93,1.42,2.05,2.6,3.2,3.55,4.35,4.8,5.32],\"hi\":[0.26,0.71,1.45,1.92,2.54,3.32,3.92,4.64,5.2,5.6],\"mr\":[0.2,0.75,1.5,1.98,2.7,3.23,3.95,4.5,5.05,5.5],\"or\":[0.2,0.65,1.2,1.82,2.38,3.1,3.67,4.5,4.92,5.33]}},{\"act\":\"back\",\"at\":{\"en\":[0.57,1.2],\"hi\":[0.4,0.62],\"mr\":[0.5,0.95],\"or\":[0.4,0.65]}},{\"act\":\"count\",\"at\":{\"en\":[0.5,0.95,1.52],\"hi\":[0.32,0.82,1.93],\"mr\":[0.3,1.43,2],\"or\":[0.33,1,1.52]},\"numbers\":[10,9,8]},{\"act\":\"count\",\"at\":{\"en\":[0.5,1.15,1.65,2.3],\"hi\":[0.3,1.15,1.8,2.15],\"mr\":[0.33,1.27,2.15,2.88],\"or\":[0.33,1.25,1.68,2.15]},\"numbers\":[7,6,5,4]},{\"act\":\"count\",\"at\":{\"en\":[0.45,1.1,1.5],\"hi\":[0.3,0.93,1.38],\"mr\":[0.3,1.3,2.02],\"or\":[0.33,0.72,1.25]},\"numbers\":[3,2,1]},{\"act\":\"blast\",\"at\":{\"en\":[0.45,1.23,2.45],\"hi\":[0.3,1.25,1.95],\"mr\":[0.27,1.3,1.95],\"or\":[0.33,1,1.75]}},{\"act\":\"gone\",\"at\":{\"en\":[1.75,3.48,3.95,5.53],\"hi\":[1.7,3.55,3.95,5.65],\"mr\":[1.85,3.9,4.45,6.72],\"or\":[1.98,3.95,4.5,6.12]}},{\"act\":\"mangoes3\",\"at\":{\"en\":[0.72,3.12,3.7,4.1],\"hi\":[0.72,3.33,3.75,4.1],\"mr\":[0.68,3.95,4.75,5.4],\"or\":[0.68,3.12,3.6,4.22]}},{\"act\":\"takeout\",\"at\":{\"en\":[2.07,2.38,3.1,4.5],\"hi\":[2.69,2.98,3.4,4.75],\"mr\":[4,5.3,5.72,7.55],\"or\":[2.97,3.43,3.8,4.5]}},{\"act\":\"nest2\",\"at\":{\"en\":[0.47,2.65,4.05,5.1,6.5],\"hi\":[1.25,2.85,4.3,5.28,7.05],\"mr\":[0.5,2.95,5.2,6.3,7.4],\"or\":[1.35,3.5,5.05,6.42,7.95]}},{\"act\":\"bye\",\"at\":{\"en\":[1.85,5.55],\"hi\":[2.15,6.3],\"mr\":[2,6.25],\"or\":[1.65,4.85]}}]}"
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"day\":[0.1,0.12],\"length\":7.9,\"at\":{\"rocket\":{\"en\":1.68,\"hi\":1.65,\"mr\":1.35,\"or\":1.9},\"ready\":{\"en\":2.23,\"hi\":2.77,\"mr\":2.77,\"or\":3}},\"count\":[]},{\"number\":2,\"act\":\"up\",\"day\":[0.12,0.16],\"length\":8.5,\"at\":{\"n1\":{\"en\":0.28,\"hi\":0.26,\"mr\":0.2,\"or\":0.2},\"n2\":{\"en\":0.93,\"hi\":0.71,\"mr\":0.75,\"or\":0.65},\"n3\":{\"en\":1.42,\"hi\":1.45,\"mr\":1.5,\"or\":1.2},\"n4\":{\"en\":2.05,\"hi\":1.92,\"mr\":1.98,\"or\":1.82},\"n5\":{\"en\":2.6,\"hi\":2.54,\"mr\":2.7,\"or\":2.38},\"n6\":{\"en\":3.2,\"hi\":3.32,\"mr\":3.23,\"or\":3.1},\"n7\":{\"en\":3.55,\"hi\":3.92,\"mr\":3.95,\"or\":3.67},\"n8\":{\"en\":4.35,\"hi\":4.64,\"mr\":4.5,\"or\":4.5},\"n9\":{\"en\":4.8,\"hi\":5.2,\"mr\":5.05,\"or\":4.92},\"n10\":{\"en\":5.32,\"hi\":5.6,\"mr\":5.5,\"or\":5.33}},\"count\":[[1,{\"en\":0.28,\"hi\":0.26,\"mr\":0.2,\"or\":0.2}],[2,{\"en\":0.93,\"hi\":0.71,\"mr\":0.75,\"or\":0.65}],[3,{\"en\":1.42,\"hi\":1.45,\"mr\":1.5,\"or\":1.2}],[4,{\"en\":2.05,\"hi\":1.92,\"mr\":1.98,\"or\":1.82}],[5,{\"en\":2.6,\"hi\":2.54,\"mr\":2.7,\"or\":2.38}],[6,{\"en\":3.2,\"hi\":3.32,\"mr\":3.23,\"or\":3.1}],[7,{\"en\":3.55,\"hi\":3.92,\"mr\":3.95,\"or\":3.67}],[8,{\"en\":4.35,\"hi\":4.64,\"mr\":4.5,\"or\":4.5}],[9,{\"en\":4.8,\"hi\":5.2,\"mr\":5.05,\"or\":4.92}],[10,{\"en\":5.32,\"hi\":5.6,\"mr\":5.5,\"or\":5.33}]]},{\"number\":3,\"act\":\"turn\",\"day\":[0.16,0.18],\"length\":5.5,\"at\":{\"turn\":{\"en\":0.57,\"hi\":0.62,\"mr\":0.95,\"or\":0.65},\"n10\":{\"en\":1.2,\"hi\":0.4,\"mr\":0.5,\"or\":0.4}},\"count\":[[10,{\"en\":1.2,\"hi\":0.4,\"mr\":0.5,\"or\":0.4}]]},{\"number\":4,\"act\":\"ten\",\"day\":[0.18,0.22],\"game\":{\"cards\":[7,9,10],\"right\":0,\"en\":{\"ask\":\"Which comes next?\",\"yes\":\"Yes! Seven!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Zero\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},\"hi\":{\"ask\":\"अब कौन सा अंक आएगा?\",\"yes\":\"हाँ! सात!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"शून्य\",\"एक\",\"दो\",\"तीन\",\"चार\",\"पाँच\",\"छह\",\"सात\",\"आठ\",\"नौ\",\"दस\"]},\"mr\":{\"ask\":\"आता कोणता अंक येईल?\",\"yes\":\"हो! सात!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"शून्य\",\"एक\",\"दोन\",\"तीन\",\"चार\",\"पाच\",\"सहा\",\"सात\",\"आठ\",\"नऊ\",\"दहा\"]},\"or\":{\"ask\":\"ଏବେ କେଉଁ ଅଙ୍କ ଆସିବ?\",\"yes\":\"ହଁ! ସାତ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଶୂନ\",\"ଏକ\",\"ଦୁଇ\",\"ତିନି\",\"ଚାରି\",\"ପାଞ୍ଚ\",\"ଛଅ\",\"ସାତ\",\"ଆଠ\",\"ନଅ\",\"ଦଶ\"]}},\"yours\":{\"en\":2.97,\"hi\":2.9,\"mr\":3.01,\"or\":2.9},\"length\":14.2,\"at\":{\"n10\":{\"en\":0.5,\"hi\":0.32,\"mr\":0.3,\"or\":0.33},\"n9\":{\"en\":0.95,\"hi\":0.82,\"mr\":1.43,\"or\":1},\"n8\":{\"en\":1.52,\"hi\":1.93,\"mr\":2,\"or\":1.52}},\"count\":[[10,{\"en\":0.5,\"hi\":0.32,\"mr\":0.3,\"or\":0.33}],[9,{\"en\":0.95,\"hi\":0.82,\"mr\":1.43,\"or\":1}],[8,{\"en\":1.52,\"hi\":1.93,\"mr\":2,\"or\":1.52}]]},{\"number\":5,\"act\":\"seven\",\"day\":[0.22,0.27],\"game\":{\"cards\":[5,3,8],\"right\":1,\"en\":{\"ask\":\"Which comes next?\",\"yes\":\"Yes! Three!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Zero\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},\"hi\":{\"ask\":\"अब कौन सा अंक आएगा?\",\"yes\":\"हाँ! तीन!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"शून्य\",\"एक\",\"दो\",\"तीन\",\"चार\",\"पाँच\",\"छह\",\"सात\",\"आठ\",\"नौ\",\"दस\"]},\"mr\":{\"ask\":\"आता कोणता अंक येईल?\",\"yes\":\"हो! तीन!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"शून्य\",\"एक\",\"दोन\",\"तीन\",\"चार\",\"पाच\",\"सहा\",\"सात\",\"आठ\",\"नऊ\",\"दहा\"]},\"or\":{\"ask\":\"ଏବେ କେଉଁ ଅଙ୍କ ଆସିବ?\",\"yes\":\"ହଁ! ତିନି!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଶୂନ\",\"ଏକ\",\"ଦୁଇ\",\"ତିନି\",\"ଚାରି\",\"ପାଞ୍ଚ\",\"ଛଅ\",\"ସାତ\",\"ଆଠ\",\"ନଅ\",\"ଦଶ\"]}},\"yours\":{\"en\":3.66,\"hi\":3.6,\"mr\":3.78,\"or\":3.6},\"length\":15,\"at\":{\"n7\":{\"en\":0.5,\"hi\":0.3,\"mr\":0.33,\"or\":0.33},\"n6\":{\"en\":1.15,\"hi\":1.15,\"mr\":1.27,\"or\":1.25},\"n5\":{\"en\":1.65,\"hi\":1.8,\"mr\":2.15,\"or\":1.68},\"n4\":{\"en\":2.3,\"hi\":2.15,\"mr\":2.88,\"or\":2.15}},\"count\":[[7,{\"en\":0.5,\"hi\":0.3,\"mr\":0.33,\"or\":0.33}],[6,{\"en\":1.15,\"hi\":1.15,\"mr\":1.27,\"or\":1.25}],[5,{\"en\":1.65,\"hi\":1.8,\"mr\":2.15,\"or\":1.68}],[4,{\"en\":2.3,\"hi\":2.15,\"mr\":2.88,\"or\":2.15}]]},{\"number\":6,\"act\":\"three\",\"day\":[0.27,0.3],\"length\":6.5,\"at\":{\"n3\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.3,\"or\":0.33},\"n2\":{\"en\":1.1,\"hi\":0.93,\"mr\":1.3,\"or\":0.72},\"n1\":{\"en\":1.5,\"hi\":1.38,\"mr\":2.02,\"or\":1.25}},\"count\":[[3,{\"en\":0.45,\"hi\":0.3,\"mr\":0.3,\"or\":0.33}],[2,{\"en\":1.1,\"hi\":0.93,\"mr\":1.3,\"or\":0.72}],[1,{\"en\":1.5,\"hi\":1.38,\"mr\":2.02,\"or\":1.25}]]},{\"number\":7,\"act\":\"zero\",\"day\":[0.3,0.6],\"length\":14,\"at\":{\"n0\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.27,\"or\":0.33},\"blast\":{\"en\":1.23,\"hi\":1.25,\"mr\":1.3,\"or\":1},\"up\":{\"en\":2.45,\"hi\":1.95,\"mr\":1.95,\"or\":1.75}},\"count\":[[0,{\"en\":0.45,\"hi\":0.3,\"mr\":0.27,\"or\":0.33}]]},{\"number\":8,\"act\":\"nothing\",\"day\":[0.6,0.7],\"game\":{\"cards\":[1,0,3],\"right\":1,\"en\":{\"ask\":\"How many rockets are here now?\",\"yes\":\"Yes! Zero!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Zero\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},\"hi\":{\"ask\":\"अब यहाँ कितने रॉकेट हैं?\",\"yes\":\"हाँ! शून्य!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"शून्य\",\"एक\",\"दो\",\"तीन\",\"चार\",\"पाँच\",\"छह\",\"सात\",\"आठ\",\"नौ\",\"दस\"]},\"mr\":{\"ask\":\"आता इथे किती रॉकेट आहेत?\",\"yes\":\"हो! शून्य!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"शून्य\",\"एक\",\"दोन\",\"तीन\",\"चार\",\"पाच\",\"सहा\",\"सात\",\"आठ\",\"नऊ\",\"दहा\"]},\"or\":{\"ask\":\"ଏବେ ଏଠାରେ କେତୋଟି ରକେଟ୍ ଅଛି?\",\"yes\":\"ହଁ! ଶୂନ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଶୂନ\",\"ଏକ\",\"ଦୁଇ\",\"ତିନି\",\"ଚାରି\",\"ପାଞ୍ଚ\",\"ଛଅ\",\"ସାତ\",\"ଆଠ\",\"ନଅ\",\"ଦଶ\"]}},\"yours\":{\"en\":7.62,\"hi\":8.04,\"mr\":9.93,\"or\":8.14},\"length\":21.1,\"at\":{\"gone\":{\"en\":1.75,\"hi\":1.7,\"mr\":1.85,\"or\":1.98},\"now\":{\"en\":3.48,\"hi\":3.55,\"mr\":3.9,\"or\":3.95},\"n0\":{\"en\":3.95,\"hi\":3.95,\"mr\":4.45,\"or\":4.5},\"nothing\":{\"en\":5.53,\"hi\":5.65,\"mr\":6.72,\"or\":6.12}},\"count\":[[0,{\"en\":3.95,\"hi\":3.95,\"mr\":4.45,\"or\":4.5}]]},{\"number\":9,\"act\":\"basket\",\"day\":[0.82,0.86],\"length\":9,\"at\":{\"basket\":{\"en\":0.72,\"hi\":0.72,\"mr\":0.68,\"or\":0.68},\"n1\":{\"en\":3.12,\"hi\":3.33,\"mr\":3.95,\"or\":3.12},\"n2\":{\"en\":3.7,\"hi\":3.75,\"mr\":4.75,\"or\":3.6},\"n3\":{\"en\":4.1,\"hi\":4.1,\"mr\":5.4,\"or\":4.22}},\"count\":[[1,{\"en\":3.12,\"hi\":3.33,\"mr\":3.95,\"or\":3.12}],[2,{\"en\":3.7,\"hi\":3.75,\"mr\":4.75,\"or\":3.6}],[3,{\"en\":4.1,\"hi\":4.1,\"mr\":5.4,\"or\":4.22}]]},{\"number\":10,\"act\":\"takeout\",\"day\":[0.86,0.9],\"game\":{\"cards\":[2,3,0],\"right\":2,\"en\":{\"ask\":\"How many mangoes are in the basket?\",\"yes\":\"Yes! Zero!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Zero\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},\"hi\":{\"ask\":\"टोकरी में कितने आम हैं?\",\"yes\":\"हाँ! शून्य!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"शून्य\",\"एक\",\"दो\",\"तीन\",\"चार\",\"पाँच\",\"छह\",\"सात\",\"आठ\",\"नौ\",\"दस\"]},\"mr\":{\"ask\":\"टोपलीत किती आंबे आहेत?\",\"yes\":\"हो! शून्य!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"शून्य\",\"एक\",\"दोन\",\"तीन\",\"चार\",\"पाच\",\"सहा\",\"सात\",\"आठ\",\"नऊ\",\"दहा\"]},\"or\":{\"ask\":\"ଟୋକେଇରେ କେତୋଟି ଆମ୍ବ ଅଛି?\",\"yes\":\"ହଁ! ଶୂନ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଶୂନ\",\"ଏକ\",\"ଦୁଇ\",\"ତିନି\",\"ଚାରି\",\"ପାଞ୍ଚ\",\"ଛଅ\",\"ସାତ\",\"ଆଠ\",\"ନଅ\",\"ଦଶ\"]}},\"yours\":{\"en\":6,\"hi\":6,\"mr\":8.83,\"or\":6},\"length\":20,\"at\":{\"n2\":{\"en\":2.07,\"hi\":2.69,\"mr\":4,\"or\":2.97},\"n1\":{\"en\":2.38,\"hi\":2.98,\"mr\":5.3,\"or\":3.43},\"n0\":{\"en\":3.1,\"hi\":3.4,\"mr\":5.72,\"or\":3.8},\"empty\":{\"en\":4.5,\"hi\":4.75,\"mr\":7.55,\"or\":4.5}},\"count\":[[2,{\"en\":2.07,\"hi\":2.69,\"mr\":4,\"or\":2.97}],[1,{\"en\":2.38,\"hi\":2.98,\"mr\":5.3,\"or\":3.43}],[0,{\"en\":3.1,\"hi\":3.4,\"mr\":5.72,\"or\":3.8}]]},{\"number\":11,\"act\":\"birds\",\"day\":[0.9,0.94],\"game\":{\"cards\":[0,1,2],\"right\":0,\"en\":{\"ask\":\"How many birds are in the nest?\",\"yes\":\"Yes! Zero!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Zero\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},\"hi\":{\"ask\":\"घोंसले में कितनी चिड़ियाँ हैं?\",\"yes\":\"हाँ! शून्य!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"शून्य\",\"एक\",\"दो\",\"तीन\",\"चार\",\"पाँच\",\"छह\",\"सात\",\"आठ\",\"नौ\",\"दस\"]},\"mr\":{\"ask\":\"घरट्यात किती पक्षी आहेत?\",\"yes\":\"हो! शून्य!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"शून्य\",\"एक\",\"दोन\",\"तीन\",\"चार\",\"पाच\",\"सहा\",\"सात\",\"आठ\",\"नऊ\",\"दहा\"]},\"or\":{\"ask\":\"ବସାରେ କେତୋଟି ଚଢ଼େଇ ଅଛନ୍ତି?\",\"yes\":\"ହଁ! ଶୂନ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଶୂନ\",\"ଏକ\",\"ଦୁଇ\",\"ତିନି\",\"ଚାରି\",\"ପାଞ୍ଚ\",\"ଛଅ\",\"ସାତ\",\"ଆଠ\",\"ନଅ\",\"ଦଶ\"]}},\"yours\":{\"en\":8.03,\"hi\":8.23,\"mr\":7,\"or\":9.01},\"length\":20.2,\"at\":{\"n2\":{\"en\":0.47,\"hi\":1.25,\"mr\":0.5,\"or\":1.35},\"n1\":{\"en\":2.65,\"hi\":2.85,\"mr\":2.95,\"or\":3.5},\"other\":{\"en\":4.05,\"hi\":4.3,\"mr\":5.2,\"or\":5.05},\"n0\":{\"en\":5.1,\"hi\":5.28,\"mr\":6.3,\"or\":6.42},\"empty\":{\"en\":6.5,\"hi\":7.05,\"mr\":7.4,\"or\":7.95}},\"count\":[[2,{\"en\":0.47,\"hi\":1.25,\"mr\":0.5,\"or\":1.35}],[1,{\"en\":2.65,\"hi\":2.85,\"mr\":2.95,\"or\":3.5}],[0,{\"en\":5.1,\"hi\":5.28,\"mr\":6.3,\"or\":6.42}]]},{\"number\":12,\"act\":\"bye\",\"day\":[0.96,1],\"length\":10,\"at\":{\"back\":{\"en\":1.85,\"hi\":2.15,\"mr\":2,\"or\":1.65},\"n0\":{\"en\":5.55,\"hi\":6.3,\"mr\":6.25,\"or\":4.85}},\"count\":[[0,{\"en\":5.55,\"hi\":6.3,\"mr\":6.25,\"or\":4.85}]]}]}"
       },
-      "position": "0 0.6 -2.2"
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 6000,
+      "duration": 7900,
       "script": {
         "hi": "नमस्ते बच्चो! रॉकेट उड़ने के लिए तैयार है।",
         "en": "Hello kids! The rocket is ready to fly.",
@@ -25,7 +29,7 @@
       },
       "audio": "math-lkg-countdown-zero-s01.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
@@ -38,7 +42,7 @@
       },
       "audio": "math-lkg-countdown-zero-s02.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
@@ -51,11 +55,11 @@
       },
       "audio": "math-lkg-countdown-zero-s03.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
-      "duration": 5500,
+      "duration": 14200,
       "script": {
         "hi": "दस। नौ। आठ।",
         "en": "Ten. Nine. Eight.",
@@ -64,11 +68,11 @@
       },
       "audio": "math-lkg-countdown-zero-s04.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
-      "duration": 6000,
+      "duration": 15000,
       "script": {
         "hi": "सात। छह। पाँच। चार।",
         "en": "Seven. Six. Five. Four.",
@@ -77,7 +81,7 @@
       },
       "audio": "math-lkg-countdown-zero-s05.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
@@ -90,11 +94,11 @@
       },
       "audio": "math-lkg-countdown-zero-s06.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 14000,
       "script": {
         "hi": "शून्य! रॉकेट ऊपर उड़ चला!",
         "en": "Zero! Blast off! Up goes the rocket!",
@@ -103,11 +107,11 @@
       },
       "audio": "math-lkg-countdown-zero-s07.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 21100,
       "script": {
         "hi": "रॉकेट कहाँ है? वह आसमान में उड़ गया। अब यहाँ शून्य रॉकेट हैं। शून्य का मतलब है कुछ नहीं।",
         "en": "Where is the rocket? It has gone up into the sky. Now there are zero rockets here. Zero means nothing.",
@@ -116,7 +120,7 @@
       },
       "audio": "math-lkg-countdown-zero-s08.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
@@ -129,11 +133,11 @@
       },
       "audio": "math-lkg-countdown-zero-s09.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 20000,
       "script": {
         "hi": "चलो इन्हें बाहर निकालें। दो। एक। शून्य! टोकरी खाली है।",
         "en": "Let us take them out. Two. One. Zero! The basket is empty.",
@@ -142,11 +146,11 @@
       },
       "audio": "math-lkg-countdown-zero-s10.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 20200,
       "script": {
         "hi": "घोंसले में दो चिड़ियाँ बैठी हैं। एक उड़ गई। दूसरी भी उड़ गई। शून्य चिड़ियाँ! घोंसला खाली है।",
         "en": "Two birds sit in the nest. One flies away. The other flies away. Zero birds! The nest is empty.",
@@ -155,7 +159,7 @@
       },
       "audio": "math-lkg-countdown-zero-s11.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     },
     {
@@ -168,7 +172,7 @@
       },
       "audio": "math-lkg-countdown-zero-s12.mp3",
       "show": [
-        "countPlay"
+        "countdownPlay"
       ]
     }
   ]

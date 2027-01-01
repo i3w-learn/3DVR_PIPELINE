@@ -33,6 +33,7 @@
  * the app: app/stages/busadda.json, mannerslife.js and manners-plan.js.)
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -282,7 +283,7 @@ const objects = [{ id: PLAY, build: 'jadushabd', contact: false, params: { plan:
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-nur-magic-words'),
   notes:
     'The magic words as small acted scenes in a small sunny square (app/stages/jadumanch.json): a tiled house, a shop, the Wishing Tree with seven unlit lanterns, quiet and a little hazy behind, and in front only the people of the scene and the one thing it needs. The same little girl is in every one. ' +
     'Hello: a friend walks in and both wave. Namaste: a grandfather comes slowly with his stick; she joins her palms and bows, and he raises a hand in blessing. Please: at the sweet seller\'s tray she holds out an open hand, then one finger, and he picks up one laddoo. Thank you: he puts it in her two hands; she holds it to her chest and bows. ' +

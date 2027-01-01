@@ -1,0 +1,38 @@
+/**
+ * Small things of "Birds and their nests" (tinka.js): speckled eggs, the feather that sails down, heaps of straw and sticks and a tuft of tall grass from which the birds fetch, and
+ * whatever is being carried or tied at this moment (`live`). Registers nothing.
+ */
+import { NEST } from './tinka-daal.js';
+import { PIER } from './tinka-gaon.js';
+import { GREEN, STRAW, TWIG } from './tinka-ghonsla.js';
+import { Tinke } from './tinka-tinke.js';
+import { TAU, clamp01, mix, numbers, patch, shady, smooth, some } from './tinka-stuff.js';
+
+const pick = (l, i, own) => l[Math.floor(some(i, own) * l.length)];
+/** Eggs: broad below, narrow above, pink-white with many brown-red specks, thicker at the broad end. */
+function eggs() {
+  const n = 18, m = 14, at = [], uv = [], index = []; for (let j = 0; j <= m; j += 1) for (let i = 0; i <= n; i += 1) { const a = (i / n) * TAU, b = (j / m) * Math.PI, y = Math.cos(b), r = Math.sin(b) * (1 - 0.14 * y); at.push(Math.cos(a) * r * 0.74, y, Math.sin(a) * r * 0.74); uv.push(i / n, 1 - j / m); } for (let j = 0; j < m; j += 1) for (let i = 0; i < n; i += 1) { const a = j * (n + 1) + i, b = a + n + 1; index.push(a, a + 1, b + 1, a, b + 1, b); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index); g.computeVertexNormals();
+  const spots = Array.from({ length: 420 }, (_, i) => [some(i, 1), some(i, 2) ** 1.35 * 0.98, mix(0.004, 0.020, some(i, 3) ** 3), some(i, 4)]), map = numbers(256, 128, (u, v) => { let k = 0, q = 0; for (const [x, y, r, w] of spots) { const s = Math.max(0.2, Math.sin(Math.PI * v)), dx = Math.abs(u - x), d = Math.hypot(Math.min(dx, 1 - dx) * 2 * s, v - y) / r, e = smooth((1.3 - d) / 0.6); if (w > 0.45) k = Math.max(k, e); else q = Math.max(q, e); } const c = [0.88, 0.74, 0.66]; return [0, 1, 2].map((i) => mix(mix(c[i], [0.66, 0.52, 0.52][i], 0.7 * q), [0.42, 0.18, 0.12][i], 0.9 * k)).concat(1); }, { srgb: true, repeat: true });
+  return { g, m: new THREE.MeshPhongMaterial({ map, color: '#cfcac2', specular: '#332f2a', shininess: 26 }), map };
+}
+/** One long feather with a pale shaft: vanes of single barbs, a few parted, soft down at its foot. It is bent along and across. */
+function plume() {
+  const n = 20, w = 6, at = [], uv = [], index = []; for (let i = 0; i <= n; i += 1) for (let j = 0; j <= w; j += 1) { const t = i / n, x = (j / w) * 2 - 1, wide = 0.16; at.push(x * wide, 0.05 * Math.sin(t * 2.6) - 0.035 * x * x, t - 0.5); uv.push(x, t); if (i < n && j < w) { const a = i * (w + 1) + j; index.push(a, a + 1, a + w + 2, a, a + w + 2, a + w + 1); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index); g.computeVertexNormals();
+  const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, alphaToCoverage: true }); m.onBeforeCompile = (s) => { s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nvarying vec2 vF;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvF = uv;']]).replace('#include <common>', '#define USE_UV\n#include <common>'); s.fragmentShader = patch(s.fragmentShader, [['#include <common>', '#include <common>\nvarying vec2 vF; float r1(float x) { return fract(sin(x * 91.7) * 4373.3); } float s1(float x) { float i = floor(x), f = fract(x); return mix(r1(i), r1(i + 1.0), f * f * (3.0 - 2.0 * f)); }'], ['#include <map_fragment>', `{ float x = vF.x, t = vF.y, side = abs(x), lead = x < 0.0 ? 0.62 : 1.0, barb = t - side * 0.17, edge = lead * (0.95 * pow(max(sin(3.14159 * pow(clamp((t - 0.10) / 0.90, 0.0, 1.0), 0.78)), 0.0), 0.55)) * (0.93 + 0.07 * s1(barb * 90.0)), part = smoothstep(0.93, 0.97, s1(barb * 11.0 + step(0.0, x) * 7.0)) * smoothstep(0.35, 0.8, side / max(edge, 0.05)); float shaft = 1.0 - smoothstep(0.030 * (1.15 - t), 0.045 * (1.15 - t) + 0.006, side); float a = max(shaft * step(t, 0.985), smoothstep(edge, edge - 0.05, side) * step(0.10, t) * (1.0 - part)); if (a < 0.5) discard; float fine = s1(barb * 260.0), band = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(barb * 34.0)); vec3 c = mix(vec3(0.36, 0.235, 0.14), vec3(0.60, 0.46, 0.31), band * 0.75); c = mix(c, vec3(0.20, 0.13, 0.085), smoothstep(0.80, 0.97, t)); c = mix(vec3(0.66, 0.60, 0.51), c, smoothstep(0.12, 0.30, t)); c *= 0.78 + 0.34 * fine; c = mix(c, vec3(0.66, 0.56, 0.42), shaft); diffuseColor.rgb = c; }`]]); }; m.customProgramCacheKey = () => 'tinka-plume'; return { g, m };
+}
+export class Cheez {
+  constructor(set) {
+    this.set = set; this.dispose = []; const e = eggs(); this.dispose.push(e.g, e.m, e.map); this.egg = e; this.eggs = [0, 1, 2].map(() => { const m = shady(new THREE.Mesh(e.g, e.m)); set.add(m); return m; }); const f = plume(); this.dispose.push(f.g, f.m); this.plume = shady(new THREE.Mesh(f.g, f.m)); set.add(this.plume);
+    const lie = (n, [x, y, z], own, { long, hue, r, wide, tall, sunk = 0.004 }) => Array.from({ length: n }, (_, i) => { const a = some(i, own) * TAU, q = (some(i, own + 1) - 0.5) * wide, h = y + sunk + tall * (i / n) * (1 - Math.abs(q) / wide), L = long * mix(0.7, 1.2, some(i, own + 2)) / 2, c = Math.cos(a), s = Math.sin(a), X = x - s * q, Z = z + c * q; return { a: [X - c * L, h + 0.012 * some(i, own + 3), Z - s * L], b: [X, h + 0.010, Z], c: [X + c * L, h + 0.012 * some(i, own + 4), Z + s * L], r: r * mix(0.7, 1.2, some(i, own + 5)), hue: pick(hue, i, own + 6) }; });
+    this.straw = new Tinke(set, lie(70, [PIER.x, PIER.y, PIER.z], 300, { long: 0.26, hue: STRAW, r: 0.0026, wide: 0.17, tall: 0.05 })); const [cx, , cz] = NEST.crow; this.SticksAt = [cx + 0.09, 3.462, cz - 0.70]; this.sticks = new Tinke(set, lie(16, this.SticksAt, 330, { long: 0.42, hue: TWIG, r: 0.0085, wide: 0.20, tall: 0.05, sunk: 0.010 }));
+    /* tall grass in the shallow water, broad blades that bend over */ const [wx, , wz] = NEST.weaver; this.grassAt = [wx + 0.62, 0.55, wz - 0.42]; this.grass = new Tinke(set, Array.from({ length: 46 }, (_, i) => { const a = some(i, 360) * TAU, q = 0.13 * Math.sqrt(some(i, 361)), h = mix(0.55, 1.05, some(i, 362)), out = mix(0.08, 0.42, some(i, 363)), c = Math.cos(a), s = Math.sin(a), X = this.grassAt[0] + c * q, Z = this.grassAt[2] + s * q; return { a: [X, -0.32, Z], b: [X + c * out * 0.25, -0.2 + h, Z + s * out * 0.25], c: [X + c * out, -0.32 + h * mix(0.75, 1.02, some(i, 364)), Z + s * out], n: [c, 0.5, s], r: mix(0.006, 0.011, some(i, 365)), flat: true, hue: pick([...GREEN.slice(0, 3), '#8a9a48'], i, 366) }; }), { fine: 7 });
+    this.live = new Tinke(set, [], { most: 120, fine: 8, sorted: false }); this.live.mesh.name = 'live';
+  }
+  /** `eggs`: [{ at, r, roll, turn }]; `plume`: { at, long, yaw, pitch, roll }; `live`: fibres of this moment; `heap`: which heap lies there. */
+  show({ eggs: E = [], plume: P = null, live = [], heap = null }) {
+    this.eggs.forEach((m, i) => { const e = E[i]; m.visible = Boolean(e); if (e) { m.position.set(...e.at); m.scale.setScalar(e.r); m.rotation.set(e.roll ?? 0, e.turn ?? 0, e.lean ?? 0, 'YXZ'); } }); this.plume.visible = Boolean(P); if (P) { this.plume.position.set(...P.at); this.plume.scale.setScalar(P.long); this.plume.rotation.set(P.pitch, P.yaw, P.roll, 'YXZ'); }
+    this.straw.mesh.visible = heap === 'straw'; this.sticks.mesh.visible = heap === 'sticks'; this.grass.mesh.visible = heap === 'grass'; this.live.now(live);
+  }
+  remove() { for (const t of [this.straw, this.sticks, this.grass, this.live]) t.remove(); for (const d of this.dispose) d.dispose(); for (const m of [...this.eggs, this.plume]) m.removeFromParent(); }
+}
+void clamp01;

@@ -1,239 +1,74 @@
 #!/usr/bin/env node
 /**
- * Lay out the "things that fly" lesson as a little play in a plain sky.
+ * Lay out "Things that fly" as one day on a green hill over a wide land, and write its place.
  *
- *   node tools/build/thingsthatfly.js
- *       writes app/stages/flysky.json and app/lessons/gk-lkg-things-that-fly.json
+ *   node tools/build/thingsthatfly.js     writes app/stages/tekri.json and app/lessons/gk-lkg-things-that-fly.json
  *
- * ## One page of sky
+ * A boy of five with paper wings on his arms and a little elephant would like to fly. Each thing that flies comes to their hill, big and near, and does what its
+ * line says as the line says it. When each word is spoken, in each of the four languages, stands in tools/build/fly-times.json. The play is
+ * app/src/builders/tekri.js with its helpers; the land is painted by tools/build/tekri-dharti.js. (The page before this one was app/stages/flysky.json with
+ * app/src/builders/udaan.js; those files are kept.)
  *
- * The lesson was first told on a sea front: a wall, the sea, a city's towers,
- * palms and a snack cart, with a library eagle forty pixels wide over them.
- * A child asked "what flies?" must find the thing that flies first and
- * everything else after. So the place is one page of light blue (`studio`)
- * with three soft clouds, and close to the child a thin ribbon of grass,
- * 0.45 m up and two to three metres off, with a sister, her little brother
- * and three flowers on it. Nothing else is in the world.
- *
- * All of it, and everything the lesson names, is drawn by `udaan`
- * (app/src/builders/udaan.js). Each thing comes in BIG, in the middle of the
- * sky, and does what its line says as the line says it:
- *
- *   BIRD        beats its wings slowly, big and side on, then flies off
- *   BUTTERFLY   goes from flower to flower to flower
- *   KITE        the wind blows, the grass leans, the kite climbs and tugs
- *   AEROPLANE   faces at its windows; it flies slowly far, far away, in sight
- *   HELICOPTER  hovers, its blades going round and round; the pilot waves
- *   BALLOON     its flame puffs and it goes up, up, up
- *   ROCKET      3, 2, 1 on its pad, whoosh, and the page turns to space
- *   NO          an elephant flaps its ears, jumps a hand high, plops, shrugs
- *               and walks away
- *
- * and then stays, small and high, so the sky fills up as the lesson goes. At
- * the end the bird, the kite, the aeroplane and the balloon come down again
- * one by one as they are named. The child is not moved: no step has a `stand`.
- *
- * ## The names
- *
- * One name a step, always in the same place: low in the middle, just over
- * the grass, where nothing that flies ever goes. Solid letters that stand
- * still, all the same height, and the Hindi under them, big and in the same
- * colour (`udaan-hindi` in udaan.js).
- *
- * The lesson's words are written HERE, in English and Hindi; Marathi and Odia
- * come from raw/translations/. They are what the lesson has always said, so
- * the clips are the old ones. A clip is named after its step, so adding or
- * moving a step means recording again from that step on.
+ * The lesson's words are written HERE, in English and Hindi; Marathi and Odia come from raw/translations/. They are what the lesson has always said, so the clips
+ * are the old ones. A clip is named after its step, so adding or moving a step means recording again from that step on. No step is shorter than it was.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { letterHeight, loadFont, loadTables, SPACING, stepsFor } from '../lib/board.js';
+import { loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
-const LESSON = 'gk-lkg-things-that-fly';
-const STAGE = 'flysky';
-
-/** The page at eye level: the same blue `udaan` paints the low part of its sky. */
-const PAGE = '#d4eeff';
-
-const font = await loadFont();
-const tables = await loadTables();
-const r3 = (n) => Math.round(n * 1000) / 1000;
-
-/**
- * A name: the room for its Hindi (`card` high, `headline` the line its letters
- * hang from, `hindi` the size of the type) begins 0.695 m up and it is 3.25 m off, a hand behind
- * the back edge of the grass, so from a child's eye at 1.25 m it sits just
- * under eye level, between the children on the left and the flowers on the
- * right. Every name's letters are `letters` tall: the tallest at which the
- * longest word of the lesson, HELICOPTER, fits in the `widest` there is room
- * for. The lesson's own name is three words, and is set in two rows.
- */
-const NAME = { x: 0.06, letters: 0.23, card: 0.2, gap: 0.07, foot: 0.695, hindi: 0.27, headline: 0.825, z: -3.25, widest: 2.36 };
-/** The room between two words of a name, in letter heights: the solid letters have no space. */
-const GAP = 0.5;
-
-/** How wide a word is for each metre its letters are tall. */
-const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
-const across = (words) => (words.reduce((sum, w) => sum + wide(w), 0) + GAP * (words.length - 1)) * NAME.letters;
-
-/** A part to play that only waits, then pops up: a name comes when the voice says it. */
-const popAt = (spot, t) => ({
-  exact: true,
-  path: [
-    { t: 0, at: spot, size: 0.001 },
-    { t: Math.max(0.05, t), at: spot, size: 0.001 },
-    { t: t + 0.22, at: spot, size: 1.1 },
-    { t: t + 0.4, at: spot, size: 1, stop: true },
-  ],
-});
-
-/**
- * The ten steps: what the play does (`act`), what is said, and the name
- * under it with the second it comes at. "NO" waits for the answer.
- */
+const LESSON = 'gk-lkg-things-that-fly', STAGE = 'tekri', LANGS = ['en', 'hi', 'mr', 'or'], TITLE = { rows: ['THINGS THAT', 'FLY'], small: 'उड़ने वाली चीज़ें' };
+/** `kind`: what happens; `hour`: the light (HOURS in tekri-dhoop.js); `length`: seconds, never less than it was. */
 const STEPS = [
-  {
-    key: 'Title', act: 'hello', length: 8000,
-    say: { en: 'Hello kids! Today we will see things that fly in the sky.', hi: 'नमस्ते बच्चो! आज हम आसमान में उड़ने वाली चीज़ें देखेंगे।' },
-    name: { rows: [['THINGS', 'THAT'], ['FLY']], hindi: 'उड़ने वाली चीज़ें', color: '#d6337a', comes: 0.5 },
-  },
-  {
-    key: 'Bird', act: 'bird', length: 8500,
-    say: { en: 'This is a bird. A bird flies with its wings.', hi: 'यह पक्षी है। पक्षी अपने पंखों से उड़ता है।' },
-    name: { rows: [['BIRD']], hindi: 'पक्षी', color: '#ef5a2b', comes: 0.8 },
-  },
-  {
-    key: 'Butterfly', act: 'butterfly', length: 8500,
-    say: { en: 'This is a butterfly. It flies from flower to flower.', hi: 'यह तितली है। तितली फूल-फूल पर उड़ती है।' },
-    name: { rows: [['BUTTERFLY']], hindi: 'तितली', color: '#8f45e6', comes: 0.8 },
-  },
-  {
-    key: 'Kite', act: 'kite', length: 8500,
-    say: { en: 'This is a kite. The wind makes the kite fly high.', hi: 'यह पतंग है। हवा से पतंग ऊँची उड़ती है।' },
-    name: { rows: [['KITE']], hindi: 'पतंग', color: '#e23b3b', comes: 0.8 },
-  },
-  {
-    key: 'Plane', act: 'plane', length: 10000,
-    say: { en: 'This is an aeroplane. It flies people far, far away.', hi: 'यह हवाई जहाज़ है। यह लोगों को दूर-दूर ले जाता है।' },
-    name: { rows: [['AEROPLANE']], hindi: 'हवाई जहाज़', color: '#2a5fd0', comes: 0.9 },
-  },
-  {
-    key: 'Heli', act: 'heli', length: 11000,
-    say: { en: 'This is a helicopter. Its blades go round and round.', hi: 'यह हेलीकॉप्टर है। इसके पंखे गोल-गोल घूमते हैं।' },
-    name: { rows: [['HELICOPTER']], hindi: 'हेलीकॉप्टर', color: '#e07b00', comes: 0.9 },
-  },
-  {
-    key: 'Balloon', act: 'balloon', length: 8500,
-    say: { en: 'This is a hot air balloon. It goes up, up, up!', hi: 'यह गर्म हवा का गुब्बारा है। यह ऊपर, ऊपर, ऊपर जाता है!' },
-    name: { rows: [['BALLOON']], hindi: 'गुब्बारा', color: '#d83a6a', comes: 1.2 },
-  },
-  {
-    key: 'Rocket', act: 'rocket', length: 12000,
-    say: { en: 'This is a rocket. Three, two, one, whoosh! It goes up into space.', hi: 'यह रॉकेट है। तीन, दो, एक, ज़ूम! यह अंतरिक्ष में जाता है।' },
-    name: { rows: [['ROCKET']], hindi: 'रॉकेट', color: '#ff7a4d', comes: 0.7 },
-  },
-  {
-    key: 'No', act: 'no', length: 9500,
-    say: { en: 'Can an elephant fly? No! An elephant cannot fly. It walks.', hi: 'क्या हाथी उड़ सकता है? नहीं! हाथी उड़ नहीं सकता। वह चलता है।' },
-    name: { rows: [['NO']], hindi: 'नहीं', color: '#e23b3b', comes: 2.0 },
-  },
-  {
-    key: 'Last', act: 'last', length: 9000,
-    say: { en: 'Birds, kites, aeroplanes and balloons. So many things fly in the sky!', hi: 'पक्षी, पतंग, हवाई जहाज़ और गुब्बारे। आसमान में कितनी चीज़ें उड़ती हैं!' },
-    name: { rows: [['THINGS', 'THAT'], ['FLY']], hindi: 'उड़ने वाली चीज़ें', color: '#d6337a', comes: 3.5 },
-  },
+  { kind: 'hello', hour: 'morning', length: 8.4, word: TITLE, say: { en: 'Hello kids! Today we will see things that fly in the sky.', hi: 'नमस्ते बच्चो! आज हम आसमान में उड़ने वाली चीज़ें देखेंगे।' } },
+  { kind: 'bird', hour: 'early', length: 9.4, word: { rows: ['BIRD'], small: 'पक्षी' }, say: { en: 'This is a bird. A bird flies with its wings.', hi: 'यह पक्षी है। पक्षी अपने पंखों से उड़ता है।' } },
+  { kind: 'butterfly', hour: 'fresh', length: 9.4, word: { rows: ['BUTTERFLY'], small: 'तितली' }, say: { en: 'This is a butterfly. It flies from flower to flower.', hi: 'यह तितली है। तितली फूल-फूल पर उड़ती है।' } },
+  { kind: 'kite', hour: 'fresh', length: 9.4, word: { rows: ['KITE'], small: 'पतंग' }, say: { en: 'This is a kite. The wind makes the kite fly high.', hi: 'यह पतंग है। हवा से पतंग ऊँची उड़ती है।' } },
+  { kind: 'plane', hour: 'blue', length: 10, word: { rows: ['AEROPLANE'], small: 'हवाई जहाज़' }, say: { en: 'This is an aeroplane. It flies people far, far away.', hi: 'यह हवाई जहाज़ है। यह लोगों को दूर-दूर ले जाता है।' } },
+  { kind: 'heli', hour: 'blue', length: 11, word: { rows: ['HELICOPTER'], small: 'हेलीकॉप्टर' }, say: { en: 'This is a helicopter. Its blades go round and round.', hi: 'यह हेलीकॉप्टर है। इसके पंखे गोल-गोल घूमते हैं।' } },
+  { kind: 'balloon', hour: 'after', length: 9, word: { rows: ['BALLOON'], small: 'गुब्बारा' }, say: { en: 'This is a hot air balloon. It goes up, up, up!', hi: 'यह गर्म हवा का गुब्बारा है। यह ऊपर, ऊपर, ऊपर जाता है!' } },
+  { kind: 'rocket', hour: 'late', length: 12, word: { rows: ['ROCKET'], small: 'रॉकेट' }, say: { en: 'This is a rocket. Three, two, one, whoosh! It goes up into space.', hi: 'यह रॉकेट है। तीन, दो, एक, ज़ूम! यह अंतरिक्ष में जाता है।' } },
+  { kind: 'no', hour: 'late', length: 9.5, word: { rows: ['NO'], small: 'नहीं' }, say: { en: 'Can an elephant fly? No! An elephant cannot fly. It walks.', hi: 'क्या हाथी उड़ सकता है? नहीं! हाथी उड़ नहीं सकता। वह चलता है।' } },
+  { kind: 'last', hour: 'gold', length: 9.6, word: TITLE, say: { en: 'Birds, kites, aeroplanes and balloons. So many things fly in the sky!', hi: 'पक्षी, पतंग, हवाई जहाज़ और गुब्बारे। आसमान में कितनी चीज़ें उड़ती हैं!' } },
 ];
-
-/** A name: each row's words in solid letters side by side, the last row lowest, the Hindi on its card under them, in the one place names have. */
-function named(key, { rows, hindi, color, comes }) {
-  const made = [];
-  rows.forEach((words, row) => {
-    if (across(words) > NAME.widest) throw new Error(`${words.join(' ')} is ${r3(across(words))} m wide, and a name has ${NAME.widest} m`);
-    const y = r3(NAME.foot + NAME.card + NAME.gap + (rows.length - 1 - row) * (NAME.letters + NAME.gap));
-    let left = NAME.x - across(words) / 2;
-    words.forEach((word) => {
-      const mid = r3(left + (wide(word) * NAME.letters) / 2);
-      made.push({
-        id: `word${key}${rows.flat().length > 1 ? 'ABC'[made.length] : ''}`, build: 'letter3d', contact: false, castShadow: false,
-        params: { char: word, height: NAME.letters, depth: r3(NAME.letters * 0.14), drop: 0, color, float: false, shadow: false, spacing: SPACING },
-        position: at(mid, y, NAME.z),
-        perform: popAt([mid, y, NAME.z], r3(comes + row * 0.18)),
-      });
-      left += (wide(word) + GAP) * NAME.letters;
-    });
-  });
-  made.push({
-    id: `hindi${key}`, build: 'udaan-hindi', contact: false, castShadow: false,
-    params: { text: hindi, size: NAME.hindi, color },
-    position: at(NAME.x, NAME.headline, NAME.z),
-    perform: popAt([NAME.x, NAME.headline, NAME.z], r3(comes + 0.25 + (rows.length - 1) * 0.18)),
-  });
-  return made;
-}
-
-/* ----------------------------------------------------------- the place -- */
+/** The game: written, never spoken. `after`: a word of the step and how many seconds later its play is over, so that the question can come. Pictures: tools/build/tekri-cards.js. */
+const PIC = { wings: 0, wheels: 1, shoes: 2, wind: 3, water: 4, sand: 5, blades: 6, book: 7, chair: 8, rocket: 9, bird: 10, kite: 11, elephant: 12, butterfly: 13, plane: 14 };
+const NAMES = {
+  en: { wings: 'wings', wheels: 'wheels', shoes: 'shoes', wind: 'wind', water: 'water', sand: 'sand', blades: 'blades', book: 'book', chair: 'chair', rocket: 'rocket', bird: 'bird', kite: 'kite', elephant: 'elephant', butterfly: 'butterfly', plane: 'aeroplane' },
+  hi: { wings: 'पंख', wheels: 'पहिए', shoes: 'जूते', wind: 'हवा', water: 'पानी', sand: 'रेत', blades: 'पंखे', book: 'किताब', chair: 'कुर्सी', rocket: 'रॉकेट', bird: 'पक्षी', kite: 'पतंग', elephant: 'हाथी', butterfly: 'तितली', plane: 'हवाई जहाज़' },
+  mr: { wings: 'पंख', wheels: 'चाके', shoes: 'बूट', wind: 'वारा', water: 'पाणी', sand: 'वाळू', blades: 'पाती', book: 'पुस्तक', chair: 'खुर्ची', rocket: 'रॉकेट', bird: 'पक्षी', kite: 'पतंग', elephant: 'हत्ती', butterfly: 'फुलपाखरू', plane: 'विमान' },
+  or: { wings: 'ଡେଣା', wheels: 'ଚକ', shoes: 'ଜୋତା', wind: 'ପବନ', water: 'ପାଣି', sand: 'ବାଲି', blades: 'ପଙ୍ଖା', book: 'ବହି', chair: 'ଚୌକି', rocket: 'ରକେଟ୍', bird: 'ପକ୍ଷୀ', kite: 'ଗୁଡ଼ି', elephant: 'ହାତୀ', butterfly: 'ପ୍ରଜାପତି', plane: 'ଉଡ଼ାଜାହାଜ' },
+};
+const SAID = { en: { yes: 'Yes!', wrong: 'Look once more!' }, hi: { yes: 'हाँ!', wrong: 'फिर से देखो!' }, mr: { yes: 'हो!', wrong: 'पुन्हा बघ!' }, or: { yes: 'ହଁ!', wrong: 'ଆଉଥରେ ଦେଖ!' } };
+const ASK = {
+  bird: { cards: ['wheels', 'wings', 'shoes'], right: 'wings', after: ['wings', 4.4], en: 'What does a bird fly with?', hi: 'पक्षी किससे उड़ता है?', mr: 'पक्षी कशाने उडतो?', or: 'ପକ୍ଷୀ କେଉଁଥିରେ ଉଡ଼େ?' },
+  kite: { cards: ['wind', 'water', 'sand'], right: 'wind', after: ['high', 3.5], en: 'What makes the kite fly?', hi: 'पतंग किससे उड़ती है?', mr: 'पतंग कशाने उडतो?', or: 'ଗୁଡ଼ି କେଉଁଥିରେ ଉଡ଼େ?' },
+  heli: { cards: ['book', 'chair', 'blades'], right: 'blades', after: ['round', 5.2], en: 'What goes round and round?', hi: 'गोल-गोल क्या घूमता है?', mr: 'गोल गोल काय फिरते?', or: 'କ’ଣ ଗୋଲ ଗୋଲ ଘୂରେ?' },
+  rocket: { cards: ['bird', 'rocket', 'kite'], right: 'rocket', after: ['go', 6.0], en: 'Which one goes into space?', hi: 'अंतरिक्ष में कौन जाता है?', mr: 'अंतराळात कोण जाते?', or: 'ମହାକାଶକୁ କିଏ ଯାଏ?' },
+  no: { cards: ['elephant', 'butterfly', 'plane'], right: 'elephant', after: ['walks', 4.6], en: 'Who cannot fly?', hi: 'कौन उड़ नहीं सकता?', mr: 'कोण उडू शकत नाही?', or: 'କିଏ ଉଡ଼ିପାରେ ନାହିଁ?' },
+};
+const game = (kind, T) => { const a = ASK[kind]; if (!a) return {}; const yours = Object.fromEntries(LANGS.map((l) => [l, Math.round((T[a.after[0]][l] + a.after[1]) * 100) / 100])); return { yours, game: { cards: a.cards.map((c) => PIC[c]), right: a.cards.indexOf(a.right), ...Object.fromEntries(LANGS.map((l) => [l, { ask: a[l], ...SAID[l], names: Object.fromEntries(a.cards.map((c) => [PIC[c], NAMES[l][c]])) }])) } }; };
+const TIMES = JSON.parse(await fs.readFile(new URL('./fly-times.json', import.meta.url), 'utf8'));
+const plan = { steps: STEPS.map(({ kind, hour, length, word }, i) => { const T = TIMES[`s${String(i + 1).padStart(2, '0')}`]; const g = game(kind, T); /* a question, time to think, the right card by itself, and four seconds of joy: at least as long as it was */ return { kind, hour, length: g.yours ? Math.max(length, Math.ceil((Math.max(...Object.values(g.yours)) + 1.35 + 5.2 + 4.5) * 10) / 10) : length, word, ...g, say: Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(Object.entries(T).map(([k, v]) => [k, v[l]]))])) }; }) };
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page "things that fly" is played on: one light blue all round, overhead and underfoot, and nothing in it (app/src/builders/studio.js). ' +
-    'The lesson draws the rest itself (app/src/builders/udaan.js): three soft clouds, a thin ribbon of grass close to the child with a sister, her brother and three flowers on it, and each thing that flies as it is named. ' +
-    'When the rocket goes, the page turns the deep blue of space for the rest of that step. ' +
-    'The child is not moved. The sun is on the child\'s left and a little behind them, so every face is in the light and a short shadow falls back and to the right across the grass. ' +
-    'WRITTEN BY tools/build/thingsthatfly.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.38, _comment: 'Low: it is kept for a little shine on round things; the page is all that is seen.' },
-  sun: { position: '-4.5 8 6.5', color: '#fff4e2', intensity: 1.25 },
-  light: { sky: '#fffaf0', ground: '#e8f4dc', intensity: 0.62 },
-  shadows: true,
-  shadow: { extent: 7, mapSize: 3072, centre: '0.4 0 -2.6', contact: 0.3, contactLift: 0.012, _comment: 'The ribbon of grass and all that stands on it.' },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#5a7a4a', strength: 0 } },
-  ],
+  _comment: 'A round green hill over a river, fields, a town with an airfield, and the sea. Sky, land and everything in it are the play\'s own (app/src/builders/tekri.js and its helpers); the play also turns the colour, strength and direction of these lights from hour to hour and puts them back when it ends. WRITTEN BY tools/build/thingsthatfly.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.34, _comment: 'Only for the shine in eyes, glass and paint: the sky that is seen is the play\'s.' },
+  sun: { position: '-7 6 5', color: '#ffdcae', intensity: 2.6, _comment: 'Turned by the play from hour to hour.' },
+  light: { sky: '#cfe0f0', ground: '#7e8a52', intensity: 0.8 },
+  fog: { color: '#dfe4e2', near: 400, far: 3000 },
+  shadows: true, shadow: { extent: 9, mapSize: 2048, centre: '-0.4 0.8 -4', contact: 0 },
+  start: { position: '0 0.84 0', facing: 0 }, props: [],
 };
-
-/* ---------------------------------------------------------- the lesson -- */
-
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-const play = {
-  id: 'flyPlay', build: 'udaan', contact: false,
-  params: { acts: STEPS.map((s) => s.act).join(' ') },
-  position: at(0, 0, 0),
-};
-const objects = [play];
-
-for (const s of STEPS) {
-  const name = named(s.key, s.name);
-  objects.push(...name);
-  step(s.say, s.length, { show: [play.id, ...name.map((o) => o.id)] });
-}
-
+const old = await fs.readFile(lessonFile(LESSON), 'utf8').then(JSON.parse).catch(() => null), { steps, add: step } = stepsFor(LESSON, await loadTables(), old), play = { id: 'tekriPlay', build: 'tekri', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+STEPS.forEach((s, i) => step(s.say, Math.round(plan.steps[i].length * 1000), { show: [play.id] }));
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'Things that fly, as a little play in a plain light-blue sky (app/src/builders/udaan.js): three soft clouds, and close to the child a thin ribbon of grass with a sister, her little brother and three flowers on it. ' +
-    'Each thing comes in big, in the middle of the sky, does what its line says as the line says it, and then stays small and high, so the sky fills up. ' +
-    'BIRD: slow big wing-beats, side on in the middle of the sky, then it flies off to wait. BUTTERFLY: flower, flower, flower. KITE: white streaks of wind, the grass and her hair lean, and the kite climbs high on its string, which she holds from then on. ' +
-    'AEROPLANE: a smiling face at every window; it flies slowly far, far away, in sight all the way. HELICOPTER: it hovers with its rotor tipped to the child, the blades going round, and the pilot waves. ' +
-    'BALLOON: two children in the basket; the flame puffs three times and it goes up in three steps. ' +
-    'ROCKET: a pad comes up out of the grass, a solid 3, 2, 1 in the middle of the sky as each is said, fire and smoke, and it is gone out of the top; the page turns to deep blue with stars and the rocket is seen far off, still climbing. ' +
-    'NO: an elephant flaps its ears like wings, jumps a hand high, comes down in a puff of dust, shrugs, and walks away; the children laugh kindly. ' +
-    'Last: the bird, the kite, the aeroplane and the balloon come down again one by one as they are named. ' +
-    'What must fall on a word falls on it in each of the four recordings (CUES in udaan.js). One name a step in one place, low in the middle, in solid letters all the same height, with its Hindi big under it in the same colour. ' +
-    'Words, layout and the place all come from tools/build/thingsthatfly.js: change them there.',
-  objects,
-  steps,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('gk-lkg-things-that-fly'), ...(old?.next ? { next: old.next } : {}),
+  notes: 'Things that fly, one day on a green hill over a river, fields, a town with an airfield and the sea. A boy of five with paper wings on his arms and a little elephant would like to fly. BIRD: a roller beats its wings in great slow strokes, glides and lands feet first on a post. BUTTERFLY: sits on one flower, a second, a third. KITE: the wind comes over the grass, the kite climbs on its line and pulls. AEROPLANE: comes up from the airfield, faces at every window, folds its wheels and flies far away. HELICOPTER: its blades begin one by one. BALLOON: rises at each "up". ROCKET: three, two, one over the sea. NO: the little elephant runs, flaps his ears, jumps, sits down with a bump and walks proudly on. After five lines one question with three cards, and each right one folds itself into a paper bird that goes round over the tree. One name a step in one place. The place is app/stages/tekri.json, the play app/src/builders/tekri.js; when each word is spoken stands in tools/build/fly-times.json. Words, layout and times come from tools/build/thingsthatfly.js: change them there.',
+  objects: [play], steps,
 };
-
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); widest row ${r3(Math.max(...STEPS.flatMap((s) => s.name.rows.map(across))))} m of ${NAME.widest}`);
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`); await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')})`);

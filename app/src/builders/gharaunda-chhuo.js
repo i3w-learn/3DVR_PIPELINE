@@ -1,0 +1,38 @@
+/**
+ * What answers when a child touches it in "My home" (gharaunda.js), and how: a first and a second answer for everybody and everything.
+ *
+ * The balls that a ray meets, and what was touched when, are those of phulwari-touch.js. An answer is laid on top of what is going on anyway, from nothing back
+ * to nothing; the voice goes on. The knob of the stove is turned by mother's hand, never by a child's. (chhuo: touch!)
+ */
+import { WHO, stand } from './gharaunda-acts.js';
+import { STOVE } from './gharaunda-chulha.js';
+import { HAATH, tipsAt } from './gharaunda-haath.js';
+import { HOUSE } from './gharaunda-dhoop.js';
+import { PLACE } from './gharaunda-kamre.js';
+import { THINGS } from './gharaunda-saaman.js';
+import { clamp01, during, mix, smooth } from './gharaunda-stuff.js';
+import { Touch, hold } from './phulwari-touch.js';
+
+const BALL = { baby: 0.2, meena: 0.24, raju: 0.24, rani: 0.25 };
+export class Chhuo extends Touch {
+  /** `play`: the component: its people `P`, the group `set`, the step it is in (`now`). */
+  constructor(el, play) {
+    super(el); this.play = play; const step = () => play.now?.i ?? -1;
+    for (const who of WHO) this.add(who, BALL[who] ?? 0.28, (out) => { const p = play.P[who], s = play.state?.all[who]; if (!p.done || !s?.here || !p.group.visible || (step() === 0 && who !== 'meena')) return false; out.copy(p.onHead(0, -0.5, 0.2)).applyMatrix4(p.group.matrix); play.set.localToWorld(out); return true; });
+    const thing = (n, r, steps, at) => this.add(n, r, (out) => { if (!steps.includes(step())) return false; out.set(...at); play.set.localToWorld(out); return true; }), S = PLACE.stove, N = PLACE.night, W = PLACE.pane;
+    thing('bucket', 0.2, [3], [PLACE.bucket[0], PLACE.bucket[1] + 0.2, PLACE.bucket[2] + 0.05]); thing('cushion', 0.13, [4], [PLACE.sofa[0] - 0.27, HOUSE.floor[0] + 0.55, PLACE.sofa[2]]); thing('windows', 0.8, [5], [-1.7, 3.0, -6.3]); THINGS.forEach((h) => this.add(h.name, 0.17, (out) => { const k = play.state?.props.things?.[THINGS.indexOf(h)]?.k ?? 0; if (step() !== 5 || (k > 0.02 && k < 1)) return false; if (k >= 1) out.set(h.to[0], h.to[1], h.to[2] + 0.2); else out.set(h.from[0], h.from[1] + 0.05, h.from[2] + 0.1); play.set.localToWorld(out); return true; }));
+    thing('door', 0.55, [0], [1.0, 0.75, -6.4]); thing('tulsi', 0.4, [0], [-1.55, 0.5, -3.15]); thing('stove', 0.2, [1], [S[0] + 0.12, S[1] + 0.08, S[2] + 0.14]); thing('pot', 0.15, [1], [S[0] + STOVE.burners[0] - 0.02, S[1] + 0.22, S[2]]); thing('lamp', 0.24, [2], [N[0], N[1] + 0.26, N[2]]); thing('curtain', 0.42, [2], [(W[0] + W[1]) / 2, (W[2] + W[3]) / 2 + 0.1, -9.8]);
+  }
+  /** Lay all answers on the state `s` of the story. */
+  answer(s) {
+    const { props: o } = s, { P } = this.play;
+    for (const who of WHO) { const a = s.all[who], p = P[who]; if (!a.here || !p.done) continue; const F = a.face, more = (n, v) => { F[n] = Math.max(F[n] ?? 0, v); }; this.of(who, (n, t) => { const k = hold(t, 0.3, 1.9, 0.6), soon = hold(t, 0.16, 1.7, 0.5); a.gaze = { mixed: [a.gaze?.mixed ? a.gaze.mixed[a.gaze.mixed[2] > 0.5 ? 1 : 0] : a.gaze, 'child', smooth(soon)] }; more('laugh', 0.8 * soon); if (who === 'mother' && s.i === 1) { a.roll += (n ? 0.1 * Math.sin(t * 6) : 0.12) * k; if (n) more('glad', hold(t - 0.4, 0.12, 0.45, 0.2) * (t > 0.4 ? 1 : 0)); a.arms[0].push([n ? 0 : k, HAATH.wave(p, 0, t)]); return; } const i = s.i, story = this.play.story; if (who === 'raju' && i === 3) { /* the towel goes over his head once more */ const h = hold(t, 0.35, n ? 1.3 : 2.1, 0.45); story.rubs(s, h, t); if (n) { more('glad', hold(t - 1.6, 0.12, 0.45, 0.2) * (t > 1.6 ? 1 : 0)); a.roll += 0.12 * Math.sin(t * 8) * hold(Math.max(0, t - 1.5), 0.2, 1.0, 0.4); } return; } if (who === 'baby' && i === 4 && n === 0) { story.hides(s, hold(t, 0.3, 2.6, 0.5), Math.max(hold(t, 0.4, 1.0, 0.2), t > 1.5 ? hold(t - 1.5, 0.3, 0.55, 0.2) : 0)); more('laugh', 0.95 * hold(t, 0.3, 3.2, 0.6)); return; } if (who === 'baby' && i === 5) { a.arms[0].push([k, HAATH.wave(p, 0, t, { fast: 2.1 })]); a.roll += 0.1 * Math.sin(t * 7) * k * n; return; } if ((who === 'rani' && i === 4) || (who === 'mother' && i === 5)) { const free = i === 4 ? 0 : 1; if (n && i === 4) { a.roll += 0.14 * k; a.gaze = { mixed: [a.gaze, { who: 'baby' }, smooth(soon)] }; more('glad', hold(Math.max(0, t - 0.4), 0.12, 0.45, 0.2)); } else a.arms[free].push([k, HAATH.wave(p, free, t, { fast: n ? 2.2 : 1.7 })]); return; } if (n === 0) a.arms[1].push([k, HAATH.wave(p, 1, t)]); else { a.arms[0].push([k, HAATH.clap(p, 0, t)]); a.arms[1].push([k, HAATH.clap(p, 1, t)]); a.roll += 0.1 * Math.sin(t * 6) * k; more('glad', t > 0.4 ? hold(t - 0.4, 0.12, 0.45, 0.2) : 0); } }); }
+    /* knock, knock: light comes on behind the windows, the door opens and her brother looks out and laughs; only while the house is still shut */ this.of('door', (n, t) => { if (s.i !== 0 || o.opens[0] > 0.001 || (s.all.raju.here && !s.all.raju.door)) return; const k = hold(t, 0.3, 2.5, 0.8), out = smooth(clamp01((t - 0.12) / 0.4)) * (1 - smooth(clamp01((t - 2.3) / 0.55))), r = s.all.raju; o.lit = o.lit.map((v, j) => Math.max(v, hold(t - 0.05 * j, 0.15, 2.9, 0.9))); o.door = Math.max(o.door, 0.68 * k); r.door = true; r.here = true; r.way = stand('raju', 1.0, HOUSE.floor[0], mix(-7.2, -6.74, out), 0.0); r.face.laugh = 0.85 * out; r.roll += (n ? 0.16 * Math.sin(t * 7) : 0.12) * out; r.gaze = 'child'; r.follow = 0.6; if (n) r.arms[1].push([out, HAATH.wave(P.raju, 1, t, { wide: 0.1, high: 0.34 })]); });
+    this.of('stove', (n, t) => { const m = s.all.mother, S = PLACE.stove, hand = during(t, 0, 2.1, 0.35, 0.5), k = smooth(clamp01((t - 0.4) / 0.35)) * (1 - smooth(clamp01((t - (n ? 2.6 : 2.4)) / 0.9))); o.flame = n ? o.flame + (1.25 - o.flame) * k : o.flame + (0.2 - o.flame) * k; o.turn += (n ? 0.25 : -0.6) * k; m.arms[1].push([hand, () => tipsAt(P.mother, 1, { at: [S[0] + 0.266, S[1] + 0.112, S[2] - 0.078], along: [-0.35, -0.75, 0.42], palm: [0.15, -0.5, 0.8], elbow: [-1.1, -0.2, -0.4] })]); });
+    this.of('pot', (n, t) => { o.steam += (n ? 1.0 : 0.7) * hold(t, 0.2, 2.2, 1.2); }); this.of('lamp', (n, t) => { const k = hold(t, 0.08, n ? 2.2 : 1.6, n ? 0.5 : 0.3); o.lit[2] *= n ? 1 + 0.5 * k : 1 - 0.85 * k; }); this.of('curtain', (n, t) => { o.curtain = Math.max(o.curtain, (n ? 0.6 : 1) * hold(t, 0.7, 2.2, 1.0)); }); o.leaf = 0; this.of('tulsi', (n, t) => { o.leaf += (n ? 1.6 : 1) * hold(t, 0.12, 1.4, 1.1); }); 
+    if (o.bath) this.of('bucket', (n, t) => { this.play.story.spills(s, hold(t, 0.4, 2.2, 0.6), hold(Math.max(0, t - 0.4), 0.25, n ? 1.6 : 1.3, 0.3)); o.bath.fizz = Math.max(o.bath.fizz ?? 0, hold(t, 0.2, 2.4, 1.0) * (n ? 1 : 0.5)); });
+    if (o.cushion) this.of('cushion', (n, t) => { this.play.story.hides(s, hold(t, 0.3, n ? 2.8 : 1.9, 0.5), Math.max(hold(t, 0.4, 1.0, 0.2), n && t > 1.4 ? hold(t - 1.4, 0.3, 0.9, 0.2) : 0)); });
+    if (o.things) { THINGS.forEach((h, j) => this.of(h.name, (n, t) => { const at = s.t - t, home = o.things[j].k >= 1, flown = this.play.sent?.[j]; if (home && at > (flown < Infinity ? flown + 1 : 0)) { /* it is at home: its window flares up */ o.lit = o.lit.map((v, q) => Math.max(v, q === h.lamp ? 2.1 * hold(t, 0.12, 0.9, 0.7) : 0)); return; } if (j && this.play.sent && o.things[j].k <= 0) { /* a touch sends pot and towel home */ this.play.sent[j] = Math.min(flown, at + 0.12); return; } const e = Math.exp(-t * 1.6); o.things[j].hop = (o.things[j].hop ?? 0) + (n ? 0.3 : 0.2) * Math.abs(Math.sin(t * 6)) * e; o.things[j].spin = n ? smooth(clamp01(t / 0.9)) * Math.PI * 2 : 0.4 * Math.sin(t * 9) * e; })); this.of('windows', (n, t) => { o.lit = o.lit.map((v, j) => Math.max(v, 1.25 * hold(Math.max(0, t - (n ? 3 - j : j) * 0.16), 0.15, 1.6, 0.8))); }); }
+    return s;
+  }
+}

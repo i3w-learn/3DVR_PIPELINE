@@ -24,6 +24,7 @@
  */
 
 import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
 import { loadOutlines } from './letter3d.js';
 import {
   armTo, blink, bow, breathe, faceTo, feel, fingers, glance, gripOf, kneel, look as show, onChest, palmAt, palmTo, person, rest, settle, squash, stride, toMouth, trail, unmake, wave,
@@ -192,6 +193,9 @@ AFRAME.registerComponent('manghar', {
     });
     this.el.setObject3D('play', root);
   },
+
+  /** Prints, shaders and the game's small pictures are made in the dark, before the first word (get-ready.js). */
+  getReady(how) { return getReady(this, how, () => this.game.done); },
 
   remove() {
     this.gone = true;

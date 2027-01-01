@@ -1,184 +1,22 @@
 {
   "id": "hin-nur-kavita-hathi",
   "template": "identify",
-  "stage": "hathimanch",
-  "notes": "The Hindi poem \"हाथी राजा कहाँ चले\", a line a step, played on one low round stand on a plain cream page (sheet topic \"कविता: हाथी राजा\"). The child is not moved. The Elephant King, the girl, the stand and everything on it are drawn by `hathiraja` (app/src/builders/hathiraja.js), and each line is seen as it is said: step 1, he lifts his trunk to the class and she waves; step 2, he walks in from the left swaying from side to side, and trumpets; step 3, he turns and swings his trunk; step 4, her house comes up, its door opens, she calls him and he comes; step 5, a plate of halwa and puris comes up and he eats two puris with his trunk; step 6, a little chair comes up behind him and he backs up and sits on it; step 7, it rocks three times and gently gives way under him, and they laugh; step 8, the whole play again, quickly, for the class to say the poem with; step 9, he waves his trunk, walks on his way and trumpets. Each step has one word on one cream board: Hindi, big, written by `hathiraja`, with its English under it in solid letters (the solid letters have no Hindi vowel signs). The trumpet is the `sound` of the first word of the name. Said in Hindi in every language, with the meaning in English, Marathi and Odia. The words said are kept from the lesson as it stands; the layout comes from tools/build/kavitahathi.js: change it there.",
+  "stage": "gajraj",
+  "notes": "The Hindi poem \"हाथी राजा कहाँ चले\", a line a step, as one small film in a village lane in the last golden hour (app/stages/gajraj.json, app/src/builders/gajraj.js). Round the bend of the lane comes Hathi Raja, a young bull elephant with painted brow, bells and a gold crown; a girl asks him where he is going (हाथी), he swings his trunk and the children with him (सूँड), and she leads him home by his trunk (घर). There he eats halwa and puris (हलवा-पूरी), sits down on a chair that is too small (कुर्सी), and it creaks and folds under him, softly, so that all laugh (चर-चर); after the song of the whole class he goes, waving (टाटा). In steps 2, 3, 5 and 7 the girl asks and three cards come; each right answer lays a ladoo on his plate, and the right card answers by itself for a child who touches nothing. The lines are sung in Hindi in every language: when each word is sung stands in tools/build/hathi-times.json, and every act and the singing mouths go by that file. In English, Marathi and Odia the meaning is spoken after the sung line. The words said are kept from the lesson as it stands; layout and times come from tools/build/kavitahathi.js: change them there.",
   "objects": [
     {
-      "id": "wordElephantKing1",
-      "build": "letter3d",
+      "id": "hathiPlay",
+      "build": "gajraj",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "ELEPHANT",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"number\":1,\"length\":14.5,\"clip\":{\"en\":7.76,\"hi\":5.03,\"mr\":8.68,\"or\":10.57},\"sung\":0,\"means\":{},\"act\":\"hello\",\"beat0\":0.75,\"beat\":0.44,\"at\":{\"flies\":5.37,\"greets\":8.89},\"word\":\"हाथी राजा\",\"small\":\"King Elephant\",\"wordAt\":{\"en\":3.1,\"hi\":3.42,\"mr\":4.5,\"or\":5.8}},{\"number\":2,\"length\":18.8,\"clip\":{\"en\":7.3,\"hi\":4.72,\"mr\":6.89,\"or\":6.91},\"sung\":4.72,\"means\":{\"en\":[4.72,7.3],\"mr\":[4.72,6.89],\"or\":[4.72,6.91]},\"yours\":{\"en\":7.7,\"hi\":6.2,\"mr\":7.29,\"or\":7.31},\"act\":\"march\",\"notes\":[[0.43,1.35,1],[1.35,2.22,0.9],[2.22,3.07,0.85],[3.07,3.8,0.8]],\"lines\":[{\"act\":\"march\",\"from\":0.43,\"to\":3.8,\"words\":[[0.43,1.35],[1.35,2.22],[2.22,3.07],[3.07,3.8]],\"said\":\"हाथी राजा कहाँ चले?\",\"key\":0.43}],\"beat0\":0.5,\"beat\":0.44,\"word\":\"हाथी\",\"small\":\"Elephant\",\"wordAt\":0.43,\"game\":{\"right\":1,\"cards\":[1,0,2],\"en\":{\"ask\":\"Who is walking here?\",\"yes\":\"Yes! The elephant!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Elephant\",\"Cat\",\"Frog\",\"Trunk\",\"Bat\",\"Bell\",\"Halwa puri\",\"Stones\",\"Shoe\",\"Chair\"]},\"hi\":{\"ask\":\"यहाँ कौन चल रहा है?\",\"yes\":\"हाँ! हाथी!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"हाथी\",\"बिल्ली\",\"मेंढक\",\"सूँड\",\"बल्ला\",\"घंटी\",\"हलवा-पूरी\",\"पत्थर\",\"जूता\",\"कुर्सी\"]},\"mr\":{\"ask\":\"इथे कोण चालतंय?\",\"yes\":\"हो! हत्ती!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"हत्ती\",\"मांजर\",\"बेडूक\",\"सोंड\",\"बॅट\",\"घंटी\",\"हलवा-पुरी\",\"दगड\",\"बूट\",\"खुर्ची\"]},\"or\":{\"ask\":\"ଏଠି କିଏ ଚାଲୁଛି?\",\"yes\":\"ହଁ! ହାତୀ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ହାତୀ\",\"ବିଲେଇ\",\"ବେଙ୍ଗ\",\"ଶୁଣ୍ଢ\",\"ବ୍ୟାଟ୍\",\"ଘଣ୍ଟି\",\"ହାଲୁଆ-ପୁରୀ\",\"ପଥର\",\"ଜୋତା\",\"ଚଉକି\"]}}},{\"number\":3,\"length\":19.7,\"clip\":{\"en\":7.49,\"hi\":4.72,\"mr\":6.65,\"or\":6.85},\"sung\":4.72,\"means\":{\"en\":[4.72,7.49],\"mr\":[4.72,6.65],\"or\":[4.72,6.85]},\"yours\":{\"en\":8.6,\"hi\":8.6,\"mr\":8.6,\"or\":8.6},\"act\":\"swing\",\"notes\":[[0.3,0.86,0.9],[0.86,1.74,0.75],[1.74,2.23,0.7],[2.23,3.07,0.85],[3.07,3.8,0.8]],\"lines\":[{\"act\":\"swing\",\"from\":0.3,\"to\":3.8,\"words\":[[0.3,0.86],[0.86,1.74],[1.74,2.23],[2.23,3.07],[3.07,3.8]],\"said\":\"सूँड हिला कर कहाँ चले?\",\"key\":0.3}],\"beat0\":0.5,\"beat\":0.44,\"at\":{\"puffs\":5.78},\"word\":\"सूँड\",\"small\":\"Trunk\",\"wordAt\":0.3,\"game\":{\"right\":0,\"cards\":[3,4,5],\"en\":{\"ask\":\"What does he swing?\",\"yes\":\"Yes! His trunk!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Elephant\",\"Cat\",\"Frog\",\"Trunk\",\"Bat\",\"Bell\",\"Halwa puri\",\"Stones\",\"Shoe\",\"Chair\"]},\"hi\":{\"ask\":\"वह क्या हिला रहा है?\",\"yes\":\"हाँ! अपनी सूँड!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"हाथी\",\"बिल्ली\",\"मेंढक\",\"सूँड\",\"बल्ला\",\"घंटी\",\"हलवा-पूरी\",\"पत्थर\",\"जूता\",\"कुर्सी\"]},\"mr\":{\"ask\":\"तो काय हलवतोय?\",\"yes\":\"हो! त्याची सोंड!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"हत्ती\",\"मांजर\",\"बेडूक\",\"सोंड\",\"बॅट\",\"घंटी\",\"हलवा-पुरी\",\"दगड\",\"बूट\",\"खुर्ची\"]},\"or\":{\"ask\":\"ସେ କ'ଣ ହଲାଉଛି?\",\"yes\":\"ହଁ! ତା' ଶୁଣ୍ଢ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ହାତୀ\",\"ବିଲେଇ\",\"ବେଙ୍ଗ\",\"ଶୁଣ୍ଢ\",\"ବ୍ୟାଟ୍\",\"ଘଣ୍ଟି\",\"ହାଲୁଆ-ପୁରୀ\",\"ପଥର\",\"ଜୋତା\",\"ଚଉକି\"]}}},{\"number\":4,\"length\":10.8,\"clip\":{\"en\":6.72,\"hi\":4.72,\"mr\":6.3,\"or\":6.18},\"sung\":4.72,\"means\":{\"en\":[4.72,6.72],\"mr\":[4.72,6.3],\"or\":[4.72,6.18]},\"act\":\"home\",\"notes\":[[0.42,1.31,0.8],[1.31,1.73,0.9],[1.73,2.24,0.7],[2.24,3.08,1],[3.08,3.8,0.8]],\"lines\":[{\"act\":\"home\",\"from\":0.42,\"to\":3.8,\"words\":[[0.42,1.31],[1.31,1.73],[1.73,2.24],[2.24,3.08],[3.08,3.8]],\"said\":\"मेरे घर भी आओ ना,\",\"key\":1.31}],\"beat0\":0.5,\"beat\":0.44,\"at\":{\"takes\":2.39},\"word\":\"घर\",\"small\":\"Home\",\"wordAt\":1.31},{\"number\":5,\"length\":18.4,\"clip\":{\"en\":6.95,\"hi\":4.72,\"mr\":6.13,\"or\":6.17},\"sung\":4.72,\"means\":{\"en\":[4.72,6.95],\"mr\":[4.72,6.13],\"or\":[4.72,6.17]},\"yours\":{\"en\":7.35,\"hi\":6.6,\"mr\":6.6,\"or\":6.6},\"act\":\"eat\",\"row\":0.22,\"notes\":[[0.44,2.17,1],[2.17,3.06,0.95],[3.06,3.8,0.8]],\"lines\":[{\"act\":\"eat\",\"from\":0.44,\"to\":3.8,\"words\":[[0.44,2.17],[2.17,3.06],[3.06,3.8]],\"said\":\"हलवा-पूरी खाओ ना।\",\"key\":0.44}],\"beat0\":0.5,\"beat\":0.44,\"word\":\"हलवा-पूरी\",\"small\":\"Halwa puri\",\"wordAt\":0.44,\"game\":{\"right\":2,\"cards\":[7,8,6],\"en\":{\"ask\":\"What does he eat?\",\"yes\":\"Yes! Halwa puri!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Elephant\",\"Cat\",\"Frog\",\"Trunk\",\"Bat\",\"Bell\",\"Halwa puri\",\"Stones\",\"Shoe\",\"Chair\"]},\"hi\":{\"ask\":\"वह क्या खाता है?\",\"yes\":\"हाँ! हलवा-पूरी!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"हाथी\",\"बिल्ली\",\"मेंढक\",\"सूँड\",\"बल्ला\",\"घंटी\",\"हलवा-पूरी\",\"पत्थर\",\"जूता\",\"कुर्सी\"]},\"mr\":{\"ask\":\"तो काय खातो?\",\"yes\":\"हो! हलवा-पुरी!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"हत्ती\",\"मांजर\",\"बेडूक\",\"सोंड\",\"बॅट\",\"घंटी\",\"हलवा-पुरी\",\"दगड\",\"बूट\",\"खुर्ची\"]},\"or\":{\"ask\":\"ସେ କ'ଣ ଖାଏ?\",\"yes\":\"ହଁ! ହାଲୁଆ-ପୁରୀ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ହାତୀ\",\"ବିଲେଇ\",\"ବେଙ୍ଗ\",\"ଶୁଣ୍ଢ\",\"ବ୍ୟାଟ୍\",\"ଘଣ୍ଟି\",\"ହାଲୁଆ-ପୁରୀ\",\"ପଥର\",\"ଜୋତା\",\"ଚଉକି\"]}}},{\"number\":6,\"length\":11.6,\"clip\":{\"en\":6.5,\"hi\":4.72,\"mr\":6.65,\"or\":6.59},\"sung\":4.72,\"means\":{\"en\":[4.72,6.5],\"mr\":[4.72,6.65],\"or\":[4.72,6.59]},\"act\":\"sit\",\"notes\":[[0.48,1.33,0.9],[1.33,2.17,0.95],[2.17,3.11,0.85],[3.11,3.8,0.75]],\"lines\":[{\"act\":\"sit\",\"from\":0.48,\"to\":3.8,\"words\":[[0.48,1.33],[1.33,2.17],[2.17,3.11],[3.11,3.8]],\"said\":\"आओ बैठो कुर्सी पर,\",\"key\":2.17}],\"beat0\":0.5,\"beat\":0.44,\"word\":\"कुर्सी\",\"small\":\"Chair\",\"wordAt\":2.17},{\"number\":7,\"length\":22.3,\"clip\":{\"en\":8.39,\"hi\":4.72,\"mr\":7.19,\"or\":7.3},\"sung\":4.72,\"means\":{\"en\":[4.72,8.39],\"mr\":[4.72,7.19],\"or\":[4.72,7.3]},\"yours\":{\"en\":11.2,\"hi\":11.2,\"mr\":11.2,\"or\":11.2},\"act\":\"creak\",\"row\":-0.36,\"notes\":[[0.45,1.24,0.85],[1.24,2.2,0.9],[2.2,3.58,1]],\"lines\":[{\"act\":\"creak\",\"from\":0.45,\"to\":3.58,\"words\":[[0.45,1.24],[1.24,2.2],[2.2,3.58]],\"said\":\"कुर्सी बोली चर-चर-चर!\",\"key\":2.2}],\"beat0\":0.5,\"beat\":0.44,\"word\":\"चर-चर\",\"small\":\"Creak\",\"wordAt\":2.2,\"game\":{\"right\":1,\"cards\":[1,9,5],\"en\":{\"ask\":\"What did the chair say?\",\"yes\":\"Yes! Char-char!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Elephant\",\"Meow\",\"Frog\",\"Trunk\",\"Bat\",\"Ting-ting\",\"Halwa puri\",\"Stones\",\"Shoe\",\"Char-char\"]},\"hi\":{\"ask\":\"कुर्सी क्या बोली?\",\"yes\":\"हाँ! चर-चर!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"हाथी\",\"म्याऊँ\",\"मेंढक\",\"सूँड\",\"बल्ला\",\"टन-टन\",\"हलवा-पूरी\",\"पत्थर\",\"जूता\",\"चर-चर\"]},\"mr\":{\"ask\":\"खुर्ची काय म्हणाली?\",\"yes\":\"हो! चर-चर!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"हत्ती\",\"म्याव\",\"बेडूक\",\"सोंड\",\"बॅट\",\"टण-टण\",\"हलवा-पुरी\",\"दगड\",\"बूट\",\"चर-चर\"]},\"or\":{\"ask\":\"ଚଉକି କ'ଣ କହିଲା?\",\"yes\":\"ହଁ! ଚର-ଚର!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ହାତୀ\",\"ମିଆଉଁ\",\"ବେଙ୍ଗ\",\"ଶୁଣ୍ଢ\",\"ବ୍ୟାଟ୍\",\"ଟଣ-ଟଣ\",\"ହାଲୁଆ-ପୁରୀ\",\"ପଥର\",\"ଜୋତା\",\"ଚର-ଚର\"]}}},{\"number\":8,\"length\":59.9,\"clip\":{\"en\":56.44,\"hi\":56.44,\"mr\":56.44,\"or\":56.44},\"sung\":56.44,\"means\":{},\"act\":\"together\",\"tells\":[0.5,3.9],\"notes\":[[4.29,5.22,1],[5.22,6.08,0.9],[6.08,6.93,0.85],[6.93,7.66,0.8],[7.68,8.24,0.9],[8.24,9.12,0.75],[9.12,9.61,0.7],[9.61,10.45,0.85],[10.45,11.18,0.8],[11.32,12.21,0.8],[12.21,12.63,0.9],[12.63,13.14,0.7],[13.14,13.98,1],[13.98,14.7,0.8],[14.86,16.58,1],[16.58,17.48,0.95],[17.48,18.22,0.8],[18.43,19.27,0.9],[19.27,20.11,0.95],[20.11,21.05,0.85],[21.05,21.74,0.75],[21.91,22.7,0.85],[22.7,23.66,0.9],[23.66,25.04,1],[32.45,33.38,1],[33.38,34.24,0.9],[34.24,35.09,0.85],[35.09,35.82,0.8],[35.84,36.4,0.9],[36.4,37.28,0.75],[37.28,37.77,0.7],[37.77,38.61,0.85],[38.61,39.34,0.8],[39.48,40.37,0.8],[40.37,40.79,0.9],[40.79,41.3,0.7],[41.3,42.14,1],[42.14,42.86,0.8],[43.02,44.74,1],[44.74,45.63,0.95],[45.63,46.38,0.8],[46.59,47.44,0.9],[47.44,48.27,0.95],[48.27,49.21,0.85],[49.21,49.9,0.75],[50.07,50.87,0.85],[50.87,51.82,0.9],[51.82,53.2,1]],\"lines\":[{\"act\":\"march\",\"from\":4.29,\"to\":7.66,\"words\":[[4.29,5.22],[5.22,6.08],[6.08,6.93],[6.93,7.66]],\"said\":\"हाथी राजा कहाँ चले?\",\"key\":4.29},{\"act\":\"swing\",\"from\":7.68,\"to\":11.18,\"words\":[[7.68,8.24],[8.24,9.12],[9.12,9.61],[9.61,10.45],[10.45,11.18]],\"said\":\"सूँड हिला कर कहाँ चले?\",\"key\":7.68},{\"act\":\"home\",\"from\":11.32,\"to\":14.7,\"words\":[[11.32,12.21],[12.21,12.63],[12.63,13.14],[13.14,13.98],[13.98,14.7]],\"said\":\"मेरे घर भी आओ ना,\",\"key\":12.21},{\"act\":\"eat\",\"from\":14.86,\"to\":18.22,\"words\":[[14.86,16.58],[16.58,17.48],[17.48,18.22]],\"said\":\"हलवा-पूरी खाओ ना।\",\"key\":14.86},{\"act\":\"sit\",\"from\":18.43,\"to\":21.74,\"words\":[[18.43,19.27],[19.27,20.11],[20.11,21.05],[21.05,21.74]],\"said\":\"आओ बैठो कुर्सी पर,\",\"key\":20.11},{\"act\":\"creak\",\"from\":21.91,\"to\":25.04,\"words\":[[21.91,22.7],[22.7,23.66],[23.66,25.04]],\"said\":\"कुर्सी बोली चर-चर-चर!\",\"key\":23.66},{\"act\":\"march\",\"from\":32.45,\"to\":35.82,\"words\":[[32.45,33.38],[33.38,34.24],[34.24,35.09],[35.09,35.82]],\"said\":\"हाथी राजा कहाँ चले?\",\"key\":32.45},{\"act\":\"swing\",\"from\":35.84,\"to\":39.34,\"words\":[[35.84,36.4],[36.4,37.28],[37.28,37.77],[37.77,38.61],[38.61,39.34]],\"said\":\"सूँड हिला कर कहाँ चले?\",\"key\":35.84},{\"act\":\"home\",\"from\":39.48,\"to\":42.86,\"words\":[[39.48,40.37],[40.37,40.79],[40.79,41.3],[41.3,42.14],[42.14,42.86]],\"said\":\"मेरे घर भी आओ ना,\",\"key\":40.37},{\"act\":\"eat\",\"from\":43.02,\"to\":46.38,\"words\":[[43.02,44.74],[44.74,45.63],[45.63,46.38]],\"said\":\"हलवा-पूरी खाओ ना।\",\"key\":43.02},{\"act\":\"sit\",\"from\":46.59,\"to\":49.9,\"words\":[[46.59,47.44],[47.44,48.27],[48.27,49.21],[49.21,49.9]],\"said\":\"आओ बैठो कुर्सी पर,\",\"key\":48.27},{\"act\":\"creak\",\"from\":50.07,\"to\":53.2,\"words\":[[50.07,50.87],[50.87,51.82],[51.82,53.2]],\"said\":\"कुर्सी बोली चर-चर-चर!\",\"key\":51.82}],\"beat0\":2.6,\"beat\":0.44,\"at\":{\"music\":[[2.6,4.36],[25.48,32.52],[53.42,53.64]],\"chord\":53.64,\"ends\":56.44},\"game\":{\"en\":{\"ask\":\"Touch King Elephant!\"},\"hi\":{\"ask\":\"हाथी राजा को छुओ!\"},\"mr\":{\"ask\":\"हत्ती राजाला हात लाव!\"},\"or\":{\"ask\":\"ହାତୀ ରାଜାଙ୍କୁ ଛୁଅଁ!\"}}},{\"number\":9,\"length\":16.9,\"clip\":{\"en\":3.67,\"hi\":4.53,\"mr\":3.02,\"or\":7.67},\"sung\":0,\"means\":{},\"act\":\"bye\",\"tells\":[4.6,7.9],\"beat0\":0,\"beat\":0.44,\"word\":\"टाटा\",\"small\":\"Bye-bye\",\"wordAt\":{\"en\":1.63,\"hi\":2.86,\"mr\":1.16,\"or\":3.58},\"game\":{\"en\":{\"ask\":\"Touch the ladoos! Bye-bye!\"},\"hi\":{\"ask\":\"लड्डू को छुओ! टाटा!\"},\"mr\":{\"ask\":\"लाडूला हात लाव! टाटा!\"},\"or\":{\"ask\":\"ଲଡ଼ୁକୁ ଛୁଅଁ! ଟାଟା!\"}}}]}"
       },
-      "position": "1.646 2.52 -3.85",
-      "sound": "elephant.mp3"
-    },
-    {
-      "id": "wordElephantKing2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KING",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.523 2.52 -3.85"
-    },
-    {
-      "id": "wordElephant",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ELEPHANT",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.95 2.52 -3.85"
-    },
-    {
-      "id": "wordTrunk",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TRUNK",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.95 2.52 -3.85"
-    },
-    {
-      "id": "wordHome",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOME",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.95 2.52 -3.85"
-    },
-    {
-      "id": "wordHalwaPuri1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HALWA",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.665 2.52 -3.85"
-    },
-    {
-      "id": "wordHalwaPuri2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PURI",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "2.353 2.52 -3.85"
-    },
-    {
-      "id": "wordChair",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CHAIR",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.95 2.52 -3.85"
-    },
-    {
-      "id": "wordCreak",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CREAK",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.95 2.52 -3.85"
-    },
-    {
-      "id": "wordBye",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BYE",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#3d5f92",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.95 2.52 -3.85"
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 12000,
+      "duration": 14500,
       "script": {
         "hi": "नमस्ते बच्चो! आओ, एक कविता बोलें: हाथी राजा कहाँ चले।",
         "en": "Hello kids! Let's say a Hindi poem: Haathi raja kahaan chale — King Elephant, where are you going?",
@@ -187,12 +25,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s01.mp3",
       "show": [
-        "wordElephantKing1",
-        "wordElephantKing2"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 7580,
+      "duration": 18800,
       "script": {
         "hi": "हाथी राजा कहाँ चले?",
         "en": "Haathi raja kahaan chale — King Elephant, where are you going?",
@@ -201,11 +38,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s02.mp3",
       "show": [
-        "wordElephant"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 8200,
+      "duration": 19700,
       "script": {
         "hi": "सूँड हिला कर कहाँ चले?",
         "en": "Soond hila kar kahaan chale — Swinging your trunk, where are you going?",
@@ -214,11 +51,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s03.mp3",
       "show": [
-        "wordTrunk"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 8200,
+      "duration": 10800,
       "script": {
         "hi": "मेरे घर भी आओ ना,",
         "en": "Mere ghar bhi aao na — please come to my house too,",
@@ -227,11 +64,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s04.mp3",
       "show": [
-        "wordHome"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 6960,
+      "duration": 18400,
       "script": {
         "hi": "हलवा-पूरी खाओ ना।",
         "en": "Halwa poori khaao na — please have some halwa and puri.",
@@ -240,12 +77,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s05.mp3",
       "show": [
-        "wordHalwaPuri1",
-        "wordHalwaPuri2"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 7580,
+      "duration": 11600,
       "script": {
         "hi": "आओ बैठो कुर्सी पर,",
         "en": "Aao baitho kursi par — come, sit on the chair,",
@@ -254,11 +90,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s06.mp3",
       "show": [
-        "wordChair"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 22300,
       "script": {
         "hi": "कुर्सी बोली चर-चर-चर!",
         "en": "Kursi boli char char char — and the chair went creak, creak, creak!",
@@ -267,11 +103,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s07.mp3",
       "show": [
-        "wordCreak"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 23460,
+      "duration": 59900,
       "script": {
         "hi": "अब सब मिलकर बोलो! हाथी राजा कहाँ चले? सूँड हिला कर कहाँ चले? मेरे घर भी आओ ना, हलवा-पूरी खाओ ना। आओ बैठो कुर्सी पर, कुर्सी बोली चर-चर-चर!",
         "en": "Now let's say it all together! Haathi raja kahaan chale? Soond hila kar kahaan chale? Mere ghar bhi aao na, halwa poori khaao na. Aao baitho kursi par, kursi boli char char char!",
@@ -280,12 +116,11 @@
       },
       "audio": "hin-nur-kavita-hathi-s08.mp3",
       "show": [
-        "wordElephantKing1",
-        "wordElephantKing2"
+        "hathiPlay"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 16900,
       "script": {
         "hi": "शाबाश बच्चो! टाटा, हाथी राजा!",
         "en": "Well done, kids! Bye-bye, King Elephant!",
@@ -294,7 +129,7 @@
       },
       "audio": "hin-nur-kavita-hathi-s09.mp3",
       "show": [
-        "wordBye"
+        "hathiPlay"
       ]
     }
   ]

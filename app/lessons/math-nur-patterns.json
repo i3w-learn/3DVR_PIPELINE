@@ -1,1007 +1,26 @@
 {
   "id": "math-nur-patterns",
   "template": "identify",
-  "stage": "patternpage",
-  "notes": "Patterns as a guessing game on a plain page (app/src/builders/patternplay.js): one long low shelf close to the child, a clear place on it for every thing, and one built smiling girl at its left end who guesses. First she rolls a line of red and blue balls along the shelf, again and again. Then five patterns, each in three beats: the things hop onto their places as they are named; the empty place glows under a big question mark while she thinks; the right thing drops in, she cheers, and the row hops in rhythm. They are red ball / blue ball; big pot / small pot, one twice the other; apple / banana; orange / red / red flowers and teddy / car / duck, each set out in threes so that the missing one is plain. Then a pattern that grows: stairs of one, two, three, four blocks, each built block by block, and five; a light climbs them. Last a marigold garland, its flowers lighting orange, yellow, orange, yellow as they are named, and she holds up two beads: can you make a pattern? Covers the sheet's Nursery Maths \"Simple patterns\", LKG Maths \"Patterns\" and UKG Maths \"Patterns\". When each thing comes, in each language, is in `TIMES` of patternplay.js; the words and the layout come from tools/build/patterns.js: change them there. The words are what the lesson has always said, so the clips are the old ones.",
+  "stage": "rangoli",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "Patterns (Nursery Maths \"Simple patterns\", LKG and UKG Maths \"Patterns\"): the morning before Diwali in the courtyard of an old haveli, where everything is a pattern: arch, pillar, arch, pillar; a light tile, a dark tile. A girl and her small brother lay rows for the festival on a long stone bench with six round hollows. Step 1, a light runs along the arches, the tiles and the lamps, again and again. 2, balls of painted wood roll to their places, red, blue. 3, clay pots, big, small. 4, apple, banana. 5, flowers, orange, red, red. 6, toys, teddy, car, duck. 7, stairs of blocks, one to five. 8, a marigold garland, orange, yellow, and all the lamps burn. Each thing comes at its word. After the line the row asks once more, and the child lays the last thing; left alone, it goes there by itself. The words said are kept from the lesson as it stands; the layout comes from tools/build/patterns.js: change it there.",
   "objects": [
     {
-      "id": "patternPlay",
-      "build": "patternplay",
+      "id": "patternDay",
+      "build": "rangolichowk",
       "contact": false,
+      "position": "0 0 0",
       "params": {
-        "top": 0.62
-      },
-      "position": "0 0.62 -2.2"
-    },
-    {
-      "id": "wordTitle",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PATTERNS",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#7b2fb5",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.2 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.72,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.9,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पैटर्न",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.87,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 1.05,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordColour1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RED",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#dd2a22",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-0.356 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.356,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              -0.356,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              -0.356,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              -0.356,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordColour2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BLUE",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#1c5fd0",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.643 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.643,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              0.643,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              0.643,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.643,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiColour",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "लाल नीला",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.25,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.47,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordSize1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BIG",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#b8481c",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-0.5 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.5,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              -0.5,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              -0.5,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              -0.5,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordSize2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SMALL",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#b8481c",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.604 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.604,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              0.604,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              0.604,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.604,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiSize",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बड़ा छोटा",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.25,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.47,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordFruit1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "APPLE",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#d6282b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-0.656 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.656,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              -0.656,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              -0.656,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              -0.656,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordFruit2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BANANA",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#b87900",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.843 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.843,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              0.843,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              0.843,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.843,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiFruit",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सेब केला",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.25,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.47,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordFlowers",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FLOWERS",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#c2185b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.2 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiFlowers",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फूल",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.25,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.47,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordToys",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TOYS",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#00756b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.2 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiToys",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "खिलौने",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.25,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.47,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "wordGrow",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GROWING",
-        "height": 0.25,
-        "depth": 0.035,
-        "drop": 0,
-        "color": "#6a3d9a",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "0.2 2.34 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.1,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.32,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.5,
-            "at": [
-              0.2,
-              2.34,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "hindiGrow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बढ़ता पैटर्न",
-        "height": 0.32,
-        "ink": "#2b2433",
-        "bare": true
-      },
-      "position": "0.2 1.98 -2.62",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.25,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 0.001
-          },
-          {
-            "t": 0.47,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1.1
-          },
-          {
-            "t": 0.65,
-            "at": [
-              0.2,
-              1.98,
-              -2.62
-            ],
-            "size": 1,
-            "stop": true
-          }
-        ]
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"length\":9,\"words\":{\"pattern\":{\"en\":3,\"hi\":2.6,\"mr\":3.3,\"or\":3.8},\"rolls\":{\"en\":3.6,\"hi\":3.2,\"mr\":4.2,\"or\":4.8},\"again\":{\"en\":4.4,\"hi\":3.6,\"mr\":4.9,\"or\":5.4},\"end\":{\"en\":6.41,\"hi\":5.63,\"mr\":6.28,\"or\":6.94}},\"word\":[[\"PATTERN\",\"red\"]],\"hindi\":[[\"पैटर्न\",\"dark\"]]},{\"act\":\"balls\",\"length\":20.5,\"words\":{\"n1\":{\"en\":0.43,\"hi\":0.31,\"mr\":0.21,\"or\":0.32},\"n2\":{\"en\":1.21,\"hi\":1.33,\"mr\":1.42,\"or\":1.55},\"n3\":{\"en\":2.22,\"hi\":2.34,\"mr\":2.67,\"or\":2.71},\"n4\":{\"en\":3.2,\"hi\":3.24,\"mr\":3.86,\"or\":3.76},\"n5\":{\"en\":4.32,\"hi\":4.22,\"mr\":5.13,\"or\":4.95},\"ask\":{\"en\":5.43,\"hi\":5.45,\"mr\":6.53,\"or\":6.22},\"answer\":{\"en\":6.53,\"hi\":6.92,\"mr\":7.66,\"or\":7.69},\"end\":{\"en\":7.81,\"hi\":7.84,\"mr\":8.61,\"or\":8.81}},\"word\":[[\"RED\",\"red\"],[\"BLUE\",\"blue\"]],\"hindi\":[[\"लाल\",\"red\"],[\"नीली\",\"blue\"]],\"row\":[\"red\",\"blue\",\"red\",\"blue\",\"red\",\"blue\"],\"ask\":{\"cards\":[\"red\",\"green\",\"blue\"],\"open\":1,\"say\":{\"en\":[\"What comes next?\",\"Yes! A blue ball!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! नीली गेंद!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! निळा चेंडू!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! ନୀଳ ବଲ!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}},{\"act\":\"pots\",\"length\":21,\"words\":{\"n1\":{\"en\":0.42,\"hi\":0.21,\"mr\":0.2,\"or\":0.32},\"n2\":{\"en\":1.26,\"hi\":1.27,\"mr\":1.51,\"or\":1.37},\"n3\":{\"en\":2.25,\"hi\":2.29,\"mr\":2.83,\"or\":2.12},\"n4\":{\"en\":3.13,\"hi\":3.2,\"mr\":4.08,\"or\":3.19},\"n5\":{\"en\":4.16,\"hi\":4.37,\"mr\":5.29,\"or\":3.86},\"ask\":{\"en\":5.35,\"hi\":5.48,\"mr\":6.86,\"or\":5.05},\"answer\":{\"en\":6.38,\"hi\":7.15,\"mr\":8.65,\"or\":6.18},\"end\":{\"en\":7.86,\"hi\":8.18,\"mr\":10.11,\"or\":7.28}},\"word\":[[\"BIG\",\"dark\",1.25],[\"SMALL\",\"dark\",0.68]],\"hindi\":[[\"बड़ा\",\"dark\",1.15],[\"छोटा\",\"dark\",0.85]],\"row\":[\"big\",\"small\",\"big\",\"small\",\"big\",\"small\"],\"ask\":{\"cards\":[\"small\",\"big\"],\"open\":1,\"say\":{\"en\":[\"What comes next?\",\"Yes! A small pot!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! छोटा गमला!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! छोटी कुंडी!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! ଛୋଟ ଟବ!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}},{\"act\":\"fruit\",\"length\":20,\"words\":{\"n1\":{\"en\":0.42,\"hi\":0.27,\"mr\":0.21,\"or\":0.31},\"n2\":{\"en\":0.88,\"hi\":1.05,\"mr\":1.51,\"or\":1.09},\"n3\":{\"en\":1.57,\"hi\":1.71,\"mr\":2.42,\"or\":1.9},\"n4\":{\"en\":2.08,\"hi\":2.51,\"mr\":3.75,\"or\":2.4},\"n5\":{\"en\":2.76,\"hi\":3.01,\"mr\":4.54,\"or\":3.12},\"ask\":{\"en\":3.53,\"hi\":3.87,\"mr\":5.92,\"or\":3.92},\"answer\":{\"en\":4.63,\"hi\":5.16,\"mr\":7.76,\"or\":5},\"end\":{\"en\":5.87,\"hi\":5.79,\"mr\":8.43,\"or\":5.84}},\"word\":[[\"APPLE\",\"red\"],[\"BANANA\",\"gold\"]],\"hindi\":[[\"सेब\",\"red\"],[\"केला\",\"gold\"]],\"row\":[\"apple\",\"banana\",\"apple\",\"banana\",\"apple\",\"banana\"],\"ask\":{\"cards\":[\"apple\",\"banana\"],\"open\":1,\"say\":{\"en\":[\"What comes next?\",\"Yes! A banana!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! केला!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! केळे!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! କଦଳୀ!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}},{\"act\":\"flowers\",\"length\":19,\"words\":{\"n1\":{\"en\":0.46,\"hi\":0.31,\"mr\":0.2,\"or\":0.33},\"n2\":{\"en\":1.23,\"hi\":1.17,\"mr\":1.19,\"or\":0.78},\"n3\":{\"en\":1.6,\"hi\":1.79,\"mr\":2.09,\"or\":1.44},\"n4\":{\"en\":2.15,\"hi\":2.39,\"mr\":3.03,\"or\":2.27},\"n5\":{\"en\":2.82,\"hi\":3.17,\"mr\":3.93,\"or\":3},\"ask\":{\"en\":3.42,\"hi\":3.93,\"mr\":4.82,\"or\":3.75},\"answer\":{\"en\":4.6,\"hi\":5.33,\"mr\":6.46,\"or\":5.07},\"end\":{\"en\":6.13,\"hi\":6.87,\"mr\":8.29,\"or\":6.78}},\"word\":[[\"FLOWERS\",\"red\"]],\"hindi\":[[\"फूल\",\"dark\"]],\"row\":[\"marigold\",\"rose\",\"rose\",\"marigold\",\"rose\",\"rose\"],\"ask\":{\"cards\":[\"marigold\",\"rose\"],\"open\":1,\"say\":{\"en\":[\"What comes next?\",\"Yes! A red flower!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! लाल फूल!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! लाल फूल!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! ନାଲି ଫୁଲ!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}},{\"act\":\"toys\",\"length\":17.5,\"words\":{\"n1\":{\"en\":0.46,\"hi\":0.21,\"mr\":0.2,\"or\":0.32},\"n2\":{\"en\":1.05,\"hi\":0.92,\"mr\":0.89,\"or\":0.93},\"n3\":{\"en\":1.68,\"hi\":1.56,\"mr\":1.68,\"or\":1.52},\"n4\":{\"en\":2.25,\"hi\":2.57,\"mr\":2.48,\"or\":2.1},\"n5\":{\"en\":3.08,\"hi\":3.26,\"mr\":3.17,\"or\":2.64},\"ask\":{\"en\":3.6,\"hi\":4.26,\"mr\":3.75,\"or\":3.45},\"answer\":{\"en\":4.78,\"hi\":5.36,\"mr\":4.95,\"or\":4.48},\"end\":{\"en\":5.91,\"hi\":5.98,\"mr\":5.52,\"or\":5.45}},\"word\":[[\"TOYS\",\"red\"]],\"hindi\":[[\"खिलौने\",\"dark\"]],\"row\":[\"teddy\",\"car\",\"duck\",\"teddy\",\"car\",\"duck\"],\"ask\":{\"cards\":[\"duck\",\"teddy\",\"car\"],\"open\":1,\"say\":{\"en\":[\"What comes next?\",\"Yes! The duck!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! बत्तख!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! बदक!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! ବତକ!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}},{\"act\":\"blocks\",\"length\":21,\"words\":{\"n1\":{\"en\":0.44,\"hi\":0.32,\"mr\":0.31,\"or\":0.32},\"n2\":{\"en\":1.58,\"hi\":1.22,\"mr\":1.36,\"or\":1.59},\"n3\":{\"en\":2.4,\"hi\":2.06,\"mr\":2.7,\"or\":2.86},\"n4\":{\"en\":3.29,\"hi\":3,\"mr\":3.89,\"or\":3.8},\"ask\":{\"en\":4.62,\"hi\":4.39,\"mr\":5.42,\"or\":5.38},\"answer\":{\"en\":5.87,\"hi\":6.19,\"mr\":7.2,\"or\":7.07},\"grows\":{\"en\":null,\"hi\":null,\"mr\":null,\"or\":null},\"end\":{\"en\":7,\"hi\":9.79,\"mr\":10,\"or\":10.55}},\"word\":[[\"1\",\"dark\"],[\"2\",\"dark\"],[\"3\",\"dark\"],[\"4\",\"dark\"]],\"hindi\":[[\"बढ़ता पैटर्न\",\"dark\"]],\"then\":[[\"1\",\"dark\"],[\"2\",\"dark\"],[\"3\",\"dark\"],[\"4\",\"dark\"],[\"5\",\"red\"]],\"row\":[\"b1\",\"b2\",\"b3\",\"b4\",\"b5\"],\"ask\":{\"cards\":[\"b5\",\"b2\",\"b3\"],\"open\":1,\"say\":{\"en\":[\"What comes next?\",\"Yes! Five blocks!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! पाँच ब्लॉक!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! पाच ठोकळे!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! ପାଞ୍ଚଟି ବ୍ଲକ୍!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}},{\"act\":\"garland\",\"length\":23,\"words\":{\"n1\":{\"en\":3.47,\"hi\":2.58,\"mr\":2.88,\"or\":3.06},\"n2\":{\"en\":4.13,\"hi\":3.44,\"mr\":3.61,\"or\":3.99},\"n3\":{\"en\":4.7,\"hi\":4.09,\"mr\":4.52,\"or\":4.77},\"n4\":{\"en\":5.23,\"hi\":4.88,\"mr\":5.46,\"or\":5.36},\"ask\":{\"en\":5.89,\"hi\":6.29,\"mr\":7.53,\"or\":6.68},\"end\":{\"en\":7.67,\"hi\":8.44,\"mr\":9.87,\"or\":10.32}},\"word\":[[\"PATTERNS\",\"red\"]],\"hindi\":[[\"पैटर्न\",\"dark\"]],\"row\":[\"orange\",\"yellow\",\"orange\",\"yellow\",\"orange\",\"yellow\"],\"ask\":{\"cards\":[\"orange\",\"yellow\",\"orange\"],\"open\":2,\"say\":{\"en\":[\"What comes next?\",\"Yes! A pattern!\",\"Look at the row again!\"],\"hi\":[\"आगे क्या आएगा?\",\"हाँ! पैटर्न!\",\"पंक्ति को फिर से देखो!\"],\"mr\":[\"पुढे काय येईल?\",\"हो! पॅटर्न!\",\"ओळ पुन्हा बघा!\"],\"or\":[\"ପରେ କ’ଣ ଆସିବ?\",\"ହଁ! ପ୍ୟାଟର୍ନ!\",\"ଧାଡ଼ିକୁ ଆଉ ଥରେ ଦେଖ!\"]}}}]}"
       }
     }
   ],
   "steps": [
     {
-      "duration": 8500,
+      "duration": 9000,
       "script": {
         "hi": "नमस्ते बच्चो! आज हम पैटर्न सीखेंगे। पैटर्न बार-बार दोहराया जाता है।",
         "en": "Hello kids! Today we will learn patterns. A pattern goes on again and again.",
@@ -1010,13 +29,11 @@
       },
       "audio": "math-nur-patterns-s01.mp3",
       "show": [
-        "patternPlay",
-        "wordTitle",
-        "hindiTitle"
+        "patternDay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 20500,
       "script": {
         "hi": "लाल गेंद, नीली गेंद, लाल गेंद, नीली गेंद, लाल गेंद। आगे क्या आएगा? नीली गेंद!",
         "en": "Red ball, blue ball, red ball, blue ball, red ball. What comes next? A blue ball!",
@@ -1025,14 +42,11 @@
       },
       "audio": "math-nur-patterns-s02.mp3",
       "show": [
-        "patternPlay",
-        "wordColour1",
-        "wordColour2",
-        "hindiColour"
+        "patternDay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 21000,
       "script": {
         "hi": "बड़ा गमला, छोटा गमला, बड़ा गमला, छोटा गमला, बड़ा गमला। आगे क्या आएगा? छोटा गमला!",
         "en": "Big pot, small pot, big pot, small pot, big pot. What comes next? A small pot!",
@@ -1041,14 +55,11 @@
       },
       "audio": "math-nur-patterns-s03.mp3",
       "show": [
-        "patternPlay",
-        "wordSize1",
-        "wordSize2",
-        "hindiSize"
+        "patternDay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 20000,
       "script": {
         "hi": "सेब, केला, सेब, केला, सेब। आगे क्या आएगा? केला!",
         "en": "Apple, banana, apple, banana, apple. What comes next? A banana!",
@@ -1057,14 +68,11 @@
       },
       "audio": "math-nur-patterns-s04.mp3",
       "show": [
-        "patternPlay",
-        "wordFruit1",
-        "wordFruit2",
-        "hindiFruit"
+        "patternDay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 19000,
       "script": {
         "hi": "नारंगी, लाल, लाल। नारंगी, लाल। आगे क्या आएगा? एक और लाल फूल!",
         "en": "Orange, red, red. Orange, red. What comes next? Another red flower!",
@@ -1073,13 +81,11 @@
       },
       "audio": "math-nur-patterns-s05.mp3",
       "show": [
-        "patternPlay",
-        "wordFlowers",
-        "hindiFlowers"
+        "patternDay"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 17500,
       "script": {
         "hi": "टेडी, गाड़ी, बत्तख। टेडी, गाड़ी। आगे क्या आएगा? बत्तख!",
         "en": "Teddy, car, duck. Teddy, car. What comes next? The duck!",
@@ -1088,13 +94,11 @@
       },
       "audio": "math-nur-patterns-s06.mp3",
       "show": [
-        "patternPlay",
-        "wordToys",
-        "hindiToys"
+        "patternDay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 21000,
       "script": {
         "hi": "एक ब्लॉक, दो ब्लॉक, तीन ब्लॉक, चार ब्लॉक। आगे क्या आएगा? पाँच ब्लॉक! यह पैटर्न बढ़ता जाता है।",
         "en": "One block, two blocks, three blocks, four blocks. What comes next? Five blocks! This pattern grows.",
@@ -1103,13 +107,11 @@
       },
       "audio": "math-nur-patterns-s07.mp3",
       "show": [
-        "patternPlay",
-        "wordGrow",
-        "hindiGrow"
+        "patternDay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 23000,
       "script": {
         "hi": "पैटर्न हर जगह हैं! इस माला में नारंगी, पीला, नारंगी, पीला आता है। क्या तुम भी एक पैटर्न बना सकते हो?",
         "en": "Patterns are everywhere! This garland goes orange, yellow, orange, yellow. Can you make a pattern?",
@@ -1118,9 +120,7 @@
       },
       "audio": "math-nur-patterns-s08.mp3",
       "show": [
-        "patternPlay",
-        "wordTitle",
-        "hindiTitle"
+        "patternDay"
       ]
     }
   ]

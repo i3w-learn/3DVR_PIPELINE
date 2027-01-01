@@ -1,0 +1,57 @@
+/**
+ * The trees that a nest was given for in "Birds and their nests" (tinka.js), grown by hand where the bird needs them:
+ *
+ *   neem     its great bough lies over the low wall of the roof and forks there: the crow's       babul   leans over the pond, thin twigs hang from its bough: the weaver's
+ *   jhaadi   a bush with a fork at the height of a child's eyes: the cup nest
+ *
+ * Wood is one list of numbers in the skin of the trees (tinka-ped.js), leaves are branch ends and single leaves of its sheet. Registers nothing.
+ */
+import { BABUL, JHAADI, NEEM } from './tinka-gaon.js';
+import { barkStuff, solid, sprig } from './tinka-ped.js';
+import { curve, heap, sweep } from './tinka-roop.js';
+import { TAU, mix, quiet, some } from './tinka-stuff.js';
+
+/** The cells of the sheet of leaves: [across, down, wide, high] of 2048. */
+const CELLS = { neem: [1024, 0, 512, 512], neem2: [1536, 0, 512, 512], mango: [0, 0, 512, 512], fig: [0, 512, 512, 512], fig2: [512, 512, 512, 512], single: [1188, 1032, 152, 608], young: [1352, 1032, 128, 512], oval: [824, 1032, 352, 560], heart: [460, 1032, 352, 598] };
+const Q = new THREE.Quaternion(), M = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3();
+/** A sheet that grows along `dir` and shows its face to `out`. */
+const lies = (dir, out) => { Y.set(...dir).normalize(); Z.set(...out); Z.addScaledVector(Y, -Z.dot(Y)); if (Z.lengthSq() < 1e-5) Z.set(0, 0, 1); Z.normalize(); X.crossVectors(Y, Z); return Q.setFromRotationMatrix(M.makeBasis(X, Y, Z)).toArray(); };
+const tint = (own) => (t, a) => { const v = 0.86 + 0.2 * some(Math.floor(a * 3) + own, 3) - 0.1 * Math.cos(a); return [v, v, v]; };
+const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
+
+/** From which side the bush is looked at (0: over the pond, more than 0 to the right). */
+export const SIDE = 1.12;
+/** Where each nest lies: the middle of its rim (the weaver's: the knot on its twig). In the place's own metres. */
+export const NEST = { crow: [1.28, 3.80, 10.05], weaver: [1.12, 1.62, -5.98], cup: [7.02, 0.80, -4.72] };
+
+export function trees() {
+  const wood = [], leaves = [], part = (fn) => { const h = heap(), l = []; fn(h, l); wood.push(h); leaves.push(l); };
+  const limb = (h, P, r0, r1, { sides = 9, layer = 1, own = 1, n = P.length * 4, tile = [1, 0.7] } = {}) => { sweep(h, curve(P, n), (t, a) => mix(r0, r1, t ** 0.8) * (1 + 0.07 * Math.sin(a * 3 + own + t * 5) + 0.04 * Math.sin(a * 5 - t * 9)), { sides, layer, tile, col: tint(own) }); return P; };
+  const at = (P, t) => curve(P, 24)[Math.round(t * 23)];
+  /** Branch ends round a limb from the part `from` on: so many, so large; `free`: a place that must stay clear, [x, y, z, how far round]. */
+  const crown = (l, h, P, { many, size = 0.8, from = 0.3, own = 1, wide = 0.5, cells = ['neem', 'neem2'], free = [], clear = null, twig = 0.012, bark = 1, droop = 0 }) => { for (let i = 0; i < many; i += 1) { const t = mix(from, 1, (i + some(i, own)) / many), p = at(P, Math.min(1, t)), a = some(i, own + 1) * TAU, up = mix(-0.35, 0.8, some(i, own + 2)) - droop, d = [Math.cos(a), up, Math.sin(a)], q = add(p, d, wide * mix(0.35, 1, some(i, own + 3))), s = size * mix(0.75, 1.2, some(i, own + 4)); if (clear?.(q, s) || free.some(([x, y, z, r]) => Math.hypot(q[0] + d[0] * s * 0.4 - x, q[1] + d[1] * s * 0.4 - y, q[2] + d[2] * s * 0.4 - z) < r)) continue; if (twig) sweep(h, [p, add(p, d, wide * 0.3), q], (k) => twig * (1.1 - 0.7 * k), { sides: 4, layer: bark, col: () => [0.8, 0.8, 0.8] }); l.push({ cell: cells[i % cells.length], at: q, turn: lies(add(d, [0, 0.25 - droop, 0]), [some(i, own + 5) - 0.5, 0.9, some(i, own + 6) - 0.5]), size: s, shade: mix(0.55, 1, some(i, own + 7)) * mix(0.8, 1, (up + 0.35) / 1.15), warm: some(i, own + 8) * 0.95, out: d }); } };
+
+  /* the neem */ part((h, l) => { const [x, z] = NEEM, N = NEST.crow, free = [[N[0], N[1] + 0.28, N[2], 1.05], [N[0] + 1.3, N[1] + 0.1, N[2], 1.35]], trunk = limb(h, [[x, -0.25, z], [x + 0.05, 0.9, z - 0.05], [x + 0.18, 2.0, z - 0.12], [x + 0.55, 2.95, z - 0.25]], 0.31, 0.20, { sides: 14, own: 1 }), k = trunk.at(-1);
+    for (let i = 0; i < 6; i += 1) { const a = i * 1.05 + 0.3; sweep(h, curve([[x + Math.cos(a) * 0.17, 0.42, z + Math.sin(a) * 0.17], [x + Math.cos(a) * 0.32, 0.10, z + Math.sin(a) * 0.32], [x + Math.cos(a) * 0.62, -0.06, z + Math.sin(a) * 0.62]], 6), (t) => mix(0.13, 0.05, t), { sides: 7, layer: 1, tile: [0.6, 0.7], col: tint(i) }); }
+    const bough = limb(h, [k, [N[0] - 0.75, 3.30, z - 0.42], [N[0] - 0.25, N[1] - 0.33, N[2] + 0.05], [N[0] + 0.02, N[1] - 0.25, N[2]]], 0.17, 0.105, { own: 2, sides: 11 }), tip = bough.at(-1), out = [[N[0] + 0.30, N[1] + 0.18, N[2] - 0.52], [N[0] + 0.42, N[1] + 0.95, N[2] - 1.0]], back = [[N[0] - 0.30, N[1] + 0.20, N[2] + 0.42], [N[0] - 0.55, N[1] + 1.0, N[2] + 0.95]], side = [[N[0] - 0.40, N[1] + 0.05, N[2] + 0.12], [N[0] - 0.95, N[1] + 0.7, N[2] + 1.05], [N[0] - 1.3, N[1] + 1.3, N[2] + 1.9]];
+    const A = limb(h, [tip, ...out], 0.075, 0.028, { own: 3 }), B = limb(h, [tip, ...back], 0.082, 0.030, { own: 4 }), D = limb(h, [tip, ...side], 0.066, 0.026, { own: 5 }), up = limb(h, [k, [x + 0.1, 3.7, z + 0.9], [x - 0.5, 4.9, z + 2.1], [x - 0.9, 6.2, z + 2.9]], 0.15, 0.05, { own: 6 }), left = limb(h, [[x + 0.42, 2.85, z - 0.2], [x - 0.3, 3.5, z - 1.5], [x - 0.9, 4.7, z - 3.0]], 0.09, 0.03, { own: 7 }), far = limb(h, [[x + 0.3, 3.0, z], [x - 0.8, 3.9, z + 1.6], [x - 1.5, 4.8, z + 3.0]], 0.10, 0.03, { own: 8 });
+    /* seen from the roof, only calm sky stands behind the crow: leaves hang at the edge of the picture alone */ const e0 = [N[0] + 2.12, N[1] + 0.06, N[2] + 0.1], open = (q, s) => { const f = e0[0] - q[0]; if (f < 0.25) return false; const u = ((e0[2] - q[2]) / f) * 2.12, v = ((q[1] - e0[1]) / f) * 2.12, m = (s * 0.62 / f) * 2.12; return u > -0.80 - m && u < 0.98 + m && v < 0.95 + m && v > -1.6; };
+    crown(l, h, A, { clear: open, many: 20, own: 10, from: 0.42, free }); crown(l, h, B, { clear: open, many: 24, own: 20, from: 0.42, free }); crown(l, h, D, { clear: open, many: 26, own: 30, from: 0.45, free, wide: 0.6 }); crown(l, h, up, { clear: open, many: 60, own: 40, from: 0.42, wide: 1.2, size: 1.05, free }); crown(l, h, left, { clear: open, many: 44, own: 50, from: 0.3, wide: 0.9, size: 0.95, free }); crown(l, h, far, { clear: open, many: 44, own: 60, from: 0.3, wide: 0.9, size: 0.95, free }); });
+
+  /* the babul over the water */ part((h, l) => { const [x, z] = BABUL, N = NEST.weaver, free = [[N[0], N[1] - 0.45, N[2], 0.72], [N[0] + 0.5, N[1] - 0.2, N[2] + 0.2, 0.75]], T = limb(h, [[x, -0.25, z], [x + 0.10, 0.6, z - 0.10], [x + 0.28, 1.35, z - 0.40], [x + 0.55, 2.05, z - 0.75]], 0.17, 0.115, { sides: 12, own: 11 }), k = T.at(-1), Bo = limb(h, [k, [x + 1.0, 2.36, z - 0.95], [N[0] + 0.02, 2.32, N[2] + 0.02], [N[0] + 0.55, 2.42, N[2] - 0.45], [N[0] + 0.9, 2.7, N[2] - 1.0]], 0.085, 0.026, { own: 12, sides: 8 }), up = limb(h, [k, [x + 0.5, 2.9, z - 0.6], [x + 0.2, 3.7, z - 0.4]], 0.095, 0.03, { own: 13 }), rt = limb(h, [[x + 0.42, 1.75, z - 0.6], [x + 0.2, 2.6, z - 1.5], [x + 0.35, 3.2, z - 2.5]], 0.075, 0.022, { own: 14 }), lf = limb(h, [[x + 0.25, 1.3, z - 0.35], [x - 0.35, 2.3, z + 0.3], [x - 0.8, 3.0, z + 0.9]], 0.075, 0.022, { own: 15 });
+    /* the twig the nest is bound to hangs from the bough */ limb(h, [[N[0] - 0.16, 2.33, N[2] + 0.05], [N[0] - 0.14, 1.96, N[2] + 0.02], [N[0], N[1] + 0.034, N[2]], [N[0] + 0.22, N[1] + 0.05, N[2] - 0.06]], 0.024, 0.009, { sides: 7, own: 16, n: 14 }); for (const [dx, dz, y] of [[0.62, -0.62, 1.95], [-0.32, -0.55, 2.0]]) limb(h, [[N[0] + dx * 0.8, 2.36, N[2] + dz * 0.8], [N[0] + dx, y + 0.2, N[2] + dz], [N[0] + dx + 0.05, y, N[2] + dz]], 0.018, 0.008, { sides: 5, own: 17, n: 8 });
+    const o = { size: 0.52, cells: ['neem2', 'neem'], free, twig: 0.007 }; crown(l, h, Bo, { ...o, many: 44, own: 110, from: 0.12, wide: 0.42 }); crown(l, h, up, { ...o, many: 46, own: 120, from: 0.2, wide: 0.7 }); crown(l, h, rt, { ...o, many: 40, own: 130, from: 0.3, wide: 0.6 }); crown(l, h, lf, { ...o, many: 40, own: 140, from: 0.3, wide: 0.6 }); });
+
+  /* the bush */ part((h, l) => { const [x, z] = JHAADI, N = NEST.cup, c = Math.cos(SIDE), s0 = Math.sin(SIDE), at_ = (u, y, v, r) => [N[0] + u * c - v * s0, N[1] + y, N[2] + u * s0 + v * c, r], free = [at_(0, 0.14, 0, 0.34), at_(0, 0.14, 0.45, 0.42), at_(0, 0.45, 0.2, 0.42), at_(0.62, 0.05, -0.20, 0.42), at_(0.58, 0.32, 0.05, 0.36), at_(0.40, 0.42, 0.45, 0.34), at_(-0.52, 0.06, -0.20, 0.42), at_(-0.50, 0.32, 0.05, 0.36), at_(-0.34, 0.42, 0.45, 0.34)]; for (let i = 0; i < 20; i += 1) { const near = i < 3, wing = i > 13, a = wing ? (i % 2 ? 0 : Math.PI) + (some(i, 203) - 0.5) * 1.3 : i * 2.4 + 0.4, R = near ? 0.17 : wing ? mix(0.75, 1.05, some(i, 200)) : mix(0.30, 0.62, some(i, 200)), top = near ? N[1] - 0.06 : wing ? mix(0.62, 1.02, some(i, 201)) : mix(0.36, 0.58, some(i, 201)), P = (near || !free.slice(3).some(([X0, Y0, Z0, r]) => [0.8, 1.02, 1.25].some((q) => Math.hypot(x + Math.cos(a) * R * q - X0, top * Math.min(1, q) + (q > 1 ? 0.16 : 0) - Y0, z + Math.sin(a) * R * q - Z0) < r * 0.85))) && limb(h, [[x + Math.cos(a) * 0.05, -0.05, z + Math.sin(a) * 0.05], [x + Math.cos(a) * R * 0.32, top * 0.45, z + Math.sin(a) * R * 0.32], [x + Math.cos(a) * R, top, z + Math.sin(a) * R], [x + Math.cos(a) * R * 1.25, top + (near ? 0.03 : wing ? 0.16 : 0.05), z + Math.sin(a) * R * 1.25]], near ? 0.016 : 0.012, 0.004, { sides: 6, own: i, layer: 2, n: 10 });
+      if (!P) continue; const n = near ? 16 : 26; for (let j = 0; j < n; j += 1) { const t = mix(0.16, 1, (j + 0.5) / n), p = at(P, t), b = j * 2.4 + i, d = [Math.cos(b), mix(0.15, 0.75, some(j, i)), Math.sin(b)], s = mix(0.13, 0.215, some(j, i + 50)), q = add(p, d, s * 0.5); if (free.some(([X0, Y0, Z0, r]) => Math.hypot(q[0] - X0, q[1] - Y0, q[2] - Z0) < r)) continue; l.push({ cell: ['heart', 'heart', 'heart', 'oval'][j % 4], at: p, turn: lies(d, [0.2 * (some(j, i + 7) - 0.5), 1, 0.3]), size: s, shade: mix(0.6, 1, some(j, i + 9)), warm: some(j, i + 11) * 0.95, out: d }); } } });
+  return { wood, leaves };
+}
+export class Daal {
+  constructor(world) { const { wood, leaves } = trees(); this.stuff = barkStuff(); this.dispose = [this.stuff]; this.wood = wood.map((h) => { const m = solid(h, this.stuff); world.add(m); this.dispose.push(m.geometry); return m; }); this.leaves = leaves.map((l, i) => { const m = sprig(l, CELLS, i === 2 ? [2, 3] : [1, 2]); m.material.userData.own.soft.value = i === 2 ? 0.25 : 0.5; m.material.userData.own.tone.value = [0.86, 0.92, 0.80][i]; m.material.userData.own.swell.value = i === 2 ? 0.1 : -0.03; world.add(m); this.dispose.push(m.geometry, m.material, m.customDepthMaterial); return m; }); }
+  /** Which is shaken by a touch, and how strongly. */
+  stirred(i, k) { this.leaves[i].material.userData.own.stir.value.set(0, 0, 0, k); }
+  /** Only what is near throws a shadow and is drawn. */
+  near(x, z, yaw = 0, light = false) { [NEEM, BABUL, JHAADI].forEach(([X0, Z0], i) => { const far = Math.hypot(X0 - x, Z0 - z), on = far < 7, seen = far < 4 || (X0 - x) * Math.sin(yaw) - (Z0 - z) * Math.cos(yaw) > 0; for (const m of [this.wood[i], this.leaves[i]]) { /* two eyes: the babul and the leaves of the bush throw none */ m.castShadow = on && !(light && (i === 1 || (i === 2 && m === this.leaves[2]))); m.visible = seen; } }); }
+  remove() { for (const d of this.dispose) d?.dispose(); for (const m of [...this.wood, ...this.leaves]) m.removeFromParent(); }
+}
+void quiet;

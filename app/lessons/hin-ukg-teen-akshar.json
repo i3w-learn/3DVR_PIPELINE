@@ -1,1245 +1,29 @@
 {
   "id": "hin-ukg-teen-akshar",
   "template": "match",
-  "stage": "teenmanch",
+  "stage": "nauka",
+  "music": {
+    "src": "story.mp3",
+    "volume": 0.35
+  },
   "link": false,
   "next": "hin-ukg-char-akshar",
-  "notes": "Hindi words of three letters, with no matra, on a plain cream page with one low round stand. \"Hello kids!\" first, under a big 3 and \"तीन अक्षर\", while three blank tiles, each hanging from its own bit of line, come in and join into one line. Then each word in two steps. \"Look: क, म, ल.\": its three letters come down over the stand one at a time, apart, as they are named, and each is lit once more after the voice. \"Together they make कमल — a lotus.\": the same letters slide together until their top lines are one line, click, and go up to hang as the word; the thing it names comes up on the stand under it and does something: a lotus opens on a pond, salt is shaken onto a plate, a duck swims in and quacks, a crocodile crawls up, bees go round a pot of honey, a building goes up. Its English name is written on the name plate on the front of the stand. Nothing is ringed. Runs on into the words of four letters. Words, timing and layout come from tools/build/teenakshar.js and app/src/builders/wordjoin.js: change them there.",
+  "notes": "Hindi words of three letters, with no matra, on a river bank. A boatman's boy stands at the bow of his small boat; letters of lacquered wood swim in the river. \"Look: क, म, ल.\": the three letters come up out of the water, each at its sound. \"Together they make कमल — a lotus.\": they slide together and click, a light runs along their one top line, the word lifts out of the water and the thing it names comes true under it: a lotus opens, salt trickles into a white hill and the boy tastes it, a duck comes with her young and shakes herself, an old crocodile yawns, honey runs into the boy's hand, a palace lights its windows. The boy fishes every letter out with his net. After each word one letter is missing and the child finds it; at the end all six words hang there with their things. Nothing is ringed. Runs on into the words of four letters. The place is app/stages/nauka.json, the play app/src/builders/nauka.js; when each letter is spoken stands in tools/build/teenakshar-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/teenakshar.js: change them there.",
   "objects": [
     {
-      "id": "titleNumber",
-      "build": "letter3d",
-      "contact": false,
-      "params": {
-        "char": "3",
-        "height": 0.52,
-        "depth": 0.1,
-        "color": "#1557d6",
-        "shadow": false,
-        "drop": 2.2
-      },
-      "position": "0 1.932 -2.4"
-    },
-    {
-      "id": "titleHindi",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "तीन अक्षर",
-        "height": 0.34,
-        "ink": "#5a3a22",
-        "bare": true
-      },
-      "position": "0 1.462 -2.4",
-      "arrive": "pop"
-    },
-    {
-      "id": "titleTiles",
-      "build": "jointiles",
-      "contact": false,
-      "params": {
-        "colors": "#cf1414,#1557d6,#0f8a32",
-        "size": 0.4,
-        "gap": 0.3,
-        "step": 1,
-        "beats": "2.3,2.75,3.2",
-        "joinAt": 4.4
-      },
-      "position": "0 0.942 -2.3"
-    },
-    {
-      "id": "w1",
-      "build": "wordjoin",
-      "contact": false,
-      "params": {
-        "word": "कमल",
-        "colors": "#cf1414,#1557d6,#0f8a32",
-        "look": 2,
-        "join": 3,
-        "tall": 0.8,
-        "gap": 0.3,
-        "small": 0.68,
-        "depth": 0.085,
-        "hover": 0.298,
-        "rise": 1.05,
-        "beats": "1.05,1.5,1.95",
-        "echo": "3.3,4,4.7",
-        "slideAt": 0.35,
-        "slideFor": 0.8,
-        "riseAt": 1.65,
-        "riseFor": 0.7
-      },
-      "position": "0 0.862 -2.4"
-    },
-    {
-      "id": "lotus",
-      "build": "lotuspond",
-      "contact": false,
-      "params": {
-        "wide": 1.3,
-        "deep": 0.8,
-        "lotus": 0.64,
-        "step": 3,
-        "openAt": 3,
-        "pads": "-0.95 0.2 0.2 40, 0.96 -0.16 0.18 200, 0.72 0.42 0.13 120, -0.6 -0.5 0.12 300"
-      },
-      "position": "0 0.862 -2.32",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.62,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "tag1",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "lotus",
-        "height": 0.19,
-        "ink": "#5a3a22",
-        "bare": true
-      },
-      "position": "0 0.54 -1.364",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.82,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "w2",
-      "build": "wordjoin",
-      "contact": false,
-      "params": {
-        "word": "नमक",
-        "colors": "#e25a00,#7b2fbe,#d6156f",
-        "look": 4,
-        "join": 5,
-        "tall": 0.8,
-        "gap": 0.3,
-        "small": 0.68,
-        "depth": 0.085,
-        "hover": 0.28,
-        "rise": 1.05,
-        "beats": "1.05,1.5,1.95",
-        "echo": "3.3,4,4.7",
-        "slideAt": 0.35,
-        "slideFor": 0.8,
-        "riseAt": 1.65,
-        "riseFor": 0.7
-      },
-      "position": "0 0.862 -2.4"
-    },
-    {
-      "id": "salt",
-      "build": "saltplate",
-      "contact": false,
-      "params": {
-        "radius": 0.6,
-        "heap": 0.32,
-        "from": "0.2 0.46 0",
-        "step": 5,
-        "pourAt": 3.05
-      },
-      "position": "-0.14 0.862 -2.35",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.14,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              -0.14,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.62,
-            "at": [
-              -0.14,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.8,
-            "at": [
-              -0.14,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "shaker",
-      "model": "realsaltshaker",
-      "scale": "4.727 4.727 4.727",
-      "contact": false,
-      "position": "0.47 1.642 -2.35",
-      "rotation": "0 0 128",
-      "perform": {
-        "exact": true,
-        "tint": [
-          0.42,
-          0.7,
-          1
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.46976559187549544,
-              1.6421439671693423,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 68,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.45,
-            "at": [
-              0.46976559187549544,
-              1.6421439671693423,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 68,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0.46976559187549544,
-              1.6421439671693423,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 98,
-            "size": 1.06
-          },
-          {
-            "t": 3.05,
-            "at": [
-              0.47,
-              1.642,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 128,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.21,
-            "at": [
-              0.47,
-              1.677,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 121,
-            "size": 1
-          },
-          {
-            "t": 3.37,
-            "at": [
-              0.47,
-              1.642,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 128,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 3.53,
-            "at": [
-              0.47,
-              1.677,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 121,
-            "size": 1
-          },
-          {
-            "t": 3.69,
-            "at": [
-              0.47,
-              1.642,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 128,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "loop": [
-          3.05,
-          3.69
-        ]
-      }
-    },
-    {
-      "id": "tag2",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "salt",
-        "height": 0.19,
-        "ink": "#5a3a22",
-        "bare": true
-      },
-      "position": "0 0.54 -1.364",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.82,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "w3",
-      "build": "wordjoin",
-      "contact": false,
-      "params": {
-        "word": "बतख",
-        "colors": "#00838a,#cf1414,#1557d6",
-        "look": 6,
-        "join": 7,
-        "tall": 0.8,
-        "gap": 0.3,
-        "small": 0.68,
-        "depth": 0.085,
-        "hover": 0.298,
-        "rise": 1.05,
-        "beats": "1.05,1.5,1.95",
-        "echo": "3.3,4,4.7",
-        "slideAt": 0.35,
-        "slideFor": 0.8,
-        "riseAt": 1.65,
-        "riseFor": 0.7
-      },
-      "position": "0 0.862 -2.4"
-    },
-    {
-      "id": "pond",
-      "build": "lotuspond",
-      "contact": false,
-      "params": {
-        "wide": 1.3,
-        "deep": 0.8,
-        "pads": "0.96 -0.16 0.17 200, 0.72 0.42 0.12 120, -0.9 0.3 0.14 60",
-        "ripple": "0.05 0.05"
-      },
-      "position": "0 0.862 -2.32",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.05,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.37,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.55,
-            "at": [
-              0,
-              0.862,
-              -2.32
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "duck",
-      "model": "realduck",
-      "scale": "2.239 2.239 2.239",
+      "id": "naukaPlay",
+      "build": "nauka",
       "contact": false,
       "sound": "duck.mp3",
-      "position": "0.08 0.672 -2.3",
-      "rotation": "0 40 0",
-      "perform": {
-        "exact": true,
-        "moves": {
-          "paddle": {
-            "clip": "walk",
-            "speed": 0.7
-          }
-        },
-        "play": [
-          {
-            "t": 0,
-            "move": "paddle"
-          }
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              -0.72,
-              0.672,
-              -2.38
-            ],
-            "yaw": 90,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.45,
-            "at": [
-              -0.72,
-              0.672,
-              -2.38
-            ],
-            "yaw": 90,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.85,
-            "at": [
-              -0.6,
-              0.672,
-              -2.37
-            ],
-            "yaw": 90,
-            "size": 1
-          },
-          {
-            "t": 4.2,
-            "at": [
-              -0.05,
-              0.672,
-              -2.32
-            ],
-            "yaw": 75,
-            "size": 1
-          },
-          {
-            "t": 4.9,
-            "at": [
-              0.08,
-              0.672,
-              -2.3
-            ],
-            "yaw": 40,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "bob": {
-          "high": 0.016,
-          "every": 1.7
-        },
-        "calls": 5.4
-      }
-    },
-    {
-      "id": "tag3",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "duck",
-        "height": 0.19,
-        "ink": "#5a3a22",
-        "bare": true
+        "plan": "{\"words\":[{\"word\":\"कमल\",\"means\":\"lotus\"},{\"word\":\"नमक\",\"means\":\"salt\"},{\"word\":\"बतख\",\"means\":\"duck\"},{\"word\":\"मगर\",\"means\":\"crocodile\"},{\"word\":\"शहद\",\"means\":\"honey\"},{\"word\":\"भवन\",\"means\":\"building\"}],\"steps\":[{\"kind\":\"hello\",\"place\":0,\"word\":0,\"length\":9.5,\"say\":{\"en\":{\"three\":2.46,\"end\":4.11},\"hi\":{\"three\":1.6,\"end\":4.35},\"mr\":{\"three\":1.05,\"end\":5.94},\"or\":{\"three\":1.35,\"end\":5.83}}},{\"kind\":\"look\",\"place\":0,\"word\":0,\"length\":7.2,\"say\":{\"en\":{\"beats\":[0.7,1.06,1.46]},\"hi\":{\"beats\":[1.08,1.4,1.76]},\"mr\":{\"beats\":[1,1.46,1.98]},\"or\":{\"beats\":[1.12,1.54,1.98]}}},{\"kind\":\"kamal\",\"place\":0,\"word\":0,\"say\":{\"en\":{\"word\":1.58,\"means\":2.16},\"hi\":{\"word\":1.54,\"means\":3.02},\"mr\":{\"word\":1.22,\"means\":2.22},\"or\":{\"word\":1.12,\"means\":1.88}},\"length\":18.3,\"lamp\":0,\"yours\":{\"en\":5.78,\"hi\":5.74,\"mr\":5.42,\"or\":5.32},\"game\":{\"missing\":1,\"cards\":[\"श\",\"म\",\"ब\"],\"right\":1,\"en\":{\"ask\":\"Which letter?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"cards\":[\"श\",\"म\",\"ब\"]},\"hi\":{\"ask\":\"कौन सा अक्षर?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"श\",\"म\",\"ब\"]},\"mr\":{\"ask\":\"कोणते अक्षर?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"श\",\"म\",\"ब\"]},\"or\":{\"ask\":\"କେଉଁ ଅକ୍ଷର?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"cards\":[\"श\",\"म\",\"ब\"]}}},{\"kind\":\"look\",\"place\":1,\"word\":1,\"length\":7.1,\"say\":{\"en\":{\"beats\":[0.88,1.2,1.68]},\"hi\":{\"beats\":[1.06,1.42,1.76]},\"mr\":{\"beats\":[1.18,1.42,1.74]},\"or\":{\"beats\":[0.94,1.22,1.54]}}},{\"kind\":\"namak\",\"place\":1,\"word\":1,\"say\":{\"en\":{\"word\":1.38,\"means\":1.86,\"palm\":3.28,\"taste\":5.28},\"hi\":{\"word\":1.44,\"means\":3.04,\"palm\":3.34,\"taste\":5.34},\"mr\":{\"word\":1.1,\"means\":2.4,\"palm\":3,\"taste\":5},\"or\":{\"word\":1.22,\"means\":1.8,\"palm\":3.12,\"taste\":5.12}},\"length\":9.8},{\"kind\":\"look\",\"place\":2,\"word\":2,\"length\":7.4,\"say\":{\"en\":{\"beats\":[0.96,1.6,1.92]},\"hi\":{\"beats\":[0.92,1.38,1.92]},\"mr\":{\"beats\":[0.94,1.66,2.02]},\"or\":{\"beats\":[0.78,1.4,1.66]}}},{\"kind\":\"batakh\",\"place\":2,\"word\":2,\"say\":{\"en\":{\"word\":1.48,\"means\":2.24,\"calls\":5.4},\"hi\":{\"word\":1.66,\"means\":3.24,\"calls\":5.4},\"mr\":{\"word\":1.2,\"means\":2.3,\"calls\":5.4},\"or\":{\"word\":1.26,\"means\":2.36,\"calls\":5.4}},\"length\":19.7,\"calls\":5.4,\"lamp\":1,\"yours\":{\"en\":7.2,\"hi\":7.2,\"mr\":7.2,\"or\":7.2},\"game\":{\"missing\":2,\"cards\":[\"ख\",\"म\",\"भ\"],\"right\":0,\"en\":{\"ask\":\"Which letter?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"cards\":[\"ख\",\"म\",\"भ\"]},\"hi\":{\"ask\":\"कौन सा अक्षर?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"ख\",\"म\",\"भ\"]},\"mr\":{\"ask\":\"कोणते अक्षर?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"ख\",\"म\",\"भ\"]},\"or\":{\"ask\":\"କେଉଁ ଅକ୍ଷର?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"cards\":[\"ख\",\"म\",\"भ\"]}}},{\"kind\":\"look\",\"place\":3,\"word\":3,\"length\":7.6,\"say\":{\"en\":{\"beats\":[0.74,1.22,1.74]},\"hi\":{\"beats\":[0.98,1.42,1.8]},\"mr\":{\"beats\":[1.06,1.8,2.42]},\"or\":{\"beats\":[0.92,1.42,1.94]}}},{\"kind\":\"magar\",\"place\":3,\"word\":3,\"say\":{\"en\":{\"word\":1.4,\"means\":2.08},\"hi\":{\"word\":1.66,\"means\":3.7},\"mr\":{\"word\":1.2,\"means\":2.28},\"or\":{\"word\":1.38,\"means\":2.46}},\"length\":20.8,\"lamp\":2,\"yours\":{\"en\":6.68,\"hi\":8.3,\"mr\":6.88,\"or\":7.06},\"game\":{\"missing\":0,\"cards\":[\"ल\",\"ख\",\"म\"],\"right\":2,\"en\":{\"ask\":\"Which letter?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"cards\":[\"ल\",\"ख\",\"म\"]},\"hi\":{\"ask\":\"कौन सा अक्षर?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"ल\",\"ख\",\"म\"]},\"mr\":{\"ask\":\"कोणते अक्षर?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"ल\",\"ख\",\"म\"]},\"or\":{\"ask\":\"କେଉଁ ଅକ୍ଷର?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"cards\":[\"ल\",\"ख\",\"म\"]}}},{\"kind\":\"look\",\"place\":4,\"word\":4,\"length\":7.8,\"say\":{\"en\":{\"beats\":[1.16,1.84,2.34]},\"hi\":{\"beats\":[1.16,1.54,2.04]},\"mr\":{\"beats\":[1.18,1.42,2.18]},\"or\":{\"beats\":[0.96,1.34,1.84]}}},{\"kind\":\"shahad\",\"place\":4,\"word\":4,\"say\":{\"en\":{\"word\":1.4,\"means\":2,\"palm\":4.7,\"taste\":6.7},\"hi\":{\"word\":1.66,\"means\":3.36,\"palm\":4.96,\"taste\":6.96},\"mr\":{\"word\":1.26,\"means\":2.1,\"palm\":4.56,\"taste\":6.56},\"or\":{\"word\":1.18,\"means\":2.1,\"palm\":4.48,\"taste\":6.48}},\"length\":21.7,\"lamp\":3,\"yours\":{\"en\":8.9,\"hi\":9.16,\"mr\":8.76,\"or\":8.68},\"game\":{\"missing\":1,\"cards\":[\"ल\",\"ह\",\"ख\"],\"right\":1,\"en\":{\"ask\":\"Which letter?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"cards\":[\"ल\",\"ह\",\"ख\"]},\"hi\":{\"ask\":\"कौन सा अक्षर?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"ल\",\"ह\",\"ख\"]},\"mr\":{\"ask\":\"कोणते अक्षर?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"ल\",\"ह\",\"ख\"]},\"or\":{\"ask\":\"କେଉଁ ଅକ୍ଷର?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"cards\":[\"ल\",\"ह\",\"ख\"]}}},{\"kind\":\"look\",\"place\":5,\"word\":5,\"length\":7.3,\"say\":{\"en\":{\"beats\":[0.84,1.28,1.72]},\"hi\":{\"beats\":[0.96,1.32,1.92]},\"mr\":{\"beats\":[1.32,1.62,1.98]},\"or\":{\"beats\":[0.86,1.32,1.6]}}},{\"kind\":\"bhavan\",\"place\":5,\"word\":5,\"say\":{\"en\":{\"word\":1.34,\"means\":2.1},\"hi\":{\"word\":1.68,\"means\":3.32},\"mr\":{\"word\":1.28,\"means\":2.36},\"or\":{\"word\":1.16,\"means\":2.2}},\"length\":28.4,\"lamp\":4,\"yours\":{\"en\":5.54,\"hi\":5.88,\"mr\":5.48,\"or\":5.36},\"finale\":true,\"game\":{\"missing\":1,\"cards\":[\"व\",\"ग\",\"श\"],\"right\":0,\"en\":{\"ask\":\"Which letter?\",\"yes\":\"Yes!\",\"wrong\":\"Look once more!\",\"cards\":[\"व\",\"ग\",\"श\"]},\"hi\":{\"ask\":\"कौन सा अक्षर?\",\"yes\":\"हाँ!\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"व\",\"ग\",\"श\"]},\"mr\":{\"ask\":\"कोणते अक्षर?\",\"yes\":\"हो!\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"व\",\"ग\",\"श\"]},\"or\":{\"ask\":\"କେଉଁ ଅକ୍ଷର?\",\"yes\":\"ହଁ!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\",\"cards\":[\"व\",\"ग\",\"श\"]}},\"asks\":18.4}]}"
       },
-      "position": "0 0.54 -1.364",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.82,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "w4",
-      "build": "wordjoin",
-      "contact": false,
-      "params": {
-        "word": "मगर",
-        "colors": "#0f8a32,#e25a00,#7b2fbe",
-        "look": 8,
-        "join": 9,
-        "tall": 0.8,
-        "gap": 0.3,
-        "small": 0.68,
-        "depth": 0.085,
-        "hover": 0.295,
-        "rise": 1.05,
-        "beats": "1.05,1.5,1.95",
-        "echo": "3.3,4,4.7",
-        "slideAt": 0.35,
-        "slideFor": 0.8,
-        "riseAt": 1.65,
-        "riseFor": 0.7
-      },
-      "position": "0 0.862 -2.4"
-    },
-    {
-      "id": "crocodile",
-      "model": "realalligator",
-      "scale": "0.771 0.771 0.771",
-      "contact": false,
-      "position": "0.05 0.862 -2.4",
-      "rotation": "0 -162 0",
-      "perform": {
-        "exact": true,
-        "tint": [
-          1.2,
-          1.5,
-          1
-        ],
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.55,
-              0.862,
-              -2.7
-            ],
-            "yaw": -162,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0.55,
-              0.862,
-              -2.7
-            ],
-            "yaw": -162,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.7,
-            "at": [
-              0.5,
-              0.862,
-              -2.67
-            ],
-            "yaw": -156,
-            "size": 1
-          },
-          {
-            "t": 3.2,
-            "at": [
-              0.38,
-              0.862,
-              -2.6
-            ],
-            "yaw": -168,
-            "size": 1
-          },
-          {
-            "t": 3.7,
-            "at": [
-              0.26,
-              0.862,
-              -2.53
-            ],
-            "yaw": -156,
-            "size": 1
-          },
-          {
-            "t": 4.2,
-            "at": [
-              0.14,
-              0.862,
-              -2.46
-            ],
-            "yaw": -168,
-            "size": 1
-          },
-          {
-            "t": 4.7,
-            "at": [
-              0.05,
-              0.862,
-              -2.4
-            ],
-            "yaw": -162,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 5.7,
-            "at": [
-              0.05,
-              0.862,
-              -2.4
-            ],
-            "yaw": -157,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 6.7,
-            "at": [
-              0.05,
-              0.862,
-              -2.4
-            ],
-            "yaw": -167,
-            "size": 1,
-            "stop": true
-          },
-          {
-            "t": 7.7,
-            "at": [
-              0.05,
-              0.862,
-              -2.4
-            ],
-            "yaw": -157,
-            "size": 1,
-            "stop": true
-          }
-        ],
-        "loop": [
-          5.7,
-          7.7
-        ]
-      }
-    },
-    {
-      "id": "tag4",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "crocodile",
-        "height": 0.19,
-        "ink": "#5a3a22",
-        "bare": true
-      },
-      "position": "0 0.54 -1.364",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.82,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "w5",
-      "build": "wordjoin",
-      "contact": false,
-      "params": {
-        "word": "शहद",
-        "colors": "#d6156f,#00838a,#cf1414",
-        "look": 10,
-        "join": 11,
-        "tall": 0.8,
-        "gap": 0.3,
-        "small": 0.68,
-        "depth": 0.085,
-        "hover": 0.463,
-        "rise": 1.05,
-        "beats": "1.05,1.5,1.95",
-        "echo": "3.3,4,4.7",
-        "slideAt": 0.35,
-        "slideFor": 0.8,
-        "riseAt": 1.65,
-        "riseFor": 0.7
-      },
-      "position": "0 0.862 -2.4"
-    },
-    {
-      "id": "honey",
-      "build": "honeypot",
-      "contact": false,
-      "params": {
-        "tall": 0.6
-      },
-      "position": "0 0.862 -2.35",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.62,
-            "at": [
-              0,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 2.8,
-            "at": [
-              0,
-              0.862,
-              -2.35
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "tag5",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "honey",
-        "height": 0.19,
-        "ink": "#5a3a22",
-        "bare": true
-      },
-      "position": "0 0.54 -1.364",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.82,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "w6",
-      "build": "wordjoin",
-      "contact": false,
-      "params": {
-        "word": "भवन",
-        "colors": "#1557d6,#0f8a32,#e25a00",
-        "look": 12,
-        "join": 13,
-        "tall": 0.8,
-        "gap": 0.3,
-        "small": 0.68,
-        "depth": 0.085,
-        "hover": 0.28,
-        "rise": 1.05,
-        "beats": "1.05,1.5,1.95",
-        "echo": "3.3,4,4.7",
-        "slideAt": 0.35,
-        "slideFor": 0.8,
-        "riseAt": 1.65,
-        "riseFor": 0.7
-      },
-      "position": "0 0.862 -2.4"
-    },
-    {
-      "id": "building",
-      "model": "realshophouse",
-      "scale": "0.137 0.137 0.137",
-      "contact": false,
-      "position": "0 0.862 -2.45",
-      "rotation": "0 28 0",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.862,
-              -2.45
-            ],
-            "yaw": 28,
-            "size": 0.001,
-            "squash": 0.6,
-            "stop": true
-          },
-          {
-            "t": 2.3,
-            "at": [
-              0,
-              0.862,
-              -2.45
-            ],
-            "yaw": 28,
-            "size": 0.001,
-            "squash": 0.6,
-            "stop": true
-          },
-          {
-            "t": 2.6,
-            "at": [
-              0,
-              0.862,
-              -2.45
-            ],
-            "yaw": 28,
-            "size": 0.8,
-            "squash": 0.6
-          },
-          {
-            "t": 3.3,
-            "at": [
-              0,
-              0.862,
-              -2.45
-            ],
-            "yaw": 28,
-            "size": 1,
-            "squash": 1.06
-          },
-          {
-            "t": 3.55,
-            "at": [
-              0,
-              0.862,
-              -2.45
-            ],
-            "yaw": 28,
-            "size": 1,
-            "squash": 1,
-            "stop": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "tag6",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "building",
-        "height": 0.19,
-        "ink": "#5a3a22",
-        "bare": true
-      },
-      "position": "0 0.54 -1.364",
-      "perform": {
-        "exact": true,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.5,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 0.001,
-            "stop": true
-          },
-          {
-            "t": 2.82,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1.08
-          },
-          {
-            "t": 3,
-            "at": [
-              0,
-              0.54,
-              -1.364
-            ],
-            "yaw": 0,
-            "roll": 0,
-            "size": 1,
-            "stop": true
-          }
-        ]
-      }
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 7500,
+      "duration": 9500,
       "script": {
         "hi": "नमस्ते बच्चो! चलो, तीन अक्षरों से शब्द बनाएँ।",
         "en": "Hello kids! Let us make words with three letters.",
@@ -1248,13 +32,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s01.mp3",
       "show": [
-        "titleNumber",
-        "titleHindi",
-        "titleTiles"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 7200,
       "script": {
         "hi": "देखो — क और म और ल।",
         "en": "Look: क, म, ल.",
@@ -1263,11 +45,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s02.mp3",
       "show": [
-        "w1"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 18300,
       "script": {
         "hi": "मिलकर बनता है — कमल। कमल का मतलब a lotus।",
         "en": "Together they make कमल — a lotus.",
@@ -1276,13 +58,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s03.mp3",
       "show": [
-        "w1",
-        "lotus",
-        "tag1"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 7100,
       "script": {
         "hi": "देखो — न और म और क।",
         "en": "Look: न, म, क.",
@@ -1291,11 +71,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s04.mp3",
       "show": [
-        "w2"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 9800,
       "script": {
         "hi": "मिलकर बनता है — नमक। नमक का मतलब salt।",
         "en": "Together they make नमक — salt.",
@@ -1304,14 +84,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s05.mp3",
       "show": [
-        "w2",
-        "salt",
-        "shaker",
-        "tag2"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 7400,
       "script": {
         "hi": "देखो — ब और त और ख।",
         "en": "Look: ब, त, ख.",
@@ -1320,11 +97,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s06.mp3",
       "show": [
-        "w3"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 19700,
       "script": {
         "hi": "मिलकर बनता है — बतख। बतख का मतलब a duck।",
         "en": "Together they make बतख — a duck.",
@@ -1333,14 +110,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s07.mp3",
       "show": [
-        "w3",
-        "pond",
-        "duck",
-        "tag3"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 7600,
       "script": {
         "hi": "देखो — म और ग और र।",
         "en": "Look: म, ग, र.",
@@ -1349,11 +123,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s08.mp3",
       "show": [
-        "w4"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 20800,
       "script": {
         "hi": "मिलकर बनता है — मगर। मगर का मतलब a crocodile।",
         "en": "Together they make मगर — a crocodile.",
@@ -1362,13 +136,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s09.mp3",
       "show": [
-        "w4",
-        "crocodile",
-        "tag4"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 7800,
       "script": {
         "hi": "देखो — श और ह और द।",
         "en": "Look: श, ह, द.",
@@ -1377,11 +149,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s10.mp3",
       "show": [
-        "w5"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 21700,
       "script": {
         "hi": "मिलकर बनता है — शहद। शहद का मतलब honey।",
         "en": "Together they make शहद — honey.",
@@ -1390,13 +162,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s11.mp3",
       "show": [
-        "w5",
-        "honey",
-        "tag5"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 6500,
+      "duration": 7300,
       "script": {
         "hi": "देखो — भ और व और न।",
         "en": "Look: भ, व, न.",
@@ -1405,11 +175,11 @@
       },
       "audio": "hin-ukg-teen-akshar-s12.mp3",
       "show": [
-        "w6"
+        "naukaPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 28400,
       "script": {
         "hi": "मिलकर बनता है — भवन। भवन का मतलब a building।",
         "en": "Together they make भवन — a building.",
@@ -1418,9 +188,7 @@
       },
       "audio": "hin-ukg-teen-akshar-s13.mp3",
       "show": [
-        "w6",
-        "building",
-        "tag6"
+        "naukaPlay"
       ]
     }
   ]

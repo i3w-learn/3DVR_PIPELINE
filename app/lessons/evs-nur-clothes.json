@@ -1,343 +1,26 @@
 {
   "id": "evs-nur-clothes",
   "template": "identify",
-  "stage": "kapdemanch",
-  "notes": "Our clothes, as a dressing-up play on one low round stand on a plain page; the child is not moved. The stand, the clothes rail, the boy, his sister, their mother, every piece of clothing and the weather are drawn by `kapdeplay` (app/src/builders/kapdeplay.js), and each line is seen as it is said. Step 1, the two children wave under CLOTHES, and the clothes hop along the rail. Steps 2 to 6, one piece of clothing a step leaves the rail, shows itself big beside its name, and lands on its wearer: T-SHIRT on the boy (he and his sister kick a ball), FROCK on the girl (she twirls and the skirt flies out), KURTA on the boy (marigolds overhead and a diya in his hands), SAREE on Mother (the children hug her), UNIFORM on the boy (shirt, tie, shorts, the bag on his back; his sister rings the bell and he marches). Steps 7 to 11, the page changes with the season: SUMMER (yellow, a hot sun; he fans himself, changes into light cotton and a cap, drinks water), WINTER (pale blue, snow; he shivers), SWEATER (sweater, woollen cap and muffler; he is warm, snow lands on the cap), RAIN (grey-blue, a cloud, rain, a puddle), RAINCOAT (yellow raincoat, gumboots, the umbrella opens and he jumps in the puddle). Step 12, the same boy three times, in summer, winter and rain clothes, each under his own bit of sky, all waving. Each name stands in one place over the rail, in solid letters of one height, with its Hindi on a card. Covers the sheet's LKG GK \"Our clothes\" and UKG EVS \"Seasons and clothes\". Words, layout and the place all come from tools/build/clothes.js: change them there.",
+  "stage": "poshak",
+  "music": {
+    "src": "morning.mp3",
+    "volume": 0.35
+  },
+  "notes": "Washing day in a courtyard in the hills: a girl, her brother and their mother. Each piece of clothing hangs on the line first, big, and is named; then the wind takes it, a child stands in a swirl of petals, wears it and does what it is for: T-SHIRT (they kick a ball), FROCK (she turns and it swings), KURTA (lamps, marigolds, a sweet for his sister), SAREE (long red silk, then mother in it), UNIFORM (bags and water bottles). Then the same courtyard lives through SUMMER (light cotton, a hat, cool water), WINTER (the first snow; SWEATER and cap, a small snowman) and RAIN (RAINCOAT and umbrella, the puddle), and at the end the three seasons stand side by side, each with its clothes. After five of the lines three pictures ask which clothes fit, and each right answer pins a small flag on the line. Clothes, people, tree, sun, clouds and puddle answer a touch. The name stands on a cloth on the same line, in large English letters with the Hindi word small under it. Covers the sheet's LKG GK \"Our clothes\" and UKG EVS \"Seasons and clothes\". Words, times and the place come from tools/build/clothes.js: change them there. What is said and its recordings are as they were.",
   "objects": [
     {
-      "id": "wordTitle",
-      "build": "letter3d",
+      "id": "clothesPlay",
+      "build": "poshak",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "CLOTHES",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#c2185b",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"length\":9,\"word\":\"CLOTHES\",\"small\":\"कपड़े\",\"hue\":\"#b3261e\",\"at\":{\"hello\":{\"en\":0.48,\"hi\":0.32,\"mr\":0.2,\"or\":0.32},\"name\":{\"en\":3.36,\"hi\":2.28,\"mr\":3,\"or\":3.76}}},{\"number\":2,\"act\":\"tshirt\",\"length\":9.5,\"word\":\"T-SHIRT\",\"small\":\"टी-शर्ट\",\"hue\":\"#0e6f86\",\"at\":{\"name\":{\"en\":1.04,\"hi\":0.6,\"mr\":0.52,\"or\":0.64},\"act\":{\"en\":3.04,\"hi\":1.72,\"mr\":1.96,\"or\":2.04}}},{\"number\":3,\"act\":\"frock\",\"length\":9.5,\"word\":\"FROCK\",\"small\":\"फ्रॉक\",\"hue\":\"#c01f5b\",\"at\":{\"name\":{\"en\":1.04,\"hi\":0.64,\"mr\":0.48,\"or\":0.76},\"act\":{\"en\":1.68,\"hi\":1.48,\"mr\":1.48,\"or\":2.08}}},{\"number\":4,\"act\":\"kurta\",\"length\":21,\"yours\":8.2,\"word\":\"KURTA\",\"small\":\"कुर्ता\",\"hue\":\"#b4480c\",\"at\":{\"name\":{\"en\":1.04,\"hi\":0.56,\"mr\":0.48,\"or\":0.88},\"act\":{\"en\":3.2,\"hi\":1.52,\"mr\":1.64,\"or\":1.76}},\"game\":{\"cards\":[1,0,2],\"right\":1,\"en\":{\"ask\":\"What for the festival?\",\"yes\":\"Yes! The kurta!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Kurta\",\"Uniform\",\"Raincoat\",\"Saree\",\"Woollen cap\",\"Cotton shirt\",\"Sweater\",\"Mittens\",\"T-shirt\",\"Umbrella\",\"Frock\"]},\"hi\":{\"ask\":\"त्योहार पर क्या पहनें?\",\"yes\":\"हाँ! कुर्ता!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"कुर्ता\",\"वर्दी\",\"रेनकोट\",\"साड़ी\",\"ऊनी टोपी\",\"सूती कमीज़\",\"स्वेटर\",\"दस्ताने\",\"टी-शर्ट\",\"छाता\",\"फ्रॉक\"]},\"mr\":{\"ask\":\"सणाला काय घालायचं?\",\"yes\":\"हो! कुर्ता!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"कुर्ता\",\"गणवेश\",\"रेनकोट\",\"साडी\",\"लोकरीची टोपी\",\"सुती शर्ट\",\"स्वेटर\",\"हातमोजे\",\"टी-शर्ट\",\"छत्री\",\"फ्रॉक\"]},\"or\":{\"ask\":\"ପର୍ବରେ କ'ଣ ପିନ୍ଧିବା?\",\"yes\":\"ହଁ! କୁର୍ତ୍ତା!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"କୁର୍ତ୍ତା\",\"ସ୍କୁଲ ପୋଷାକ\",\"ରେନକୋଟ\",\"ଶାଢ଼ୀ\",\"ଉଲ ଟୋପି\",\"ସୂତା ସାର୍ଟ\",\"ସ୍ୱେଟର\",\"ଦସ୍ତାନା\",\"ଟି-ସାର୍ଟ\",\"ଛତା\",\"ଫ୍ରକ୍\"]}}},{\"number\":5,\"act\":\"saree\",\"length\":10,\"word\":\"SAREE\",\"small\":\"साड़ी\",\"hue\":\"#9a1240\",\"at\":{\"name\":{\"en\":1.08,\"hi\":0.45,\"mr\":0.45,\"or\":0.85},\"act\":{\"en\":1.84,\"hi\":1.44,\"mr\":2,\"or\":1.96}}},{\"number\":6,\"act\":\"uniform\",\"length\":21,\"yours\":8.2,\"word\":\"UNIFORM\",\"small\":\"स्कूल की वर्दी\",\"hue\":\"#1d3f86\",\"at\":{\"name\":{\"en\":1,\"hi\":0.64,\"mr\":0.6,\"or\":0.8},\"act\":{\"en\":2.88,\"hi\":2,\"mr\":2.32,\"or\":2.12}},\"game\":{\"cards\":[1,3,4],\"right\":0,\"en\":{\"ask\":\"What for school?\",\"yes\":\"Yes! The uniform!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Kurta\",\"Uniform\",\"Raincoat\",\"Saree\",\"Woollen cap\",\"Cotton shirt\",\"Sweater\",\"Mittens\",\"T-shirt\",\"Umbrella\",\"Frock\"]},\"hi\":{\"ask\":\"स्कूल में क्या पहनें?\",\"yes\":\"हाँ! वर्दी!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"कुर्ता\",\"वर्दी\",\"रेनकोट\",\"साड़ी\",\"ऊनी टोपी\",\"सूती कमीज़\",\"स्वेटर\",\"दस्ताने\",\"टी-शर्ट\",\"छाता\",\"फ्रॉक\"]},\"mr\":{\"ask\":\"शाळेत काय घालायचं?\",\"yes\":\"हो! गणवेश!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"कुर्ता\",\"गणवेश\",\"रेनकोट\",\"साडी\",\"लोकरीची टोपी\",\"सुती शर्ट\",\"स्वेटर\",\"हातमोजे\",\"टी-शर्ट\",\"छत्री\",\"फ्रॉक\"]},\"or\":{\"ask\":\"ସ୍କୁଲକୁ କ'ଣ ପିନ୍ଧିବା?\",\"yes\":\"ହଁ! ସ୍କୁଲ ପୋଷାକ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"କୁର୍ତ୍ତା\",\"ସ୍କୁଲ ପୋଷାକ\",\"ରେନକୋଟ\",\"ଶାଢ଼ୀ\",\"ଉଲ ଟୋପି\",\"ସୂତା ସାର୍ଟ\",\"ସ୍ୱେଟର\",\"ଦସ୍ତାନା\",\"ଟି-ସାର୍ଟ\",\"ଛତା\",\"ଫ୍ରକ୍\"]}}},{\"number\":7,\"act\":\"summer\",\"length\":23.2,\"yours\":10.3,\"word\":\"SUMMER\",\"small\":\"गर्मी\",\"hue\":\"#c8480a\",\"at\":{\"name\":{\"en\":0.6,\"hi\":0.2,\"mr\":0.2,\"or\":0.32},\"sun\":{\"en\":1.36,\"hi\":1.08,\"mr\":0.92,\"or\":1.04},\"act\":{\"en\":3.56,\"hi\":3.36,\"mr\":3.2,\"or\":3.2}},\"game\":{\"cards\":[6,7,5],\"right\":2,\"en\":{\"ask\":\"What when it is hot?\",\"yes\":\"Yes! Light cotton!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Kurta\",\"Uniform\",\"Raincoat\",\"Saree\",\"Woollen cap\",\"Cotton shirt\",\"Sweater\",\"Mittens\",\"T-shirt\",\"Umbrella\",\"Frock\"]},\"hi\":{\"ask\":\"गर्मी में क्या पहनें?\",\"yes\":\"हाँ! सूती कमीज़!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"कुर्ता\",\"वर्दी\",\"रेनकोट\",\"साड़ी\",\"ऊनी टोपी\",\"सूती कमीज़\",\"स्वेटर\",\"दस्ताने\",\"टी-शर्ट\",\"छाता\",\"फ्रॉक\"]},\"mr\":{\"ask\":\"उन्हाळ्यात काय घालायचं?\",\"yes\":\"हो! सुती शर्ट!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"कुर्ता\",\"गणवेश\",\"रेनकोट\",\"साडी\",\"लोकरीची टोपी\",\"सुती शर्ट\",\"स्वेटर\",\"हातमोजे\",\"टी-शर्ट\",\"छत्री\",\"फ्रॉक\"]},\"or\":{\"ask\":\"ଗ୍ରୀଷ୍ମରେ କ'ଣ ପିନ୍ଧିବା?\",\"yes\":\"ହଁ! ସୂତା ସାର୍ଟ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"କୁର୍ତ୍ତା\",\"ସ୍କୁଲ ପୋଷାକ\",\"ରେନକୋଟ\",\"ଶାଢ଼ୀ\",\"ଉଲ ଟୋପି\",\"ସୂତା ସାର୍ଟ\",\"ସ୍ୱେଟର\",\"ଦସ୍ତାନା\",\"ଟି-ସାର୍ଟ\",\"ଛତା\",\"ଫ୍ରକ୍\"]}}},{\"number\":8,\"act\":\"winter\",\"length\":10.5,\"word\":\"WINTER\",\"small\":\"सर्दी\",\"hue\":\"#1b4fa0\",\"at\":{\"name\":{\"en\":0.6,\"hi\":0.32,\"mr\":0.24,\"or\":0.32},\"act\":{\"en\":1.24,\"hi\":1.16,\"mr\":0.88,\"or\":1.24},\"snow\":{\"en\":2.44,\"hi\":2.72,\"mr\":2.28,\"or\":3.04}}},{\"number\":9,\"act\":\"sweater\",\"length\":22.6,\"yours\":9.6,\"word\":\"SWEATER\",\"small\":\"स्वेटर\",\"hue\":\"#b3161f\",\"at\":{\"name\":{\"en\":1.25,\"hi\":1.28,\"mr\":1.36,\"or\":1.4},\"cap\":{\"en\":2.76,\"hi\":1.92,\"mr\":2.64,\"or\":2.6},\"act\":{\"en\":1.25,\"hi\":1.28,\"mr\":1.36,\"or\":1.4}},\"game\":{\"cards\":[8,6,9],\"right\":1,\"en\":{\"ask\":\"What when it is cold?\",\"yes\":\"Yes! The sweater!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Kurta\",\"Uniform\",\"Raincoat\",\"Saree\",\"Woollen cap\",\"Cotton shirt\",\"Sweater\",\"Mittens\",\"T-shirt\",\"Umbrella\",\"Frock\"]},\"hi\":{\"ask\":\"सर्दी में क्या पहनें?\",\"yes\":\"हाँ! स्वेटर!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"कुर्ता\",\"वर्दी\",\"रेनकोट\",\"साड़ी\",\"ऊनी टोपी\",\"सूती कमीज़\",\"स्वेटर\",\"दस्ताने\",\"टी-शर्ट\",\"छाता\",\"फ्रॉक\"]},\"mr\":{\"ask\":\"थंडीत काय घालायचं?\",\"yes\":\"हो! स्वेटर!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"कुर्ता\",\"गणवेश\",\"रेनकोट\",\"साडी\",\"लोकरीची टोपी\",\"सुती शर्ट\",\"स्वेटर\",\"हातमोजे\",\"टी-शर्ट\",\"छत्री\",\"फ्रॉक\"]},\"or\":{\"ask\":\"ଶୀତରେ କ'ଣ ପିନ୍ଧିବା?\",\"yes\":\"ହଁ! ସ୍ୱେଟର!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"କୁର୍ତ୍ତା\",\"ସ୍କୁଲ ପୋଷାକ\",\"ରେନକୋଟ\",\"ଶାଢ଼ୀ\",\"ଉଲ ଟୋପି\",\"ସୂତା ସାର୍ଟ\",\"ସ୍ୱେଟର\",\"ଦସ୍ତାନା\",\"ଟି-ସାର୍ଟ\",\"ଛତା\",\"ଫ୍ରକ୍\"]}}},{\"number\":10,\"act\":\"rain\",\"length\":10,\"word\":\"RAIN\",\"small\":\"बारिश\",\"hue\":\"#1c4f7c\",\"at\":{\"name\":{\"en\":0.9,\"hi\":0.28,\"mr\":0.32,\"or\":0.32},\"act\":{\"en\":1.8,\"hi\":1.48,\"mr\":1.56,\"or\":1.48}}},{\"number\":11,\"act\":\"raincoat\",\"length\":23,\"yours\":10.3,\"word\":\"RAINCOAT\",\"small\":\"रेनकोट\",\"hue\":\"#b06a00\",\"at\":{\"name\":{\"en\":0.9,\"hi\":0.88,\"mr\":0.88,\"or\":1.08},\"umbrella\":{\"en\":2.52,\"hi\":2.24,\"mr\":2.36,\"or\":2.12},\"act\":{\"en\":0.9,\"hi\":0.88,\"mr\":0.88,\"or\":1.08}},\"game\":{\"cards\":[2,10,4],\"right\":0,\"en\":{\"ask\":\"What when it rains?\",\"yes\":\"Yes! The raincoat!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"Kurta\",\"Uniform\",\"Raincoat\",\"Saree\",\"Woollen cap\",\"Cotton shirt\",\"Sweater\",\"Mittens\",\"T-shirt\",\"Umbrella\",\"Frock\"]},\"hi\":{\"ask\":\"बारिश में क्या पहनें?\",\"yes\":\"हाँ! रेनकोट!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"कुर्ता\",\"वर्दी\",\"रेनकोट\",\"साड़ी\",\"ऊनी टोपी\",\"सूती कमीज़\",\"स्वेटर\",\"दस्ताने\",\"टी-शर्ट\",\"छाता\",\"फ्रॉक\"]},\"mr\":{\"ask\":\"पावसात काय घालायचं?\",\"yes\":\"हो! रेनकोट!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"कुर्ता\",\"गणवेश\",\"रेनकोट\",\"साडी\",\"लोकरीची टोपी\",\"सुती शर्ट\",\"स्वेटर\",\"हातमोजे\",\"टी-शर्ट\",\"छत्री\",\"फ्रॉक\"]},\"or\":{\"ask\":\"ବର୍ଷାରେ କ'ଣ ପିନ୍ଧିବା?\",\"yes\":\"ହଁ! ରେନକୋଟ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"କୁର୍ତ୍ତା\",\"ସ୍କୁଲ ପୋଷାକ\",\"ରେନକୋଟ\",\"ଶାଢ଼ୀ\",\"ଉଲ ଟୋପି\",\"ସୂତା ସାର୍ଟ\",\"ସ୍ୱେଟର\",\"ଦସ୍ତାନା\",\"ଟି-ସାର୍ଟ\",\"ଛତା\",\"ଫ୍ରକ୍\"]}}},{\"number\":12,\"act\":\"all\",\"length\":11,\"word\":\"CLOTHES\",\"small\":\"कपड़े\",\"hue\":\"#b3261e\",\"at\":{\"name\":{\"en\":0.48,\"hi\":0.32,\"mr\":0.32,\"or\":0.32},\"act\":{\"en\":2.12,\"hi\":1.4,\"mr\":1.92,\"or\":1.72}}}]}"
       },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कपड़े",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordTshirt",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "T-SHIRT",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#1565c0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiTshirt",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "टी-शर्ट",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFrock",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FROCK",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#d81b60",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiFrock",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "फ्रॉक",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordKurta",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KURTA",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#2e7d32",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiKurta",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कुर्ता",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSaree",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SAREE",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#7b2cbf",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiSaree",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "साड़ी",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordUniform",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "UNIFORM",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#283593",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiUniform",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "स्कूल की वर्दी",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSummer",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SUMMER",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#e8590c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiSummer",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गर्मी",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordWinter",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WINTER",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#1d4ed8",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiWinter",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सर्दी",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSweater",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SWEATER",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#c1121f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiSweater",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "स्वेटर",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRain",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAIN",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#1e40af",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiRain",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बारिश",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordRaincoat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RAINCOAT",
-        "height": 0.3,
-        "depth": 0.07,
-        "drop": 0,
-        "color": "#c2410c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.13 2.48 -3.2"
-    },
-    {
-      "id": "hindiRaincoat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रेनकोट",
-        "height": 0.45,
-        "card": "#fff3b0"
-      },
-      "position": "-1.13 1.94 -3.2",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 7500,
+      "duration": 9000,
       "script": {
         "hi": "नमस्ते बच्चो! आज हम अपने कपड़ों के बारे में सीखेंगे।",
         "en": "Hello kids! Today we will learn about our clothes.",
@@ -346,12 +29,11 @@
       },
       "audio": "evs-nur-clothes-s01.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 9500,
       "script": {
         "hi": "यह टी-शर्ट है। खेलते समय हम इसे पहनते हैं।",
         "en": "This is a T-shirt. We wear it when we play.",
@@ -360,12 +42,11 @@
       },
       "audio": "evs-nur-clothes-s02.mp3",
       "show": [
-        "wordTshirt",
-        "hindiTshirt"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 9500,
       "script": {
         "hi": "यह फ्रॉक है। लड़कियाँ सुंदर फ्रॉक पहनती हैं।",
         "en": "This is a frock. Girls wear a pretty frock.",
@@ -374,12 +55,11 @@
       },
       "audio": "evs-nur-clothes-s03.mp3",
       "show": [
-        "wordFrock",
-        "hindiFrock"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 21000,
       "script": {
         "hi": "यह कुर्ता है। त्योहार पर हम कुर्ता पहनते हैं।",
         "en": "This is a kurta. We wear a kurta on festivals.",
@@ -388,12 +68,11 @@
       },
       "audio": "evs-nur-clothes-s04.mp3",
       "show": [
-        "wordKurta",
-        "hindiKurta"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 10000,
       "script": {
         "hi": "यह साड़ी है। माँ साड़ी पहनती हैं।",
         "en": "This is a saree. Mother wears a saree.",
@@ -402,12 +81,11 @@
       },
       "audio": "evs-nur-clothes-s05.mp3",
       "show": [
-        "wordSaree",
-        "hindiSaree"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 21000,
       "script": {
         "hi": "यह स्कूल की वर्दी है। हम इसे पहनकर स्कूल जाते हैं।",
         "en": "This is a school uniform. We wear it to school.",
@@ -416,12 +94,11 @@
       },
       "audio": "evs-nur-clothes-s06.mp3",
       "show": [
-        "wordUniform",
-        "hindiUniform"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 23200,
       "script": {
         "hi": "गर्मी में धूप तेज़ होती है। हम हल्के सूती कपड़े पहनते हैं।",
         "en": "In summer the sun is hot. We wear light cotton clothes.",
@@ -430,12 +107,11 @@
       },
       "audio": "evs-nur-clothes-s07.mp3",
       "show": [
-        "wordSummer",
-        "hindiSummer"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 10500,
       "script": {
         "hi": "सर्दी में बहुत ठंड होती है और बर्फ़ गिरती है।",
         "en": "In winter it is very cold, and snow falls.",
@@ -444,12 +120,11 @@
       },
       "audio": "evs-nur-clothes-s08.mp3",
       "show": [
-        "wordWinter",
-        "hindiWinter"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 22600,
       "script": {
         "hi": "हम गरम स्वेटर और ऊनी टोपी पहनते हैं।",
         "en": "We wear a warm sweater and a woollen cap.",
@@ -458,12 +133,11 @@
       },
       "audio": "evs-nur-clothes-s09.mp3",
       "show": [
-        "wordSweater",
-        "hindiSweater"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 10000,
       "script": {
         "hi": "बरसात में खूब बारिश होती है।",
         "en": "In the rainy season it rains a lot.",
@@ -472,12 +146,11 @@
       },
       "audio": "evs-nur-clothes-s10.mp3",
       "show": [
-        "wordRain",
-        "hindiRain"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 23000,
       "script": {
         "hi": "हम रेनकोट पहनते हैं और छाता लेते हैं।",
         "en": "We wear a raincoat and carry an umbrella.",
@@ -486,12 +159,11 @@
       },
       "audio": "evs-nur-clothes-s11.mp3",
       "show": [
-        "wordRaincoat",
-        "hindiRaincoat"
+        "clothesPlay"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 11000,
       "script": {
         "hi": "हर मौसम में हम सही कपड़े पहनते हैं!",
         "en": "We wear the right clothes for every season!",
@@ -500,8 +172,7 @@
       },
       "audio": "evs-nur-clothes-s12.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle"
+        "clothesPlay"
       ]
     }
   ]

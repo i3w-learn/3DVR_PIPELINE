@@ -159,7 +159,8 @@ test('there are paths to test', () => {
   const lessons = new Set(AS_BEFORE.map((one) => one.lesson));
   console.log(`      ${AS_BEFORE.length} paths in ${lessons.size} lessons`);
   // Fewer than there were: a lesson rebuilt as a play of its own (app/src/builders/) has no `perform` paths.
-  assert.ok(AS_BEFORE.length > 200 && lessons.size > 10);
+  // 87 paths in 7 lessons belong to lessons that are not being rebuilt (dinosaurs, birds, water animals ...): never fewer than those.
+  assert.ok(AS_BEFORE.length >= 87 && lessons.size >= 7);
 });
 
 test('a path that does not ask for `exact` is read exactly as before', () => {

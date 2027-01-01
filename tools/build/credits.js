@@ -23,8 +23,13 @@ import { DOCS_DIR, LIBRARY_FILE, relative } from '../lib/paths.js';
 
 const CREDITS_FILE = path.join(DOCS_DIR, 'CREDITS.md');
 
-/** Licences that oblige us to name the author. CC0 does not. */
-const NEEDS_ATTRIBUTION = new Set(['CC-BY']);
+/**
+ * Licences that oblige us to name the author. CC0 does not. Notes write them in
+ * more than one way ("CC-BY", "CC-BY 4.0", "CC0 1.0", "CC0 (the pictures); own
+ * work (the rest)"), so the start of the line decides, not the whole of it.
+ */
+const needsAttribution = (licence) => /^CC[- ]BY( \d|$)/.test(licence ?? '');
+const isCC0 = (licence) => /^CC0\b/.test(licence ?? '');
 
 async function main() {
   const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8'));
@@ -42,9 +47,11 @@ async function main() {
     ...Object.entries(library.songs ?? {}).map(([id, m]) => ({ id, kind: 'song', ...m })),
   ];
 
-  const required = assets.filter((a) => NEEDS_ATTRIBUTION.has(a.licence));
-  const publicDomain = assets.filter((a) => a.licence === 'CC0');
+  const required = assets.filter((a) => needsAttribution(a.licence));
+  const publicDomain = assets.filter((a) => isCC0(a.licence));
   const unknown = assets.filter((a) => !a.licence);
+  // Everything else that has a licence: own work, public domain, credit asked for.
+  const other = assets.filter((a) => a.licence && !needsAttribution(a.licence) && !isCC0(a.licence));
 
   const lines = [
     '# Credits',
@@ -77,6 +84,15 @@ async function main() {
     );
   }
 
+  if (other.length) {
+    lines.push(
+      '## Own work and other sources',
+      '',
+      ...[...new Set(other.map((a) => `- ${a.source} (${a.licence})`))].sort(),
+      ''
+    );
+  }
+
   if (unknown.length) {
     lines.push(
       '## ⚠️ Licence not recorded',
@@ -92,7 +108,7 @@ async function main() {
 
   console.log(
     `${relative(CREDITS_FILE)}\n` +
-      `  ${required.length} needing attribution · ${publicDomain.length} CC0` +
+      `  ${required.length} needing attribution · ${publicDomain.length} CC0 · ${other.length} other` +
       (unknown.length ? ` · ${unknown.length} UNLICENSED` : '')
   );
 

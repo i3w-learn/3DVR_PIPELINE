@@ -1,95 +1,75 @@
 #!/usr/bin/env node
 /**
- * Sorting by colour, as a little play on a plain page.
+ * Lay "Sort by colour" out: the great washing day in the court of an old house.
  *
- *   node tools/build/sortcolour.js   writes app/stages/rangtubpage.json and
- *                                    app/lessons/math-nur-sort-colour.json
+ *   node tools/build/sortcolour.js     writes app/stages/dhulai.json and app/lessons/math-nur-sort-colour.json
  *
- * The sheet asked for: Nursery Maths "Sorting by colour", things of the same
- * colour go together. A girl has a basket of eight mixed things and a row of
- * big tubs, red, blue and yellow. She lifts one thing out and holds it up big
- * as its colour is named; the tubs glint, and the thing and its own tub glow
- * together; then it flies into that tub and stays there beside the others of
- * its colour. A green tub slides in for the green things. What is drawn and how
- * it moves: app/src/builders/rangtub.js. When each word is said, in each
- * language: app/src/builders/rangtub-plan.js.
+ * Three enamel tubs, red, blue and yellow, stand in a row with water and foam. The wind has thrown everything about: one thing a step comes, waits large and near while it is
+ * named, and goes into the tub of its own colour, where it can be seen over the rim until the end; a green tub comes on a small cart for the green things.
  *
- * The page is a pale grey, so that all four colours stand out from it, yellow
- * too, and nothing else on it is one of the four.
+ * A thing goes to its tub at the word and waits above it, so that a child has at least six seconds after the name to choose; then it goes in by itself. In step 6 the dog
+ * brings a slipper that belongs in no tub. After the last words comes a free round: a leaf, a lemon, a rose and a feather, one after another.
  *
- * The spoken lines are what the lesson has always said, word for word, so the
- * recorded clips still belong to them. Marathi and Odia come from
- * raw/translations/.
+ * What is said and its recordings are the lesson's own and are not changed here; no step is shorter than it was: both are checked below. When a word is said, in each
+ * language, stands in tools/build/sortcolour-times.json; every act goes by that.
  *
- * (The lesson was first laid on a river bank, app/stages/dhobighat.json. No
- * lesson uses that stage now and this tool no longer writes it.)
+ * What is seen: app/src/builders/dhulai.js and its helpers. Shapes and pictures: tools/build/dhulai-*.js.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'math-nur-sort-colour';
-const STAGE = 'rangtubpage';
-const PAGE = '#e9e6e3';
+const LESSON = 'math-nur-sort-colour', STAGE = 'dhulai', LANGS = ['en', 'hi', 'mr', 'or'];
+const TIMES = JSON.parse(await fs.readFile(new URL('./sortcolour-times.json', import.meta.url), 'utf8'));
 
 /** How long each step stays up in milliseconds (never shorter than it was), and what is said. */
 const SAY = [
   [12000, { en: 'Hello kids! Today we will sort things by colour. Look at the tubs: red, blue and yellow.', hi: 'नमस्ते बच्चो! आज हम चीज़ों को रंग से छाँटेंगे। ये टब देखो: लाल, नीला और पीला।' }],
-  [7500, { en: 'This is a red shirt. The red shirt goes in the red tub.', hi: 'यह लाल कमीज़ है। लाल कमीज़ लाल टब में जाती है।' }],
-  [7500, { en: 'This is a blue bucket. The blue bucket goes in the blue tub.', hi: 'यह नीली बाल्टी है। नीली बाल्टी नीले टब में जाती है।' }],
-  [8500, { en: 'This is a yellow towel. The yellow towel goes in the yellow tub.', hi: 'यह पीला तौलिया है। पीला तौलिया पीले टब में जाता है।' }],
-  [7500, { en: 'This is a red ball. The red ball goes in the red tub.', hi: 'यह लाल गेंद है। लाल गेंद लाल टब में जाती है।' }],
-  [7500, { en: 'This is a blue towel. The blue towel goes in the blue tub.', hi: 'यह नीला तौलिया है। नीला तौलिया नीले टब में जाता है।' }],
-  [7500, { en: 'This is a yellow duck. The yellow duck goes in the yellow tub.', hi: 'यह पीली बत्तख है। पीली बत्तख पीले टब में जाती है।' }],
-  [9500, { en: 'Here comes a green tub! This is a green shirt. The green shirt goes in the green tub.', hi: 'यह आया हरा टब! यह हरी कमीज़ है। हरी कमीज़ हरे टब में जाती है।' }],
-  [7500, { en: 'This is a green mug. The green mug goes in the green tub.', hi: 'यह हरा मग है। हरा मग हरे टब में जाता है।' }],
-  [11500, { en: 'All sorted! Red with red, blue with blue, yellow with yellow, green with green. Well done, kids!', hi: 'सब छँट गया! लाल के साथ लाल, नीले के साथ नीला, पीले के साथ पीला, हरे के साथ हरा। शाबाश बच्चो!' }],
+  [10500, { en: 'This is a red shirt. The red shirt goes in the red tub.', hi: 'यह लाल कमीज़ है। लाल कमीज़ लाल टब में जाती है।' }],
+  [10500, { en: 'This is a blue bucket. The blue bucket goes in the blue tub.', hi: 'यह नीली बाल्टी है। नीली बाल्टी नीले टब में जाती है।' }],
+  [10500, { en: 'This is a yellow towel. The yellow towel goes in the yellow tub.', hi: 'यह पीला तौलिया है। पीला तौलिया पीले टब में जाता है।' }],
+  [10500, { en: 'This is a red ball. The red ball goes in the red tub.', hi: 'यह लाल गेंद है। लाल गेंद लाल टब में जाती है।' }],
+  [13500, { en: 'This is a blue towel. The blue towel goes in the blue tub.', hi: 'यह नीला तौलिया है। नीला तौलिया नीले टब में जाता है।' }],
+  [10500, { en: 'This is a yellow duck. The yellow duck goes in the yellow tub.', hi: 'यह पीली बत्तख है। पीली बत्तख पीले टब में जाती है।' }],
+  [12500, { en: 'Here comes a green tub! This is a green shirt. The green shirt goes in the green tub.', hi: 'यह आया हरा टब! यह हरी कमीज़ है। हरी कमीज़ हरे टब में जाती है।' }],
+  [10500, { en: 'This is a green mug. The green mug goes in the green tub.', hi: 'यह हरा मग है। हरा मग हरे टब में जाता है।' }],
+  [50000, { en: 'All sorted! Red with red, blue with blue, yellow with yellow, green with green. Well done, kids!', hi: 'सब छँट गया! लाल के साथ लाल, नीले के साथ नीला, पीले के साथ पीला, हरे के साथ हरा। शाबाश बच्चो!' }],
 ];
+/** What the steps lasted before; none may become shorter. */
+const LEAST = [12000, 7500, 7500, 8500, 7500, 7500, 7500, 9500, 7500, 11500];
+/** The question of the free round after the last step, written only. */
+const ASK = { en: 'Where does/it go?', hi: 'यह कहाँ/जाएगा?', mr: 'हे कुठे/जाईल?', or: 'ଏହା କେଉଁଠି/ଯିବ?' };
+/** The word that stands there (`/` begins a second line), its Hindi, and the colour it names. */
+const WORDS = [['SORT BY/COLOUR', 'रंग से छाँटो', 'plain'], ['RED', 'लाल', 'red'], ['BLUE', 'नीला', 'blue'], ['YELLOW', 'पीला', 'yellow'], ['RED', 'लाल', 'red'], ['BLUE', 'नीला', 'blue'], ['YELLOW', 'पीला', 'yellow'], ['GREEN', 'हरा', 'green'], ['GREEN', 'हरा', 'green'], ['ALL/SORTED', 'सब छँट गया', 'plain']];
+const plan = { ask: ASK, steps: SAY.map(([long], i) => ({ word: WORDS[i][0], hindi: WORDS[i][1], hue: WORDS[i][2], length: long / 1000, at: TIMES[`s${String(i + 1).padStart(2, '0')}`] })) };
 
 const stage = {
   id: STAGE,
-  _comment:
-    'The page for "Sorting by colour": one pale warm grey all round and nothing in it, so that red, blue, yellow and green all stand out. The stand, the girl, the tubs and the things are app/src/builders/rangtub.js. ' +
-    'WRITTEN BY tools/build/sortcolour.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.3, _comment: 'Low: only a little shine on the tubs, so their colours stay pure.' },
-  sun: { position: '-2.5 7 6', color: '#fff8ee', intensity: 0.85, _comment: 'In front, above and a little to the left: the faces and the insides of the tubs are in the light.' },
-  light: { sky: '#ffffff', ground: '#ece6e0', intensity: 0.68 },
+  _comment: 'The court of an old house on washing day. All that is seen is the lesson\'s own (app/src/builders/dhulai.js and its helpers), its sun too goes with the play. WRITTEN BY tools/build/sortcolour.js: change the place there, not here.',
+  sky: { hdri: 'dhulai.jpg', intensity: 0.5, _comment: 'The same yard all round, for the soft light from it and for the shine of enamel, water and eyes.' },
+  sun: { position: '-5 5 4', color: '#ffe6b8', intensity: 2.7, _comment: 'Low, from the left behind the child: morning. The play turns it with the yard.' },
+  light: { sky: '#eaf0ff', ground: '#a89176', intensity: 0.95 },
+  fog: { color: '#dcd9cc', near: 30, far: 120 },
   shadows: true,
-  shadow: { extent: 5, mapSize: 2048, centre: '0 1 -2.6', contact: 0.3, contactLift: 0.012 },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, floor: 0.1, strength: 0 } },
-  ],
+  shadow: { extent: 2.9, mapSize: 2048, centre: '0 0.6 -1.8', contact: 0 },
+  start: { position: '0 1.02 0', facing: 0 },
+  props: [],
 };
 
-const tables = await loadTables();
-const file = lessonFile(LESSON);
-const old = JSON.parse(await fs.readFile(file, 'utf8'));
-
-const objects = [{ id: 'rangtub', build: 'rangtub', contact: false, params: {}, position: at(0, 0, 0) }];
-const show = objects.map((o) => o.id);
-
-const { steps, add } = stepsFor(LESSON, tables, old);
-for (const [length, say] of SAY) add(say, length, { show });
-
+const file = lessonFile(LESSON), old = JSON.parse(await fs.readFile(file, 'utf8')); old.steps.forEach((s, i) => { s.duration = SAY[i][0]; });
+const { steps, add } = stepsFor(LESSON, await loadTables(), old);
+for (const i of SAY.keys()) for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`));
+const play = { id: 'dhulai', build: 'dhulai', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+for (const [length, say] of SAY) add(say, length, { show: [play.id] });
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
-  notes:
-    'Sorting by colour as a little play on a plain page (app/src/builders/rangtub.js). A girl walks in with a basket of eight mixed things; the red, blue and yellow tubs hop as they are named. ' +
-    'Then one thing a step: she holds it up big as its colour is named, the tubs glint in turn, the thing and its own tub glow together, and it flies into that tub and stays there: red shirt, blue bucket, yellow towel, red ball, blue towel, yellow duck. ' +
-    'A green tub slides in for the green shirt and the green mug. At the end the basket is empty and each colour rises as it is named. ' +
-    'When each word is said, in each of the four languages, is in app/src/builders/rangtub-plan.js; words and page come from tools/build/sortcolour.js: change them there. ' +
-    'The recorded Marathi clip of step 1 stops before it names the tubs, so in Marathi the tubs are shown just after the voice.',
-  objects,
-  steps,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('math-nur-sort-colour'),
+  notes: 'Washing day in the court of an old house (app/stages/dhulai.json, app/src/builders/dhulai.js). Chhotu, his grandmother and a small dog bring in what the wind has thrown about: a red shirt, a blue bucket, a yellow towel, a red ball, a blue towel, a yellow duck; then a green tub comes on a cart for a green shirt and a green mug. Each thing waits large and near while it is named; a touch on the tub of its colour sends it there, or it goes by itself at the word; it stays to be seen over the rim. The recorded Marathi clip of step 1 stops before it names the tubs, so in Marathi they are shown just after the voice. Words and times come from tools/build/sortcolour.js and tools/build/sortcolour-times.json: change them there.',
+  objects: [play], steps,
 };
-
+for (const [i, s] of steps.entries()) { const before = old.steps[i]; if (JSON.stringify(before.script) !== JSON.stringify(s.script) || before.audio !== s.audio) throw new Error(`step ${i + 1} would change what is said`); if (s.duration < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); }
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} object, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

@@ -1,438 +1,46 @@
 {
   "id": "gk-ukg-birds-nests",
   "template": "identify",
-  "stage": "ghonslamanch",
-  "notes": "Birds and their nests, as a little play on one plain sky-coloured page: each bird builds its own nest in front of the child. NESTS (seven birds fly in), NEST (a cup nest, a bird at home in it, three eggs), SPARROW (a hole in a brick wall, a twig, then straw), CROW (sticks, high in a tree), WEAVER BIRD (a long nest of grass woven loop by loop, hanging from a branch), WOODPECKER (a hole pecked in a trunk, a strike at each \"tap\"), TAILORBIRD (two leaves sewn into a cup), PIGEON (a few twigs on the ledge of an old building), EAGLE (a huge nest on a cliff, the little cup nest beside it), CHICKS (the eggs crack, the mother feeds three chicks) and NESTS (all seven at home). Sheet topic UKG G.K. \"Birds and their nests\". The birds, the nests and the acts are built from numbers: app/src/builders/ghonsla.js and ghonsla-birds.js, which also hold the moment of each word in each language. The names, the page and the order come from tools/build/birdnests.js.",
+  "stage": "tinka",
+  "music": {
+    "src": "story.mp3",
+    "volume": 0.35
+  },
+  "notes": "Birds and their nests as a walk through a golden morning (app/src/builders/tinka.js): brother and sister follow a feather from bird to bird, and every bird builds its own nest before them, fibre by fibre. The children look, whisper and are glad; they never climb and never touch a nest or an egg. In the free seconds after each line a straw, a stick or a blade lies glowing: touched, the bird comes for it and works it in; without a touch it comes by itself. The words said are what the lesson has always said, so the clips are the old ones; the moments of each line are in tools/build/nests-times.json. Words, times and layout come from tools/build/birdnests.js: change them there.",
   "objects": [
     {
-      "id": "actHello",
-      "build": "ghonsla",
+      "id": "tinkaPlay",
+      "build": "tinka",
       "contact": false,
+      "castShadow": false,
       "params": {
-        "act": "hello"
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"length\":11,\"word\":\"NESTS\",\"hindi\":\"घोंसले\",\"ink\":\"#8a2f86\",\"says\":{\"en\":{\"name\":3.8,\"hi\":0.5,\"walk\":1.9,\"end\":5.85},\"hi\":{\"name\":6.4,\"hi\":0.2,\"walk\":3.6,\"end\":9.35},\"mr\":{\"name\":4.4,\"hi\":0.2,\"walk\":2,\"end\":7},\"or\":{\"name\":6,\"hi\":0.3,\"walk\":2.6,\"end\":9.35}}},{\"act\":\"nest\",\"length\":9,\"word\":\"NEST\",\"hindi\":\"घोंसला\",\"ink\":\"#a5471a\",\"says\":{\"en\":{\"name\":0.8,\"home\":2.2,\"eggs\":4.1,\"end\":4.9},\"hi\":{\"name\":0.65,\"home\":2,\"eggs\":4.2,\"end\":5.2},\"mr\":{\"name\":0.6,\"home\":2.4,\"eggs\":4.6,\"end\":6},\"or\":{\"name\":0.9,\"home\":2.3,\"eggs\":5.1,\"end\":6.35}}},{\"act\":\"sparrow\",\"length\":15.6,\"word\":\"SPARROW\",\"hindi\":\"गौरैया\",\"ink\":\"#8a3f14\",\"says\":{\"en\":{\"name\":0.6,\"hole\":2.3,\"twigs\":4.5,\"end\":5.5},\"hi\":{\"name\":0.3,\"hole\":1.3,\"twigs\":4.5,\"end\":5.4},\"mr\":{\"name\":0.2,\"hole\":1.3,\"twigs\":3.9,\"end\":5.8},\"or\":{\"name\":0.3,\"hole\":1.5,\"twigs\":4.4,\"end\":5.9}},\"yours\":{\"en\":7.5,\"hi\":7.4,\"mr\":7.8,\"or\":7.9},\"game\":{\"acts\":[\"crow\",\"sparrow\",\"eagle\"],\"right\":1,\"words\":{\"en\":{\"ask\":\"Whose nest is this?\",\"yes\":\"Yes! The sparrow's nest.\",\"wrong\":\"Look again!\",\"cards\":[\"crow\",\"sparrow\",\"eagle\"]},\"hi\":{\"ask\":\"यह घोंसला किसका है?\",\"yes\":\"हाँ! गौरैया का घोंसला।\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"कौआ\",\"गौरैया\",\"चील\"]},\"mr\":{\"ask\":\"हे घरटं कोणाचं आहे?\",\"yes\":\"हो! चिमणीचं घरटं.\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"कावळा\",\"चिमणी\",\"गरुड\"]},\"or\":{\"ask\":\"ଏହି ବସା କାହାର?\",\"yes\":\"ହଁ! ଘରଚଟିଆର ବସା।\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ!\",\"cards\":[\"କାଉ\",\"ଘରଚଟିଆ\",\"ଚିଲ\"]}}}},{\"act\":\"crow\",\"length\":15.773,\"word\":\"CROW\",\"hindi\":\"कौआ\",\"ink\":\"#3a3f9c\",\"says\":{\"en\":{\"name\":0.5,\"sticks\":2.3,\"high\":2.9,\"end\":3.85},\"hi\":{\"name\":0.3,\"sticks\":1.9,\"high\":1.2,\"end\":3.85},\"mr\":{\"name\":0.3,\"sticks\":1.8,\"high\":1.2,\"end\":3.8},\"or\":{\"name\":0.3,\"sticks\":1.5,\"high\":0.9,\"end\":3.05}}},{\"act\":\"weaver\",\"length\":18.6,\"word\":\"WEAVER BIRD\",\"hindi\":\"बया\",\"ink\":\"#2c7f2c\",\"says\":{\"en\":{\"name\":0.5,\"weaves\":1.3,\"hangs\":4,\"end\":5.3},\"hi\":{\"name\":0.2,\"weaves\":1,\"hangs\":3.3,\"end\":4.5},\"mr\":{\"name\":0.2,\"weaves\":1.1,\"hangs\":4.1,\"end\":5.65},\"or\":{\"name\":0.3,\"weaves\":0.9,\"hangs\":3.6,\"end\":4.7}},\"yours\":{\"en\":10.5,\"hi\":9.7,\"mr\":10.85,\"or\":9.9},\"game\":{\"acts\":[\"weaver\",\"eagle\",\"crow\"],\"right\":0,\"words\":{\"en\":{\"ask\":\"Whose nest is this?\",\"yes\":\"Yes! The weaver bird's nest.\",\"wrong\":\"Look again!\",\"cards\":[\"weaver bird\",\"eagle\",\"crow\"]},\"hi\":{\"ask\":\"यह घोंसला किसका है?\",\"yes\":\"हाँ! बया का घोंसला।\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"बया\",\"चील\",\"कौआ\"]},\"mr\":{\"ask\":\"हे घरटं कोणाचं आहे?\",\"yes\":\"हो! सुगरणीचं घरटं.\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"सुगरण\",\"गरुड\",\"कावळा\"]},\"or\":{\"ask\":\"ଏହି ବସା କାହାର?\",\"yes\":\"ହଁ! ବାୟା ଚଢ଼େଇର ବସା।\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ!\",\"cards\":[\"ବାୟା ଚଢ଼େଇ\",\"ଚିଲ\",\"କାଉ\"]}}}},{\"act\":\"woodpecker\",\"length\":16.5,\"word\":\"WOODPECKER\",\"hindi\":\"कठफोड़वा\",\"ink\":\"#c0291f\",\"says\":{\"en\":{\"name\":0.5,\"pecks\":1.42,\"taps\":[3.12,3.7,4.27],\"home\":5.3,\"end\":5.9},\"hi\":{\"name\":0.3,\"pecks\":1.6,\"taps\":[2.96,3.46,3.99],\"home\":4.52,\"end\":6.3},\"mr\":{\"name\":0.25,\"pecks\":2.3,\"taps\":[4.05,4.74,5.3],\"home\":5.82,\"end\":7.75},\"or\":{\"name\":0.3,\"pecks\":1.5,\"taps\":[2.9,3.43,3.9],\"home\":4.65,\"end\":6.2}},\"yours\":{\"en\":6.9,\"hi\":7.3,\"mr\":8.75,\"or\":7.2},\"game\":{\"acts\":[\"pigeon\",\"weaver\",\"woodpecker\"],\"right\":2,\"words\":{\"en\":{\"ask\":\"Whose nest is this?\",\"yes\":\"Yes! The woodpecker's nest.\",\"wrong\":\"Look again!\",\"cards\":[\"pigeon\",\"weaver bird\",\"woodpecker\"]},\"hi\":{\"ask\":\"यह घोंसला किसका है?\",\"yes\":\"हाँ! कठफोड़वे का घोंसला।\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"कबूतर\",\"बया\",\"कठफोड़वा\"]},\"mr\":{\"ask\":\"हे घरटं कोणाचं आहे?\",\"yes\":\"हो! सुतारपक्ष्याचं घरटं.\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"कबुतर\",\"सुगरण\",\"सुतारपक्षी\"]},\"or\":{\"ask\":\"ଏହି ବସା କାହାର?\",\"yes\":\"ହଁ! କାଠହଣାର ବସା।\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ!\",\"cards\":[\"ପାରା\",\"ବାୟା ଚଢ଼େଇ\",\"କାଠହଣା\"]}}}},{\"act\":\"tailorbird\",\"length\":15.574,\"word\":\"TAILORBIRD\",\"hindi\":\"दर्जिन चिड़िया\",\"ink\":\"#5a7d12\",\"says\":{\"en\":{\"name\":0.5,\"sews\":1.44,\"end\":4.55},\"hi\":{\"name\":0.3,\"sews\":2.7,\"end\":4.65},\"mr\":{\"name\":0.25,\"sews\":3.1,\"end\":4.55},\"or\":{\"name\":0.3,\"sews\":2.5,\"end\":5.05}}},{\"act\":\"pigeon\",\"length\":15.639,\"word\":\"PIGEON\",\"hindi\":\"कबूतर\",\"ink\":\"#2f6f9c\",\"says\":{\"en\":{\"name\":0.5,\"ledge\":2,\"end\":3.6},\"hi\":{\"name\":0.3,\"ledge\":2.08,\"end\":4},\"mr\":{\"name\":0.2,\"ledge\":2.12,\"end\":4.7},\"or\":{\"name\":0.3,\"ledge\":1.76,\"end\":3.35}},\"yours\":{\"en\":6.2,\"hi\":6.6,\"mr\":7.3,\"or\":5.95},\"game\":{\"acts\":[\"pigeon\",\"crow\",\"tailorbird\"],\"right\":0,\"words\":{\"en\":{\"ask\":\"Whose nest is this?\",\"yes\":\"Yes! The pigeon's nest.\",\"wrong\":\"Look again!\",\"cards\":[\"pigeon\",\"crow\",\"tailorbird\"]},\"hi\":{\"ask\":\"यह घोंसला किसका है?\",\"yes\":\"हाँ! कबूतर का घोंसला।\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"कबूतर\",\"कौआ\",\"दर्जिन\"]},\"mr\":{\"ask\":\"हे घरटं कोणाचं आहे?\",\"yes\":\"हो! कबुतराचं घरटं.\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"कबुतर\",\"कावळा\",\"शिंपी\"]},\"or\":{\"ask\":\"ଏହି ବସା କାହାର?\",\"yes\":\"ହଁ! ପାରାର ବସା।\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ!\",\"cards\":[\"ପାରା\",\"କାଉ\",\"ଦରଜି ଚଢ଼େଇ\"]}}}},{\"act\":\"eagle\",\"length\":18.218,\"word\":\"EAGLE\",\"hindi\":\"चील\",\"ink\":\"#8a5a10\",\"says\":{\"en\":{\"name\":0.5,\"big\":1.8,\"high\":3.18,\"end\":4.05},\"hi\":{\"name\":0.3,\"big\":1.98,\"high\":0.7,\"end\":3.4},\"mr\":{\"name\":0.25,\"big\":2,\"high\":0.75,\"end\":3.95},\"or\":{\"name\":0.3,\"big\":1.87,\"high\":0.84,\"end\":3.97}}},{\"act\":\"chicks\",\"length\":14.494,\"word\":\"CHICKS\",\"hindi\":\"चूज़े\",\"ink\":\"#d8641a\",\"says\":{\"en\":{\"name\":0.5,\"out\":1.3,\"mother\":2.83,\"food\":4.19,\"end\":4.4},\"hi\":{\"name\":1.04,\"out\":1.57,\"mother\":2.78,\"food\":4.55,\"end\":5.25},\"mr\":{\"name\":1.15,\"out\":1.5,\"mother\":2.93,\"food\":4.89,\"end\":5.7},\"or\":{\"name\":0.98,\"out\":1.5,\"mother\":2.68,\"food\":4.4,\"end\":5.62}},\"yours\":{\"en\":5.6,\"hi\":6.45,\"mr\":6.9,\"or\":6.82},\"game\":{\"acts\":[\"shoe\",\"food\",\"ball\"],\"right\":1,\"words\":{\"en\":{\"ask\":\"What does the chick want?\",\"yes\":\"Yes! Food.\",\"wrong\":\"Look again!\",\"cards\":[\"shoe\",\"food\",\"ball\"]},\"hi\":{\"ask\":\"बच्चे को क्या चाहिए?\",\"yes\":\"हाँ! खाना।\",\"wrong\":\"फिर से देखो!\",\"cards\":[\"जूता\",\"खाना\",\"गेंद\"]},\"mr\":{\"ask\":\"पिल्लाला काय हवं?\",\"yes\":\"हो! खाऊ.\",\"wrong\":\"पुन्हा बघ!\",\"cards\":[\"बूट\",\"खाऊ\",\"चेंडू\"]},\"or\":{\"ask\":\"ଛୁଆକୁ କଣ ଦରକାର?\",\"yes\":\"ହଁ! ଖାଇବା।\",\"wrong\":\"ଆଉ ଥରେ ଦେଖ!\",\"cards\":[\"ଜୋତା\",\"ଖାଇବା\",\"ବଲ୍\"]}}}},{\"act\":\"bye\",\"length\":9,\"word\":\"NESTS\",\"hindi\":\"घोंसले\",\"ink\":\"#8a2f86\",\"says\":{\"en\":{\"name\":2,\"work\":1,\"never\":3.12,\"end\":4.9},\"hi\":{\"name\":1.6,\"work\":0.91,\"never\":2.88,\"end\":4.7},\"mr\":{\"name\":2.04,\"work\":1.22,\"never\":3.92,\"end\":6.15},\"or\":{\"name\":2.81,\"work\":1.66,\"never\":4.49,\"end\":7.35}}}]}"
       },
       "position": "0 0 0"
     },
     {
-      "id": "wordTitle",
-      "build": "letter3d",
+      "id": "callSparrow",
+      "build": "tinka-call",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "char": "NESTS",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
+      "sound": "sparrow.mp3",
+      "position": "0.3 1.2 -1.6"
     },
     {
-      "id": "hindiTitle",
-      "build": "glyph",
+      "id": "callCrow",
+      "build": "tinka-call",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "char": " घोंसले ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
+      "sound": "crow.mp3",
+      "position": "0.3 1.2 -1.6"
     },
     {
-      "id": "actNest",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "nest"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordNest",
-      "build": "letter3d",
+      "id": "callPigeon",
+      "build": "tinka-call",
       "contact": false,
       "castShadow": false,
-      "params": {
-        "char": "NEST",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiNest",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " घोंसला ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actSparrow",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "sparrow"
-      },
-      "position": "0 0 0",
-      "sound": "sparrow.mp3"
-    },
-    {
-      "id": "wordSparrow",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SPARROW",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiSparrow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " गौरैया ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actCrow",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "crow"
-      },
-      "position": "0 0 0",
-      "sound": "crow.mp3"
-    },
-    {
-      "id": "wordCrow",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CROW",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiCrow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " कौआ ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actWeaver",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "weaver"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordWeaver1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WEAVER",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.731 2 -2.6"
-    },
-    {
-      "id": "wordWeaver2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BIRD",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-0.76 2 -2.6"
-    },
-    {
-      "id": "hindiWeaver",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " बया ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actWoodpecker",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "woodpecker"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordWoodpecker",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WOODPECKER",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiWoodpecker",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " कठफोड़वा ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actTailorbird",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "tailorbird"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordTailor",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TAILORBIRD",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiTailor",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " दर्जिन चिड़िया ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actPigeon",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "pigeon"
-      },
-      "position": "0 0 0",
-      "sound": "pigeon.mp3"
-    },
-    {
-      "id": "wordPigeon",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PIGEON",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiPigeon",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " कबूतर ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actEagle",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "eagle"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordEagle",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "EAGLE",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiEagle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " चील ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actChicks",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "chicks"
-      },
-      "position": "0 0 0"
-    },
-    {
-      "id": "wordChicks",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CHICKS",
-        "height": 0.18,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#cf3a1b",
-        "float": false,
-        "shadow": false,
-        "halo": 0,
-        "spacing": 0.07
-      },
-      "position": "-1.36 2 -2.6"
-    },
-    {
-      "id": "hindiChicks",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " चूज़े ",
-        "height": 0.34,
-        "ink": "#2b3350",
-        "bare": true
-      },
-      "position": "-1.36 1.6 -2.6"
-    },
-    {
-      "id": "actBye",
-      "build": "ghonsla",
-      "contact": false,
-      "params": {
-        "act": "bye"
-      },
-      "position": "0 0 0"
+      "sound": "pigeon.mp3",
+      "position": "0.3 1.2 -1.6"
     }
   ],
   "steps": [
@@ -446,9 +54,7 @@
       },
       "audio": "gk-ukg-birds-nests-s01.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle",
-        "actHello"
+        "tinkaPlay"
       ]
     },
     {
@@ -461,13 +67,11 @@
       },
       "audio": "gk-ukg-birds-nests-s02.mp3",
       "show": [
-        "wordNest",
-        "hindiNest",
-        "actNest"
+        "tinkaPlay"
       ]
     },
     {
-      "duration": 14452,
+      "duration": 15600,
       "script": {
         "hi": "गौरैया दीवार के छेद में घोंसला बनाती है। वह तिनके लाती है।",
         "en": "The sparrow makes its nest in a hole in the wall. It brings twigs and straw.",
@@ -476,9 +80,8 @@
       },
       "audio": "gk-ukg-birds-nests-s03.mp3",
       "show": [
-        "wordSparrow",
-        "hindiSparrow",
-        "actSparrow"
+        "tinkaPlay",
+        "callSparrow"
       ]
     },
     {
@@ -491,13 +94,12 @@
       },
       "audio": "gk-ukg-birds-nests-s04.mp3",
       "show": [
-        "wordCrow",
-        "hindiCrow",
-        "actCrow"
+        "tinkaPlay",
+        "callCrow"
       ]
     },
     {
-      "duration": 16442,
+      "duration": 18600,
       "script": {
         "hi": "बया घास से लंबा घोंसला बुनती है। यह डाल से लटकता है।",
         "en": "The weaver bird weaves a long nest of grass. It hangs from a branch.",
@@ -506,10 +108,7 @@
       },
       "audio": "gk-ukg-birds-nests-s05.mp3",
       "show": [
-        "wordWeaver1",
-        "wordWeaver2",
-        "hindiWeaver",
-        "actWeaver"
+        "tinkaPlay"
       ]
     },
     {
@@ -522,9 +121,7 @@
       },
       "audio": "gk-ukg-birds-nests-s06.mp3",
       "show": [
-        "wordWoodpecker",
-        "hindiWoodpecker",
-        "actWoodpecker"
+        "tinkaPlay"
       ]
     },
     {
@@ -537,9 +134,7 @@
       },
       "audio": "gk-ukg-birds-nests-s07.mp3",
       "show": [
-        "wordTailor",
-        "hindiTailor",
-        "actTailorbird"
+        "tinkaPlay"
       ]
     },
     {
@@ -552,9 +147,8 @@
       },
       "audio": "gk-ukg-birds-nests-s08.mp3",
       "show": [
-        "wordPigeon",
-        "hindiPigeon",
-        "actPigeon"
+        "tinkaPlay",
+        "callPigeon"
       ]
     },
     {
@@ -567,9 +161,7 @@
       },
       "audio": "gk-ukg-birds-nests-s09.mp3",
       "show": [
-        "wordEagle",
-        "hindiEagle",
-        "actEagle"
+        "tinkaPlay"
       ]
     },
     {
@@ -582,9 +174,7 @@
       },
       "audio": "gk-ukg-birds-nests-s10.mp3",
       "show": [
-        "wordChicks",
-        "hindiChicks",
-        "actChicks"
+        "tinkaPlay"
       ]
     },
     {
@@ -597,9 +187,7 @@
       },
       "audio": "gk-ukg-birds-nests-s11.mp3",
       "show": [
-        "wordTitle",
-        "hindiTitle",
-        "actBye"
+        "tinkaPlay"
       ]
     }
   ]

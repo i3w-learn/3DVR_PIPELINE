@@ -1,475 +1,26 @@
 {
   "id": "gk-lkg-desert-snow-animals",
   "template": "identify",
-  "stage": "desertsnow",
-  "notes": "Animals of the hot desert and of the cold snow, on a plain page with one ribbon of ground along the bottom (sheet topic \"Animals of snow and desert\"). The child is not moved. Everything but the names is drawn by `snowsand` (app/src/builders/snowsand.js), and each animal does what its sentence says while it is said: step 1, the hot sun comes up over the golden dune and the four desert animals look over it; step 2, the camel walks a long slow way across, past a dry bowl, and does not stop; step 3, the desert fox sleeps in the shade of the rock, night comes with a moon and stars, and it wakes with its big ears up and trots out; step 4, the lizard dashes over the hot sand in quick bursts, lifting its feet; step 5, the snake curls up in the cool shade in front of the rock; step 6, the sand slides away and the snow slides in, the sun turns pale and shivers in a woolly cap, and the five snow animals look out; step 7, the polar bear's thick fur fluffs up, snow lands on it and it glows warm; step 8, the penguin flaps and cannot fly, then dives into the water and swims fast; step 9, the yak stands on the slope in the falling snow with its long hair swaying; step 10, the snow leopard leaps up the crag and sits high on top; step 11, the mountain goat climbs the crag in three sure hops; step 12, the page is cut in two, the desert and its four animals on the left and the snow and its five on the right, each lit as its sentence is said. No desert animal is ever in the snow and no snow animal in the desert. Each step has one name in one place: the word in solid letters with its Hindi on a card under it. Words, names and the stage all come from tools/build/desertsnow.js: change them there.",
+  "stage": "yatra",
+  "music": {
+    "src": "morning.mp3",
+    "volume": 0.35
+  },
+  "notes": "Animals of the hot desert and the cold snow as one journey (app/stages/yatra.json, app/src/builders/yatra.js). A girl and her grandfather travel with a wooden sledge. In the dunes of the Thar a camel rises and walks, a desert fox sleeps until night falls and then comes out, a lizard runs over the hot sand and a snake slides into the shade of the rocks. Then the wind turns and the sand becomes snow before the child's eyes: on a coast of ice a polar bear shakes its fur and sits down, a penguin slides on its belly and swims under water; high in the Himalaya a yak stands in the wind, a snow leopard opens its eyes on a rock and a mountain goat climbs. At the end both lands are seen side by side. Each act lies on its spoken word in every language (tools/build/desertsnow-times.json). Words, places and times come from tools/build/desertsnow.js: change them there.",
   "objects": [
     {
-      "id": "wordDesert",
-      "build": "letter3d",
+      "id": "journeyPlay",
+      "build": "yatra",
       "contact": false,
-      "castShadow": false,
       "params": {
-        "char": "DESERT",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"desert\",\"word\":[\"DESERT\",\"रेगिस्तान\"],\"cold\":false,\"length\":10.6,\"at\":{\"en\":{\"name\":1.6,\"meet\":2.9,\"animals\":3.6,\"word\":1.6},\"hi\":{\"name\":1.6,\"meet\":3.56,\"animals\":4.12,\"word\":1.6},\"mr\":{\"name\":2.3,\"meet\":3.96,\"animals\":4.81,\"word\":2.3},\"or\":{\"name\":3.3,\"meet\":4.92,\"animals\":5.9,\"word\":3.3}}},{\"number\":2,\"act\":\"camel\",\"word\":[\"CAMEL\",\"ऊँट\"],\"cold\":false,\"length\":23,\"at\":{\"en\":{\"name\":0.9,\"walk\":1.75,\"days\":2.7,\"word\":0.9},\"hi\":{\"name\":0.45,\"walk\":1.77,\"days\":2.71,\"word\":0.45},\"mr\":{\"name\":0.5,\"walk\":1.76,\"days\":3.1,\"word\":0.5},\"or\":{\"name\":0.7,\"walk\":1.6,\"days\":3.18,\"word\":0.7}},\"game\":{\"cards\":[\"penguin\",\"camel\",\"yak\"],\"right\":1}},{\"number\":3,\"act\":\"fox\",\"word\":[\"DESERT FOX\",\"लोमड़ी\"],\"cold\":false,\"length\":23.4,\"at\":{\"en\":{\"name\":0.95,\"sleep\":2.3,\"night\":3.5,\"out\":3.75,\"word\":0.95},\"hi\":{\"name\":0.7,\"sleep\":2.6,\"night\":3.94,\"out\":4.47,\"word\":0.7},\"mr\":{\"name\":0.8,\"sleep\":2.6,\"night\":3.81,\"out\":4.84,\"word\":0.8},\"or\":{\"name\":1,\"sleep\":3.25,\"night\":4.4,\"out\":5.6,\"word\":1}},\"game\":{\"cards\":[\"camel\",\"lizard\",\"fox\"],\"right\":2}},{\"number\":4,\"act\":\"lizard\",\"word\":[\"LIZARD\",\"छिपकली\"],\"cold\":false,\"length\":10.8,\"at\":{\"en\":{\"name\":0.9,\"sand\":1.9,\"run\":2.1,\"word\":0.9},\"hi\":{\"name\":0.45,\"sand\":2.21,\"run\":4.04,\"word\":0.45},\"mr\":{\"name\":0.5,\"sand\":1.7,\"run\":3.29,\"word\":0.5},\"or\":{\"name\":0.8,\"sand\":1.91,\"run\":3.9,\"word\":0.8}}},{\"number\":5,\"act\":\"snake\",\"word\":[\"SNAKE\",\"साँप\"],\"cold\":false,\"length\":16.6,\"at\":{\"en\":{\"name\":0.95,\"hide\":1.9,\"word\":0.95},\"hi\":{\"name\":0.45,\"hide\":2.99,\"word\":0.45},\"mr\":{\"name\":0.5,\"hide\":3.13,\"word\":0.5},\"or\":{\"name\":0.7,\"hide\":3.02,\"word\":0.7}}},{\"number\":6,\"act\":\"snow\",\"word\":[\"SNOW\",\"बर्फ़\"],\"cold\":true,\"length\":9.6,\"at\":{\"en\":{\"name\":1.65,\"brr\":2.47,\"animals\":4,\"word\":1.65},\"hi\":{\"name\":1,\"brr\":2.1,\"animals\":4,\"word\":1},\"mr\":{\"name\":1.5,\"brr\":2.73,\"animals\":5.3,\"word\":1.5},\"or\":{\"name\":1.7,\"brr\":3.07,\"animals\":5.9,\"word\":1.7}}},{\"number\":7,\"act\":\"bear\",\"word\":[\"POLAR BEAR\",\"ध्रुवीय भालू\"],\"cold\":true,\"length\":22,\"at\":{\"en\":{\"name\":0.75,\"fur\":2.02,\"word\":0.75},\"hi\":{\"name\":0.5,\"fur\":1.84,\"word\":0.5},\"mr\":{\"name\":0.6,\"fur\":2.46,\"word\":0.6},\"or\":{\"name\":0.8,\"fur\":1.87,\"word\":0.8}},\"game\":{\"cards\":[\"bear\",\"snake\",\"camel\"],\"right\":0}},{\"number\":8,\"act\":\"penguin\",\"word\":[\"PENGUIN\",\"पेंगुइन\"],\"cold\":true,\"length\":27.6,\"at\":{\"en\":{\"name\":0.85,\"fly\":1.75,\"swim\":3.1,\"word\":0.85},\"hi\":{\"name\":0.45,\"fly\":2.04,\"swim\":3.68,\"word\":0.45},\"mr\":{\"name\":0.5,\"fly\":1.85,\"swim\":3.3,\"word\":0.5},\"or\":{\"name\":0.77,\"fly\":2.17,\"swim\":4.01,\"word\":0.77}},\"game\":{\"cards\":[\"goat\",\"penguin\",\"fox\"],\"right\":1}},{\"number\":9,\"act\":\"yak\",\"word\":[\"YAK\",\"याक\"],\"cold\":true,\"length\":12.6,\"at\":{\"en\":{\"name\":0.9,\"hair\":1.7,\"word\":0.9},\"hi\":{\"name\":0.45,\"hair\":1.4,\"word\":0.45},\"mr\":{\"name\":0.5,\"hair\":1.68,\"word\":0.5},\"or\":{\"name\":0.5,\"hair\":1.56,\"word\":0.5}}},{\"number\":10,\"act\":\"leopard\",\"word\":[\"SNOW LEOPARD\",\"हिम तेंदुआ\"],\"cold\":true,\"length\":10.2,\"at\":{\"en\":{\"name\":0.9,\"high\":2.4,\"word\":0.9},\"hi\":{\"name\":0.5,\"high\":2.13,\"word\":0.5},\"mr\":{\"name\":0.6,\"high\":2.34,\"word\":0.6},\"or\":{\"name\":0.7,\"high\":2.48,\"word\":0.7}}},{\"number\":11,\"act\":\"goat\",\"word\":[\"MOUNTAIN GOAT\",\"पहाड़ी बकरी\"],\"cold\":true,\"length\":14.2,\"at\":{\"en\":{\"name\":0.9,\"climb\":2.27,\"word\":0.9},\"hi\":{\"name\":0.45,\"climb\":2.43,\"word\":0.45},\"mr\":{\"name\":0.5,\"climb\":2.22,\"word\":0.5},\"or\":{\"name\":0.71,\"climb\":1.83,\"word\":0.71}}},{\"number\":12,\"act\":\"both\",\"word\":[\"HOT AND COLD\",\"गरम और ठंडा\"],\"cold\":false,\"length\":38.4,\"at\":{\"en\":{\"name\":1.2,\"cold\":3.9,\"word\":1.2},\"hi\":{\"name\":1.51,\"cold\":4.05,\"word\":1.51},\"mr\":{\"name\":1.29,\"cold\":4.05,\"word\":1.29},\"or\":{\"name\":1.6,\"cold\":4.6,\"word\":1.6}},\"game\":{\"rounds\":[{\"who\":\"fox\",\"right\":1},{\"who\":\"yak\",\"right\":2},{\"who\":\"snake\",\"right\":1}]}}],\"game\":{\"ask\":{\"1\":{\"en\":\"Who walks many days without water?\",\"hi\":\"बिना पानी पिए कई दिन कौन चलता है?\",\"mr\":\"पाणी न पिता अनेक दिवस कोण चालतो?\",\"or\":\"ପାଣି ନ ପିଇ ଅନେକ ଦିନ କିଏ ଚାଲେ?\"},\"2\":{\"en\":\"Who comes out at night?\",\"hi\":\"रात को बाहर कौन आता है?\",\"mr\":\"रात्री बाहेर कोण येतो?\",\"or\":\"ରାତିରେ ବାହାରକୁ କିଏ ଆସେ?\"},\"6\":{\"en\":\"Whose fur is thick and white?\",\"hi\":\"किसका फ़र घना और सफ़ेद है?\",\"mr\":\"कोणाची फर दाट आणि पांढरी आहे?\",\"or\":\"କାହାର ଲୋମ ଘନ ଓ ଧଳା?\"},\"7\":{\"en\":\"Who swims very well?\",\"hi\":\"बहुत अच्छा कौन तैरता है?\",\"mr\":\"खूप छान कोण पोहतो?\",\"or\":\"ବହୁତ ଭଲ କିଏ ପହଁରେ?\"},\"11\":{\"en\":\"Where does it live?\",\"hi\":\"यह कहाँ रहता है?\",\"mr\":\"हा प्राणी कुठे राहतो?\",\"or\":\"ଏହା କେଉଁଠି ରହେ?\"}},\"names\":{\"en\":{\"camel\":\"CAMEL\",\"fox\":\"FOX\",\"lizard\":\"LIZARD\",\"snake\":\"SNAKE\",\"bear\":\"BEAR\",\"penguin\":\"PENGUIN\",\"yak\":\"YAK\",\"goat\":\"GOAT\",\"desert\":\"DESERT\",\"snow\":\"SNOW\"},\"hi\":{\"camel\":\"ऊँट\",\"fox\":\"लोमड़ी\",\"lizard\":\"छिपकली\",\"snake\":\"साँप\",\"bear\":\"भालू\",\"penguin\":\"पेंगुइन\",\"yak\":\"याक\",\"goat\":\"बकरी\",\"desert\":\"रेगिस्तान\",\"snow\":\"बर्फ़\"},\"mr\":{\"camel\":\"उंट\",\"fox\":\"कोल्हा\",\"lizard\":\"पाल\",\"snake\":\"साप\",\"bear\":\"अस्वल\",\"penguin\":\"पेंग्विन\",\"yak\":\"याक\",\"goat\":\"शेळी\",\"desert\":\"वाळवंट\",\"snow\":\"बर्फ\"},\"or\":{\"camel\":\"ଓଟ\",\"fox\":\"କୋକିଶିଆଳି\",\"lizard\":\"ଝିଟିପିଟି\",\"snake\":\"ସାପ\",\"bear\":\"ଭାଲୁ\",\"penguin\":\"ପେଙ୍ଗୁଇନ\",\"yak\":\"ୟାକ\",\"goat\":\"ଛେଳି\",\"desert\":\"ମରୁଭୂମି\",\"snow\":\"ବରଫ\"}}}}"
       },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiDesert",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "रेगिस्तान",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordCamel",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "CAMEL",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiCamel",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ऊँट",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordFox1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "DESERT",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.413 2.76 -3.3"
-    },
-    {
-      "id": "wordFox2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FOX",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.751 2.76 -3.3"
-    },
-    {
-      "id": "hindiFox",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "लोमड़ी",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordLizard",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LIZARD",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiLizard",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "छिपकली",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSnake",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SNAKE",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiSnake",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "साँप",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSnow",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SNOW",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiSnow",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "बर्फ़",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPolarbear1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "POLAR",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.537 2.76 -3.3"
-    },
-    {
-      "id": "wordPolarbear2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BEAR",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.681 2.76 -3.3"
-    },
-    {
-      "id": "hindiPolarbear",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ध्रुवीय भालू",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordPenguin",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PENGUIN",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiPenguin",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पेंगुइन",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordYak",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "YAK",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.76 -3.3"
-    },
-    {
-      "id": "hindiYak",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "याक",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordSnowleopard1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SNOW",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.949 2.76 -3.3"
-    },
-    {
-      "id": "wordSnowleopard2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LEOPARD",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.624 2.76 -3.3"
-    },
-    {
-      "id": "hindiSnowleopard",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "हिम तेंदुआ",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordGoat1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MOUNTAIN",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.577 2.76 -3.3"
-    },
-    {
-      "id": "wordGoat2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GOAT",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.193 2.76 -3.3"
-    },
-    {
-      "id": "hindiGoat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "पहाड़ी बकरी",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
-    },
-    {
-      "id": "wordBye1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HOT",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#d9480f",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.037 2.76 -3.3"
-    },
-    {
-      "id": "wordBye2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#5b6472",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.13 2.76 -3.3"
-    },
-    {
-      "id": "wordBye3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "COLD",
-        "height": 0.25,
-        "depth": 0.075,
-        "drop": 0.4,
-        "color": "#1d5fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.906 2.76 -3.3"
-    },
-    {
-      "id": "hindiBye",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गरम और ठंडा",
-        "height": 0.32,
-        "card": "#fffaf0"
-      },
-      "position": "0 2.37 -3.3",
-      "arrive": "pop"
+      "position": "0 0 0"
     }
   ],
   "steps": [
     {
-      "duration": 10500,
+      "duration": 10600,
       "script": {
         "hi": "नमस्ते बच्चो! यह गरम रेगिस्तान है। चलो, यहाँ रहने वाले जानवरों से मिलें।",
         "en": "Hello kids! This is a hot desert. Let us meet the animals that live here.",
@@ -478,12 +29,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s01.mp3",
       "show": [
-        "wordDesert",
-        "hindiDesert"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 23000,
       "script": {
         "hi": "यह ऊँट है। यह बिना पानी पिए कई दिन चल सकता है।",
         "en": "This is a camel. It can walk for many days without water.",
@@ -492,12 +42,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s02.mp3",
       "show": [
-        "wordCamel",
-        "hindiCamel"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 23400,
       "script": {
         "hi": "यह रेगिस्तानी लोमड़ी है। यह दिन में सोती है और रात को बाहर आती है।",
         "en": "This is a desert fox. It sleeps in the day and comes out at night.",
@@ -506,13 +55,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s03.mp3",
       "show": [
-        "wordFox1",
-        "wordFox2",
-        "hindiFox"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 10800,
       "script": {
         "hi": "यह छिपकली है। यह गरम रेत पर बहुत तेज़ दौड़ती है।",
         "en": "This is a lizard. It runs very fast on the hot sand.",
@@ -521,12 +68,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s04.mp3",
       "show": [
-        "wordLizard",
-        "hindiLizard"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 16600,
       "script": {
         "hi": "यह साँप है। यह ठंडक के लिए चट्टानों के पास छिपता है।",
         "en": "This is a snake. It hides near the rocks to stay cool.",
@@ -535,12 +81,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s05.mp3",
       "show": [
-        "wordSnake",
-        "hindiSnake"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 9600,
       "script": {
         "hi": "अब हम ठंडी बर्फ़ में हैं। ब्रर्र! चलो, यहाँ रहने वाले जानवरों से मिलें।",
         "en": "Now we are in the cold snow. Brr! Let us meet the animals that live here.",
@@ -549,12 +94,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s06.mp3",
       "show": [
-        "wordSnow",
-        "hindiSnow"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 22000,
       "script": {
         "hi": "यह ध्रुवीय भालू है। इसका घना सफ़ेद फ़र इसे गरम रखता है।",
         "en": "This is a polar bear. Its thick white fur keeps it warm.",
@@ -563,13 +107,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s07.mp3",
       "show": [
-        "wordPolarbear1",
-        "wordPolarbear2",
-        "hindiPolarbear"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 27600,
       "script": {
         "hi": "यह पेंगुइन है। यह उड़ नहीं सकता, पर बहुत अच्छा तैरता है।",
         "en": "This is a penguin. It cannot fly, but it swims very well.",
@@ -578,12 +120,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s08.mp3",
       "show": [
-        "wordPenguin",
-        "hindiPenguin"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 12600,
       "script": {
         "hi": "यह याक है। इसके लंबे बाल इसे पहाड़ों में गरम रखते हैं।",
         "en": "This is a yak. Its long hair keeps it warm in the mountains.",
@@ -592,12 +133,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s09.mp3",
       "show": [
-        "wordYak",
-        "hindiYak"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 10200,
       "script": {
         "hi": "यह हिम तेंदुआ है। यह ऊँचे बर्फ़ीले पहाड़ों में रहता है।",
         "en": "This is a snow leopard. It lives high up in the snowy mountains.",
@@ -606,13 +146,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s10.mp3",
       "show": [
-        "wordSnowleopard1",
-        "wordSnowleopard2",
-        "hindiSnowleopard"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 14200,
       "script": {
         "hi": "यह पहाड़ी बकरी है। यह खड़ी चट्टानों पर चढ़ती है।",
         "en": "This is a mountain goat. It climbs the steep rocks.",
@@ -621,13 +159,11 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s11.mp3",
       "show": [
-        "wordGoat1",
-        "wordGoat2",
-        "hindiGoat"
+        "journeyPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 38400,
       "script": {
         "hi": "कुछ जानवर गरम रेगिस्तान में रहते हैं। कुछ जानवर ठंडी बर्फ़ में रहते हैं।",
         "en": "Some animals live in the hot desert. Some animals live in the cold snow.",
@@ -636,10 +172,7 @@
       },
       "audio": "gk-lkg-desert-snow-animals-s12.mp3",
       "show": [
-        "wordBye1",
-        "wordBye2",
-        "wordBye3",
-        "hindiBye"
+        "journeyPlay"
       ]
     }
   ]

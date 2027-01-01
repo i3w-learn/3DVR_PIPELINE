@@ -1,300 +1,134 @@
 #!/usr/bin/env node
 /**
- * Lay the road safety lesson out on a plain page.
+ * "Safe on the road" (सड़क सुरक्षा) as one small film in a calm street of a small town after a morning rain,
+ * and its place.
  *
- *   node tools/build/roadsafety.js     rewrites app/stages/roadcrossing.json
- *                                      and app/lessons/evs-lkg-road-safety.json
+ *   node tools/build/roadsafety.js    writes app/stages/sadak.json
+ *                                     and app/lessons/evs-lkg-road-safety.json
  *
- * The page is one soft colour all round, and on it, close to the child,
- * stands one small piece of a street at a time, like a model on a table:
- * nothing is there that is not the lesson.
+ * The place and the play are app/src/builders/sadak.js and its helpers: a wet two-lane road seen from the
+ * footpath, painted kerb stones, a zebra crossing, a traffic light with a push button, shops with awnings and a
+ * school gate on the other side. A girl of six with her school bag, her grandfather with his walking stick, and a
+ * street dog who waits at the crossing better than anybody.
  *
- * "Hello kids!": a mother and her daughter wave from a brick footpath, and a
- * red car and a yellow taxi drive by on the road behind them. Then the traffic
- * light by itself on a round stand, all dark: its red lamp lights as "red"
- * is said, then the yellow, then the green, each with its name beside it.
- * Back on the street, the light behind the lane: red, and the car comes in
- * and stops at the white line, the taxi behind it, a smiling driver in
- * each; yellow, and their engines rev; green, and they pull away. Then the
- * zebra crossing, seen from the side: the two walk up to the kerb and the
- * car stops at its line. Close up, face to face with the child, they look
- * right, left and right again. They join hands, the little green walking
- * figure lights, and they walk over the white bars while the car waits.
- * They walk along the footpath, the road behind them. The mother, on a red
- * scooter, lifts her helmet on, takes both grips, rolls on and stops. And last,
- * all of it once more in three: stop at the kerb, look, and cross hand in
- * hand; and they wave.
+ *   1 hello   they come out of the lane; she waves; the dog joins them
+ *   2 LIGHT   the traffic light near: each lamp glows on its own word and lies on the wet ground
+ *   3 STOP    red: auto-rickshaw, car and bus brake softly behind their line
+ *   4 READY   yellow: the engines hum, both hands on the handle bar
+ *   5 GO      green: they roll off; the three wait on the footpath
+ *   6 ZEBRA   the crossing near, its stripes shine one after the other, toes stand before the kerb
+ *   7 LOOK    over the girl's shoulder: right, left and right again, each on its word; right is right for the child too
+ *   8 HOLD HANDS   red for the cars: hand in hand from stripe to stripe, the dog walks too
+ *   9 FOOTPATH     along the near footpath, a hopscotch of sun spots, the cars behind on their road
+ *  10 HELMET  a scooter stands at the kerb; the boy puts his helmet on before they ride; click; off they go
+ *  11 BE SAFE stop, look, cross once more; at the school gate all three wave
  *
- * What stands on the page and what moves, and when, is written in
- * app/src/builders/road-plan.js and played by app/src/builders/roadlife.js
- * (a stage prop, so it is there in every step). This file writes the place
- * and the words. The words are written HERE in English and Hindi; Marathi
- * and Odia come from raw/translations/. A clip is named after its step
- * (evs-lkg-road-safety-s03.mp3).
+ * THE GAME ("Light the lanterns of the school gate", sadak-khel.js): in the steps 3, 5, 6, 8 and 10 three picture cards rise when all is said;
+ * the right one lights one more lantern over the gate, and it lights by itself if nobody touches it. Its texts are GAME below: written, never spoken.
+ *
+ * TRUE, and checked in every step: traffic in India drives on the LEFT; red is on top, yellow in the middle, green
+ * below, and only one of them is lit; while the cars have green nobody crosses; when people walk, the cars have
+ * red and stand behind their line; nobody steps off the footpath before all three looks.
+ *
+ * What the voice says is written HERE, in English and Hindi; Marathi and Odia come from raw/translations/ (keyed by
+ * the English). A clip is named after its step. When each word is spoken stands in tools/build/road-times.json, and
+ * nowhere else.
+ *
+ * (The street of toys that was here before, roadlife.js on the page roadcrossing.json, is still there; no lesson uses it.)
  */
-
+import { musicOf } from '../lib/lesson-music.js';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
-import { LIGHT_AT, STEPS as PLAN, lampY } from '../../app/src/builders/road-plan.js';
-import { letterHeight, loadFont, loadTables, stepsFor } from '../lib/board.js';
-import { lakeroad } from '../lib/lakeroad.js';
-import { LIBRARY_FILE, ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { loadTables, stepsFor } from '../lib/board.js';
+import { AUDIO_DIR, ROOT, lessonFile } from '../lib/paths.js';
 
 const LESSON = 'evs-lkg-road-safety';
-const STAGE = 'roadcrossing';
+const STAGE = 'sadak';
+const LANGS = ['en', 'hi', 'mr', 'or'];
 
-/* ------------------------------------------------------- the place -- */
-
-const PAGE = '#dcecf7';
-
-const props = [
-  {
-    build: 'studio', position: '0 0 0', contact: false, castShadow: false,
-    _comment: 'A plain page of one soft colour all the way round: the wall and the floor are one, and only shadows show where the floor is.',
-    params: { color: PAGE, shade: '#3f6a8c', strength: 0.34 },
-  },
-  {
-    build: 'roadlife', position: '0 0 0', contact: false,
-    _comment: 'The pieces of street, the traffic light, the vehicles and the people: all of it, step by step (app/src/builders/road-plan.js).',
-  },
+/** What is said, the act that plays it, the word that stands in the sky (its lines, and the Hindi under it) and the spoken word it comes on, the least a step lasts, and how long the act goes on after the last spoken word (seconds). */
+const STEPS = [
+  { act: 'hello', least: 8.5, rest: 1.6, word: ['ROAD\nSAFETY', 'सड़क सुरक्षा'], at: 'road', say: { en: 'Hello kids! Today we will learn how to stay safe on the road.', hi: 'नमस्ते बच्चो! आज हम सीखेंगे कि सड़क पर सुरक्षित कैसे रहें।' } },
+  { act: 'light', least: 9.5, rest: 2.4, word: ['TRAFFIC\nLIGHT', 'ट्रैफ़िक लाइट'], at: 'light', say: { en: 'This is a traffic light. It has three lights: red, yellow and green.', hi: 'यह ट्रैफ़िक लाइट है। इसमें तीन बत्तियाँ हैं: लाल, पीली और हरी।' } },
+  { act: 'stop', least: 8, rest: 2.6, hue: 'red', word: ['STOP', 'रुको'], at: 'stop', say: { en: 'Red light means stop. All the cars stop.', hi: 'लाल बत्ती का मतलब है — रुको। सारी गाड़ियाँ रुक जाती हैं।' } },
+  { act: 'ready', least: 6.5, rest: 2.6, hue: 'amber', word: ['GET READY', 'तैयार'], at: 'ready', say: { en: 'Yellow light means get ready.', hi: 'पीली बत्ती का मतलब है — तैयार हो जाओ।' } },
+  { act: 'go', least: 8, rest: 3, hue: 'green', word: ['GO', 'चलो'], at: 'go', say: { en: 'Green light means go. Now the cars can go.', hi: 'हरी बत्ती का मतलब है — चलो। अब गाड़ियाँ चल सकती हैं।' } },
+  { act: 'zebra', least: 9, rest: 1.8, word: ['ZEBRA\nCROSSING', 'ज़ेबरा क्रॉसिंग'], at: 'zebra', say: { en: 'This is a zebra crossing. We cross the road only at the zebra crossing.', hi: 'यह ज़ेबरा क्रॉसिंग है। हम सड़क हमेशा ज़ेबरा क्रॉसिंग से ही पार करते हैं।' } },
+  { act: 'look', least: 8.5, rest: 1.8, word: ['LOOK', 'देखो'], at: 'right1', say: { en: 'Before we cross, we look right, look left, and look right again.', hi: 'पार करने से पहले हम दाएँ देखते हैं, बाएँ देखते हैं, और फिर से दाएँ देखते हैं।' } },
+  { act: 'hands', least: 12.5, rest: 3.4, word: ['HOLD HANDS', 'हाथ पकड़ो'], at: 'hold', say: { en: "We hold a grown-up's hand and walk across. We never run on the road.", hi: 'हम बड़ों का हाथ पकड़कर सड़क पार करते हैं। सड़क पर कभी दौड़ते नहीं।' } },
+  { act: 'footpath', least: 9.8, rest: 3, word: ['FOOTPATH', 'फ़ुटपाथ'], at: 'footpath', say: { en: 'We walk on the footpath, not on the road.', hi: 'हम फ़ुटपाथ पर चलते हैं, सड़क पर नहीं।' } },
+  { act: 'helmet', least: 8.5, rest: 2.6, word: ['HELMET', 'हेलमेट'], at: 'helmet', say: { en: 'On a scooter or a bike, we always wear a helmet.', hi: 'स्कूटर या बाइक पर हम हमेशा हेलमेट पहनते हैं।' } },
+  { act: 'safe', least: 9, rest: 6.2, word: ['BE SAFE', 'सुरक्षित रहो'], at: 'safe', say: { en: 'Stop, look, and then cross. Be safe on the road, kids!', hi: 'रुको, देखो, फिर पार करो। सड़क पर सुरक्षित रहो, बच्चो!' } },
 ];
+
+/**
+ * The questions, by step, each text in English, Hindi, Marathi and Odia. `after`: the spoken word, and how many seconds after it the child's turn may begin
+ * (never before the clip is over). `cards`: the pictures on the sheet sadak_cards.webp (tools/build/road-cards.js), `right`: which one is right.
+ */
+const GAME = {
+  wrong: ['Look again!', 'फिर से देखो!', 'पुन्हा बघा!', 'ଆଉ ଥରେ ଦେଖ!'],
+  3: { after: ['stand', 1.6], right: 0, cards: [0, 1, 2], ask: ['What do we do at red?', 'लाल बत्ती पर क्या करते हैं?', 'लाल दिव्यावर काय करतो?', 'ଲାଲ ଆଲୁଅରେ କଣ କରୁ?'], yes: ['Yes! Red means stop!', 'हाँ! लाल मतलब रुको!', 'हो! लाल म्हणजे थांबा!', 'ହଁ! ଲାଲ ମାନେ ରୁହ!'], names: [['Stop', 'रुको', 'थांबा', 'ରୁହ'], ['Go', 'चलो', 'चला', 'ଚାଲ'], ['Run', 'दौड़ो', 'पळा', 'ଦୌଡ଼']] },
+  5: { after: ['roll', 4.4], right: 1, cards: [3, 1, 0], ask: ['What does green say?', 'हरी बत्ती क्या कहती है?', 'हिरवा दिवा काय सांगतो?', 'ସବୁଜ ଆଲୁଅ କଣ କହେ?'], yes: ['Yes! Green says go!', 'हाँ! हरी कहती है चलो!', 'हो! हिरवा सांगतो चला!', 'ହଁ! ସବୁଜ କହେ ଚାଲ!'], names: [['Sleep', 'सोओ', 'झोपा', 'ଶୁଅ'], ['Go', 'चलो', 'चला', 'ଚାଲ'], ['Stop', 'रुको', 'थांबा', 'ରୁହ']] },
+  6: { after: ['again', 1.4], right: 0, cards: [4, 5, 6], ask: ['Where do we cross?', 'सड़क कहाँ से पार करते हैं?', 'रस्ता कुठून ओलांडतो?', 'ରାସ୍ତା କେଉଁଠି ପାର ହେଉ?'], yes: ['Yes! At the zebra crossing!', 'हाँ! ज़ेबरा क्रॉसिंग से!', 'हो! झेब्रा क्रॉसिंगवरून!', 'ହଁ! ଜେବ୍ରା କ୍ରସିଂରେ!'], names: [['Zebra', 'ज़ेबरा', 'झेब्रा', 'ଜେବ୍ରା'], ['Cars', 'गाड़ियाँ', 'गाड्या', 'ଗାଡ଼ି'], ['Bend', 'मोड़', 'वळण', 'ମୋଡ଼']] },
+  8: { after: ['walk', 8.0], right: 2, cards: [2, 7, 8], ask: ['How do we cross?', 'सड़क कैसे पार करते हैं?', 'रस्ता कसा ओलांडतो?', 'ରାସ୍ତା କିପରି ପାର ହେଉ?'], yes: ['Yes! Hand in hand!', 'हाँ! हाथ पकड़कर!', 'हो! हात धरून!', 'ହଁ! ହାତ ଧରି!'], names: [['Run', 'दौड़कर', 'पळत', 'ଦୌଡ଼ି'], ['Alone', 'अकेले', 'एकटे', 'ଏକା'], ['Hands', 'हाथ', 'हात', 'ହାତ']] },
+  10: { after: ['helmet', 3.1], right: 1, cards: [9, 10, 11], ask: ['What do we put on our head?', 'सिर पर क्या पहनते हैं?', 'डोक्यावर काय घालतो?', 'ମୁଣ୍ଡରେ କଣ ପିନ୍ଧୁ?'], yes: ['Yes! A helmet!', 'हाँ! हेलमेट!', 'हो! हेल्मेट!', 'ହଁ! ହେଲମେଟ!'], names: [['Bucket', 'बाल्टी', 'बादली', 'ବାଲ୍ଟି'], ['Helmet', 'हेलमेट', 'हेल्मेट', 'ହେଲମେଟ'], ['Cap', 'टोपी', 'टोपी', 'ଟୋପି']] },
+};
+/** The longest a turn takes: the cards rise, the child has its time, the right card lights by itself, and what it lights is seen. */
+const ASKED = 10.4;
+
+/** When each word is spoken, and how long each clip is. */
+const TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'build', 'road-times.json'), 'utf8'));
+const r2 = (n) => Math.round(n * 100) / 100, two = (n) => String(n).padStart(2, '0'), run = promisify(execFile);
+const HEARD = await Promise.all(STEPS.map((_, i) => Promise.all(LANGS.map(async (lang) => Number((await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s${two(i + 1)}.mp3`)])).stdout)))));
+/** A step lasts as long as it always did, and at least until its longest clip has been heard and its act is over. */
+const lengthOf = (i) => r2(Math.max(STEPS[i].least, Math.max(...HEARD[i]) + STEPS[i].rest, ...Object.values(yours(i) ?? {}).map((v) => v + ASKED)));
+/** When the child's turn begins, by language. */
+function yours(i) { const g = GAME[i + 1]; if (!g) return undefined; const [word, late] = g.after, at = TIMES[`s${two(i + 1)}`]; if (!at[word]) throw new Error(`step ${i + 1} has no word ${word}`); return Object.fromEntries(LANGS.map((lang, l) => [lang, r2(Math.max(HEARD[i][l] + 0.35, (at[word][lang] ?? at[word]) + late))])); }
+/** The question of step `i`, as sadak-khel.js wants it. */
+function game(i) { const g = GAME[i + 1]; return g && { right: g.right, cards: g.cards, ...Object.fromEntries(LANGS.map((lang, l) => [lang, { ask: g.ask[l], yes: g.yes[l], wrong: GAME.wrong[l], names: g.names.map((w) => w[l]) }])) }; }
 
 const stage = {
   id: STAGE,
   _comment:
-    'A plain page for the road safety lesson (tools/build/roadsafety.js): one soft colour all round, no ground, no trees, no hills. ' +
-    'Everything the lesson shows is `roadlife` (app/src/builders/roadlife.js), which stands one small piece of a street on the page at a time, close to the child and raised on a low base, and plays app/src/builders/road-plan.js on it step by step: ' +
-    'a one-way street with brick footpaths, a zebra crossing seen from the side, the kerb close up for looking right and left, the traffic light by itself on a round stand, and a kerb where the mother puts her helmet on. ' +
-    'WRITTEN BY tools/build/roadsafety.js: change the place there, not here.',
-  sky: {
-    hdri: 'cloudy.jpg', intensity: 0.75,
-    _comment: 'Only for the soft light it gives: the page hides it.',
-  },
-  sun: {
-    position: '5 9 8', color: '#fff6e6', intensity: 2.1,
-    _comment: 'Behind the child and to the right: everybody here walks from left to right, and this is the side that lights their faces. Shadows fall away from the child and a little to the left, short and soft.',
-  },
-  light: { sky: '#f4faff', ground: '#bcd6ea', intensity: 0.38 },
+    'A calm street of a small town in India after a morning rain, for "Safe on the road". Road, footpath, kerb, crossing, traffic lights, shops, trees and sky are all the play\'s own ' +
+    '(app/src/builders/sadak.js and its helpers), and so are the vehicles and the people. WRITTEN BY tools/build/roadsafety.js: change the place there, not here.',
+  sky: { hdri: 'cloudy.jpg', intensity: 0.42, _comment: 'Only for the shine on paint, glass and eyes: the sky that is seen is the play\'s.' },
+  sun: { position: '-6.0 4.0 3.7', color: '#ffcf94', intensity: 3.25, _comment: 'A low warm sun on the left after the rain, a little behind the child: faces are in it, and long shadows fall to the right over the road.' },
+  light: { sky: '#b9cbe4', ground: '#8a7b68', intensity: 0.92 },
   shadows: true,
-  shadow: {
-    extent: 13, mapSize: 3072, centre: '0 0 -4', contact: 0.3, contactLift: 0.012,
-    _comment: 'The piece of street in front of the child.',
-  },
-  start: { position: '0 1.25 0', facing: 0 },
-  props,
+  shadow: { extent: 4.2, mapSize: 2048, centre: '0.4 0.7 -3.0', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
-await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
 
-/* ------------------------------------------------------ the lesson -- */
-
-const library = JSON.parse(await fs.readFile(LIBRARY_FILE, 'utf8')).models;
-const font = await loadFont();
-const tables = await loadTables();
-const { letters, card } = lakeroad({ library, font });
-
-/** How wide a word is, its letters `tall`. Two words have a gap of half a letter's height between them. */
-const GAP = 0.5;
-const widthOf = (word, tall) => {
-  const words = word.split(' ');
-  return (words.reduce((sum, text) => sum + 1 / letterHeight(font, text, Infinity, 1), 0) + GAP * (words.length - 1)) * tall;
-};
-/** How wide the card of a Hindi word is, `tall` high: the sum glyph.js does. */
-const COMBINING = /[ँऺ-ॏॕ-ॗॢॣ़]/;
-const cardWide = (hindi, tall) => tall * (0.54 * ([...hindi].filter((c) => !COMBINING.test(c)).length || 1) + 0.4);
-const round = (n) => Math.round(n * 100) / 100;
-
-/**
- * A line of solid letters. `left` is where it begins (or `right` where it
- * ends, or `x` its middle), `y` the height of the letters' feet. The words
- * stand still: a word that sways is harder to read. `wait` keeps it unseen
- * for that many seconds; it comes down from `drop` metres up, or in from
- * `slide` metres to the right.
- */
-function line(id, word, color, tall, { left, right, x, y, z, wait = 0, drop = 1.2, slide = 0 }) {
-  const wide = widthOf(word, tall);
-  const middle = x ?? (left !== undefined ? left + wide / 2 : right - wide / 2);
-  return letters(id, word, color, tall, round(middle), y, z)
-    .map((one) => ({ ...one, params: { ...one.params, float: false, drop, ...(slide ? { slide } : {}), ...(wait ? { wait } : {}) } }));
-}
-
-/** A Hindi card, `tall` high, its foot at `y`: `left` where it begins, or `right` where it ends, or `x` its middle. `wait` keeps it no size at all until then. */
-function hindi(id, word, tall, { left, right, x, y, z, wait = 0 }) {
-  const wide = cardWide(word, tall);
-  const middle = round(x ?? (left !== undefined ? left + wide / 2 : right - wide / 2));
-  const made = card(id, word, tall, middle, y, z);
-  if (wait) {
-    delete made.arrive;
-    made.perform = {
-      path: [
-        { t: 0, at: [middle, y, z], size: 0.001, stop: true },
-        { t: wait, at: [middle, y, z], size: 0.001, stop: true },
-        { t: round(wait + 0.3), at: [middle, y, z], size: 1, stop: true },
-      ],
-      exact: true,
-    };
-  }
-  return made;
-}
-
-/** The lamps' own colours, deep enough to read as letters on the page. */
-const RED = '#d8231c';
-const AMBER = '#e08a00';
-const GREEN = '#0f9a44';
-const SLATE = '#263645';
-const BLUE = '#1565c0';
-
-/**
- * Every word in the lesson is made the same way: solid letters, facing the
- * child, and its Hindi on a card under it. They all stand on one sheet of
- * air 3.4 m away, behind everything that moves, and over the plain page
- * only: no car, head or lamp is ever behind a word or in front of one.
- *
- * `x` is the middle of the word and `foot` the height of its letters' feet.
- * `wait` keeps it unseen until the voice comes to it; `leave` takes it away
- * again at that second, for a step with more than one thing to name.
- * `cardX` puts the card somewhere other than under the middle.
- */
-const WORDS_Z = -3.4;
-function word(key, text, hindiText, color, tall, { x, foot, z = WORDS_Z, cardTall = 0.27, cardX, wait = 0, leave, lines }) {
-  const rows = lines ?? [text];
-  const made = [];
-  rows.forEach((row, i) => {
-    const up = (rows.length - 1 - i) * (tall + 0.1);
-    made.push(...line(`word${key}${rows.length > 1 && i < rows.length - 1 ? 'Top' : ''}`, row, color, tall, { x, y: round(foot + up), z, wait, drop: 0.8 }));
-  });
-  made.push(hindi(`hindi${key}`, hindiText, cardTall, { x: cardX ?? x, y: round(foot - cardTall - 0.09), z, wait: wait ? wait + 0.35 : 0 }));
-  if (leave) for (const one of made) one.perform = goes(one, leave, wait);
-  return made;
-}
-
-/** A thing that is there (from `wait` on, if it waits) and shrinks to nothing at second `leave`. */
-function goes(one, leave, wait = 0) {
-  const [x, y, z] = one.position.split(' ').map(Number);
-  delete one.arrive;
-  const here = wait && one.build === 'glyph' ? [{ t: 0, at: [x, y, z], size: 0.001, stop: true }, { t: wait, at: [x, y, z], size: 0.001, stop: true }, { t: round(wait + 0.3), at: [x, y, z], size: 1, stop: true }] : [{ t: 0, at: [x, y, z], size: 1, stop: true }];
-  return { path: [...here, { t: leave, at: [x, y, z], size: 1, stop: true }, { t: round(leave + 0.3), at: [x, y, z], size: 0.001, stop: true }], exact: true };
-}
-
-/** The second each lamp first lights in the traffic light step. */
-const lit = Object.fromEntries(PLAN[1].light.filter(([, name]) => name !== 'none').reverse().map(([t, name]) => [name, t]));
-
-/**
- * A lamp's colour name: level with its lamp, to the right of the light, its
- * Hindi beside it on the same line (the lamps are too close one over the
- * other for a card under each). The three cards stand in one column, clear
- * of the longest name. A name comes in when its lamp first lights.
- */
-const NAMES = { z: -2.2, left: LIGHT_AT.podium.x + 0.5, tall: 0.22, cardTall: 0.3 };
-const NAMES_WIDE = Math.max(...['RED', 'YELLOW', 'GREEN'].map((text) => widthOf(text, NAMES.tall)));
-function lampName(lamp, text, hindiText, color) {
-  const { z, left, tall, cardTall } = NAMES;
-  // Level with the lamp as the child sees it: the names stand a little behind the light.
-  const level = 1.25 + (lampY('podium', lamp) - 1.25) * (z / LIGHT_AT.podium.z);
-  const foot = round(level - tall / 2);
-  const key = text[0] + text.slice(1).toLowerCase();
-  return [
-    // In from the side, not from above: from above it would come down through the name over it.
-    ...line(`name${key}`, text, color, tall, { left, y: foot, z, wait: lit[lamp], drop: 0.06, slide: 0.35 }),
-    hindi(`nameHindi${key}`, hindiText, cardTall, { left: round(left + NAMES_WIDE + 0.14), y: round(level - cardTall / 2), z, wait: lit[lamp] + 0.35 }),
-  ];
-}
-
-const SAY = [
-  { en: 'Hello kids! Today we will learn how to stay safe on the road.', hi: 'नमस्ते बच्चो! आज हम सीखेंगे कि सड़क पर सुरक्षित कैसे रहें।' },
-  { en: 'This is a traffic light. It has three lights: red, yellow and green.', hi: 'यह ट्रैफ़िक लाइट है। इसमें तीन बत्तियाँ हैं: लाल, पीली और हरी।' },
-  { en: 'Red light means stop. All the cars stop.', hi: 'लाल बत्ती का मतलब है — रुको। सारी गाड़ियाँ रुक जाती हैं।' },
-  { en: 'Yellow light means get ready.', hi: 'पीली बत्ती का मतलब है — तैयार हो जाओ।' },
-  { en: 'Green light means go. Now the cars can go.', hi: 'हरी बत्ती का मतलब है — चलो। अब गाड़ियाँ चल सकती हैं।' },
-  { en: 'This is a zebra crossing. We cross the road only at the zebra crossing.', hi: 'यह ज़ेबरा क्रॉसिंग है। हम सड़क हमेशा ज़ेबरा क्रॉसिंग से ही पार करते हैं।' },
-  { en: 'Before we cross, we look right, look left, and look right again.', hi: 'पार करने से पहले हम दाएँ देखते हैं, बाएँ देखते हैं, और फिर से दाएँ देखते हैं।' },
-  { en: "We hold a grown-up's hand and walk across. We never run on the road.", hi: 'हम बड़ों का हाथ पकड़कर सड़क पार करते हैं। सड़क पर कभी दौड़ते नहीं।' },
-  { en: 'We walk on the footpath, not on the road.', hi: 'हम फ़ुटपाथ पर चलते हैं, सड़क पर नहीं।' },
-  { en: 'On a scooter or a bike, we always wear a helmet.', hi: 'स्कूटर या बाइक पर हम हमेशा हेलमेट पहनते हैं।' },
-  { en: 'Stop, look, and then cross. Be safe on the road, kids!', hi: 'रुको, देखो, फिर पार करो। सड़क पर सुरक्षित रहो, बच्चो!' },
-];
-const LENGTHS = [8500, 9500, 8000, 6500, 8000, 9000, 8500, 12500, 9000, 8500, 9000];
-
-/** One size for every word, and one for every card. A name too long for one line in the child's view stands on two. */
-const TALL = 0.4;
-const CARD = 0.26;
-/** Over the road, where the car stops under it, to the right of the light. */
-const OVER_CAR = { x: 0.16, foot: 2.3, cardTall: CARD };
-/** Over the crossing, higher than the mother's head as she walks under. */
-const OVER_CROSSING = { x: 0.05, foot: 2.62, cardTall: CARD };
-/** The light's own name: to the right of the light on its stand, clear of its head. */
-const TITLE_LEFT = -0.2;
-const titleX = (lines, left) => round(left + Math.max(...lines.map((text) => widthOf(text, TALL))) / 2);
-
-const MADE = [
-  // 1 The title, over the road and to the right of the two who wave.
-  word('RoadSafety', 'ROAD SAFETY', 'सड़क सुरक्षा', BLUE, TALL, { x: 0.39, foot: 2.42, cardTall: CARD }),
-  // 2 The light's own name beside it, on two lines; it goes as the lamps begin, and each lamp's colour comes in level with it.
-  [
-    ...word('TrafficLight', 'TRAFFIC LIGHT', 'ट्रैफ़िक लाइट', SLATE, TALL, { x: titleX(['TRAFFIC', 'LIGHT'], TITLE_LEFT), foot: 1.8, cardTall: CARD, lines: ['TRAFFIC', 'LIGHT'], leave: 2.95 }),
-    ...lampName('red', 'RED', 'लाल', RED), ...lampName('yellow', 'YELLOW', 'पीली', AMBER), ...lampName('green', 'GREEN', 'हरी', GREEN),
-  ],
-  // 3, 4, 5 What each lamp means, in its colour, over the car it is said to.
-  word('Stop', 'STOP', 'रुको', RED, TALL, { ...OVER_CAR, wait: 1.3 }),
-  word('GetReady', 'GET READY', 'तैयार', AMBER, TALL, { ...OVER_CAR, x: 0.42, wait: 1.3 }),
-  word('Go', 'GO', 'चलो', GREEN, TALL, { ...OVER_CAR, wait: 1.3 }),
-  // 6 On two lines over the road and the car, to the right of the two who walk up.
-  word('ZebraCrossing', 'ZEBRA CROSSING', 'ज़ेबरा क्रॉसिंग', SLATE, TALL, { x: titleX(['ZEBRA', 'CROSSING'], -0.72), foot: 2.0, cardTall: CARD, lines: ['ZEBRA', 'CROSSING'], wait: 0.8 }),
-  // 7 Close up: over the girl's head, beside her mother's.
-  word('Look', 'LOOK', 'देखो', '#7b2fbe', TALL, { x: -0.8, foot: 2.52, cardTall: CARD, wait: 1.0 }),
-  // 8
-  word('HoldHands', 'HOLD HANDS', 'हाथ पकड़ो', '#c2185b', TALL, { ...OVER_CROSSING, wait: 0.9 }),
-  // 9 Over the footpath: the two walk along under it.
-  word('Footpath', 'FOOTPATH', 'फ़ुटपाथ', '#a8480c', TALL, { x: 0, foot: 2.6, cardTall: CARD, wait: 0.9 }),
-  // 10 Behind the rider, to the left, level with her head: she rides on from it.
-  word('Helmet', 'HELMET', 'हेलमेट', '#c77700', TALL, { x: -1.27, foot: 2.0, cardTall: CARD, wait: 2.3 }),
-  // 11
-  word('BeSafe', 'BE SAFE', 'सुरक्षित रहो', BLUE, TALL, { ...OVER_CROSSING, wait: 2.3 }),
-];
-
-/** Where each thing is on the teacher's flat picture (1280 by 720, the eye at 1.25 m): `--boxes` prints it, to check that nothing touches. */
-if (process.argv.includes('--boxes')) {
-  const px = (x, y, z) => [Math.round(640 + (437 * x) / -z), Math.round(360 - (437 * (y - 1.25)) / -z)];
-  MADE.forEach((made, i) => {
-    for (const one of made) {
-      const [x, y, z] = one.position.split(' ').map(Number);
-      const tall = one.params.height;
-      const wide = one.build === 'glyph' ? cardWide(one.params.char, tall) : widthOf(one.params.char, tall);
-      const [l, b] = px(x - wide / 2, y, z), [r, t] = px(x + wide / 2, y + tall, z);
-      console.log(`s${String(i + 1).padStart(2, '0')} ${one.id.padEnd(22)} x ${l}..${r}  y ${t}..${b}  (${Math.round((Math.atan2(Math.max(Math.abs(x - wide / 2), Math.abs(x + wide / 2)), -z) * 180) / Math.PI)} deg out, ${Math.round((Math.atan2(y + tall - 1.25, -z) * 180) / Math.PI)} deg up)`);
-    }
-  });
-}
-
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null);
-const objects = [];
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-MADE.forEach((made, i) => {
-  objects.push(...made);
-  step(SAY[i], LENGTHS[i], { show: made.map((thing) => thing.id) });
-});
+const file = lessonFile(LESSON), old = await fs.readFile(file, 'utf8').then(JSON.parse, () => null), { steps, add: step } = stepsFor(LESSON, await loadTables(), old);
+const plan = { steps: STEPS.map(({ act, word, hue }, i) => ({ number: i + 1, act, word, hue, length: lengthOf(i), yours: yours(i), game: game(i), at: TIMES[`s${two(i + 1)}`], wordAt: TIMES[`s${two(i + 1)}`][STEPS[i].at], clip: Object.fromEntries(LANGS.map((lang, l) => [lang, r2(HEARD[i][l])])) })) };
+const play = { id: 'play', build: 'sadak', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+STEPS.forEach(({ say }, i) => step(say, Math.round(lengthOf(i) * 1000), { show: [play.id] }));
 
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('evs-lkg-road-safety'),
   notes:
-    'Road safety on a plain page (sheet topics: LKG road safety, UKG traffic rules). One small piece of a street stands in front of the child at a time, raised on a low base. ' +
-    '"Hello kids!": a mother and her daughter wave from a brick footpath, a red car and a yellow taxi drive by behind them. ' +
-    'The traffic light by itself, dark: red, yellow and green light one at a time as each is said, its name coming in level with its lamp. ' +
-    'On the street, the light behind the lane so that nothing that drives is cut by its pole: red, and the car comes in and stops at the white line with the taxi behind it, a smiling driver in each (STOP); yellow, and the engines rev (GET READY); green, and they pull away (GO). ' +
-    'The zebra crossing seen from the side: the two walk up to the kerb and the car stops at its line. There is no traffic light at the crossing: a red lamp shining at the class as the two walk would say stop. ' +
-    'Close up at the kerb, face to face with the child, they look right, left and right again: heads only, as a mirror does it (their first look is to the CHILD\'s right, and the road is lit on that side). ' +
-    'They join hands, a little green walking figure lights, and they walk over the bars while the car waits; they wave from the far side. ' +
-    'They walk along the footpath with the road behind them. The mother, on a clean red scooter, lifts her helmet on with both hands, the strap clicks, she takes both grips and only then rolls on, and stops. ' +
-    'Last, all of it in three: stop at the kerb, look, cross hand in hand; and wave. ' +
-    'What moves is app/src/builders/road-plan.js, played by roadlife.js; the words and the page come from tools/build/roadsafety.js: change them there.',
-  objects,
+    'Safe on the road, one beat a step, as one small film in a calm street of a small town after a morning rain (app/stages/sadak.json, app/src/builders/sadak.js). ' +
+    'A girl with her school bag, her grandfather with his walking stick and a patient street dog stand at a crossing. The traffic light comes near and lights red, yellow and green on its words; ' +
+    'at red an auto-rickshaw, a car and a bus brake behind their line, at yellow they get ready, at green they go. ' +
+    'Traffic drives on the left, one lamp is lit at a time, and nobody is ever on the road while the cars have green. ' +
+    'They look right, left and right again over the girl\'s own shoulder, cross hand in hand while the cars stand at red, hop along the footpath, ' +
+    'watch a boy put his helmet on, and wave at the school gate. Five small questions each light a lantern over that gate. ' +
+    'The push button on the pole really works: the light changes in its true order and the traffic obeys. ' +
+    'Each act lies on its spoken word in every language (tools/build/road-times.json). Words, layout and times come from tools/build/roadsafety.js: change them there.',
+  objects: [play],
   steps,
 };
+for (const [i, s] of steps.entries()) {
+  const before = old?.steps?.[i]; if (before && (JSON.stringify(before.script) !== JSON.stringify(s.script) || before.audio !== s.audio)) throw new Error(`step ${i + 1} would change what is said`);
+  if (s.duration < STEPS[i].least * 1000 - 1) throw new Error(`step ${i + 1} would be shorter than it was`);
+}
+await fs.writeFile(path.join(ROOT, 'app', 'stages', `${STAGE}.json`), `${JSON.stringify(stage, null, 2)}\n`);
 await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);

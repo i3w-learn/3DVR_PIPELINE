@@ -1,511 +1,21 @@
 {
   "id": "eng-ukg-this-that",
   "template": "identify",
-  "stage": "paasdoor",
-  "notes": "This and That as a little play at the sea (app/src/builders/paasdoor.js): one plain sky, one flat calm sea out to a straight horizon, a low sandbank close to the child and one girl on it. Near things are on the sand beside her and she touches them; far things are 36 to 60 metres out on the sea, made big enough to be clear, and she points at them. Hello: a hand on a beach ball (near), a kite far away in the sky (far). THIS: a toy sailing boat on the sand, she pats its bow; THAT: the same boat far out on the sea. THIS: a red crab scuttles to her feet and snaps its claws; THAT: a lighthouse far away, its lamp turning. THESE: five shells in a row at her feet; THOSE: four ships in a line on the horizon. Last, the crab and the shells near her and the lighthouse, the boat and the ships far off, and she waves. Each word is in solid letters with \"near\" or \"far\" under it and its Hindi on a card: near words warm and hung near, far words cool and hung far out over the far thing. The words are what the lesson has always said, so the clips are the old ones. Words and layout come from tools/build/thisthat.js and app/src/builders/paasdoor-plan.js: change them there.",
+  "stage": "kinara",
+  "music": {
+    "src": "story.mp3",
+    "volume": 0.35
+  },
+  "notes": "An early morning on a shore (app/stages/kinara.json, app/src/builders/kinara.js). A girl of six and her little brother with his bucket are the measure of near and far: near things she lays her hand on, far things are out over the water, and she goes on her toes, stretches her arm and points. THIS: a painted fishing boat on the sand, a crab on a flat stone. THAT: a boat under sail, a lighthouse with its turning light. THESE: seven shells laid bare by the foam. THOSE: five ships one after another. THIS and THESE always stand large and warm at one place near us, THAT and THOSE blue at one place out over the sea, each with its small Hindi word. After five of the steps a question waits for the child: a thing shines, and of two cards, a hand that lies on a thing and a finger that points far out, one has the right word; it lights by itself after a while. At the end each thing lights up at its word. The words are what the lesson has always said, so the clips are the old ones. Words, layout and times come from tools/build/thisthat.js and tools/build/thisthat-times.json: change them there.",
   "objects": [
     {
-      "id": "paasdoorPlay",
-      "build": "paasdoor",
+      "id": "kinaraPlay",
+      "build": "kinara",
       "contact": false,
       "params": {
-        "acts": "hello thisboat thatboat thiscrab thatlight theseshells thoseships bye"
+        "plan": "{\"eye\":1.2,\"tongue\":{\"this\":{\"hi\":\"यह\",\"mr\":\"हे\",\"or\":\"ଏହା\"},\"that\":{\"hi\":\"वह\",\"mr\":\"ते\",\"or\":\"ସେହା\"},\"these\":{\"hi\":\"ये\",\"mr\":\"हे\",\"or\":\"ଏଗୁଡ଼ିକ\"},\"those\":{\"hi\":\"वे\",\"mr\":\"ते\",\"or\":\"ସେଗୁଡ଼ିକ\"}},\"steps\":[{\"act\":\"hello\",\"at\":{\"near\":{\"en\":1.42,\"hi\":1.52,\"mr\":1.54,\"or\":2.16},\"this\":{\"en\":1.95,\"hi\":2.85,\"mr\":3.6,\"or\":3.88},\"far\":{\"en\":3.64,\"hi\":5.26,\"mr\":6.62,\"or\":6.2},\"that\":{\"en\":4.2,\"hi\":6.9,\"mr\":8.6,\"or\":7.82},\"wave\":{\"en\":5.86,\"hi\":9.66,\"mr\":10.92,\"or\":9.8}},\"long\":13.5,\"length\":13.5},{\"act\":\"thisboat\",\"word\":\"this\",\"at\":{\"line\":{\"en\":0.44,\"hi\":0.2,\"mr\":0.24,\"or\":0.32},\"last\":{\"en\":2.7,\"hi\":4.76,\"mr\":4.14,\"or\":5.34}},\"long\":8.5,\"length\":8.5},{\"act\":\"thatboat\",\"word\":\"that\",\"at\":{\"line\":{\"en\":0.42,\"hi\":0.3,\"mr\":0.3,\"or\":0.32},\"last\":{\"en\":2.76,\"hi\":5.32,\"mr\":5.48,\"or\":5.84}},\"long\":8.5,\"length\":16.5,\"ask\":{\"lit\":\"sail\",\"right\":\"that\",\"cards\":[\"this\",\"that\"],\"say\":{\"en\":\"This or that?\",\"hi\":\"यह या वह?\",\"mr\":\"हे की ते?\",\"or\":\"ଏହା ନା ସେହା?\"}}},{\"act\":\"thiscrab\",\"word\":\"this\",\"at\":{\"line\":{\"en\":0.42,\"hi\":0.26,\"mr\":0.22,\"or\":0.32},\"last\":{\"en\":3.22,\"hi\":4.5,\"mr\":5.74,\"or\":5.98}},\"long\":8.5,\"length\":16.5,\"ask\":{\"lit\":\"crab\",\"right\":\"this\",\"cards\":[\"this\",\"that\"],\"say\":{\"en\":\"This or that?\",\"hi\":\"यह या वह?\",\"mr\":\"हे की ते?\",\"or\":\"ଏହା ନା ସେହା?\"}}},{\"act\":\"thatlight\",\"word\":\"that\",\"at\":{\"line\":{\"en\":0.44,\"hi\":0.3,\"mr\":0.3,\"or\":0.32},\"last\":{\"en\":3.64,\"hi\":5.38,\"mr\":6.66,\"or\":6.8}},\"long\":9,\"length\":17,\"ask\":{\"lit\":\"light\",\"right\":\"that\",\"cards\":[\"this\",\"that\"],\"say\":{\"en\":\"This or that?\",\"hi\":\"यह या वह?\",\"mr\":\"हे की ते?\",\"or\":\"ଏହା ନା ସେହା?\"}}},{\"act\":\"theseshells\",\"word\":\"these\",\"at\":{\"line\":{\"en\":0.44,\"hi\":0.3,\"mr\":0.22,\"or\":0.32},\"last\":{\"en\":3.6,\"hi\":4.94,\"mr\":6.28,\"or\":6.18}},\"long\":9.5,\"length\":17.5,\"ask\":{\"lit\":\"shells\",\"right\":\"these\",\"cards\":[\"these\",\"that\"],\"say\":{\"en\":\"Which word is it?\",\"hi\":\"कौन-सा शब्द?\",\"mr\":\"कोणता शब्द?\",\"or\":\"କେଉଁ ଶବ୍ଦ?\"}}},{\"act\":\"thoseships\",\"word\":\"those\",\"at\":{\"line\":{\"en\":0.42,\"hi\":0.3,\"mr\":0.3,\"or\":0.32},\"last\":{\"en\":3.46,\"hi\":4.82,\"mr\":5.44,\"or\":5.76}},\"long\":9.5,\"length\":17.5,\"ask\":{\"lit\":\"ships\",\"right\":\"those\",\"cards\":[\"these\",\"those\"],\"say\":{\"en\":\"Which word is it?\",\"hi\":\"कौन-सा शब्द?\",\"mr\":\"कोणता शब्द?\",\"or\":\"କେଉଁ ଶବ୍ଦ?\"}}},{\"act\":\"bye\",\"at\":{\"this\":{\"en\":0.46,\"hi\":0.3,\"mr\":0.26,\"or\":0.32},\"these\":{\"en\":0.99,\"hi\":0.76,\"mr\":1.02,\"or\":1},\"that\":{\"en\":1.88,\"hi\":3.22,\"mr\":3.24,\"or\":3.22},\"those\":{\"en\":2.4,\"hi\":3.62,\"mr\":4.05,\"or\":3.82},\"wave\":{\"en\":3.7,\"hi\":6.58,\"mr\":6.48,\"or\":6.36}},\"long\":11,\"length\":11}]}"
       },
       "position": "0 0 0"
-    },
-    {
-      "id": "wordHelloThis",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THIS",
-        "height": 0.24,
-        "depth": 0.034,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.27 1.71 -2.3"
-    },
-    {
-      "id": "helpHelloThis",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "near",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.27 1.525 -2.3"
-    },
-    {
-      "id": "hindiHelloThis",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "यह (पास)",
-        "height": 0.18,
-        "card": "#fff3b0"
-      },
-      "position": "-1.27 1.3 -2.3"
-    },
-    {
-      "id": "wordHelloThat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THAT",
-        "height": 4.383,
-        "depth": 0.614,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "7.304 15.849 -42"
-    },
-    {
-      "id": "helpHelloThat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "far",
-        "height": 2.557,
-        "depth": 0.358,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "7.304 12.471 -42"
-    },
-    {
-      "id": "hindiHelloThat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "वह (दूर)",
-        "height": 3.287,
-        "card": "#fff3b0"
-      },
-      "position": "7.304 8.362 -42"
-    },
-    {
-      "id": "wordThisBoat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THIS",
-        "height": 0.24,
-        "depth": 0.034,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.52 2.13 -2.3"
-    },
-    {
-      "id": "helpThisBoat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "near",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.52 1.945 -2.3"
-    },
-    {
-      "id": "hindiThisBoat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "यह (पास)",
-        "height": 0.18,
-        "card": "#fff3b0"
-      },
-      "position": "-0.52 1.72 -2.3"
-    },
-    {
-      "id": "wordThatBoat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THAT",
-        "height": 3.757,
-        "depth": 0.526,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "11.039 15.741 -36"
-    },
-    {
-      "id": "helpThatBoat",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "far",
-        "height": 2.191,
-        "depth": 0.307,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "11.039 12.845 -36"
-    },
-    {
-      "id": "hindiThatBoat",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "वह (दूर)",
-        "height": 2.817,
-        "card": "#fff3b0"
-      },
-      "position": "11.039 9.323 -36"
-    },
-    {
-      "id": "wordThisCrab",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THIS",
-        "height": 0.24,
-        "depth": 0.034,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.48 1.75 -2.3"
-    },
-    {
-      "id": "helpThisCrab",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "near",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.48 1.565 -2.3"
-    },
-    {
-      "id": "hindiThisCrab",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "यह (पास)",
-        "height": 0.18,
-        "card": "#fff3b0"
-      },
-      "position": "0.48 1.34 -2.3"
-    },
-    {
-      "id": "wordThatLight",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THAT",
-        "height": 6.261,
-        "depth": 0.877,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "3.021 19.36 -60"
-    },
-    {
-      "id": "helpThatLight",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "far",
-        "height": 3.652,
-        "depth": 0.511,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "3.021 14.534 -60"
-    },
-    {
-      "id": "hindiThatLight",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "वह (दूर)",
-        "height": 4.696,
-        "card": "#fff3b0"
-      },
-      "position": "3.021 8.664 -60"
-    },
-    {
-      "id": "wordTheseShells",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THESE",
-        "height": 0.24,
-        "depth": 0.034,
-        "drop": 0,
-        "color": "#f07a1a",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.15 1.71 -2.3"
-    },
-    {
-      "id": "helpTheseShells",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "near",
-        "height": 0.14,
-        "depth": 0.02,
-        "drop": 0,
-        "color": "#f07a1a",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.15 1.525 -2.3"
-    },
-    {
-      "id": "hindiTheseShells",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ये (पास)",
-        "height": 0.18,
-        "card": "#fff3b0"
-      },
-      "position": "0.15 1.3 -2.3"
-    },
-    {
-      "id": "wordThoseShips",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THOSE",
-        "height": 6.052,
-        "depth": 0.847,
-        "drop": 0,
-        "color": "#6a45c9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "11.149 22.738 -58"
-    },
-    {
-      "id": "helpThoseShips",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "far",
-        "height": 3.53,
-        "depth": 0.494,
-        "drop": 0,
-        "color": "#6a45c9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "11.149 18.073 -58"
-    },
-    {
-      "id": "hindiThoseShips",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "वे (दूर)",
-        "height": 4.539,
-        "card": "#fff3b0"
-      },
-      "position": "11.149 12.399 -58"
-    },
-    {
-      "id": "wordByeNearA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THIS",
-        "height": 0.173,
-        "depth": 0.024,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.708 2.055 -2.3"
-    },
-    {
-      "id": "wordByeNearB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THESE",
-        "height": 0.173,
-        "depth": 0.024,
-        "drop": 0,
-        "color": "#f07a1a",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.913 2.055 -2.3"
-    },
-    {
-      "id": "helpByeNear",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "near",
-        "height": 0.101,
-        "depth": 0.014,
-        "drop": 0,
-        "color": "#e8452c",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.263 1.922 -2.3"
-    },
-    {
-      "id": "hindiByeNear",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "यह, ये (पास)",
-        "height": 0.13,
-        "card": "#fff3b0"
-      },
-      "position": "-1.263 1.76 -2.3"
-    },
-    {
-      "id": "wordByeFarA",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THAT",
-        "height": 4.358,
-        "depth": 0.61,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "9.035 23.559 -58"
-    },
-    {
-      "id": "wordByeFarB",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "THOSE",
-        "height": 4.358,
-        "depth": 0.61,
-        "drop": 0,
-        "color": "#6a45c9",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "30.923 23.559 -58"
-    },
-    {
-      "id": "helpByeFar",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "far",
-        "height": 2.542,
-        "depth": 0.356,
-        "drop": 0,
-        "color": "#1f6fd0",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "21.236 20.2 -58"
-    },
-    {
-      "id": "hindiByeFar",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "वह, वे (दूर)",
-        "height": 3.268,
-        "card": "#fff3b0"
-      },
-      "position": "21.236 16.115 -58"
     }
   ],
   "steps": [
@@ -519,13 +29,7 @@
       },
       "audio": "eng-ukg-this-that-s01.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordHelloThis",
-        "helpHelloThis",
-        "hindiHelloThis",
-        "wordHelloThat",
-        "helpHelloThat",
-        "hindiHelloThat"
+        "kinaraPlay"
       ]
     },
     {
@@ -538,14 +42,11 @@
       },
       "audio": "eng-ukg-this-that-s02.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordThisBoat",
-        "helpThisBoat",
-        "hindiThisBoat"
+        "kinaraPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 16500,
       "script": {
         "hi": "दैट इज़ अ बोट। वह नाव है। नाव बहुत दूर है। दैट!",
         "en": "That is a boat. It is far away. That!",
@@ -554,14 +55,11 @@
       },
       "audio": "eng-ukg-this-that-s03.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordThatBoat",
-        "helpThatBoat",
-        "hindiThatBoat"
+        "kinaraPlay"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 16500,
       "script": {
         "hi": "दिस इज़ अ क्रैब। यह केकड़ा है। केकड़ा मेरे पास है। दिस!",
         "en": "This is a crab. It is near me. This!",
@@ -570,14 +68,11 @@
       },
       "audio": "eng-ukg-this-that-s04.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordThisCrab",
-        "helpThisCrab",
-        "hindiThisCrab"
+        "kinaraPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 17000,
       "script": {
         "hi": "दैट इज़ अ लाइटहाउस। वह दीपस्तंभ है। वह बहुत दूर है। दैट!",
         "en": "That is a lighthouse. It is far away. That!",
@@ -586,14 +81,11 @@
       },
       "audio": "eng-ukg-this-that-s05.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordThatLight",
-        "helpThatLight",
-        "hindiThatLight"
+        "kinaraPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 17500,
       "script": {
         "hi": "दीज़ आर शेल्स। ये सीपियाँ हैं। बहुत सारी, मेरे पास। दीज़!",
         "en": "These are shells. Many things, near me. These!",
@@ -602,14 +94,11 @@
       },
       "audio": "eng-ukg-this-that-s06.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordTheseShells",
-        "helpTheseShells",
-        "hindiTheseShells"
+        "kinaraPlay"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 17500,
       "script": {
         "hi": "दोज़ आर शिप्स। वे जहाज़ हैं। बहुत सारे, बहुत दूर। दोज़!",
         "en": "Those are ships. Many things, far away. Those!",
@@ -618,10 +107,7 @@
       },
       "audio": "eng-ukg-this-that-s07.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordThoseShips",
-        "helpThoseShips",
-        "hindiThoseShips"
+        "kinaraPlay"
       ]
     },
     {
@@ -634,15 +120,7 @@
       },
       "audio": "eng-ukg-this-that-s08.mp3",
       "show": [
-        "paasdoorPlay",
-        "wordByeNearA",
-        "wordByeNearB",
-        "helpByeNear",
-        "hindiByeNear",
-        "wordByeFarA",
-        "wordByeFarB",
-        "helpByeFar",
-        "hindiByeFar"
+        "kinaraPlay"
       ]
     }
   ]

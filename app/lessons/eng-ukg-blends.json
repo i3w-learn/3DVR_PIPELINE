@@ -1,39 +1,42 @@
 {
   "id": "eng-ukg-blends",
   "template": "identify",
-  "stage": "blendmanch",
-  "notes": "UKG English \"Blends\", made in front of the child on a plain warm page with one low long stage (app/stages/blendmanch.json). \"Hello kids!\": a b and an l with faces, arms and feet run in and wave, run to each other and hold hands, and then stand close as one pair, under the lesson's name; then the nine things pop up small along the front of the stage. Then nine blends, one a step, in three beats to the voice (\"B and L say bluh. Bluh, block. Block!\"): the two lower-case letters stand apart on the stage, big, each in its own colour, and each hops as it is named; they glide to each other until they touch, give, shine and jump once as one; the pair goes up, smaller, the rest of the word slides in after it in slate, its Hindi comes on a card under it, and the thing itself arrives on the stage and does what such a thing does: blue blocks tumble into a tower, a red crab scuttles in sideways and snaps its claws, a plain pennant runs up its pole and waves, a frog hops in and croaks, a bunch of grapes swings on its vine and drops one grape, a plate slides in spinning and three laddoos land on it, a smiling snake slides in and lifts its head and puts out its tongue, a round grey stone rolls in, rocks, and bumps down in a puff of dust, a toy train puffs in and sounds its horn. The goodbye: the nine things in three rows of three, each with its word under it and its blend in colour; each comes forward as the voice names it (timed for each language), and all jump for \"Well done!\" as hands clap. The frog croaks and the train sounds its horn after the voice has done. The frog, the train and the stars are objects of their own (blendpart), because the lesson plays a noise by the name of its object; the show draws and moves them. A letter keeps one colour in every word it is in (r is green in crab, frog, grapes and train). Nothing is drawn round anything and nothing points: what is being said is the thing that moves. What each step is is `acts` (\"hello blend:0 blend:1 blend:2 blend:3 blend:4 blend:5 blend:6 blend:7 blend:8 bye\"), played by app/src/builders/blendmel.js. Words, layout, timing and the place all come from tools/build/blends.js: change them there.",
+  "stage": "kaanch",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "UKG English \"Blends\", in a glassblower's workshop in the evening (app/stages/kaanch.json). One thing is on it, app/src/builders/kaanch.js: a boy of six, his old grandmother the glassblower, and thick letters of coloured glass. Each blend has three beats that follow the voice: the two letters glow as they are named, they glide together at the blend and melt into one piece, and at the word the pair stands on the beam with the other letters beside it and the thing itself comes out of the light. The frog, the train and the clapping are objects of their own (kaanchpart) only because the lesson plays a noise by the name of its object. When each letter, blend and word is said, in each language, is in tools/build/blends-times.json. Words come from tools/build/blends.js: change them there.",
   "objects": [
     {
       "id": "mel",
-      "build": "blendmel",
-      "position": "0 0 0",
+      "build": "kaanch",
       "contact": false,
       "params": {
-        "acts": "hello blend:0 blend:1 blend:2 blend:3 blend:4 blend:5 blend:6 blend:7 blend:8 bye",
-        "plan": "{\"at\":[0,0.42,-2.6],\"stage\":{\"wide\":1.78,\"deep\":0.88,\"top\":\"#ffd28a\",\"side\":\"#eda85c\",\"rim\":\"#fff6e2\",\"band\":\"#3a8fd6\"},\"disc\":{\"radius\":2.8,\"y\":1.15,\"back\":1.1,\"color\":\"#fff7e6\"},\"big\":{\"em\":1.85,\"lift\":0.03},\"word\":{\"em\":0.52,\"base\":2.01},\"card\":{\"high\":0.19,\"y\":1.76},\"deep\":0.085,\"font\":\"lib/fonts/NotoSansDevanagari-Regular.ttf\",\"times\":{\"hop\":[0.4,1],\"slide\":[1.35,1.95],\"rise\":[2.5,3.05],\"rest\":3,\"gap\":0.09,\"card\":3.35,\"thing\":3.3,\"say\":3.9,\"again\":7.4},\"parts\":{\"frog\":\"frog\",\"train\":\"train\",\"cheer\":\"stars\"},\"words\":[{\"word\":\"block\",\"letters\":[{\"char\":\"b\",\"color\":\"#1d5bc9\"},{\"char\":\"l\",\"color\":\"#ec7200\"},{\"char\":\"o\",\"color\":\"#3b4a5a\"},{\"char\":\"c\",\"color\":\"#3b4a5a\"},{\"char\":\"k\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.194,0.3875],\"tight\":[-0.061,0.2545],\"set\":[-1.0215,-0.57,-0.108,0.475,1.039],\"tail\":0,\"tails\":[0,0],\"seam\":0.1935,\"hindi\":\"गुटका\",\"thing\":\"block\",\"size\":1.09,\"front\":0.5,\"edge\":1.289},{\"word\":\"crab\",\"letters\":[{\"char\":\"c\",\"color\":\"#d9361e\"},{\"char\":\"r\",\"color\":\"#1f8f3c\"},{\"char\":\"a\",\"color\":\"#3b4a5a\"},{\"char\":\"b\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.3065,0.346],\"tight\":[-0.1735,0.213],\"set\":[-0.8285,-0.328,0.1365,0.787],\"tail\":0,\"tails\":[0,0],\"seam\":0.0395,\"hindi\":\"केकड़ा\",\"thing\":\"crab\",\"size\":1.3,\"front\":0.42,\"edge\":1.157},{\"word\":\"flag\",\"letters\":[{\"char\":\"f\",\"color\":\"#7b33b0\"},{\"char\":\"l\",\"color\":\"#ec7200\"},{\"char\":\"a\",\"color\":\"#3b4a5a\"},{\"char\":\"g\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.194,0.336],\"tight\":[-0.061,0.203],\"set\":[-0.698,-0.396,0.026,0.6465],\"tail\":0,\"tails\":[0,0],\"seam\":0.142,\"hindi\":\"झंडा\",\"thing\":\"flag\",\"size\":0.99,\"front\":0.5,\"edge\":1.419},{\"word\":\"frog\",\"letters\":[{\"char\":\"f\",\"color\":\"#7b33b0\"},{\"char\":\"r\",\"color\":\"#1f8f3c\"},{\"char\":\"o\",\"color\":\"#3b4a5a\"},{\"char\":\"g\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.3065,0.336],\"tight\":[-0.1735,0.203],\"set\":[-0.7975,-0.383,0.1215,0.746],\"tail\":0,\"tails\":[0,0],\"seam\":0.0295,\"hindi\":\"मेंढक\",\"thing\":\"frog\",\"size\":1.18,\"front\":0.45,\"edge\":1.245,\"calls\":{\"frog\":6.6}},{\"word\":\"grapes\",\"letters\":[{\"char\":\"g\",\"color\":\"#cf2270\"},{\"char\":\"r\",\"color\":\"#1f8f3c\"},{\"char\":\"a\",\"color\":\"#3b4a5a\"},{\"char\":\"p\",\"color\":\"#3b4a5a\"},{\"char\":\"e\",\"color\":\"#3b4a5a\"},{\"char\":\"s\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.3065,0.3875],\"tight\":[-0.1735,0.2545],\"set\":[-1.411,-0.817,-0.3525,0.298,0.9045,1.457],\"tail\":0.24,\"tails\":[0.24,0],\"seam\":0.081,\"hindi\":\"अंगूर\",\"thing\":\"grapes\",\"size\":1.1,\"front\":0.5,\"edge\":1.277},{\"word\":\"plate\",\"letters\":[{\"char\":\"p\",\"color\":\"#008a94\"},{\"char\":\"l\",\"color\":\"#ec7200\"},{\"char\":\"a\",\"color\":\"#3b4a5a\"},{\"char\":\"t\",\"color\":\"#3b4a5a\"},{\"char\":\"e\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.194,0.3875],\"tight\":[-0.061,0.2545],\"set\":[-0.934,-0.4825,-0.0605,0.445,0.9425],\"tail\":0.24,\"tails\":[0.24,0],\"seam\":0.1935,\"hindi\":\"थाली\",\"thing\":\"plate\",\"size\":1.2,\"front\":0.15,\"edge\":1.412},{\"word\":\"snake\",\"letters\":[{\"char\":\"s\",\"color\":\"#2b3a9e\"},{\"char\":\"n\",\"color\":\"#e0522d\"},{\"char\":\"a\",\"color\":\"#3b4a5a\"},{\"char\":\"k\",\"color\":\"#3b4a5a\"},{\"char\":\"e\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.376,0.3415],\"tight\":[-0.243,0.2085],\"set\":[-1.1955,-0.618,-0.018,0.615,1.158],\"tail\":0,\"tails\":[0,0],\"seam\":-0.0345,\"hindi\":\"साँप\",\"thing\":\"snake\",\"size\":1.24,\"front\":0.4,\"edge\":1.23},{\"word\":\"stone\",\"letters\":[{\"char\":\"s\",\"color\":\"#2b3a9e\"},{\"char\":\"t\",\"color\":\"#c98a00\"},{\"char\":\"o\",\"color\":\"#3b4a5a\"},{\"char\":\"n\",\"color\":\"#3b4a5a\"},{\"char\":\"e\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.3115,0.3415],\"tight\":[-0.1785,0.2085],\"set\":[-1.131,-0.687,-0.1705,0.4725,1.0935],\"tail\":0,\"tails\":[0,0],\"seam\":0.03,\"hindi\":\"पत्थर\",\"thing\":\"stone\",\"size\":1.5,\"front\":0.25,\"edge\":1.098},{\"word\":\"train\",\"letters\":[{\"char\":\"t\",\"color\":\"#c98a00\"},{\"char\":\"r\",\"color\":\"#1f8f3c\"},{\"char\":\"a\",\"color\":\"#3b4a5a\"},{\"char\":\"i\",\"color\":\"#3b4a5a\"},{\"char\":\"n\",\"color\":\"#3b4a5a\"}],\"apart\":[-0.3065,0.3115],\"tight\":[-0.1735,0.1785],\"set\":[-0.9555,-0.5005,-0.036,0.4215,0.891],\"tail\":0,\"tails\":[0,0],\"seam\":0.005,\"hindi\":\"रेलगाड़ी\",\"thing\":\"train\",\"size\":1.3,\"front\":0.3,\"edge\":1.241,\"calls\":{\"train\":6.4}}],\"title\":{\"word\":\"blends\",\"letters\":[{\"char\":\"b\",\"color\":\"#1d5bc9\"},{\"char\":\"l\",\"color\":\"#ec7200\"},{\"char\":\"e\",\"color\":\"#3b4a5a\"},{\"char\":\"n\",\"color\":\"#3b4a5a\"},{\"char\":\"d\",\"color\":\"#3b4a5a\"},{\"char\":\"s\",\"color\":\"#3b4a5a\"}],\"set\":[-1.347,-0.8955,-0.4525,0.1685,0.798,1.393],\"hindi\":\"मिश्रित ध्वनियाँ\"},\"hello\":{\"em\":1.45,\"lift\":0.03,\"back\":0.1,\"from\":1.6,\"gap\":{\"apart\":0.78,\"hold\":0.35},\"times\":{\"en\":{\"together\":[2.2,3.3],\"blend\":4.1,\"peep\":5.6},\"hi\":{\"together\":[3.2,4.5],\"blend\":5.25,\"peep\":7.3},\"mr\":{\"together\":[2.5,3.6],\"blend\":4.35,\"peep\":6.6},\"or\":{\"together\":[2.8,4],\"blend\":4.65,\"peep\":6.3}},\"beat\":0.2,\"high\":0.3,\"wide\":0.42,\"forward\":0.56,\"letters\":[{\"char\":\"b\",\"color\":\"#1d5bc9\"},{\"char\":\"l\",\"color\":\"#ec7200\"}],\"apart\":[-0.434,0.6275],\"hold\":[-0.219,0.4125],\"tight\":[-0.061,0.2545],\"seam\":0.1935,\"limbs\":[{\"stem\":-0.194,\"eyes\":0.63,\"mouth\":0.495,\"arms\":[[-0.227,0.37],[0.222,0.27]],\"feet\":[-0.194,0.037]},{\"stem\":0,\"eyes\":0.63,\"mouth\":0.495,\"arms\":[[-0.034,0.37],[0.034,0.37]],\"feet\":[-0.055,0.055]}],\"spots\":[[-1.224,0.56,0.22],[-0.978,0.56,0.212],[-0.685,0.56,0.182],[-0.416,0.56,0.249],[-0.148,0.56,0.209],[0.145,0.56,0.244],[0.488,0.56,0.158],[0.807,0.56,0.308],[1.127,0.56,0.127]]},\"bye\":{\"cols\":[-1.2,0,1.2],\"rows\":[1.85,1.15,0.455],\"gap\":0.21,\"box\":[1.05,0.41],\"em\":0.22,\"named\":{\"en\":[0.37,0.95,1.88,2.57,3.34,4,4.46,5.18,5.85],\"hi\":[0.3,0.85,1.52,2.11,2.66,3.37,3.9,4.64,5.31],\"mr\":[0.2,1.02,1.87,2.75,3.54,4.45,5.11,6.01,7.02],\"or\":[0.31,1.17,1.94,2.62,3.48,4.39,4.87,5.82,6.67]},\"cheer\":{\"en\":7.1,\"hi\":5.9,\"mr\":7.6,\"or\":7.2},\"clap\":{\"en\":8.5,\"hi\":6.8,\"mr\":8.5,\"or\":7.9},\"cells\":[[-1.2,1.85],[0,1.85],[1.2,1.85],[-1.2,1.15],[0,1.15],[1.2,1.15],[-1.2,0.455],[0,0.455],[1.2,0.455]]}}"
-      }
+        "plan": "{\"words\":[\"BLOCK\",\"CRAB\",\"FLAG\",\"FROG\",\"GRAPES\",\"PLATE\",\"SNAKE\",\"STONE\",\"TRAIN\"],\"things\":[\"block\",\"crab\",\"flag\",\"frog\",\"grapes\",\"plate\",\"snake\",\"stone\",\"train\"],\"long\":[10,9.5,16.5,9.5,18.5,9.5,16.5,9.5,18.5,18.5,11],\"times\":{\"en\":{\"hello\":{\"together\":2.2,\"blend\":4.1,\"hear\":5.6},\"pairs\":[[0.42,1.02,1.9,2.6,3.1,3.88],[0.42,1.02,1.97,2.65,3.28,4.25],[0.46,1.02,1.6,2.3,2.82,4.3],[0.46,1.07,1.65,2.27,2.88,4.18],[0.42,0.95,1.53,2.36,2.98,3.68],[0.46,1.01,1.82,2.64,3.25,4],[0.48,1.18,2.02,2.72,3.42,4.2],[0.42,1.03,1.68,2.66,3.28,4.32],[0.46,1.15,2.02,2.53,3.1,3.94]],\"bye\":[0.37,0.95,1.88,2.57,3.34,4,4.46,5.18,5.85,7.1]},\"hi\":{\"hello\":{\"together\":3.2,\"blend\":5.25,\"hear\":7.3},\"pairs\":[[0.32,1.03,2.12,2.45,3.1,3.83],[0.35,0.76,1.59,1.79,2.1,3.03],[0.3,0.94,2.65,2.65,3.03,3.85],[0.3,0.88,1.9,1.9,2.78,3.65],[0.32,0.93,1.9,2.35,3.02,3.78],[0.31,0.94,2.69,2.98,3.83,4.5],[0.3,0.83,1.72,2.2,3.28,3.92],[0.3,0.93,1.85,2.24,3,3.72],[0.3,0.83,1.79,2.05,2.22,2.78]],\"bye\":[0.3,0.85,1.52,2.11,2.66,3.37,3.9,4.64,5.31,5.9]},\"mr\":{\"hello\":{\"together\":2.5,\"blend\":4.35,\"hear\":6.6},\"pairs\":[[0.25,1.09,2.15,2.57,3.58,4.4],[0.28,1.24,2.55,2.9,3.18,3.93],[0.21,0.98,1.93,2.24,3.08,3.98],[0.21,0.98,2.12,2.52,3.18,3.75],[0.25,1.03,2.15,2.55,3.04,3.95],[0.2,0.94,2.1,2.4,3.18,4],[0.21,1,1.93,2.6,3.24,3.9],[0.21,1,1.9,2.32,3.27,4.1],[0.31,1.15,2.35,2.65,3.22,4.18]],\"bye\":[0.2,1.02,1.87,2.75,3.54,4.45,5.11,6.01,7.02,7.6]},\"or\":{\"hello\":{\"together\":2.8,\"blend\":4.65,\"hear\":6.3},\"pairs\":[[0.33,1.1,2,2.43,2.82,3.45],[0.33,1.2,2.27,2.57,3.39,4.08],[0.32,1.2,2.4,2.85,3.1,3.67],[0.32,1.1,2,2.33,3.08,3.75],[0.32,1.02,1.89,2.17,3.06,3.72],[0.32,1,2.03,2.25,3.07,3.67],[0.32,0.98,1.87,2.6,3.24,3.85],[0.32,0.92,1.8,2.27,3.26,4.12],[0.32,1.2,2.28,2.97,3.67,4.05]],\"bye\":[0.31,1.17,1.94,2.62,3.48,4.39,4.87,5.82,6.67,7.2]}},\"calls\":{\"4\":{\"frog\":6.6},\"9\":{\"train\":6.4},\"10\":{\"cheer\":{\"en\":8.5,\"hi\":6.8,\"mr\":8.5,\"or\":7.9}}},\"rounds\":{\"2\":{\"pairs\":[\"BL\",\"CR\"],\"right\":1},\"4\":{\"pairs\":[\"FR\",\"BL\",\"FL\"],\"right\":0,\"from\":8},\"6\":{\"pairs\":[\"GR\",\"FR\",\"PL\"],\"right\":2},\"8\":{\"pairs\":[\"SN\",\"ST\",\"PL\"],\"right\":1,\"from\":8.4},\"9\":{\"pairs\":[\"TR\",\"SN\",\"CR\"],\"right\":0,\"from\":8.2}},\"says\":{\"en\":{\"ask\":\"Which two letters are missing?\",\"yes\":\"Yes!\",\"wrong\":\"Look again!\"},\"hi\":{\"ask\":\"कौन-से दो अक्षर छूट गए?\",\"yes\":\"हाँ! शाबाश!\",\"wrong\":\"फिर से देखो!\"},\"mr\":{\"ask\":\"कोणती दोन अक्षरे हरवली?\",\"yes\":\"हो! शाब्बास!\",\"wrong\":\"पुन्हा बघ!\"},\"or\":{\"ask\":\"କେଉଁ ଦୁଇଟି ଅକ୍ଷର ନାହିଁ?\",\"yes\":\"ହଁ! ସାବାସ୍!\",\"wrong\":\"ଆଉଥରେ ଦେଖ!\"}}}"
+      },
+      "position": "0 0 0"
     },
     {
       "id": "frog",
-      "build": "blendpart",
-      "position": "0 0 0",
+      "build": "kaanchpart",
       "contact": false,
-      "sound": "frog.mp3"
+      "sound": "frog.mp3",
+      "position": "0 0.9 -2"
     },
     {
       "id": "train",
-      "build": "blendpart",
-      "position": "0 0 0",
+      "build": "kaanchpart",
       "contact": false,
-      "sound": "trainhorn.mp3"
+      "sound": "trainhorn.mp3",
+      "position": "0 0.9 -2"
     },
     {
       "id": "cheer",
-      "build": "blendpart",
-      "position": "0 0 0",
+      "build": "kaanchpart",
       "contact": false,
-      "sound": "clapping.mp3"
+      "sound": "clapping.mp3",
+      "position": "0 0.9 -2"
     }
   ],
   "steps": [
@@ -70,7 +73,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 16500,
       "script": {
         "hi": "C और R मिलकर — kruh। kruh, crab — केकड़ा!",
         "en": "C and R say kruh. Kruh, crab. Crab!",
@@ -102,7 +105,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 18500,
       "script": {
         "hi": "F और R मिलकर — fruh। fruh, frog — मेंढक!",
         "en": "F and R say fruh. Fruh, frog. Frog!",
@@ -134,7 +137,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 16500,
       "script": {
         "hi": "P और L मिलकर — pluh। pluh, plate — थाली!",
         "en": "P and L say pluh. Pluh, plate. Plate!",
@@ -166,7 +169,7 @@
       ]
     },
     {
-      "duration": 9500,
+      "duration": 18500,
       "script": {
         "hi": "S और T मिलकर — stuh। stuh, stone — पत्थर!",
         "en": "S and T say stuh. Stuh, stone. Stone!",
@@ -182,7 +185,7 @@
       ]
     },
     {
-      "duration": 12000,
+      "duration": 18500,
       "script": {
         "hi": "T और R मिलकर — truh। truh, train — रेलगाड़ी!",
         "en": "T and R say truh. Truh, train. Train!",

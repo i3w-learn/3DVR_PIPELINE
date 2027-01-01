@@ -1,213 +1,66 @@
 #!/usr/bin/env node
 /**
- * Lay the sight words lesson out on a plain page, and write its place.
+ * "Sight words": one fresh morning on the way to school; ten little words that come again and again.
  *
- *   node tools/build/sightwords.js
- *     writes app/stages/sightmanch.json and app/lessons/eng-ukg-sight-words.json
+ *   node tools/build/sightwords.js    rewrites app/stages/savera.json and app/lessons/eng-ukg-sight-words.json
  *
- * Sight words are the little words that come in almost every sentence: the,
- * is, a, I, see, can, go, my, we, it. A child learns to read them on sight,
- * not by sounding them out.
+ * The child is to know the little word when it comes back. A wide green notice board always hangs at the same place; on it stands the sentence that is said, and
+ * every word lights as the voice says it. At "Read the word" the little word leaves the sentence, whose gap stays to be seen, grows large, stands still and goes
+ * home. Then the same word, chalked on the lane, begins to glow: there it is again.
  *
- * The place (app/stages/sightmanch.json): one pale mint all round, overhead
- * and underfoot, and nothing in it (app/src/builders/studio.js). It was a
- * book fair in a school courtyard: stalls, racks of books, banners, flags, a
- * school, trees and the town beyond, and over all of it the word, a tenth as
- * tall as the picture. The eye went everywhere but to the word.
+ *   1 the ten words, again and again    2 a red ball rolls out of the gate    3 the cat lies down on the mat    4 the dog runs    5 the girl jumps over the puddle
+ *   6 the kite    7 they clap    8 through the gate of the school    9 the bag on the bench    10 they wave    11 a paper plane flies    12 all ten, one by one
  *
- * The lesson is one thing, `sightplay` (app/src/builders/sightplay.js): a low
- * round stand close to the child, two children, and for each word two beats
- * that follow the voice.
- *
- *   the sentence   "The ball is red." written in one line over the stand,
- *                  dark, with the step's word in its own bright colour, and
- *                  a small picture of the sentence acted under it
- *   the word       at "Read the word:" the coloured word lifts out of the
- *                  line, comes to the front and grows big, a pale round of
- *                  light behind it; it hops as the voice says it; then it
- *                  shrinks to a tag and takes its place on the word wall
- *
- *    1 hello   ten little tags come out like fireflies, go, come again, and
- *              settle in a row
- *    2 the     a red ball bounces in             7 can   the two of them clap
- *    3 is      a cat hops onto the mat and sits  8 go    they walk to school
- *    4 a       a dog runs round the boy          9 my    her bag on the bench
- *    5 I       she jumps                        10 we    they wave to us
- *    6 see     he sees the kite she flies       11 it    a little bird flies
- *   12 bye     the ten tags in two rows of five; each lights as it is read
- *
- * The big words are as a child meets them in a book: small letters, and a
- * capital only for I.
- *
- * The Hindi, Marathi and Odia voices say the English sentence, its meaning,
- * and the word again, so "Read the word" comes later in those clips. WHEN
- * says, for each language, the second at which it starts and the second the
- * word itself is said, read off each clip (ffmpeg silencedetect, and a
- * listen with a speech recogniser). Record a clip again and its line here
- * must be read off again.
- *
- * Words are written HERE in English and Hindi (`say`); Marathi and Odia come
- * from raw/translations/. A clip is named after its step: moving a step means
- * recording again from that step on.
+ * What is said is not changed by this tool and no step is shorter than it was: both are checked below. When a word is said stands in sightwords-times.json. After
+ * steps 3, 5, 7, 9 and 11 the word is missing in the sentence and three look-alikes wait (GAME); that is written, never spoken. Place, people, animals:
+ * app/src/builders/savera.js and its helpers.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { loadTables, stepsFor } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'eng-ukg-sight-words';
-const STAGE = 'sightmanch';
+const LESSON = 'eng-ukg-sight-words', STAGE = 'savera', LANGS = ['en', 'hi', 'mr', 'or'];
+const TIMES = JSON.parse(await fs.readFile(new URL('./sightwords-times.json', import.meta.url), 'utf8'));
+/** What each step had before this tool, in thousandths of a second: none may be shorter. The steps with a question are longer. */
+const LEAST = [12000, 8500, 9000, 9000, 8000, 8500, 8000, 9000, 10500, 9500, 8000, 12000];
+/** The sentence of each step as it is printed, and which of its words is the little one. */
+const LINES = [null, ['The ball is red.', 0], ['The cat is on the mat.', 2], ['A dog runs.', 0], ['I can jump.', 0], ['I see the kite.', 1], ['We can clap.', 1], ['We go to school.', 1], ['My bag is on the bench.', 0], ['We wave to you.', 0], ['It can fly.', 0], null];
+const TEN = ['the', 'is', 'a', 'I', 'see', 'can', 'go', 'my', 'we', 'it'], TITLE = 'Sight words';
+/** After which step: the three words, which look alike, and which one is right. */
+const GAME = { 3: [['in', 'is', 'it'], 1], 5: [['is', 'I', 'a'], 1], 7: [['see', 'the', 'can'], 2], 9: [['go', 'my', 'see'], 1], 11: [['it', 'is', 'a'], 0] };
+const SAYS = { en: { ask: 'Which word is missing?', yes: 'Yes!', wrong: 'Look again!' }, hi: { ask: 'कौन सा शब्द छूट गया?', yes: 'हाँ!', wrong: 'फिर से देखो!' }, mr: { ask: 'कोणता शब्द राहिला?', yes: 'हो!', wrong: 'पुन्हा बघा!' }, or: { ask: 'କେଉଁ ଶବ୍ଦ ଛାଡ଼ିଗଲା?', yes: 'ହଁ!', wrong: 'ପୁଣି ଦେଖ!' } };
+/** How long after its name the word is home again, and how long the question may take. */
+const HOME = 3.7, ASKS = 8.2, REST = 1.2;
 
-/** The page: a pale mint, which the ten bright words, the peach stand and the children's clothes all stand clear of. */
-const PAGE = '#e4f5ea';
-/** The round of light that comes up behind the big word. */
-const GLOW = '#fcfffb';
+const by = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)])), said = (i, l) => TIMES.said[l][i - 1], up = (v) => Math.ceil(v * 2) / 2;
+const LENGTH = LEAST.map((least, i) => { if (i === 0) return least; if (i === 11) return Math.max(least, 1000 * up(Math.max(...LANGS.map((l) => TIMES.end[l])) + 3)); const home = Math.max(...LANGS.map((l) => said(i, l))) + HOME; return Math.max(least, 1000 * up(home + (GAME[i + 1] ? ASKS + 0.3 : REST))); });
+const plan = { title: TITLE, ten: TEN, steps: LEAST.map((_, i) => {
+  if (i === 0) return { length: LENGTH[i] / 1000, at: by((l) => ({ little: TIMES.first[l][0], again: TIMES.first[l][1], learn: TIMES.first[l][2] })) }; if (i === 11) return { length: LENGTH[i] / 1000, at: by((l) => ({ each: TIMES.last[l], end: TIMES.end[l] })) };
+  const [text, n] = LINES[i], g = GAME[i + 1], at = by((l) => ({ line: TIMES.line[TEN[i - 1]][l], read: TIMES.read[l][i - 1], said: said(i, l) })); for (const l of LANGS) if (at[l].line.length !== text.split(' ').length) throw new Error(`step ${i + 1}, ${l}: a time for every word`);
+  return { length: LENGTH[i] / 1000, text, n, word: TEN[i - 1], at, ...(g ? { yours: by((l) => Number((at[l].said + HOME + 0.2).toFixed(2))), game: { cards: g[0], right: g[1], ...by((l) => SAYS[l]) } } : {}) };
+}) };
 
-/**
- * The stand: its top is 0.45 m up, its middle 2.3 m in front of the child.
- * From a child's eye at 1.25 m the feet on it are then just above the bar of
- * words a teacher's flat screen has along its bottom, the top of the line of
- * writing is 25 degrees above eye level, the longest sentence reaches 35
- * degrees to either side, and the word wall is 36 degrees to either side.
- */
-const STAND = { x: 0, y: 0.45, z: -2.3, wide: 1.3, deep: 0.6 };
-
-/* ------------------------------------------------------------ the words -- */
-
-/** A sight word's step: the sentence, its meaning in Hindi, the word as it is read and its colour. */
-function sight(word, color, line, hindi, length) {
-  const loud = word.toUpperCase();
-  return {
-    act: word.toLowerCase(), word, color, line, hindi, length,
-    say: { en: `${line} Read the word: ${loud}!`, hi: `${line} ${hindi} यह शब्द है — ${loud}.` },
-  };
-}
-
-const STEPS = [
-  {
-    act: 'hello', length: 9000,
-    say: {
-      en: 'Hello kids! Some little words come again and again. Let\'s learn to read them on sight!',
-      hi: 'नमस्ते बच्चो! कुछ छोटे शब्द बार-बार आते हैं। चलो उन्हें देखते ही पढ़ना सीखें!',
-    },
-  },
-  sight('the', '#e8352b', 'The ball is red.', 'गेंद लाल है।', 8500),
-  sight('is', '#2a6fdb', 'The cat is on the mat.', 'बिल्ली चटाई पर है।', 8500),
-  sight('a', '#f07a12', 'A dog runs.', 'एक कुत्ता दौड़ता है।', 8000),
-  sight('I', '#8e3fd0', 'I can jump.', 'मैं कूद सकती हूँ।', 8000),
-  sight('see', '#e23a8e', 'I see the kite.', 'मुझे पतंग दिखती है।', 8500),
-  sight('can', '#1f9a4a', 'We can clap.', 'हम ताली बजा सकते हैं।', 8000),
-  sight('go', '#0e93ab', 'We go to school.', 'हम स्कूल जाते हैं।', 9000),
-  sight('my', '#c2337a', 'My bag is on the bench.', 'मेरा बस्ता बेंच पर है।', 8500),
-  sight('we', '#4a4fd6', 'We wave to you.', 'हम तुम्हें हाथ हिलाते हैं।', 8000),
-  sight('it', '#d98a00', 'It can fly.', 'यह उड़ सकता है।', 8000),
-  {
-    act: 'bye', length: 12000,
-    say: {
-      en: 'The, is, a, I, see, can, go, my, we, it. Now you can read them!',
-      // The article as a capital: a small "a" in a Hindi line is read as the sound in "apple".
-      hi: 'The, is, A, I, see, can, go, my, we, it. अब तुम इन्हें पढ़ सकते हो!',
-    },
-  },
-];
-
-/**
- * When things are said, in seconds from the start of each step's clip, for
- * each language.
- *
- *   hello  when "Some little words…" starts, when "Let's learn to read them…" starts
- *   a word when "Read the word" starts, when the word itself is said
- *   bye    when each of the ten words is said, then when "Now you can read them" starts
- */
-const WHEN = {
-  hello: { en: [1.2, 3.8], hi: [1.48, 3.91], mr: [1.78, 4.04], or: [2.1, 5.25] },
-  the: { en: [2.0, 3.04], hi: [3.4, 4.56], mr: [3.77, 5.24], or: [3.21, 4.5] },
-  is: { en: [2.36, 3.36], hi: [3.77, 5.09], mr: [4.41, 5.55], or: [5.35, 6.62] },
-  a: { en: [1.86, 2.74], hi: [2.73, 3.76], mr: [3.78, 4.28], or: [3.34, 4.77] },
-  i: { en: [1.68, 2.74], hi: [3.67, 4.61], mr: [3.44, 4.86], or: [3.26, 4.44] },
-  see: { en: [1.84, 2.6], hi: [3.47, 4.45], mr: [3.45, 4.59], or: [3.5, 4.71] },
-  can: { en: [1.38, 2.38], hi: [3.57, 4.6], mr: [3.4, 4.3], or: [4.06, 5.39] },
-  go: { en: [1.8, 3.12], hi: [3.66, 4.79], mr: [3.75, 4.5], or: [3.56, 4.84] },
-  my: { en: [2.42, 3.28], hi: [4.37, 5.74], mr: [5.64, 6.5], or: [6.7, 8.0] },
-  we: { en: [1.88, 3.04], hi: [4.41, 5.54], mr: [5.01, 6.69], or: [3.74, 4.75] },
-  it: { en: [1.58, 2.34], hi: [3.08, 4.3], mr: [3.4, 4.44], or: [4.21, 5.54] },
-  bye: {
-    en: [0.48, 0.72, 1.12, 1.42, 1.86, 2.34, 2.82, 3.26, 3.56, 4.06, 4.28],
-    hi: [0.21, 1.17, 1.67, 2.27, 2.78, 3.38, 3.96, 4.42, 4.96, 5.68, 6.21],
-    mr: [0.2, 0.84, 1.61, 1.92, 2.69, 3.12, 3.5, 4.05, 4.8, 5.48, 6.71],
-    or: [0.32, 1.13, 1.94, 2.2, 2.58, 3.26, 3.92, 4.63, 5.27, 5.96, 6.9],
-  },
-};
-
-/* ----------------------------------------------------------- the place -- */
-
+const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8'));
 const stage = {
   id: STAGE,
-  _comment:
-    'The page the sight words are read on: one pale mint all round, overhead and underfoot, and nothing in it. The lesson stands one low round stand in front of the child; ' +
-    'the sentence is written over it, its picture is acted on it, and the word comes out of the sentence and grows big in front of it. ' +
-    'Drawn by app/src/builders/studio.js. WRITTEN BY tools/build/sightwords.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.4, _comment: 'Low: it is kept for a little shine on the solid letters and the round heads; a bright sky washes their colours out.' },
-  sun: { position: '-4.5 7.5 6', color: '#fff6e8', intensity: 1.25, _comment: 'To the child\'s left, in front of the stand and above it: every face is in the light, and each body throws a short shadow back and to the right across the top of the stand.' },
-  light: { sky: '#fbfff8', ground: '#d8ecd8', intensity: 0.62 },
-  shadows: true,
-  shadow: { extent: 5, mapSize: 3072, centre: '0 0 -2.4', contact: 0.3, contactLift: 0.012, _comment: 'Everything is within two metres of the stand, so the shadow picture is stretched over a small box and its edges are sharp.' },
-  start: { position: '0 1.25 0', facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3f7a5a', strength: 0 } },
-  ],
+  _comment: 'A lane between hedges on a fresh morning, from the gate of a cottage past a field to the gate of a school, for the lesson about sight words. All that is seen is the lesson\'s own (app/src/builders/savera.js and its helpers), which also turns the light and puts it back when it ends. WRITTEN BY tools/build/sightwords.js: change the place there, not here.',
+  sky: { hdri: 'kutumb.jpg', intensity: 0.4, _comment: 'Only for the shine in eyes: the sky that is seen is the play\'s.' },
+  sun: { position: '-7 5 6', color: '#ffd6a0', intensity: 3, _comment: 'Turned by the play.' },
+  light: { sky: '#c4d2f2', ground: '#a8a878', intensity: 0.8 },
+  shadows: true, shadow: { extent: 7, mapSize: 2048, centre: '0 1 -4', contact: 0 }, start: { position: '0 1.15 0', facing: 0 }, props: [],
 };
-
-/* ---------------------------------------------------------- the lesson -- */
-
-const tables = await loadTables();
-const file = lessonFile(LESSON);
-const old = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
-const { steps, add: step } = stepsFor(LESSON, tables, old);
-
-const PLAY = 'sightPlay';
-for (const s of STEPS) step(s.say, s.length, { show: [PLAY] });
-
-const words = STEPS.filter((s) => s.word);
-const plan = {
-  page: PAGE,
-  glow: GLOW,
-  title: { line: 'Sight words', hindi: 'देखते ही पढ़ो' },
-  words: words.map((s) => ({ word: s.word, color: s.color, line: s.line, hindi: s.hindi })),
-  // `long`: how many seconds the step lasts, so the word is on the wall before it ends.
-  steps: STEPS.map((s, i) => ({
-    act: s.act,
-    ...(s.word ? { word: words.indexOf(s) } : {}),
-    long: steps[i].duration / 1000,
-    at: WHEN[s.act],
-  })),
-};
-
-const play = {
-  id: PLAY, build: 'sightplay', contact: false,
-  params: { plan: JSON.stringify(plan), stand: STAND.y, wide: STAND.wide, deep: STAND.deep },
-  position: at(STAND.x, STAND.y, STAND.z),
-};
-const objects = [play];
-
+const play = { id: 'sightPlay', build: STAGE, contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' }, steps = [];
+for (const [i, s] of old.steps.entries()) { for (const lang of LANGS) await fs.access(path.join(AUDIO_DIR, lang, s.audio)); if (s.audio !== `${LESSON}-s${String(i + 1).padStart(2, '0')}.mp3`) throw new Error(`step ${i + 1} would change what is said`); if (LENGTH[i] < LEAST[i]) throw new Error(`step ${i + 1} would be shorter than it was`); steps.push({ ...s, duration: LENGTH[i], show: [play.id] }); }
 const lesson = {
-  id: LESSON,
-  template: 'identify',
-  stage: STAGE,
+  ...old, stage: STAGE, music: musicOf('eng-ukg-sight-words'),
   notes:
-    'Sight words on a plain mint page (app/stages/sightmanch.json): one low round stand close to the child, two children, and the ten words the, is, a, I, see, can, go, my, we, it (app/src/builders/sightplay.js). ' +
-    'Each word\'s step has two beats that follow the voice. First its sentence is written in one line over the stand, dark, with the word in its own bright colour, and a small picture of the sentence is acted on the stand: ' +
-    'a red ball bounces in; a cat hops onto the mat; a dog runs round the boy; the girl jumps; the boy sees the kite the girl flies; both clap; both walk to school with their bags; her bag on the bench; both wave to us; a little bird flies. ' +
-    'Then, at "Read the word", the coloured word lifts out of the line, comes to the front and grows big with a pale round of light behind it, hops as the voice says it, and shrinks to a tag on the word wall at the sides. ' +
-    'The first step lets ten little tags out like fireflies and settles them in a row; the last sets the ten tags in two rows of five, and each lights and hops as it is read. ' +
-    'The hi/mr/or voices say the English sentence, its meaning, and the word; when each says "Read the word" is in WHEN in tools/build/sightwords.js. Words and layout come from that tool: change them there.',
-  objects,
-  steps,
+    'One fresh morning on the way to school (app/stages/savera.json, app/src/builders/savera.js). A wide green notice board always hangs at the same place. On it stands the sentence that is said; every word lights as the voice says it. At "Read the word" the little word leaves the sentence, whose gap stays to be seen, grows large, stands still and goes home; then the same word, chalked on the lane, begins to glow. ' +
+    'Each sentence happens: a red ball rolls out of the gate, the cat turns once and lies down on the mat, the dog runs, the girl jumps over a puddle, the two look up at their kite, they clap, they go through the gate of the school, the bag stands on the bench, they wave, a paper plane flies. In the last step the ten words stand on two boards and each lights as it is read. ' +
+    'After steps 3, 5, 7, 9 and 11 the little word is missing in its sentence and three words that look alike can be chosen (written, never spoken); the right one answers by itself if nobody chooses. Words, layout and times come from tools/build/sightwords.js and tools/build/sightwords-times.json: change them there.',
+  objects: [play], steps,
 };
-
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); app/stages/${STAGE}.json`);
+await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); ${path.relative(ROOT, stageFile(STAGE))}`);

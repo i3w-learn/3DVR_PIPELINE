@@ -1,20 +1,20 @@
 {
   "id": "gk-ukg-land-water-forms",
   "template": "identify",
-  "stage": "dhartinaksha",
-  "notes": "Land and water forms on one big toy model of the land, seen over the wall of a toy fort, on a plain sky-blue page (app/stages/dhartinaksha.json, app/src/builders/bhoomimodel.js). The model comes up piece by piece from the back to the front, and a girl in the corner of the fort waves. Then one form a step: its place on the model lights up and rises, and a big copy of it comes near with its word and does what the voice says. MOUNTAIN grows higher and higher and snow settles on it. HILL stands beside the mountain, half as high. PLAIN stretches flat and wide, and crops spring up behind a farmer. DESERT has one cactus by a tiny pool, and a camel crosses it leaving footprints. RIVER: a light runs down it from the mountains, across the plain, to the sea, on the model and on the big copy together. LAKE: the land lights up all round it, and a boat bobs on it. SEA: rows of waves spread wide, a fish jumps, two boats sail. ISLAND: the water lights up all round it, the opposite of the lake, and a lighthouse rises. OCEAN: row behind row of deeper blue, wider than the sea, and a big ship. Last, the land turns gold form by form as it is named (LAND), and the water blue (WATER). What has been shown stays on the model, small. Every act goes by TIMES in tools/build/landforms.js, a table for each language. Words, times and layout come from there: change them there.",
+  "stage": "nazara",
+  "music": {
+    "src": "story.mp3",
+    "volume": 0.35
+  },
+  "notes": "A girl of five and her grandfather stand with the child on an old bastion of weathered stone, high on a hill (app/src/builders/nazara.js). All round lies one land as the voice describes it: snow mountains far ahead, hills to the right, a plain with fields before the fort, a desert far to the right, a river from the snow to the sea, a lake, the sea on the left with an island, the ocean beyond. On a flat screen the view turns to each form and comes nearer; in a headset the view never moves, the land is turned round the fort in the dark between two steps so that the form lies before the child. An eagle crosses before the snow and snow slides down; a light runs over the high and the lower tops; a farmer ploughs with two oxen; a camel with its rider walks along the crest of a dune; a light runs down the river to the sea, and once round the lake and the island; sailing boats, a lighthouse, a great ship and a whale. After hill, desert, lake, island and ocean one question with two or three photographs of this land. Last the five kinds of land glow gold as they are named, and the four waters blue. Words, times and the place come from tools/build/landforms.js and tools/build/landwater-times.json: change them there.",
   "objects": [
     {
-      "id": "landModel",
-      "build": "bhoomimodel",
+      "id": "landPlay",
+      "build": "nazara",
       "contact": false,
       "position": "0 0 0",
       "params": {
-        "page": "#b7ddf5",
-        "times": "{\"hello\":{\"en\":{\"land\":5.5,\"water\":6.6},\"hi\":{\"land\":7.3,\"water\":8},\"mr\":{\"land\":8,\"water\":9},\"or\":{\"land\":8,\"water\":8.9}},\"mountain\":{\"en\":{\"look\":0.4,\"name\":1.3,\"high\":3.3,\"snow\":5.2},\"hi\":{\"look\":0.3,\"name\":0.7,\"high\":3.4,\"snow\":5.8},\"mr\":{\"look\":0.2,\"name\":0.8,\"high\":3,\"snow\":6.4},\"or\":{\"look\":0.3,\"name\":0.9,\"high\":2.7,\"snow\":5.5}},\"hill\":{\"en\":{\"look\":0.6,\"name\":1.9,\"small\":4.3},\"hi\":{\"look\":0.3,\"name\":1.8,\"small\":5.3},\"mr\":{\"look\":0.3,\"name\":1.9,\"small\":7.1},\"or\":{\"look\":0.3,\"name\":2.6,\"small\":6.1}},\"plain\":{\"en\":{\"look\":0.4,\"name\":1.5,\"flat\":3,\"farm\":4.7,\"crop\":5.2},\"hi\":{\"look\":0.3,\"name\":1.1,\"flat\":3,\"farm\":5.2,\"crop\":6.1},\"mr\":{\"look\":0.2,\"name\":1.2,\"flat\":3.5,\"farm\":6.8,\"crop\":7.5},\"or\":{\"look\":0.3,\"name\":1.4,\"flat\":3.8,\"farm\":6.2,\"crop\":7.2}},\"desert\":{\"en\":{\"look\":0.6,\"name\":2.3,\"water\":5.1,\"camel\":6.5},\"hi\":{\"look\":0.4,\"name\":2.3,\"water\":5.7,\"camel\":7.5},\"mr\":{\"look\":0.3,\"name\":2.6,\"water\":6.5,\"camel\":8.6},\"or\":{\"look\":0.3,\"name\":3.3,\"water\":7.1,\"camel\":9}},\"river\":{\"en\":{\"look\":0.3,\"name\":0.8,\"from\":2.2,\"across\":3.9,\"sea\":5.3,\"done\":6.5},\"hi\":{\"look\":0.2,\"name\":0.6,\"from\":2.6,\"across\":4.1,\"sea\":5.5,\"done\":6.7},\"mr\":{\"look\":0.2,\"name\":0.5,\"from\":2.4,\"across\":4.1,\"sea\":5.9,\"done\":7.2},\"or\":{\"look\":0.2,\"name\":0.6,\"from\":2.4,\"across\":3.9,\"sea\":5.3,\"done\":6.8}},\"lake\":{\"en\":{\"look\":0.3,\"name\":0.9,\"water\":2,\"round\":2.9,\"boat\":4.5},\"hi\":{\"look\":0.2,\"name\":0.6,\"water\":3.3,\"round\":1.6,\"boat\":4.9},\"mr\":{\"look\":0.2,\"name\":0.5,\"water\":3.7,\"round\":1.8,\"boat\":5.4},\"or\":{\"look\":0.2,\"name\":0.6,\"water\":4.1,\"round\":1.8,\"boat\":5.8}},\"sea\":{\"en\":{\"look\":0.5,\"name\":2,\"big\":3.3,\"salty\":5,\"boats\":6.3},\"hi\":{\"look\":0.3,\"name\":2.2,\"big\":3.7,\"salty\":5.4,\"boats\":6.9},\"mr\":{\"look\":0.3,\"name\":2,\"big\":3.5,\"salty\":6,\"boats\":7.7},\"or\":{\"look\":0.3,\"name\":2.4,\"big\":4.3,\"salty\":6.7,\"boats\":8}},\"island\":{\"en\":{\"look\":0.3,\"name\":0.9,\"land\":2,\"round\":2.8,\"house\":4.6},\"hi\":{\"look\":0.2,\"name\":0.6,\"land\":3.5,\"round\":1.7,\"house\":5.3},\"mr\":{\"look\":0.2,\"name\":0.5,\"land\":3.6,\"round\":1.6,\"house\":5.2},\"or\":{\"look\":0.2,\"name\":0.6,\"land\":3.8,\"round\":1.7,\"house\":5.6}},\"ocean\":{\"en\":{\"look\":0.5,\"name\":2,\"big\":4.2,\"ship\":6.5},\"hi\":{\"look\":0.3,\"name\":1.5,\"big\":4.7,\"ship\":7},\"mr\":{\"look\":0.3,\"name\":1.7,\"big\":4.9,\"ship\":7.2},\"or\":{\"look\":0.3,\"name\":2,\"big\":5.2,\"ship\":7}},\"all\":{\"en\":{\"mountain\":0.4,\"hill\":1.2,\"plain\":1.85,\"desert\":2.45,\"island\":3.1,\"saysLand\":3.7,\"river\":4.7,\"lake\":5.3,\"sea\":6.1,\"ocean\":6.75,\"saysWater\":7.3,\"well\":8.3},\"hi\":{\"mountain\":0.3,\"hill\":0.8,\"plain\":1.45,\"desert\":2.25,\"island\":3.4,\"saysLand\":4.05,\"river\":5.15,\"lake\":6.45,\"sea\":7.65,\"ocean\":8.3,\"saysWater\":9.1,\"well\":10.6},\"mr\":{\"mountain\":0.2,\"hill\":0.85,\"plain\":1.45,\"desert\":2.25,\"island\":3.3,\"saysLand\":3.8,\"river\":5.1,\"lake\":5.9,\"sea\":6.75,\"ocean\":7.6,\"saysWater\":8.6,\"well\":9.8},\"or\":{\"mountain\":0.3,\"hill\":1.15,\"plain\":1.95,\"desert\":3,\"island\":4,\"saysLand\":4.8,\"river\":5.85,\"lake\":6.5,\"sea\":7,\"ocean\":7.9,\"saysWater\":9.1,\"well\":10.05}}}",
-        "lengths": "[11.5,10,10.5,10.5,13.5,9.5,10,11.5,10.5,11.5,13.5]",
-        "words": "[{\"rows\":[[[\"LAND\",\"#d4581c\",-0.466],[\"AND\",\"#4a5568\",0.583]],[[\"WATER\",\"#1561c4\",0]]],\"hindi\":\"ज़मीन और पानी\",\"on\":\"land\",\"step\":1},{\"rows\":[[[\"MOUNTAIN\",\"#d4581c\",0]]],\"hindi\":\"पहाड़\",\"on\":\"name\",\"step\":2},{\"rows\":[[[\"HILL\",\"#d4581c\",0]]],\"hindi\":\"पहाड़ी\",\"on\":\"name\",\"step\":3},{\"rows\":[[[\"PLAIN\",\"#d4581c\",0]]],\"hindi\":\"मैदान\",\"on\":\"name\",\"step\":4},{\"rows\":[[[\"DESERT\",\"#d4581c\",0]]],\"hindi\":\"रेगिस्तान\",\"on\":\"name\",\"step\":5},{\"rows\":[[[\"RIVER\",\"#1561c4\",0]]],\"hindi\":\"नदी\",\"on\":\"name\",\"step\":6},{\"rows\":[[[\"LAKE\",\"#1561c4\",0]]],\"hindi\":\"झील\",\"on\":\"name\",\"step\":7},{\"rows\":[[[\"SEA\",\"#1561c4\",0]]],\"hindi\":\"समुद्र\",\"on\":\"name\",\"step\":8},{\"rows\":[[[\"ISLAND\",\"#d4581c\",0]]],\"hindi\":\"द्वीप\",\"on\":\"name\",\"step\":9},{\"rows\":[[[\"OCEAN\",\"#1561c4\",0]]],\"hindi\":\"महासागर\",\"on\":\"name\",\"step\":10},{\"rows\":[[[\"LAND\",\"#d4581c\",0]]],\"hindi\":\"ज़मीन\",\"on\":\"saysLand\",\"off\":\"river\",\"step\":11},{\"rows\":[[[\"WATER\",\"#1561c4\",0]]],\"hindi\":\"पानी\",\"on\":\"saysWater\",\"off\":\"well\",\"step\":11},{\"rows\":[[[\"LAND\",\"#d4581c\",-0.466],[\"AND\",\"#4a5568\",0.583]],[[\"WATER\",\"#1561c4\",0]]],\"hindi\":\"ज़मीन और पानी\",\"on\":\"well\",\"step\":11}]",
-        "set": "{\"x\":-2.12,\"y\":1.98,\"z\":-2.6,\"letter\":0.25,\"depth\":0.03,\"card\":0.29,\"gap\":0.06,\"row\":0.34,\"spacing\":0.07}"
+        "plan": "{\"steps\":[{\"word\":\"LAND AND WATER\",\"hindi\":\"ज़मीन और पानी\",\"length\":11.5,\"said\":10.1,\"at\":{\"land\":{\"en\":5.5,\"hi\":7.3,\"mr\":8,\"or\":8},\"water\":{\"en\":6.6,\"hi\":8,\"mr\":9,\"or\":8.9}}},{\"word\":\"MOUNTAIN\",\"hindi\":\"पहाड़\",\"length\":10,\"said\":8.4,\"at\":{\"look\":{\"en\":0.4,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"name\":{\"en\":1.3,\"hi\":0.7,\"mr\":0.8,\"or\":0.9},\"high\":{\"en\":3.3,\"hi\":3.4,\"mr\":3,\"or\":2.7},\"snow\":{\"en\":5.2,\"hi\":5.8,\"mr\":6.4,\"or\":5.5}}},{\"word\":\"HILL\",\"hindi\":\"पहाड़ी\",\"length\":19,\"said\":8.8,\"yours\":{\"en\":9.1,\"hi\":9.1,\"mr\":9.1,\"or\":9.1},\"game\":{\"cards\":[1,0],\"right\":1,\"en\":{\"ask\":\"Which one is higher?\",\"yes\":\"Yes! The mountain!\",\"wrong\":\"Look again!\",\"names\":[\"Mountain\",\"Hill\",\"Plain\",\"Desert\",\"River\",\"Lake\",\"Sea\",\"Island\",\"Ocean\"]},\"hi\":{\"ask\":\"कौन ज़्यादा ऊँचा है?\",\"yes\":\"हाँ! पहाड़!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पहाड़\",\"पहाड़ी\",\"मैदान\",\"रेगिस्तान\",\"नदी\",\"झील\",\"समुद्र\",\"द्वीप\",\"महासागर\"]},\"mr\":{\"ask\":\"जास्त उंच कोण?\",\"yes\":\"हो! पर्वत!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पर्वत\",\"टेकडी\",\"मैदान\",\"वाळवंट\",\"नदी\",\"तलाव\",\"समुद्र\",\"बेट\",\"महासागर\"]},\"or\":{\"ask\":\"କିଏ ଅଧିକ ଉଚ୍ଚ?\",\"yes\":\"ହଁ! ପର୍ବତ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପର୍ବତ\",\"ପାହାଡ଼\",\"ସମତଳ\",\"ମରୁଭୂମି\",\"ନଦୀ\",\"ହ୍ରଦ\",\"ସମୁଦ୍ର\",\"ଦ୍ୱୀପ\",\"ମହାସାଗର\"]}},\"at\":{\"look\":{\"en\":0.6,\"hi\":0.3,\"mr\":0.3,\"or\":0.3},\"name\":{\"en\":1.9,\"hi\":1.8,\"mr\":1.9,\"or\":2.6},\"small\":{\"en\":4.3,\"hi\":5.3,\"mr\":7.1,\"or\":6.1}}},{\"word\":\"PLAIN\",\"hindi\":\"मैदान\",\"length\":10.5,\"said\":9.1,\"at\":{\"look\":{\"en\":0.4,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"name\":{\"en\":1.5,\"hi\":1.1,\"mr\":1.2,\"or\":1.4},\"flat\":{\"en\":3,\"hi\":3,\"mr\":3.5,\"or\":3.8},\"farm\":{\"en\":4.7,\"hi\":5.2,\"mr\":6.8,\"or\":6.2},\"crop\":{\"en\":5.2,\"hi\":6.1,\"mr\":7.5,\"or\":7.2}}},{\"word\":\"DESERT\",\"hindi\":\"रेगिस्तान\",\"length\":22.4,\"said\":12.2,\"yours\":{\"en\":12.5,\"hi\":12.5,\"mr\":12.5,\"or\":12.5},\"game\":{\"cards\":[5,3],\"right\":1,\"en\":{\"ask\":\"Where does the camel walk?\",\"yes\":\"Yes! In the desert!\",\"wrong\":\"Look again!\",\"names\":[\"Mountain\",\"Hill\",\"Plain\",\"Desert\",\"River\",\"Lake\",\"Sea\",\"Island\",\"Ocean\"]},\"hi\":{\"ask\":\"ऊँट कहाँ चलता है?\",\"yes\":\"हाँ! रेगिस्तान में!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पहाड़\",\"पहाड़ी\",\"मैदान\",\"रेगिस्तान\",\"नदी\",\"झील\",\"समुद्र\",\"द्वीप\",\"महासागर\"]},\"mr\":{\"ask\":\"उंट कुठे चालतो?\",\"yes\":\"हो! वाळवंटात!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पर्वत\",\"टेकडी\",\"मैदान\",\"वाळवंट\",\"नदी\",\"तलाव\",\"समुद्र\",\"बेट\",\"महासागर\"]},\"or\":{\"ask\":\"ଓଟ କେଉଁଠି ଚାଲେ?\",\"yes\":\"ହଁ! ମରୁଭୂମିରେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପର୍ବତ\",\"ପାହାଡ଼\",\"ସମତଳ\",\"ମରୁଭୂମି\",\"ନଦୀ\",\"ହ୍ରଦ\",\"ସମୁଦ୍ର\",\"ଦ୍ୱୀପ\",\"ମହାସାଗର\"]}},\"at\":{\"look\":{\"en\":0.6,\"hi\":0.4,\"mr\":0.3,\"or\":0.3},\"name\":{\"en\":2.3,\"hi\":2.3,\"mr\":2.6,\"or\":3.3},\"water\":{\"en\":5.1,\"hi\":5.7,\"mr\":6.5,\"or\":7.1},\"camel\":{\"en\":6.5,\"hi\":7.5,\"mr\":8.6,\"or\":9}}},{\"word\":\"RIVER\",\"hindi\":\"नदी\",\"water\":true,\"length\":9.5,\"said\":7.7,\"at\":{\"look\":{\"en\":0.3,\"hi\":0.2,\"mr\":0.2,\"or\":0.2},\"name\":{\"en\":0.8,\"hi\":0.6,\"mr\":0.5,\"or\":0.6},\"from\":{\"en\":2.2,\"hi\":2.6,\"mr\":2.4,\"or\":2.4},\"across\":{\"en\":3.9,\"hi\":4.1,\"mr\":4.1,\"or\":3.9},\"sea\":{\"en\":5.3,\"hi\":5.5,\"mr\":5.9,\"or\":5.3},\"done\":{\"en\":6.5,\"hi\":6.7,\"mr\":7.2,\"or\":6.8}}},{\"word\":\"LAKE\",\"hindi\":\"झील\",\"water\":true,\"length\":18.5,\"said\":8.3,\"yours\":{\"en\":8.6,\"hi\":8.6,\"mr\":8.6,\"or\":8.6},\"game\":{\"cards\":[5,4],\"right\":0,\"en\":{\"ask\":\"Which one is the lake?\",\"yes\":\"Yes! The lake!\",\"wrong\":\"Look again!\",\"names\":[\"Mountain\",\"Hill\",\"Plain\",\"Desert\",\"River\",\"Lake\",\"Sea\",\"Island\",\"Ocean\"]},\"hi\":{\"ask\":\"झील कौन सी है?\",\"yes\":\"हाँ! झील!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पहाड़\",\"पहाड़ी\",\"मैदान\",\"रेगिस्तान\",\"नदी\",\"झील\",\"समुद्र\",\"द्वीप\",\"महासागर\"]},\"mr\":{\"ask\":\"तलाव कोणता?\",\"yes\":\"हो! तलाव!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पर्वत\",\"टेकडी\",\"मैदान\",\"वाळवंट\",\"नदी\",\"तलाव\",\"समुद्र\",\"बेट\",\"महासागर\"]},\"or\":{\"ask\":\"ହ୍ରଦ କେଉଁଟି?\",\"yes\":\"ହଁ! ହ୍ରଦ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପର୍ବତ\",\"ପାହାଡ଼\",\"ସମତଳ\",\"ମରୁଭୂମି\",\"ନଦୀ\",\"ହ୍ରଦ\",\"ସମୁଦ୍ର\",\"ଦ୍ୱୀପ\",\"ମହାସାଗର\"]}},\"at\":{\"look\":{\"en\":0.3,\"hi\":0.2,\"mr\":0.2,\"or\":0.2},\"name\":{\"en\":0.9,\"hi\":0.6,\"mr\":0.5,\"or\":0.6},\"water\":{\"en\":2,\"hi\":3.3,\"mr\":3.7,\"or\":4.1},\"round\":{\"en\":2.9,\"hi\":1.6,\"mr\":1.8,\"or\":1.8},\"boat\":{\"en\":4.5,\"hi\":4.9,\"mr\":5.4,\"or\":5.8}}},{\"word\":\"SEA\",\"hindi\":\"समुद्र\",\"water\":true,\"length\":11.5,\"said\":10,\"at\":{\"look\":{\"en\":0.5,\"hi\":0.3,\"mr\":0.3,\"or\":0.3},\"name\":{\"en\":2,\"hi\":2.2,\"mr\":2,\"or\":2.4},\"big\":{\"en\":3.3,\"hi\":3.7,\"mr\":3.5,\"or\":4.3},\"salty\":{\"en\":5,\"hi\":5.4,\"mr\":6,\"or\":6.7},\"boats\":{\"en\":6.3,\"hi\":6.9,\"mr\":7.7,\"or\":8}}},{\"word\":\"ISLAND\",\"hindi\":\"द्वीप\",\"length\":19.1,\"said\":8.9,\"yours\":{\"en\":9.2,\"hi\":9.2,\"mr\":9.2,\"or\":9.2},\"game\":{\"cards\":[5,7],\"right\":1,\"en\":{\"ask\":\"Where is the island?\",\"yes\":\"Yes! The island!\",\"wrong\":\"Look again!\",\"names\":[\"Mountain\",\"Hill\",\"Plain\",\"Desert\",\"River\",\"Lake\",\"Sea\",\"Island\",\"Ocean\"]},\"hi\":{\"ask\":\"द्वीप कहाँ है?\",\"yes\":\"हाँ! द्वीप!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पहाड़\",\"पहाड़ी\",\"मैदान\",\"रेगिस्तान\",\"नदी\",\"झील\",\"समुद्र\",\"द्वीप\",\"महासागर\"]},\"mr\":{\"ask\":\"बेट कुठे आहे?\",\"yes\":\"हो! बेट!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पर्वत\",\"टेकडी\",\"मैदान\",\"वाळवंट\",\"नदी\",\"तलाव\",\"समुद्र\",\"बेट\",\"महासागर\"]},\"or\":{\"ask\":\"ଦ୍ୱୀପ କେଉଁଠି?\",\"yes\":\"ହଁ! ଦ୍ୱୀପ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପର୍ବତ\",\"ପାହାଡ଼\",\"ସମତଳ\",\"ମରୁଭୂମି\",\"ନଦୀ\",\"ହ୍ରଦ\",\"ସମୁଦ୍ର\",\"ଦ୍ୱୀପ\",\"ମହାସାଗର\"]}},\"at\":{\"look\":{\"en\":0.3,\"hi\":0.2,\"mr\":0.2,\"or\":0.2},\"name\":{\"en\":0.9,\"hi\":0.6,\"mr\":0.5,\"or\":0.6},\"land\":{\"en\":2,\"hi\":3.5,\"mr\":3.6,\"or\":3.8},\"round\":{\"en\":2.8,\"hi\":1.7,\"mr\":1.6,\"or\":1.7},\"house\":{\"en\":4.6,\"hi\":5.3,\"mr\":5.2,\"or\":5.6}}},{\"word\":\"OCEAN\",\"hindi\":\"महासागर\",\"water\":true,\"length\":20.1,\"said\":9.9,\"yours\":{\"en\":10.2,\"hi\":10.2,\"mr\":10.2,\"or\":10.2},\"game\":{\"cards\":[8,4,5],\"right\":0,\"en\":{\"ask\":\"Which water is the biggest?\",\"yes\":\"Yes! The ocean!\",\"wrong\":\"Look again!\",\"names\":[\"Mountain\",\"Hill\",\"Plain\",\"Desert\",\"River\",\"Lake\",\"Sea\",\"Island\",\"Ocean\"]},\"hi\":{\"ask\":\"सबसे बड़ा जल कौन सा है?\",\"yes\":\"हाँ! महासागर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"पहाड़\",\"पहाड़ी\",\"मैदान\",\"रेगिस्तान\",\"नदी\",\"झील\",\"समुद्र\",\"द्वीप\",\"महासागर\"]},\"mr\":{\"ask\":\"सर्वात मोठं पाणी कोणतं?\",\"yes\":\"हो! महासागर!\",\"wrong\":\"पुन्हा बघा!\",\"names\":[\"पर्वत\",\"टेकडी\",\"मैदान\",\"वाळवंट\",\"नदी\",\"तलाव\",\"समुद्र\",\"बेट\",\"महासागर\"]},\"or\":{\"ask\":\"ସବୁଠାରୁ ବଡ଼ ଜଳ କେଉଁଟି?\",\"yes\":\"ହଁ! ମହାସାଗର!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ପର୍ବତ\",\"ପାହାଡ଼\",\"ସମତଳ\",\"ମରୁଭୂମି\",\"ନଦୀ\",\"ହ୍ରଦ\",\"ସମୁଦ୍ର\",\"ଦ୍ୱୀପ\",\"ମହାସାଗର\"]}},\"at\":{\"look\":{\"en\":0.5,\"hi\":0.3,\"mr\":0.3,\"or\":0.3},\"name\":{\"en\":2,\"hi\":1.5,\"mr\":1.7,\"or\":2},\"big\":{\"en\":4.2,\"hi\":4.7,\"mr\":4.9,\"or\":5.2},\"ship\":{\"en\":6.5,\"hi\":7,\"mr\":7.2,\"or\":7}}},{\"word\":\"LAND AND WATER\",\"hindi\":\"ज़मीन और पानी\",\"length\":13.5,\"said\":12,\"at\":{\"mountain\":{\"en\":0.4,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"hill\":{\"en\":1.2,\"hi\":0.8,\"mr\":0.85,\"or\":1.15},\"plain\":{\"en\":1.85,\"hi\":1.45,\"mr\":1.45,\"or\":1.95},\"desert\":{\"en\":2.45,\"hi\":2.25,\"mr\":2.25,\"or\":3},\"island\":{\"en\":3.1,\"hi\":3.4,\"mr\":3.3,\"or\":4},\"saysLand\":{\"en\":3.7,\"hi\":4.05,\"mr\":3.8,\"or\":4.8},\"river\":{\"en\":4.7,\"hi\":5.15,\"mr\":5.1,\"or\":5.85},\"lake\":{\"en\":5.3,\"hi\":6.45,\"mr\":5.9,\"or\":6.5},\"sea\":{\"en\":6.1,\"hi\":7.65,\"mr\":6.75,\"or\":7},\"ocean\":{\"en\":6.75,\"hi\":8.3,\"mr\":7.6,\"or\":7.9},\"saysWater\":{\"en\":7.3,\"hi\":9.1,\"mr\":8.6,\"or\":9.1},\"well\":{\"en\":8.3,\"hi\":10.6,\"mr\":9.8,\"or\":10.05}}}]}"
       }
     }
   ],
@@ -29,7 +29,7 @@
       },
       "audio": "gk-ukg-land-water-forms-s01.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
@@ -42,11 +42,11 @@
       },
       "audio": "gk-ukg-land-water-forms-s02.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 19000,
       "script": {
         "hi": "दाईं ओर देखो। ये पहाड़ियाँ हैं। पहाड़ी भी ऊँची ज़मीन है, पर पहाड़ से छोटी।",
         "en": "Look to the right. These are hills. A hill is high land too, but smaller than a mountain.",
@@ -55,7 +55,7 @@
       },
       "audio": "gk-ukg-land-water-forms-s03.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
@@ -68,11 +68,11 @@
       },
       "audio": "gk-ukg-land-water-forms-s04.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
-      "duration": 13500,
+      "duration": 22400,
       "script": {
         "hi": "अब दूर दाईं ओर देखो। यह रेगिस्तान है। यह सूखा और रेतीला है, यहाँ पानी बहुत कम है। ऊँट रेत पर चलता है।",
         "en": "Now look far to the right. This is a desert. It is dry and sandy, with very little water. A camel walks on the sand.",
@@ -81,7 +81,7 @@
       },
       "audio": "gk-ukg-land-water-forms-s05.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
@@ -94,11 +94,11 @@
       },
       "audio": "gk-ukg-land-water-forms-s06.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 18500,
       "script": {
         "hi": "यह झील है। इसके चारों ओर ज़मीन है, और बीच में पानी। इस पर एक नाव तैर रही है।",
         "en": "This is a lake. It is water with land all around it. A boat floats on it.",
@@ -107,7 +107,7 @@
       },
       "audio": "gk-ukg-land-water-forms-s07.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
@@ -120,11 +120,11 @@
       },
       "audio": "gk-ukg-land-water-forms-s08.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 19100,
       "script": {
         "hi": "यह द्वीप है। इसके चारों ओर पानी है, और बीच में ज़मीन। इस पर एक प्रकाश-स्तंभ खड़ा है।",
         "en": "This is an island. It is land with water all around it. A lighthouse stands on it.",
@@ -133,11 +133,11 @@
       },
       "audio": "gk-ukg-land-water-forms-s09.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
-      "duration": 11500,
+      "duration": 20100,
       "script": {
         "hi": "बहुत दूर, समुद्र महासागर बन जाता है। महासागर सबसे बड़ा जल है। बड़े जहाज़ उसे पार करते हैं।",
         "en": "Far, far away, the sea becomes an ocean. An ocean is the biggest water of all. Big ships cross it.",
@@ -146,7 +146,7 @@
       },
       "audio": "gk-ukg-land-water-forms-s10.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     },
     {
@@ -159,7 +159,7 @@
       },
       "audio": "gk-ukg-land-water-forms-s11.mp3",
       "show": [
-        "landModel"
+        "landPlay"
       ]
     }
   ]

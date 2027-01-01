@@ -1,404 +1,21 @@
 {
   "id": "eng-lkg-story-hare-tortoise",
   "template": "identify",
-  "stage": "daudpath",
-  "notes": "The Hare and the Tortoise as a toy play on one plain page, the race always seen from the side: one straight track across the picture, start on the left, finish on the right, so it is plain at every moment who is ahead (app/src/builders/hareplay.js). They come in and wave; the hare runs to the right end and back in a blur and laughs, and the tortoise only blinks; the tortoise takes three slow steps, asks for a race, and the posts and the ribbon pop up; ready, steady, go, and the hare is far ahead; he looks back, yawns, lies down under the tree and sleeps; the tortoise walks on past him and is ahead; his nose breaks the ribbon; the hare wakes, tears along and skids to a stop, too late; the tortoise stands on a winner's block with a medal while the squirrel, the bird and the little deer jump and clap; and the hare lowers his ears, shakes his foot, and they wave together. It is one play, not ten: each step begins exactly where the last one ended. The acts go by the second of each spoken word in each of the four languages (`TIMES` in tools/build/storyharetortoise.js). Covers the sheet's LKG English \"Story: The Hare and the Tortoise\" and UKG Hindi \"कहानी: खरगोश और कछुआ\". Place, words and times come from tools/build/storyharetortoise.js: change them there.",
+  "stage": "pagdandi",
+  "music": {
+    "src": "story.mp3",
+    "volume": 0.35
+  },
+  "notes": "The Hare and the Tortoise as a play on a sandy path at the edge of a wood, the race always seen from the side: start on the left, finish on the right, so it is plain at every moment who is ahead (app/src/builders/pagdandi.js and its helpers). The two come from both sides and bow; the hare bounds across and back and laughs; the tortoise sets one foot before the other and asks for a race; a snail lifts its leaf: ready, steady, go; far ahead the hare makes a bed of leaves under the old tree and sleeps; the tortoise goes past him on tiptoe, over the bridge and over the line, and a mynah lets a garland fall round his neck; the hare wakes too late; squirrels, frogs, a hedgehog and the mynah cheer, and the hare brings him a flower; and in the evening they go home together. After steps 2, 3, 5, 7 and 10 three picture cards ask one small thing; each right answer hangs a flower into the garland of the finish, and a question nobody answers is answered by itself. In steps 6 and 7 the child cheers the tortoise on by touching him. In every step things answer a touch. The acts go by the second of each spoken word in each of the four languages (tools/build/hare-times.json). Covers the sheet's LKG English \"Story: The Hare and the Tortoise\" and UKG Hindi \"कहानी: खरगोश और कछुआ\". Place, words and times come from tools/build/storyharetortoise.js: change them there.",
   "objects": [
     {
-      "id": "racePlay",
-      "build": "racestory",
+      "id": "hareTortoise",
+      "build": "pagdandi",
       "contact": false,
       "params": {
-        "lengths": "[9,11,14,9.5,16.628,11,12.41,14.5,9,10]",
-        "times": "{\"en\":[{\"word\":3.65,\"hare\":3.7,\"tort\":4.65},{\"word\":1.4,\"hare\":1.4,\"run\":2.5,\"laugh\":4.1,\"slow\":5.8,\"slowEnd\":6.7},{\"word\":0.6,\"beats\":[1.25,2.05,2.75],\"race\":4.2,\"track\":4.9,\"raceEnd\":5.4},{\"word\":2.55,\"flaps\":[0.45,1.05],\"go\":1.6,\"began\":2.4,\"ran\":3.9,\"far\":4.45},{\"word\":6.4,\"far\":1.35,\"nap\":3.2,\"lay\":4.85,\"asleep\":6.4},{\"word\":3.35,\"past\":6},{\"word\":3.4,\"reach\":3.45},{\"word\":0.85,\"woke\":0.85,\"ran\":2,\"late\":4.3},{\"word\":1.1,\"won\":1.1,\"cheer\":2.85},{\"word\":0.4,\"slow\":0.4,\"show\":2.95,\"never\":4.3}],\"hi\":[{\"word\":4.2,\"hare\":4.2,\"tort\":5.1},{\"word\":0.5,\"hare\":0.5,\"run\":2.6,\"laugh\":5.2,\"slow\":6.35,\"slowEnd\":7.4},{\"word\":0.3,\"beats\":[0.8,1.75,2.45],\"race\":4.6,\"track\":5.25,\"raceEnd\":6.1},{\"word\":2.8,\"flaps\":[0.25,1.25,1.85],\"go\":2.3,\"began\":3.5,\"ran\":5,\"far\":5.65},{\"word\":6.4,\"far\":1.05,\"nap\":3.7,\"lay\":5.5,\"asleep\":6.5},{\"word\":3.3,\"past\":6.45},{\"word\":2.6,\"reach\":3.3},{\"word\":1.05,\"woke\":1.05,\"ran\":2.4,\"late\":4.5},{\"word\":0.95,\"won\":0.95,\"cheer\":3.3},{\"word\":0.3,\"slow\":0.3,\"show\":4.2,\"never\":5.6}],\"mr\":[{\"word\":5.25,\"hare\":5.25,\"tort\":6.1},{\"word\":0.5,\"hare\":0.5,\"run\":2.3,\"laugh\":4.6,\"slow\":5.8,\"slowEnd\":7},{\"word\":0.2,\"beats\":[0.75,1.65,2.4],\"race\":4.75,\"track\":5.35,\"raceEnd\":6.4},{\"word\":3.95,\"flaps\":[0.25,1.1,2.1],\"go\":2.65,\"began\":4.45,\"ran\":5.7,\"far\":6.2},{\"word\":7.9,\"far\":1.2,\"nap\":3.85,\"lay\":6.15,\"asleep\":7.9},{\"word\":3.25,\"past\":5.8},{\"word\":3.5,\"reach\":4.6},{\"word\":0.6,\"woke\":0.6,\"ran\":2.6,\"late\":4.6},{\"word\":1.1,\"won\":1.1,\"cheer\":3.6},{\"word\":0.2,\"slow\":0.2,\"show\":2.8,\"never\":4.4}],\"or\":[{\"word\":5.85,\"hare\":5.85,\"tort\":6.8},{\"word\":1,\"hare\":1,\"run\":3.1,\"laugh\":6.2,\"slow\":7.45,\"slowEnd\":8.5},{\"word\":0.3,\"beats\":[0.95,1.85,2.55],\"race\":4.7,\"track\":5.5,\"raceEnd\":7.2},{\"word\":3.3,\"flaps\":[0.35,1.1,1.85],\"go\":2.4,\"began\":3.9,\"ran\":5.35,\"far\":5.95},{\"word\":6.7,\"far\":1.25,\"nap\":4.25,\"lay\":5.75,\"asleep\":6.7},{\"word\":2.95,\"past\":6.2},{\"word\":3.2,\"reach\":4},{\"word\":0.95,\"woke\":0.95,\"ran\":2.6,\"late\":5.6},{\"word\":1.1,\"won\":1.1,\"cheer\":3.6},{\"word\":0.5,\"slow\":0.5,\"show\":2.95,\"never\":4.7}]}",
-        "words": "[[\"wordTitle1\",\"wordTitle2\",\"wordTitle3\",\"hindiTitle\"],[\"wordHare\",\"hindiHare\"],[\"wordTortoise\",\"hindiTortoise\"],[\"wordRace\",\"hindiRace\"],[\"wordSleep\",\"hindiSleep\"],[\"wordSteady\",\"hindiSteady\"],[\"wordFinish\",\"hindiFinish\"],[\"wordWake1\",\"wordWake2\",\"hindiWake\"],[\"wordWinner\",\"hindiWinner\"],[\"wordMoral1\",\"wordMoral2\",\"wordMoral3\",\"hindiMoral\"]]"
+        "plan": "{\"steps\":[{\"act\":\"hello\",\"rows\":[\"THE HARE\",\"AND THE TORTOISE\"],\"hindi\":\"खरगोश और कछुआ\",\"length\":9,\"at\":{\"en\":{\"word\":3.7,\"hare\":3.7,\"tort\":4.65},\"hi\":{\"word\":4.2,\"hare\":4.2,\"tort\":5.1},\"mr\":{\"word\":5.25,\"hare\":5.25,\"tort\":6.1},\"or\":{\"word\":5.85,\"hare\":5.85,\"tort\":6.8}},\"voice\":{\"en\":6,\"hi\":5.81,\"mr\":6.89,\"or\":7.66}},{\"act\":\"fast\",\"rows\":[\"FAST\"],\"hindi\":\"तेज़\",\"length\":22.9,\"at\":{\"en\":{\"word\":2.8,\"hare\":1.4,\"run\":2.5,\"laugh\":4.1,\"slow\":5.8,\"slowEnd\":6.7},\"hi\":{\"word\":1.7,\"hare\":0.5,\"run\":2.6,\"laugh\":5.2,\"slow\":6.35,\"slowEnd\":7.4},\"mr\":{\"word\":1.6,\"hare\":0.5,\"run\":2.3,\"laugh\":4.6,\"slow\":5.8,\"slowEnd\":7},\"or\":{\"word\":2.1,\"hare\":1,\"run\":3.1,\"laugh\":6.2,\"slow\":7.45,\"slowEnd\":8.5}},\"voice\":{\"en\":7.49,\"hi\":7.74,\"mr\":7.51,\"or\":8.87},\"yours\":{\"en\":8.6,\"hi\":9.3,\"mr\":8.9,\"or\":10.4},\"game\":{\"right\":1,\"cards\":[1,0,2],\"en\":{\"ask\":\"Who can run fast?\",\"yes\":\"Yes! The hare!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Hare\",\"Tortoise\",\"Snail\",\"Slowly\",\"He flies\",\"He jumps\",\"Sleeps\",\"Eats\",\"Swims\",\"Frog\",\"Try\",\"Sleep\",\"Show off\"]},\"hi\":{\"ask\":\"कौन तेज़ दौड़ता है?\",\"yes\":\"हाँ! खरगोश!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"खरगोश\",\"कछुआ\",\"घोंघा\",\"धीरे-धीरे\",\"उड़कर\",\"कूदकर\",\"सोता है\",\"खाता है\",\"तैरता है\",\"मेंढक\",\"कोशिश\",\"सोना\",\"घमंड\"]},\"mr\":{\"ask\":\"कोण वेगाने धावतो?\",\"yes\":\"हो! ससा!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"ससा\",\"कासव\",\"गोगलगाय\",\"हळूहळू\",\"उडून\",\"उडी मारून\",\"झोपतो\",\"खातो\",\"पोहतो\",\"बेडूक\",\"प्रयत्न\",\"झोप\",\"बढाई\"]},\"or\":{\"ask\":\"କିଏ ଜୋରରେ ଦୌଡ଼େ?\",\"yes\":\"ହଁ! ଠେକୁଆ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଠେକୁଆ\",\"କଇଁଛ\",\"ଗେଣ୍ଡା\",\"ଧୀରେ ଧୀରେ\",\"ଉଡ଼ି ଉଡ଼ି\",\"ଡେଇଁ ଡେଇଁ\",\"ଶୁଏ\",\"ଖାଏ\",\"ପହଁରେ\",\"ବେଙ୍ଗ\",\"ଚେଷ୍ଟା\",\"ଶୋଇବା\",\"ଅହଙ୍କାର\"]}}},{\"act\":\"slow\",\"rows\":[\"SLOW\"],\"hindi\":\"धीरे\",\"length\":25.7,\"at\":{\"en\":{\"word\":0.6,\"beats\":[1.25,2.05,2.75],\"race\":4.2,\"track\":4.9,\"raceEnd\":5.4},\"hi\":{\"word\":0.8,\"beats\":[0.8,1.75,2.45],\"race\":4.6,\"track\":5.25,\"raceEnd\":6.1},\"mr\":{\"word\":0.75,\"beats\":[0.75,1.65,2.4],\"race\":4.75,\"track\":5.35,\"raceEnd\":6.4},\"or\":{\"word\":0.95,\"beats\":[0.95,1.85,2.55],\"race\":4.7,\"track\":5.5,\"raceEnd\":7.2}},\"voice\":{\"en\":6.12,\"hi\":6.42,\"mr\":6.68,\"or\":7.61},\"yours\":{\"en\":13.2,\"hi\":13.2,\"mr\":13.2,\"or\":13.2},\"game\":{\"right\":2,\"cards\":[5,4,3],\"en\":{\"ask\":\"How does the tortoise walk?\",\"yes\":\"Yes! Slowly, step by step!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Hare\",\"Tortoise\",\"Snail\",\"Slowly\",\"He flies\",\"He jumps\",\"Sleeps\",\"Eats\",\"Swims\",\"Frog\",\"Try\",\"Sleep\",\"Show off\"]},\"hi\":{\"ask\":\"कछुआ कैसे चलता है?\",\"yes\":\"हाँ! धीरे-धीरे!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"खरगोश\",\"कछुआ\",\"घोंघा\",\"धीरे-धीरे\",\"उड़कर\",\"कूदकर\",\"सोता है\",\"खाता है\",\"तैरता है\",\"मेंढक\",\"कोशिश\",\"सोना\",\"घमंड\"]},\"mr\":{\"ask\":\"कासव कसं चालतं?\",\"yes\":\"हो! हळूहळू!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"ससा\",\"कासव\",\"गोगलगाय\",\"हळूहळू\",\"उडून\",\"उडी मारून\",\"झोपतो\",\"खातो\",\"पोहतो\",\"बेडूक\",\"प्रयत्न\",\"झोप\",\"बढाई\"]},\"or\":{\"ask\":\"କଇଁଛ କେମିତି ଚାଲେ?\",\"yes\":\"ହଁ! ଧୀରେ ଧୀରେ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଠେକୁଆ\",\"କଇଁଛ\",\"ଗେଣ୍ଡା\",\"ଧୀରେ ଧୀରେ\",\"ଉଡ଼ି ଉଡ଼ି\",\"ଡେଇଁ ଡେଇଁ\",\"ଶୁଏ\",\"ଖାଏ\",\"ପହଁରେ\",\"ବେଙ୍ଗ\",\"ଚେଷ୍ଟା\",\"ଶୋଇବା\",\"ଅହଙ୍କାର\"]}}},{\"act\":\"go\",\"rows\":[\"GO!\"],\"hindi\":\"दौड़ो!\",\"length\":9.5,\"at\":{\"en\":{\"word\":1.6,\"flaps\":[0.45,1.05],\"go\":1.6,\"began\":2.4,\"ran\":3.9,\"far\":4.45},\"hi\":{\"word\":2.3,\"flaps\":[0.25,1.25,1.85],\"go\":2.3,\"began\":3.5,\"ran\":5,\"far\":5.65},\"mr\":{\"word\":2.65,\"flaps\":[0.25,1.1,2.1],\"go\":2.65,\"began\":4.45,\"ran\":5.7,\"far\":6.2},\"or\":{\"word\":2.4,\"flaps\":[0.35,1.1,1.85],\"go\":2.4,\"began\":3.9,\"ran\":5.35,\"far\":5.95}},\"voice\":{\"en\":5.73,\"hi\":6.99,\"mr\":7.6,\"or\":7.89}},{\"act\":\"nap\",\"rows\":[\"NAP\"],\"hindi\":\"झपकी\",\"length\":23.8,\"at\":{\"en\":{\"word\":3.2,\"far\":1.35,\"nap\":3.2,\"lay\":4.85,\"asleep\":6.4},\"hi\":{\"word\":3.7,\"far\":1.05,\"nap\":3.7,\"lay\":5.5,\"asleep\":6.5},\"mr\":{\"word\":3.85,\"far\":1.2,\"nap\":3.85,\"lay\":6.15,\"asleep\":7.9},\"or\":{\"word\":4.25,\"far\":1.25,\"nap\":4.25,\"lay\":5.75,\"asleep\":6.7}},\"voice\":{\"en\":7.79,\"hi\":7.14,\"mr\":8.62,\"or\":7.76},\"yours\":{\"en\":9.8,\"hi\":9.9,\"mr\":11.3,\"or\":10.1},\"game\":{\"right\":0,\"cards\":[6,7,8],\"en\":{\"ask\":\"What does the hare do?\",\"yes\":\"Yes! He sleeps!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Hare\",\"Tortoise\",\"Snail\",\"Slowly\",\"He flies\",\"He jumps\",\"Sleeps\",\"Eats\",\"Swims\",\"Frog\",\"Try\",\"Sleep\",\"Show off\"]},\"hi\":{\"ask\":\"खरगोश क्या करता है?\",\"yes\":\"हाँ! वह सोता है!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"खरगोश\",\"कछुआ\",\"घोंघा\",\"धीरे-धीरे\",\"उड़कर\",\"कूदकर\",\"सोता है\",\"खाता है\",\"तैरता है\",\"मेंढक\",\"कोशिश\",\"सोना\",\"घमंड\"]},\"mr\":{\"ask\":\"ससा काय करतो?\",\"yes\":\"हो! तो झोपतो!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"ससा\",\"कासव\",\"गोगलगाय\",\"हळूहळू\",\"उडून\",\"उडी मारून\",\"झोपतो\",\"खातो\",\"पोहतो\",\"बेडूक\",\"प्रयत्न\",\"झोप\",\"बढाई\"]},\"or\":{\"ask\":\"ଠେକୁଆ କ'ଣ କରେ?\",\"yes\":\"ହଁ! ସେ ଶୁଏ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଠେକୁଆ\",\"କଇଁଛ\",\"ଗେଣ୍ଡା\",\"ଧୀରେ ଧୀରେ\",\"ଉଡ଼ି ଉଡ଼ି\",\"ଡେଇଁ ଡେଇଁ\",\"ଶୁଏ\",\"ଖାଏ\",\"ପହଁରେ\",\"ବେଙ୍ଗ\",\"ଚେଷ୍ଟା\",\"ଶୋଇବା\",\"ଅହଙ୍କାର\"]}}},{\"act\":\"steady\",\"rows\":[\"STEADY\"],\"hindi\":\"लगातार\",\"length\":19,\"at\":{\"en\":{\"word\":3.35,\"past\":6},\"hi\":{\"word\":3.3,\"past\":6.45},\"mr\":{\"word\":3.25,\"past\":5.8},\"or\":{\"word\":2.95,\"past\":6.2}},\"voice\":{\"en\":7.49,\"hi\":7.83,\"mr\":6.67,\"or\":8.38}},{\"act\":\"finish\",\"rows\":[\"FINISH\"],\"hindi\":\"मंज़िल\",\"length\":23,\"at\":{\"en\":{\"word\":3.45,\"reach\":3.45},\"hi\":{\"word\":3.3,\"reach\":3.3},\"mr\":{\"word\":4.6,\"reach\":4.6},\"or\":{\"word\":4,\"reach\":4}},\"voice\":{\"en\":4.76,\"hi\":4.05,\"mr\":5.57,\"or\":5.1},\"yours\":{\"en\":8.55,\"hi\":8.4,\"mr\":9.7,\"or\":9.1},\"game\":{\"right\":2,\"cards\":[0,9,1],\"en\":{\"ask\":\"Who is at the finish first?\",\"yes\":\"Yes! The tortoise!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Hare\",\"Tortoise\",\"Snail\",\"Slowly\",\"He flies\",\"He jumps\",\"Sleeps\",\"Eats\",\"Swims\",\"Frog\",\"Try\",\"Sleep\",\"Show off\"]},\"hi\":{\"ask\":\"पहले कौन पहुँचा?\",\"yes\":\"हाँ! कछुआ!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"खरगोश\",\"कछुआ\",\"घोंघा\",\"धीरे-धीरे\",\"उड़कर\",\"कूदकर\",\"सोता है\",\"खाता है\",\"तैरता है\",\"मेंढक\",\"कोशिश\",\"सोना\",\"घमंड\"]},\"mr\":{\"ask\":\"पहिलं कोण पोहोचलं?\",\"yes\":\"हो! कासव!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"ससा\",\"कासव\",\"गोगलगाय\",\"हळूहळू\",\"उडून\",\"उडी मारून\",\"झोपतो\",\"खातो\",\"पोहतो\",\"बेडूक\",\"प्रयत्न\",\"झोप\",\"बढाई\"]},\"or\":{\"ask\":\"ପ୍ରଥମେ କିଏ ପହଞ୍ଚିଲା?\",\"yes\":\"ହଁ! କଇଁଛ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଠେକୁଆ\",\"କଇଁଛ\",\"ଗେଣ୍ଡା\",\"ଧୀରେ ଧୀରେ\",\"ଉଡ଼ି ଉଡ଼ି\",\"ଡେଇଁ ଡେଇଁ\",\"ଶୁଏ\",\"ଖାଏ\",\"ପହଁରେ\",\"ବେଙ୍ଗ\",\"ଚେଷ୍ଟା\",\"ଶୋଇବା\",\"ଅହଙ୍କାର\"]}}},{\"act\":\"late\",\"rows\":[\"TOO LATE\"],\"hindi\":\"बहुत देर\",\"length\":14.5,\"at\":{\"en\":{\"word\":4.3,\"woke\":0.85,\"ran\":2,\"late\":4.3},\"hi\":{\"word\":4.5,\"woke\":1.05,\"ran\":2.4,\"late\":4.5},\"mr\":{\"word\":4.6,\"woke\":0.6,\"ran\":2.6,\"late\":4.6},\"or\":{\"word\":5.6,\"woke\":0.95,\"ran\":2.6,\"late\":5.6}},\"voice\":{\"en\":5.72,\"hi\":5.59,\"mr\":5.91,\"or\":7.45}},{\"act\":\"winner\",\"rows\":[\"WINNER\"],\"hindi\":\"विजेता\",\"length\":11.5,\"at\":{\"en\":{\"word\":1.1,\"won\":1.1,\"cheer\":2.85},\"hi\":{\"word\":0.95,\"won\":0.95,\"cheer\":3.3},\"mr\":{\"word\":1.1,\"won\":1.1,\"cheer\":3.6},\"or\":{\"word\":1.1,\"won\":1.1,\"cheer\":3.6}},\"voice\":{\"en\":4.5,\"hi\":4.95,\"mr\":4.75,\"or\":4.88}},{\"act\":\"moral\",\"rows\":[\"SLOW AND\",\"STEADY\"],\"hindi\":\"धीरे-धीरे, लगातार\",\"length\":23,\"at\":{\"en\":{\"word\":0.4,\"slow\":0.4,\"show\":2.95,\"never\":4.3},\"hi\":{\"word\":0.3,\"slow\":0.3,\"show\":4.2,\"never\":5.6},\"mr\":{\"word\":0.2,\"slow\":0.2,\"show\":2.8,\"never\":4.4},\"or\":{\"word\":0.5,\"slow\":0.5,\"show\":2.95,\"never\":4.7}},\"voice\":{\"en\":5.81,\"hi\":7.25,\"mr\":5.93,\"or\":6.6},\"yours\":{\"en\":8.9,\"hi\":8.9,\"mr\":8.9,\"or\":8.9},\"game\":{\"right\":1,\"cards\":[11,10,12],\"en\":{\"ask\":\"What helps us win?\",\"yes\":\"Yes! Keep trying!\",\"wrong\":\"Not this one. Try again!\",\"names\":[\"Hare\",\"Tortoise\",\"Snail\",\"Slowly\",\"He flies\",\"He jumps\",\"Sleeps\",\"Eats\",\"Swims\",\"Frog\",\"Try\",\"Sleep\",\"Show off\"]},\"hi\":{\"ask\":\"जीतने के लिए क्या करें?\",\"yes\":\"हाँ! कोशिश करते रहो!\",\"wrong\":\"यह नहीं। फिर से देखो!\",\"names\":[\"खरगोश\",\"कछुआ\",\"घोंघा\",\"धीरे-धीरे\",\"उड़कर\",\"कूदकर\",\"सोता है\",\"खाता है\",\"तैरता है\",\"मेंढक\",\"कोशिश\",\"सोना\",\"घमंड\"]},\"mr\":{\"ask\":\"जिंकण्यासाठी काय करायचं?\",\"yes\":\"हो! प्रयत्न करत राहा!\",\"wrong\":\"हे नाही. पुन्हा बघ!\",\"names\":[\"ससा\",\"कासव\",\"गोगलगाय\",\"हळूहळू\",\"उडून\",\"उडी मारून\",\"झोपतो\",\"खातो\",\"पोहतो\",\"बेडूक\",\"प्रयत्न\",\"झोप\",\"बढाई\"]},\"or\":{\"ask\":\"ଜିତିବା ପାଇଁ କ'ଣ କରିବା?\",\"yes\":\"ହଁ! ଚେଷ୍ଟା କରିଚାଲ!\",\"wrong\":\"ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!\",\"names\":[\"ଠେକୁଆ\",\"କଇଁଛ\",\"ଗେଣ୍ଡା\",\"ଧୀରେ ଧୀରେ\",\"ଉଡ଼ି ଉଡ଼ି\",\"ଡେଇଁ ଡେଇଁ\",\"ଶୁଏ\",\"ଖାଏ\",\"ପହଁରେ\",\"ବେଙ୍ଗ\",\"ଚେଷ୍ଟା\",\"ଶୋଇବା\",\"ଅହଙ୍କାର\"]}}}]}"
       },
       "position": "0 0 0"
-    },
-    {
-      "id": "wordTitle1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HARE",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.823 2.8 -2.9"
-    },
-    {
-      "id": "wordTitle2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.572 2.8 -2.9"
-    },
-    {
-      "id": "wordTitle3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TORTOISE",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.25 2.8 -2.9"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " खरगोश और कछुआ ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordHare",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HARE",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiHare",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " खरगोश ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordTortoise",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "TORTOISE",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiTortoise",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " कछुआ ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordRace",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "RACE",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiRace",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " दौड़ ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordSleep",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SLEEP",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiSleep",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " सोना ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordSteady",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STEADY",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiSteady",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " लगातार ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordFinish",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FINISH",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiFinish",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " मंज़िल ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordWake1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WAKE",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.375 2.8 -2.9"
-    },
-    {
-      "id": "wordWake2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "UP",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0.711 2.8 -2.9"
-    },
-    {
-      "id": "hindiWake",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " जागना ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordWinner",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "WINNER",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "0 2.8 -2.9"
-    },
-    {
-      "id": "hindiWinner",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " विजेता ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
-    },
-    {
-      "id": "wordMoral1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SLOW",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-1.491 2.8 -2.9"
-    },
-    {
-      "id": "wordMoral2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "-0.187 2.8 -2.9"
-    },
-    {
-      "id": "wordMoral3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "STEADY",
-        "height": 0.31,
-        "depth": 0.05,
-        "drop": 0,
-        "color": "#263c86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.07
-      },
-      "position": "1.304 2.8 -2.9"
-    },
-    {
-      "id": "hindiMoral",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": " धीरे-धीरे, लगातार ",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#263c86"
-      },
-      "position": "0 2.29 -2.9"
     }
   ],
   "steps": [
@@ -412,15 +29,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s01.mp3",
       "show": [
-        "racePlay",
-        "wordTitle1",
-        "wordTitle2",
-        "wordTitle3",
-        "hindiTitle"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 22900,
       "script": {
         "hi": "एक खरगोश था। वह बहुत तेज़ दौड़ता था। वह कछुए पर हँसा। तुम कितने धीमे हो!",
         "en": "Once there was a hare. He could run very fast. He laughed at the tortoise. You are so slow!",
@@ -429,13 +42,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s02.mp3",
       "show": [
-        "racePlay",
-        "wordHare",
-        "hindiHare"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 14000,
+      "duration": 25700,
       "script": {
         "hi": "कछुआ धीरे-धीरे, एक-एक कदम चलता था। उसने कहा, चलो, दौड़ लगाते हैं!",
         "en": "The tortoise walked slowly, step by step. He said, let us have a race!",
@@ -444,9 +55,7 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s03.mp3",
       "show": [
-        "racePlay",
-        "wordTortoise",
-        "hindiTortoise"
+        "hareTortoise"
       ]
     },
     {
@@ -459,13 +68,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s04.mp3",
       "show": [
-        "racePlay",
-        "wordRace",
-        "hindiRace"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 16628,
+      "duration": 23800,
       "script": {
         "hi": "कछुआ बहुत पीछे था। खरगोश ने सोचा, मैं थोड़ा सो लेता हूँ। वह रास्ते के किनारे लेटकर सो गया।",
         "en": "The tortoise was far behind. I have time for a nap, said the hare. He lay down by the track and fell asleep.",
@@ -474,13 +81,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s05.mp3",
       "show": [
-        "racePlay",
-        "wordSleep",
-        "hindiSleep"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 11000,
+      "duration": 19000,
       "script": {
         "hi": "कछुआ रुका नहीं। धीरे-धीरे, लगातार, वह सोते हुए खरगोश के पास से आगे निकल गया।",
         "en": "The tortoise did not stop. Slowly and steadily, he walked on, past the sleeping hare.",
@@ -489,13 +94,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s06.mp3",
       "show": [
-        "racePlay",
-        "wordSteady",
-        "hindiSteady"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 12410,
+      "duration": 23000,
       "script": {
         "hi": "वह चलता रहा, चलता रहा, और मंज़िल तक पहुँच गया!",
         "en": "On and on he walked, and he reached the finish line!",
@@ -504,9 +107,7 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s07.mp3",
       "show": [
-        "racePlay",
-        "wordFinish",
-        "hindiFinish"
+        "hareTortoise"
       ]
     },
     {
@@ -519,14 +120,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s08.mp3",
       "show": [
-        "racePlay",
-        "wordWake1",
-        "wordWake2",
-        "hindiWake"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 11500,
       "script": {
         "hi": "कछुआ दौड़ जीत गया! सब जानवरों ने उसके लिए तालियाँ बजाईं।",
         "en": "The tortoise won the race! All the animals cheered for him.",
@@ -535,13 +133,11 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s09.mp3",
       "show": [
-        "racePlay",
-        "wordWinner",
-        "hindiWinner"
+        "hareTortoise"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 23000,
       "script": {
         "hi": "धीरे-धीरे और लगातार चलने वाला ही जीतता है। घमंड मत करो, और कोशिश मत छोड़ो!",
         "en": "Slow and steady wins the race. Do not show off, and never stop trying!",
@@ -550,11 +146,7 @@
       },
       "audio": "eng-lkg-story-hare-tortoise-s10.mp3",
       "show": [
-        "racePlay",
-        "wordMoral1",
-        "wordMoral2",
-        "wordMoral3",
-        "hindiMoral"
+        "hareTortoise"
       ]
     }
   ]

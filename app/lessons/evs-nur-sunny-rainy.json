@@ -1,31 +1,22 @@
 {
   "id": "evs-nur-sunny-rainy",
   "template": "identify",
-  "stage": "dhoopbaarish",
-  "notes": "A sunny day and a rainy day: the weather changes round one child through one day (sheet: sun, clouds, rain, rainbow). One plain page whose colour is the weather, one low grassy stand, one child: all drawn and played by `dhoopbaarish` (app/src/builders/dhoopbaarish.js), each line at its word in each language. The sun rises; the child puts on a cap; wet clothes dry on a line; dark clouds cover the sun; drip, drop, splash; an umbrella springs open; a yellow raincoat goes on; a paper boat sails over the puddle; a frog hops into it and croaks; the rain stops and a rainbow grows over the child; and last the cap for the sun, the umbrella for the rain, and a jump. The names are written by the play. The one object, `frog`, only carries the frog's noise. Words and layout both come from tools/build/sunnyrainy.js: change them there.",
+  "stage": "barkha",
+  "music": {
+    "src": "morning.mp3",
+    "volume": 0.35
+  },
+  "notes": "One afternoon in a village lane between rice fields, without a cut, and the weather is what is played: Munia, her little brother Golu and their puppy sit in the sun while it rains far away over the hills (SUNNY DAY, RAINY DAY); the sun shines through the banana leaves (SUN); the cap goes on and shades his eyes (CAP); the wet washing steams and dries (CLOTHES); a great cloud comes and the washing is gathered in (CLOUDS); a drop on the nose, one on the leaf, a foot in the puddle (RAIN); the umbrella claps open (UMBRELLA); she turns in her raincoat (RAINCOAT); the paper boat sails (PAPER BOAT); a frog hops along the wall and calls (FROG); the rain thins and the bow grows (RAINBOW); hand in hand they jump into the puddle (SUNNY DAY, RAINY DAY). The child can make the weather by touching it, and after five of the lines a card round sets a small paper boat with a light on the water. The place is app/stages/barkha.json, the play app/src/builders/barkha.js. When each word is spoken stands in tools/build/sunnyrainy-times.json. The words said are kept from the lesson as it stands; layout and times come from tools/build/sunnyrainy.js: change them there.",
   "objects": [
     {
-      "id": "frog",
-      "build": "mendhakawaz",
+      "id": "weatherPlay",
+      "build": "barkha",
       "contact": false,
-      "castShadow": false,
-      "position": "0.6 0.75 -2",
       "sound": "frog.mp3",
-      "arrive": "pop",
-      "perform": {
-        "calls": 5.6,
-        "path": [
-          {
-            "t": 0,
-            "at": [
-              0.6,
-              0.75,
-              -2
-            ],
-            "stop": true
-          }
-        ]
-      }
+      "params": {
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"signs\":[{\"word\":\"SUNNY DAY\",\"small\":\"धूप वाला दिन\",\"at\":\"sunny\"},{\"word\":\"RAINY DAY\",\"small\":\"बारिश वाला दिन\",\"at\":\"rainy\",\"right\":true}],\"weather\":[[0,0],[7.5,0]],\"length\":7.5,\"at\":{\"sunny\":{\"en\":2.4,\"hi\":2.25,\"mr\":2.38,\"or\":3.4},\"rainy\":{\"en\":3.5,\"hi\":3.35,\"mr\":4.08,\"or\":4.45}}},{\"number\":2,\"act\":\"sun\",\"signs\":[{\"word\":\"SUN\",\"small\":\"सूरज\",\"at\":\"sun\"}],\"weather\":[[0,0],[7.5,0]],\"length\":7.5,\"at\":{\"look\":{\"en\":0.5,\"hi\":0.3,\"mr\":0.2,\"or\":0.33},\"sun\":{\"en\":1.1,\"hi\":1.05,\"mr\":1.32,\"or\":1.12},\"shining\":{\"en\":1.5,\"hi\":1.4,\"mr\":1.77,\"or\":1.6},\"sunny\":{\"en\":2.75,\"hi\":3.25,\"mr\":3.42,\"or\":3.15}}},{\"number\":3,\"act\":\"cap\",\"signs\":[{\"word\":\"CAP\",\"small\":\"टोपी\",\"at\":\"cap\"}],\"weather\":[[0,0],[7.5,0]],\"game\":{\"cards\":[1,0,2],\"right\":1,\"en\":{\"ask\":\"What do we wear in the sun?\",\"yes\":\"Yes! A cap!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"cap\",\"umbrella\",\"raincoat\",\"rain\",\"sun\",\"stars\",\"kite\",\"frog\",\"hen\",\"cat\",\"rainbow\",\"moon\",\"snow\"]},\"hi\":{\"ask\":\"धूप में हम क्या पहनते हैं?\",\"yes\":\"हाँ! टोपी!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"टोपी\",\"छाता\",\"रेनकोट\",\"बारिश\",\"सूरज\",\"तारे\",\"पतंग\",\"मेंढक\",\"मुर्गी\",\"बिल्ली\",\"इंद्रधनुष\",\"चाँद\",\"बर्फ़\"]},\"mr\":{\"ask\":\"उन्हात आपण काय घालतो?\",\"yes\":\"हो! टोपी!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"टोपी\",\"छत्री\",\"रेनकोट\",\"पाऊस\",\"सूर्य\",\"तारे\",\"पतंग\",\"बेडूक\",\"कोंबडी\",\"मांजर\",\"इंद्रधनुष्य\",\"चंद्र\",\"बर्फ\"]},\"or\":{\"ask\":\"ଖରାରେ ଆମେ କ'ଣ ପିନ୍ଧୁ?\",\"yes\":\"ହଁ! ଟୋପି!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଟୋପି\",\"ଛତା\",\"ରେନକୋଟ\",\"ବର୍ଷା\",\"ସୂର୍ଯ୍ୟ\",\"ତାରା\",\"ଗୁଡ଼ି\",\"ବେଙ୍ଗ\",\"କୁକୁଡ଼ା\",\"ବିଲେଇ\",\"ଇନ୍ଦ୍ରଧନୁ\",\"ଜହ୍ନ\",\"ବରଫ\"]}},\"yours\":{\"en\":5.6,\"hi\":5.6,\"mr\":5.6,\"or\":5.6},\"length\":17.8,\"at\":{\"sunny\":{\"en\":0.45,\"hi\":0.3,\"mr\":0.2,\"or\":0.38},\"cap\":{\"en\":2.25,\"hi\":1.6,\"mr\":1.4,\"or\":1.5}}},{\"number\":4,\"act\":\"clothes\",\"signs\":[{\"word\":\"CLOTHES\",\"small\":\"कपड़े\",\"at\":\"clothes\"}],\"weather\":[[0,0],[4.5,0.02],[7.5,0.5]],\"length\":7.5,\"at\":{\"sun\":{\"en\":0.55,\"hi\":0.23,\"mr\":0.2,\"or\":0.33},\"dries\":{\"en\":0.85,\"hi\":1.9,\"mr\":1.77,\"or\":2.2},\"wet\":{\"en\":1.4,\"hi\":1.23,\"mr\":0.78,\"or\":1.35},\"clothes\":{\"en\":1.93,\"hi\":1.55,\"mr\":1.35,\"or\":1.7}}},{\"number\":5,\"act\":\"clouds\",\"length\":21.2,\"signs\":[{\"word\":\"CLOUDS\",\"small\":\"बादल\",\"at\":\"clouds\"}],\"weather\":[[0,0.5],[\"dark\",0.84],[2.3,1],[4.2,1.2],[5.6,1.5],[8,1.7],[11,2.15]],\"game\":{\"cards\":[3,4,5],\"right\":0,\"en\":{\"ask\":\"What do dark clouds bring?\",\"yes\":\"Yes! Rain!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"cap\",\"umbrella\",\"raincoat\",\"rain\",\"sun\",\"stars\",\"kite\",\"frog\",\"hen\",\"cat\",\"rainbow\",\"moon\",\"snow\"]},\"hi\":{\"ask\":\"काले बादल क्या लाते हैं?\",\"yes\":\"हाँ! बारिश!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"टोपी\",\"छाता\",\"रेनकोट\",\"बारिश\",\"सूरज\",\"तारे\",\"पतंग\",\"मेंढक\",\"मुर्गी\",\"बिल्ली\",\"इंद्रधनुष\",\"चाँद\",\"बर्फ़\"]},\"mr\":{\"ask\":\"काळे ढग काय आणतात?\",\"yes\":\"हो! पाऊस!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"टोपी\",\"छत्री\",\"रेनकोट\",\"पाऊस\",\"सूर्य\",\"तारे\",\"पतंग\",\"बेडूक\",\"कोंबडी\",\"मांजर\",\"इंद्रधनुष्य\",\"चंद्र\",\"बर्फ\"]},\"or\":{\"ask\":\"କଳା ବାଦଲ କ'ଣ ଆଣେ?\",\"yes\":\"ହଁ! ବର୍ଷା!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଟୋପି\",\"ଛତା\",\"ରେନକୋଟ\",\"ବର୍ଷା\",\"ସୂର୍ଯ୍ୟ\",\"ତାରା\",\"ଗୁଡ଼ି\",\"ବେଙ୍ଗ\",\"କୁକୁଡ଼ା\",\"ବିଲେଇ\",\"ଇନ୍ଦ୍ରଧନୁ\",\"ଜହ୍ନ\",\"ବରଫ\"]}},\"yours\":{\"en\":9,\"hi\":9,\"mr\":9,\"or\":9},\"at\":{\"oh\":{\"en\":0.47,\"hi\":0.3,\"mr\":0.2,\"or\":0.3},\"dark\":{\"en\":1.1,\"hi\":1.2,\"mr\":0.97,\"or\":0.68},\"clouds\":{\"en\":1.43,\"hi\":1.48,\"mr\":1.3,\"or\":1},\"coming\":{\"en\":1.9,\"hi\":1.85,\"mr\":1.6,\"or\":1.5}}},{\"number\":6,\"act\":\"rain\",\"signs\":[{\"word\":\"RAIN\",\"small\":\"बारिश\",\"at\":\"rain\"}],\"weather\":[[0,2.15],[\"rain\",2.55],[\"splash\",3],[7.5,3]],\"length\":7.5,\"at\":{\"now\":{\"en\":0.42,\"hi\":0.3,\"mr\":0.2,\"or\":0.33},\"rain\":{\"en\":1.12,\"hi\":0.5,\"mr\":0.38,\"or\":0.65},\"drip\":{\"en\":1.95,\"hi\":1.9,\"mr\":2.1,\"or\":2.02},\"drop\":{\"en\":2.62,\"hi\":2.23,\"mr\":2.98,\"or\":2.5},\"splash\":{\"en\":3.33,\"hi\":2.62,\"mr\":3.83,\"or\":2.98}}},{\"number\":7,\"act\":\"umbrella\",\"signs\":[{\"word\":\"UMBRELLA\",\"small\":\"छाता\",\"at\":\"umbrella\"}],\"weather\":[[0,3],[7.5,3]],\"game\":{\"cards\":[0,6,1],\"right\":2,\"en\":{\"ask\":\"What keeps us dry?\",\"yes\":\"Yes! An umbrella!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"cap\",\"umbrella\",\"raincoat\",\"rain\",\"sun\",\"stars\",\"kite\",\"frog\",\"hen\",\"cat\",\"rainbow\",\"moon\",\"snow\"]},\"hi\":{\"ask\":\"बारिश में हम क्या खोलते हैं?\",\"yes\":\"हाँ! छाता!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"टोपी\",\"छाता\",\"रेनकोट\",\"बारिश\",\"सूरज\",\"तारे\",\"पतंग\",\"मेंढक\",\"मुर्गी\",\"बिल्ली\",\"इंद्रधनुष\",\"चाँद\",\"बर्फ़\"]},\"mr\":{\"ask\":\"पावसात आपण काय उघडतो?\",\"yes\":\"हो! छत्री!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"टोपी\",\"छत्री\",\"रेनकोट\",\"पाऊस\",\"सूर्य\",\"तारे\",\"पतंग\",\"बेडूक\",\"कोंबडी\",\"मांजर\",\"इंद्रधनुष्य\",\"चंद्र\",\"बर्फ\"]},\"or\":{\"ask\":\"ବର୍ଷାରେ ଆମେ କ'ଣ ଖୋଲୁ?\",\"yes\":\"ହଁ! ଛତା!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଟୋପି\",\"ଛତା\",\"ରେନକୋଟ\",\"ବର୍ଷା\",\"ସୂର୍ଯ୍ୟ\",\"ତାରା\",\"ଗୁଡ଼ି\",\"ବେଙ୍ଗ\",\"କୁକୁଡ଼ା\",\"ବିଲେଇ\",\"ଇନ୍ଦ୍ରଧନୁ\",\"ଜହ୍ନ\",\"ବରଫ\"]}},\"yours\":{\"en\":6.6,\"hi\":6.6,\"mr\":6.6,\"or\":6.6},\"length\":18.8,\"at\":{\"rain\":{\"en\":0.6,\"hi\":0.3,\"mr\":0.2,\"or\":0.33},\"open\":{\"en\":1.42,\"hi\":1.93,\"mr\":1.88,\"or\":1.9},\"umbrella\":{\"en\":1.95,\"hi\":1.6,\"mr\":1.38,\"or\":1.52}}},{\"number\":8,\"act\":\"raincoat\",\"signs\":[{\"word\":\"RAINCOAT\",\"small\":\"रेनकोट\",\"at\":\"raincoat\"}],\"weather\":[[0,3],[7.5,3.1]],\"length\":7.5,\"at\":{\"raincoat\":{\"en\":1.33,\"hi\":0.78,\"mr\":0.82,\"or\":0.65}}},{\"number\":9,\"act\":\"boat\",\"signs\":[{\"word\":\"PAPER BOAT\",\"small\":\"कागज़ की नाव\",\"at\":\"boat\"}],\"weather\":[[0,3.1],[3,3.4],[10,3.5]],\"length\":10,\"at\":{\"sail\":{\"en\":0.95,\"hi\":2.48,\"mr\":2.8,\"or\":2.3},\"boat\":{\"en\":1.38,\"hi\":1.7,\"mr\":1.8,\"or\":1.4},\"puddle\":{\"en\":2.4,\"hi\":0.97,\"mr\":1.25,\"or\":0.8}}},{\"number\":10,\"act\":\"frog\",\"croak\":5.6,\"signs\":[{\"word\":\"FROG\",\"small\":\"मेंढक\",\"at\":\"frog\"}],\"weather\":[[0,3.5],[10,3.6]],\"game\":{\"cards\":[8,7,9],\"right\":1,\"en\":{\"ask\":\"Who likes the rain?\",\"yes\":\"Yes! The frog!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"cap\",\"umbrella\",\"raincoat\",\"rain\",\"sun\",\"stars\",\"kite\",\"frog\",\"hen\",\"cat\",\"rainbow\",\"moon\",\"snow\"]},\"hi\":{\"ask\":\"बारिश किसे पसंद है?\",\"yes\":\"हाँ! मेंढक को!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"टोपी\",\"छाता\",\"रेनकोट\",\"बारिश\",\"सूरज\",\"तारे\",\"पतंग\",\"मेंढक\",\"मुर्गी\",\"बिल्ली\",\"इंद्रधनुष\",\"चाँद\",\"बर्फ़\"]},\"mr\":{\"ask\":\"पाऊस कोणाला आवडतो?\",\"yes\":\"हो! बेडकाला!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"टोपी\",\"छत्री\",\"रेनकोट\",\"पाऊस\",\"सूर्य\",\"तारे\",\"पतंग\",\"बेडूक\",\"कोंबडी\",\"मांजर\",\"इंद्रधनुष्य\",\"चंद्र\",\"बर्फ\"]},\"or\":{\"ask\":\"ବର୍ଷା କାହାକୁ ଭଲ ଲାଗେ?\",\"yes\":\"ହଁ! ବେଙ୍ଗକୁ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଟୋପି\",\"ଛତା\",\"ରେନକୋଟ\",\"ବର୍ଷା\",\"ସୂର୍ଯ୍ୟ\",\"ତାରା\",\"ଗୁଡ଼ି\",\"ବେଙ୍ଗ\",\"କୁକୁଡ଼ା\",\"ବିଲେଇ\",\"ଇନ୍ଦ୍ରଧନୁ\",\"ଜହ୍ନ\",\"ବରଫ\"]}},\"yours\":{\"en\":7.4,\"hi\":7.4,\"mr\":7.4,\"or\":7.4},\"length\":19.6,\"at\":{\"frog\":{\"en\":0.68,\"hi\":0.85,\"mr\":0.78,\"or\":0.95},\"hops\":{\"en\":1.07,\"hi\":1.43,\"mr\":1.23,\"or\":1.25},\"croak\":{\"en\":2.65,\"hi\":2.52,\"mr\":2.33,\"or\":2.23},\"again\":{\"en\":3.23,\"hi\":3.3,\"mr\":3.2,\"or\":2.85}}},{\"number\":11,\"act\":\"rainbow\",\"signs\":[{\"word\":\"RAINBOW\",\"small\":\"इंद्रधनुष\",\"at\":\"rainbow\"}],\"weather\":[[0,3.6],[\"stops\",4.05],[[\"sun\",0.4],4.45],[[\"rainbow\",-0.65],4.8],[[\"rainbow\",0.4],5],[9,5.1]],\"game\":{\"cards\":[10,11,12],\"right\":0,\"en\":{\"ask\":\"What comes after the rain?\",\"yes\":\"Yes! A rainbow!\",\"wrong\":\"Hmm, look once more!\",\"names\":[\"cap\",\"umbrella\",\"raincoat\",\"rain\",\"sun\",\"stars\",\"kite\",\"frog\",\"hen\",\"cat\",\"rainbow\",\"moon\",\"snow\"]},\"hi\":{\"ask\":\"बारिश के बाद क्या आता है?\",\"yes\":\"हाँ! इंद्रधनुष!\",\"wrong\":\"अरे, फिर से देखो!\",\"names\":[\"टोपी\",\"छाता\",\"रेनकोट\",\"बारिश\",\"सूरज\",\"तारे\",\"पतंग\",\"मेंढक\",\"मुर्गी\",\"बिल्ली\",\"इंद्रधनुष\",\"चाँद\",\"बर्फ़\"]},\"mr\":{\"ask\":\"पावसानंतर काय दिसते?\",\"yes\":\"हो! इंद्रधनुष्य!\",\"wrong\":\"अरे, पुन्हा बघ!\",\"names\":[\"टोपी\",\"छत्री\",\"रेनकोट\",\"पाऊस\",\"सूर्य\",\"तारे\",\"पतंग\",\"बेडूक\",\"कोंबडी\",\"मांजर\",\"इंद्रधनुष्य\",\"चंद्र\",\"बर्फ\"]},\"or\":{\"ask\":\"ବର୍ଷା ପରେ କ'ଣ ଦେଖାଯାଏ?\",\"yes\":\"ହଁ! ଇନ୍ଦ୍ରଧନୁ!\",\"wrong\":\"ଆରେ, ଆଉଥରେ ଦେଖ!\",\"names\":[\"ଟୋପି\",\"ଛତା\",\"ରେନକୋଟ\",\"ବର୍ଷା\",\"ସୂର୍ଯ୍ୟ\",\"ତାରା\",\"ଗୁଡ଼ି\",\"ବେଙ୍ଗ\",\"କୁକୁଡ଼ା\",\"ବିଲେଇ\",\"ଇନ୍ଦ୍ରଧନୁ\",\"ଜହ୍ନ\",\"ବରଫ\"]}},\"yours\":{\"en\":8,\"hi\":8,\"mr\":8,\"or\":8},\"length\":20.2,\"at\":{\"stops\":{\"en\":0.95,\"hi\":0.82,\"mr\":0.72,\"or\":0.85},\"sun\":{\"en\":1.72,\"hi\":1.65,\"mr\":1.9,\"or\":1.77},\"look\":{\"en\":2.83,\"hi\":3.1,\"mr\":3.2,\"or\":3.12},\"rainbow\":{\"en\":3.52,\"hi\":4.3,\"mr\":4.33,\"or\":4}}},{\"number\":12,\"act\":\"both\",\"signs\":[{\"word\":\"SUNNY DAY\",\"small\":\"धूप वाला दिन\",\"at\":\"sunny\"},{\"word\":\"RAINY DAY\",\"small\":\"बारिश वाला दिन\",\"at\":\"rainy\",\"right\":true}],\"weather\":[[0,5.1],[\"rainy\",5.9],[8,6]],\"length\":8,\"at\":{\"sunny\":{\"en\":0.6,\"hi\":0.2,\"mr\":0.2,\"or\":0.33},\"rainy\":{\"en\":1.72,\"hi\":1.5,\"mr\":1.52,\"or\":1.55},\"both\":{\"en\":2.98,\"hi\":3.42,\"mr\":2.88,\"or\":2.75},\"fun\":{\"en\":3.55,\"hi\":4.15,\"mr\":3.35,\"or\":3.35}}}]}"
+      },
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -38,7 +29,9 @@
         "or": "ନମସ୍କାର ପିଲାମାନେ! ଆଜି ଆମେ ଖରା ଦିନ ଓ ବର୍ଷା ଦିନ ଦେଖିବା।"
       },
       "audio": "evs-nur-sunny-rainy-s01.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
       "duration": 7500,
@@ -49,10 +42,12 @@
         "or": "ଦେଖ, ସୂର୍ଯ୍ୟ ଝଲସୁଛି। ଆଜି ଖରା ଦିନ!"
       },
       "audio": "evs-nur-sunny-rainy-s02.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
-      "duration": 7500,
+      "duration": 17800,
       "script": {
         "hi": "धूप में हम टोपी पहनते हैं।",
         "en": "On a sunny day, we wear a cap.",
@@ -60,7 +55,9 @@
         "or": "ଖରାରେ ଆମେ ଟୋପି ପିନ୍ଧୁ।"
       },
       "audio": "evs-nur-sunny-rainy-s03.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
       "duration": 7500,
@@ -71,10 +68,12 @@
         "or": "ଖରା ଆମର ଓଦା ଲୁଗା ଶୁଖାଏ।"
       },
       "audio": "evs-nur-sunny-rainy-s04.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
-      "duration": 7500,
+      "duration": 21200,
       "script": {
         "hi": "अरे! काले बादल आ रहे हैं।",
         "en": "Oh! Dark clouds are coming.",
@@ -82,7 +81,9 @@
         "or": "ଆରେ! କଳା ବାଦଲ ଆସୁଛି।"
       },
       "audio": "evs-nur-sunny-rainy-s05.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
       "duration": 7500,
@@ -93,10 +94,12 @@
         "or": "ଏବେ ବର୍ଷା ହେଉଛି। ଟପ୍, ଟପ୍, ଛପ୍!"
       },
       "audio": "evs-nur-sunny-rainy-s06.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
-      "duration": 7500,
+      "duration": 18800,
       "script": {
         "hi": "बारिश में हम छाता खोलते हैं।",
         "en": "In the rain, we open an umbrella.",
@@ -104,7 +107,9 @@
         "or": "ବର୍ଷାରେ ଆମେ ଛତା ଖୋଲୁ।"
       },
       "audio": "evs-nur-sunny-rainy-s07.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
       "duration": 7500,
@@ -115,7 +120,9 @@
         "or": "ଆମେ ରେନକୋଟ ମଧ୍ୟ ପିନ୍ଧିପାରିବା।"
       },
       "audio": "evs-nur-sunny-rainy-s08.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
       "duration": 10000,
@@ -126,10 +133,12 @@
         "or": "ଚାଲ, ପାଣିରେ କାଗଜ ଡଙ୍ଗା ଭସାଇବା!"
       },
       "audio": "evs-nur-sunny-rainy-s09.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
-      "duration": 10000,
+      "duration": 19600,
       "script": {
         "hi": "बारिश में मेंढक कूदता है। टर्र, टर्र!",
         "en": "A frog hops in the rain. Croak, croak!",
@@ -138,11 +147,11 @@
       },
       "audio": "evs-nur-sunny-rainy-s10.mp3",
       "show": [
-        "frog"
+        "weatherPlay"
       ]
     },
     {
-      "duration": 9000,
+      "duration": 20200,
       "script": {
         "hi": "बारिश रुक गई। सूरज निकल आया, और देखो, इंद्रधनुष!",
         "en": "The rain stops. The sun comes out, and look, a rainbow!",
@@ -150,7 +159,9 @@
         "or": "ବର୍ଷା ଥମିଗଲା। ସୂର୍ଯ୍ୟ ବାହାରିଲା, ଆଉ ଦେଖ, ଇନ୍ଦ୍ରଧନୁ!"
       },
       "audio": "evs-nur-sunny-rainy-s11.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     },
     {
       "duration": 8000,
@@ -161,7 +172,9 @@
         "or": "ଖରା ଦିନ ଆଉ ବର୍ଷା ଦିନ। ଦୁଇଟିରେ ମଜା!"
       },
       "audio": "evs-nur-sunny-rainy-s12.mp3",
-      "show": []
+      "show": [
+        "weatherPlay"
+      ]
     }
   ]
 }

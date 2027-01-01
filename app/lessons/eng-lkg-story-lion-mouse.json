@@ -1,499 +1,27 @@
 {
   "id": "eng-lkg-story-lion-mouse",
   "template": "identify",
-  "stage": "sherchooha",
-  "notes": "The Lion and the Mouse, acted on one plain page by two soft toy animals who stay through all thirteen steps (`sherchooha`; its score, timed to the words in each language, is app/src/builders/sherchooha-plan.js). The lion falls asleep under his tree; the mouse runs up his back, over his mane and down his nose; the lion wakes, frowns, and lays a big paw over him; the mouse begs, and a thought shows a tiny mouse helping a lion; the lion laughs and lifts his paw. The light goes down and up for \"some days later\"; a net drops from the tree (no hunter is seen); he pushes, he roars twice; the mouse hears, runs in, and bites three ropes at \"Snip, snip, snip!\"; a hole opens, the lion steps out and stretches, bows his head in thanks, and the mouse rides on his mane; they sit side by side in golden light. One word a step in one place, solid letters with the Hindi under them. Covers the sheet's \"Story: The Lion and the Mouse\" and the Hindi \"कहानी: शेर और चूहा\".",
+  "stage": "vanraj",
+  "music": {
+    "src": "story.mp3",
+    "volume": 0.35
+  },
+  "notes": "The Lion and the Mouse, one beat of the story a step, as one small film in a clearing of an Indian forest on a hot golden afternoon (app/stages/vanraj.json, app/src/builders/vanraj.js). A huge young lion greets with the tiny mouse in his mane; he stretches and falls asleep on his warm rock; the mouse runs up his tail and slides down his mane; the lion wakes, puffs up his cheeks and lays his paw round him like a cage; the mouse begs on the open paw; the lion laughs and lets him go; a net falls (no hunter is seen), he roars, the mouse hears, comes and bites three ropes through; he is free, they are friends; the last step is the moral: be kind to everyone. Each act lies on its spoken word in every language (tools/build/lion-times.json). In every step something answers a touch; in the tenth each rope a child touches is bitten through next. After the steps 2, 4, 7, 9 and 13 three picture cards ask one small thing, and each right one lights a firefly lamp in the tree. Covers the sheet's \"Story: The Lion and the Mouse\" and the Hindi \"कहानी: शेर और चूहा\". Words, layout and times come from tools/build/storylion.js: change them there.",
   "objects": [
     {
       "id": "play",
-      "build": "sherchooha",
+      "build": "vanraj",
       "contact": false,
       "params": {
-        "lion": 0.96,
-        "mouse": 1.12
+        "plan": "{\"steps\":[{\"number\":1,\"act\":\"hello\",\"word\":[\"THE LION\\nAND THE MOUSE\",\"शेर और चूहा\"],\"length\":10.37,\"at\":{\"hello\":{\"en\":0.42,\"hi\":0.3,\"mr\":0.2,\"or\":0.33},\"story\":{\"en\":1.7,\"hi\":1.73,\"mr\":2,\"or\":2.45},\"lion\":{\"en\":3.83,\"hi\":5.15,\"mr\":5.53,\"or\":6.22},\"mouse\":{\"en\":4.5,\"hi\":5.7,\"mr\":6.28,\"or\":6.85}},\"wordAt\":{\"en\":3.83,\"hi\":5.15,\"mr\":5.53,\"or\":6.22},\"clip\":{\"en\":5.77,\"hi\":6.22,\"mr\":7.08,\"or\":7.77}},{\"number\":2,\"act\":\"sleep\",\"word\":[\"SLEEP\",\"सोना\"],\"length\":18.1,\"at\":{\"hot\":{\"en\":0.6,\"hi\":0.5,\"mr\":0.5,\"or\":0.65},\"lion\":{\"en\":2.2,\"hi\":2.85,\"mr\":3.62,\"or\":4.3},\"tree\":{\"en\":3.8,\"hi\":3.2,\"mr\":4.1,\"or\":5.03},\"sleep\":{\"en\":2.92,\"hi\":4.2,\"mr\":5.17,\"or\":5.5}},\"yours\":{\"en\":5.82,\"hi\":6.4,\"mr\":7.37,\"or\":7.7},\"game\":{\"right\":1,\"cards\":[1,0,2],\"en\":{\"ask\":\"Who is sleeping?\",\"yes\":\"Yes! The lion!\",\"wrong\":\"Look again!\",\"names\":[\"mouse\",\"lion\",\"deer\"]},\"hi\":{\"ask\":\"कौन सो रहा है?\",\"yes\":\"हाँ! शेर!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चूहा\",\"शेर\",\"हिरन\"]},\"mr\":{\"ask\":\"कोण झोपलंय?\",\"yes\":\"हो! सिंह!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"उंदीर\",\"सिंह\",\"हरीण\"]},\"or\":{\"ask\":\"କିଏ ଶୋଇଛି?\",\"yes\":\"ହଁ! ସିଂହ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ମୂଷା\",\"ସିଂହ\",\"ହରିଣ\"]}},\"wordAt\":{\"en\":2.92,\"hi\":4.2,\"mr\":5.17,\"or\":5.5},\"clip\":{\"en\":5.47,\"hi\":5.11,\"mr\":6.68,\"or\":6.51}},{\"number\":3,\"act\":\"play\",\"word\":[\"UP!\",\"ऊपर!\"],\"length\":13.39,\"at\":{\"mouse\":{\"en\":0.75,\"hi\":0.85,\"mr\":0.7,\"or\":1.2},\"out\":{\"en\":1.32,\"hi\":1.5,\"mr\":1.62,\"or\":2.2},\"run\":{\"en\":2.85,\"hi\":2.2,\"mr\":3.38,\"or\":3.42},\"up\":{\"en\":3.15,\"hi\":2.7,\"mr\":3.95,\"or\":4.1},\"down\":{\"en\":3.95,\"hi\":3.6,\"mr\":5.1,\"or\":4.7},\"over\":{\"en\":4.67,\"hi\":3.8,\"mr\":5.95,\"or\":5.78}},\"wordAt\":{\"en\":3.15,\"hi\":2.7,\"mr\":3.95,\"or\":4.1},\"clip\":{\"en\":6.42,\"hi\":4.99,\"mr\":6.79,\"or\":6.99}},{\"number\":4,\"act\":\"angry\",\"word\":[\"ANGRY\",\"गुस्सा\"],\"length\":19.05,\"at\":{\"woke\":{\"en\":0.75,\"hi\":0.5,\"mr\":0.6,\"or\":0.7},\"angry\":{\"en\":2.15,\"hi\":1.9,\"mr\":2.35,\"or\":2.4},\"paw\":{\"en\":4.9,\"hi\":3.88,\"mr\":4.58,\"or\":4.55},\"caught\":{\"en\":3.2,\"hi\":5.9,\"mr\":6.45,\"or\":6.1}},\"yours\":{\"en\":6.26,\"hi\":8.1,\"mr\":8.65,\"or\":8.3},\"game\":{\"right\":2,\"cards\":[4,5,3],\"en\":{\"ask\":\"How does the lion feel?\",\"yes\":\"Yes! He is angry!\",\"wrong\":\"Look again!\",\"names\":[\"happy\",\"sleepy\",\"angry\"]},\"hi\":{\"ask\":\"शेर को कैसा लग रहा है?\",\"yes\":\"हाँ! उसे गुस्सा आया!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"खुश\",\"नींद\",\"गुस्सा\"]},\"mr\":{\"ask\":\"सिंहाला कसं वाटतंय?\",\"yes\":\"हो! त्याला राग आला!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"आनंदी\",\"झोप\",\"राग\"]},\"or\":{\"ask\":\"ସିଂହକୁ କେମିତି ଲାଗୁଛି?\",\"yes\":\"ହଁ! ସେ ରାଗିଛି!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଖୁସି\",\"ନିଦ\",\"ରାଗ\"]}},\"wordAt\":{\"en\":2.15,\"hi\":1.9,\"mr\":2.35,\"or\":2.4},\"clip\":{\"en\":5.91,\"hi\":6.82,\"mr\":7.54,\"or\":7.41}},{\"number\":5,\"act\":\"please\",\"word\":[\"PLEASE\",\"कृपया\"],\"length\":9.43,\"at\":{\"please\":{\"en\":0.47,\"hi\":1.27,\"mr\":1.68,\"or\":1.43},\"pleaseEnd\":{\"en\":1.4,\"hi\":2.3,\"mr\":2.75,\"or\":3.1},\"one\":{\"en\":2.85,\"hi\":2.88,\"mr\":3.38,\"or\":3.6},\"help\":{\"en\":3.7,\"hi\":3.98,\"mr\":4.45,\"or\":4.62},\"end\":{\"en\":4.25,\"hi\":4.5,\"mr\":5.6,\"or\":5.85}},\"wordAt\":{\"en\":0.47,\"hi\":1.27,\"mr\":1.68,\"or\":1.43},\"clip\":{\"en\":4.82,\"hi\":4.82,\"mr\":5.86,\"or\":6.23}},{\"number\":6,\"act\":\"laugh\",\"word\":[\"GO\",\"जाओ\"],\"length\":13.31,\"at\":{\"laughed\":{\"en\":0.95,\"hi\":0.5,\"mr\":0.55,\"or\":0.8},\"how\":{\"en\":1.9,\"hi\":1.45,\"mr\":1.52,\"or\":1.85},\"howEnd\":{\"en\":3.2,\"hi\":4.05,\"mr\":4.05,\"or\":4.85},\"but\":{\"en\":3.73,\"hi\":4.6,\"mr\":4.78,\"or\":5.6},\"go\":{\"en\":4.72,\"hi\":5.55,\"mr\":6.4,\"or\":6.67}},\"wordAt\":{\"en\":4.72,\"hi\":5.55,\"mr\":6.4,\"or\":6.67},\"clip\":{\"en\":5.71,\"hi\":6.76,\"mr\":7.32,\"or\":7.91}},{\"number\":7,\"act\":\"net\",\"word\":[\"NET\",\"जाल\"],\"length\":19.28,\"at\":{\"net\":{\"en\":2.35,\"hi\":2.1,\"mr\":3.1,\"or\":3.1},\"caught\":{\"en\":3.95,\"hi\":4,\"mr\":5,\"or\":4.6},\"cannot\":{\"en\":5.1,\"hi\":5.35,\"mr\":6.7,\"or\":6.15}},\"yours\":{\"en\":7.2,\"hi\":7.47,\"mr\":8.88,\"or\":8.42},\"game\":{\"right\":0,\"cards\":[6,8,7],\"en\":{\"ask\":\"What fell on the lion?\",\"yes\":\"Yes! A net!\",\"wrong\":\"Look again!\",\"names\":[\"net\",\"rain\",\"leaf\"]},\"hi\":{\"ask\":\"शेर पर क्या गिरा?\",\"yes\":\"हाँ! जाल!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"जाल\",\"बारिश\",\"पत्ता\"]},\"mr\":{\"ask\":\"सिंहावर काय पडलं?\",\"yes\":\"हो! जाळं!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"जाळं\",\"पाऊस\",\"पान\"]},\"or\":{\"ask\":\"ସିଂହ ଉପରେ କ'ଣ ପଡ଼ିଲା?\",\"yes\":\"ହଁ! ଜାଲ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଜାଲ\",\"ବର୍ଷା\",\"ପତ୍ର\"]}},\"wordAt\":{\"en\":2.35,\"hi\":2.1,\"mr\":3.1,\"or\":3.1},\"clip\":{\"en\":6.85,\"hi\":7.12,\"mr\":8.53,\"or\":8.07}},{\"number\":8,\"act\":\"roar\",\"word\":[\"ROAR\",\"दहाड़\"],\"length\":9.02,\"at\":{\"roar1\":{\"en\":0.75,\"hi\":1.55,\"mr\":1.3,\"or\":2},\"roar2\":{\"en\":1.75,\"hi\":2.75,\"mr\":2.6,\"or\":3.6}},\"wordAt\":{\"en\":0.75,\"hi\":1.55,\"mr\":1.3,\"or\":2},\"clip\":{\"en\":3.46,\"hi\":3.81,\"mr\":4.4,\"or\":5.62}},{\"number\":9,\"act\":\"help\",\"word\":[\"HELP\",\"मदद\"],\"length\":20.2,\"at\":{\"heard\":{\"en\":0.8,\"hi\":2.6,\"mr\":0.9,\"or\":1.3},\"ran\":{\"en\":2,\"hi\":4.2,\"mr\":3,\"or\":3.05},\"there\":{\"en\":3.3,\"hi\":5.7,\"mr\":4.5,\"or\":4.8},\"help\":{\"en\":4,\"hi\":7.2,\"mr\":6.3,\"or\":6.5}},\"yours\":{\"en\":6.52,\"hi\":9.8,\"mr\":9.23,\"or\":9.52},\"game\":{\"right\":2,\"cards\":[9,2,1],\"en\":{\"ask\":\"Who comes to help?\",\"yes\":\"Yes! The little mouse!\",\"wrong\":\"Look again!\",\"names\":[\"bird\",\"deer\",\"mouse\"]},\"hi\":{\"ask\":\"मदद करने कौन आया?\",\"yes\":\"हाँ! छोटा चूहा!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"चिड़िया\",\"हिरन\",\"चूहा\"]},\"mr\":{\"ask\":\"मदतीला कोण आलं?\",\"yes\":\"हो! छोटा उंदीर!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"पक्षी\",\"हरीण\",\"उंदीर\"]},\"or\":{\"ask\":\"ସାହାଯ୍ୟ କରିବାକୁ କିଏ ଆସିଲା?\",\"yes\":\"ହଁ! ଛୋଟ ମୂଷା!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ଚଢ଼େଇ\",\"ହରିଣ\",\"ମୂଷା\"]}},\"wordAt\":{\"en\":4,\"hi\":7.2,\"mr\":6.3,\"or\":6.5},\"clip\":{\"en\":5.42,\"hi\":8.7,\"mr\":8.13,\"or\":8.42}},{\"number\":10,\"act\":\"snip\",\"word\":[\"SNIP!\",\"कट!\"],\"length\":11.84,\"at\":{\"teeth\":{\"en\":1,\"hi\":1.4,\"mr\":1.6,\"or\":1},\"snip1\":{\"en\":2.95,\"hi\":3.66,\"mr\":4.76,\"or\":4.05},\"snip2\":{\"en\":3.6,\"hi\":4.12,\"mr\":5.38,\"or\":4.48},\"snip3\":{\"en\":4.22,\"hi\":4.66,\"mr\":6.3,\"or\":4.86},\"hole\":{\"en\":4.9,\"hi\":5.55,\"mr\":7.05,\"or\":5.9}},\"wordAt\":{\"en\":2.95,\"hi\":3.66,\"mr\":4.76,\"or\":4.05},\"clip\":{\"en\":6.59,\"hi\":7.49,\"mr\":9.24,\"or\":8.33}},{\"number\":11,\"act\":\"free\",\"word\":[\"FREE\",\"आज़ाद\"],\"length\":8.71,\"at\":{\"out\":{\"en\":0.7,\"hi\":0.8,\"mr\":0.7,\"or\":0.7},\"free\":{\"en\":2.35,\"hi\":2.65,\"mr\":2.55,\"or\":3}},\"wordAt\":{\"en\":2.35,\"hi\":2.65,\"mr\":2.55,\"or\":3},\"clip\":{\"en\":3.82,\"hi\":3.95,\"mr\":3.69,\"or\":5.11}},{\"number\":12,\"act\":\"friends\",\"word\":[\"THANK YOU\",\"धन्यवाद\"],\"length\":12.74,\"at\":{\"thank\":{\"en\":0.3,\"hi\":1.35,\"mr\":1.8,\"or\":1.8},\"day\":{\"en\":2.8,\"hi\":3.35,\"mr\":4.6,\"or\":4.1},\"friends\":{\"en\":3.95,\"hi\":4.3,\"mr\":5.9,\"or\":5.5}},\"wordAt\":{\"en\":0.3,\"hi\":1.35,\"mr\":1.8,\"or\":1.8},\"clip\":{\"en\":5.57,\"hi\":5.66,\"mr\":7.74,\"or\":7.66}},{\"number\":13,\"act\":\"kind\",\"word\":[\"BE KIND\",\"दया करो\"],\"length\":19.77,\"at\":{\"kind\":{\"en\":0.35,\"hi\":0.45,\"mr\":0.3,\"or\":0.4},\"small\":{\"en\":1.75,\"hi\":1.8,\"mr\":2.85,\"or\":2.7},\"wasted\":{\"en\":3.8,\"hi\":5,\"mr\":6.15,\"or\":5.95}},\"yours\":{\"en\":6.47,\"hi\":7.87,\"mr\":9.37,\"or\":9.04},\"game\":{\"right\":1,\"cards\":[11,10,12],\"en\":{\"ask\":\"Who can help a friend?\",\"yes\":\"Yes! Everyone!\",\"wrong\":\"Look again!\",\"names\":[\"big ones\",\"everyone\",\"nobody\"]},\"hi\":{\"ask\":\"दोस्त की मदद कौन कर सकता है?\",\"yes\":\"हाँ! हम सब!\",\"wrong\":\"फिर से देखो!\",\"names\":[\"सिर्फ़ बड़े\",\"सब\",\"कोई नहीं\"]},\"mr\":{\"ask\":\"मित्राला कोण मदत करू शकतं?\",\"yes\":\"हो! आपण सगळे!\",\"wrong\":\"पुन्हा बघ!\",\"names\":[\"फक्त मोठे\",\"सगळे\",\"कोणी नाही\"]},\"or\":{\"ask\":\"ସାଙ୍ଗକୁ କିଏ ସାହାଯ୍ୟ କରିପାରିବ?\",\"yes\":\"ହଁ! ଆମେ ସମସ୍ତେ!\",\"wrong\":\"ପୁଣି ଦେଖ!\",\"names\":[\"ବଡ଼ମାନେ\",\"ସମସ୍ତେ\",\"କେହି ନୁହେଁ\"]}},\"wordAt\":{\"en\":0.35,\"hi\":0.45,\"mr\":0.3,\"or\":0.4},\"clip\":{\"en\":6.12,\"hi\":7.52,\"mr\":9.02,\"or\":8.69}}]}"
       },
-      "position": "0.13 0.55 -2.35",
+      "position": "0 0 0",
       "sound": "bigroar.mp3"
-    },
-    {
-      "id": "wordTitle1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LION",
-        "height": 0.16,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "1.297 2.84 -2.85"
-    },
-    {
-      "id": "wordTitle2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "AND",
-        "height": 0.16,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "1.932 2.84 -2.85"
-    },
-    {
-      "id": "wordTitle3",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MOUSE",
-        "height": 0.16,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.714 2.84 -2.85"
-    },
-    {
-      "id": "hindiTitle",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "शेर और चूहा",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordSleep",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "SLEEP",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiSleep",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "सोना",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordMouse",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "MOUSE",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiMouse",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "चूहा",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordAngry",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ANGRY",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiAngry",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "गुस्सा",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordPlease",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "PLEASE",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiPlease",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कृपया",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordLetGo1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "LET",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "1.658 2.84 -2.85"
-    },
-    {
-      "id": "wordLetGo2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "GO",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.545 2.84 -2.85"
-    },
-    {
-      "id": "hindiLetGo",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "छोड़ दिया",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordNet",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "NET",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiNet",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "जाल",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordRoar",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "ROAR",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiRoar",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दहाड़",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordHelp",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "HELP",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiHelp",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "मदद",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordBite",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BITE",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiBite",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "कुतरना",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordFree",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FREE",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiFree",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "आज़ाद",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordFriends",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "FRIENDS",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.08 2.84 -2.85"
-    },
-    {
-      "id": "hindiFriends",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दोस्त",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
-    },
-    {
-      "id": "wordMoral1",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "BE",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "1.406 2.84 -2.85"
-    },
-    {
-      "id": "wordMoral2",
-      "build": "letter3d",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "KIND",
-        "height": 0.31,
-        "depth": 0.03,
-        "drop": 0,
-        "color": "#2c4f86",
-        "float": false,
-        "shadow": false,
-        "spacing": 0.1,
-        "halo": 0
-      },
-      "position": "2.439 2.84 -2.85"
-    },
-    {
-      "id": "hindiMoral",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "params": {
-        "char": "दयालु बनो",
-        "height": 0.4,
-        "bare": true,
-        "ink": "#2c4f86"
-      },
-      "position": "2.08 2.42 -2.85"
     }
   ],
   "steps": [
     {
-      "duration": 9000,
+      "duration": 10370,
       "script": {
         "hi": "नमस्ते बच्चो! आओ, एक कहानी सुनें। इसका नाम है शेर और चूहा।",
         "en": "Hello kids! Let us hear a story. It is called The Lion and the Mouse.",
@@ -502,15 +30,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s01.mp3",
       "show": [
-        "wordTitle1",
-        "wordTitle2",
-        "wordTitle3",
-        "hindiTitle",
         "play"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 18100,
       "script": {
         "hi": "एक गर्म दोपहर, जंगल में एक बड़ा शेर पेड़ के नीचे सो रहा था।",
         "en": "One hot afternoon, a big lion was sleeping under a tree in the jungle.",
@@ -519,13 +43,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s02.mp3",
       "show": [
-        "wordSleep",
-        "hindiSleep",
         "play"
       ]
     },
     {
-      "duration": 9500,
+      "duration": 13390,
       "script": {
         "hi": "एक छोटा चूहा खेलने निकला। वह शेर के ऊपर इधर-उधर दौड़ने लगा!",
         "en": "A little mouse came out to play. He ran up and down, right over the lion!",
@@ -534,13 +56,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s03.mp3",
       "show": [
-        "wordMouse",
-        "hindiMouse",
         "play"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 19050,
       "script": {
         "hi": "शेर जाग गया। उसे गुस्सा आया! उसने अपने बड़े पंजे से छोटे चूहे को पकड़ लिया।",
         "en": "The lion woke up. He was angry! He caught the little mouse with his big paw.",
@@ -549,13 +69,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s04.mp3",
       "show": [
-        "wordAngry",
-        "hindiAngry",
         "play"
       ]
     },
     {
-      "duration": 8500,
+      "duration": 9430,
       "script": {
         "hi": "चूहा बोला, \"कृपया मुझे छोड़ दो। एक दिन मैं तुम्हारी मदद करूँगा।\"",
         "en": "\"Please let me go,\" said the mouse. \"One day, I will help you.\"",
@@ -564,13 +82,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s05.mp3",
       "show": [
-        "wordPlease",
-        "hindiPlease",
         "play"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 13310,
       "script": {
         "hi": "शेर हँसा। \"एक छोटा चूहा मेरी क्या मदद करेगा?\" पर उसने चूहे को छोड़ दिया।",
         "en": "The lion laughed. \"How can a little mouse help me?\" But he let the mouse go.",
@@ -579,14 +95,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s06.mp3",
       "show": [
-        "wordLetGo1",
-        "wordLetGo2",
-        "hindiLetGo",
         "play"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 19280,
       "script": {
         "hi": "कुछ दिन बाद, शेर पर शिकारी का जाल गिरा। शेर फँस गया! वह बाहर नहीं निकल पाया।",
         "en": "Some days later, a hunter's net fell on the lion. He was caught! He could not get out.",
@@ -595,13 +108,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s07.mp3",
       "show": [
-        "wordNet",
-        "hindiNet",
         "play"
       ]
     },
     {
-      "duration": 7500,
+      "duration": 9020,
       "script": {
         "hi": "शेर मदद के लिए ज़ोर-ज़ोर से दहाड़ने लगा।",
         "en": "The lion roared and roared for help.",
@@ -610,13 +121,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s08.mp3",
       "show": [
-        "wordRoar",
-        "hindiRoar",
         "play"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 20200,
       "script": {
         "hi": "छोटे चूहे ने उसकी आवाज़ सुनी। वह दौड़कर शेर के पास आया और बोला, \"मैं तुम्हारी मदद करूँगा!\"",
         "en": "The little mouse heard him. He ran to the lion and said, \"I will help you!\"",
@@ -625,13 +134,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s09.mp3",
       "show": [
-        "wordHelp",
-        "hindiHelp",
         "play"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 11840,
       "script": {
         "hi": "उसने अपने तेज़ दाँतों से रस्सियाँ कुतर दीं। कट, कट, कट! उसने एक बड़ा छेद बना दिया।",
         "en": "He bit the ropes with his sharp teeth. Snip, snip, snip! He made a big hole.",
@@ -640,13 +147,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s10.mp3",
       "show": [
-        "wordBite",
-        "hindiBite",
         "play"
       ]
     },
     {
-      "duration": 8000,
+      "duration": 8710,
       "script": {
         "hi": "शेर जाल से बाहर आ गया। वह आज़ाद हो गया!",
         "en": "The lion came out of the net. He was free!",
@@ -655,13 +160,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s11.mp3",
       "show": [
-        "wordFree",
-        "hindiFree",
         "play"
       ]
     },
     {
-      "duration": 10000,
+      "duration": 12740,
       "script": {
         "hi": "शेर बोला, \"धन्यवाद, छोटे दोस्त!\" उस दिन से वे अच्छे दोस्त बन गए।",
         "en": "\"Thank you, little friend!\" said the lion. From that day, they were good friends.",
@@ -670,13 +173,11 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s12.mp3",
       "show": [
-        "wordFriends",
-        "hindiFriends",
         "play"
       ]
     },
     {
-      "duration": 10500,
+      "duration": 19770,
       "script": {
         "hi": "सब पर दया करो। कोई भी मदद करने के लिए छोटा नहीं होता। भलाई कभी बेकार नहीं जाती।",
         "en": "Be kind to everyone. No one is too small to help. A kindness is never wasted.",
@@ -685,9 +186,6 @@
       },
       "audio": "eng-lkg-story-lion-mouse-s13.mp3",
       "show": [
-        "wordMoral1",
-        "wordMoral2",
-        "hindiMoral",
         "play"
       ]
     }

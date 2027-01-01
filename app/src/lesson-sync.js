@@ -31,6 +31,17 @@ const SOUND_LEAD_MS = 2500;
  * leave the lesson silent.
  */
 const ARRIVAL_TIMEOUT_MS = 15000;
+
+/**
+ * The longest a lesson may stay in the dark to get ready (see `#getReady`).
+ *
+ * A courtesy must never be able to stop the thing it was decorating: a page
+ * that is not being drawn, or a file that never comes, and the step begins all
+ * the same. Usually it takes about one second. The teacher's clock is already
+ * running for the step, so this time comes off the quiet end of it; before,
+ * the voice came just as late, because it had to wait for the first picture.
+ */
+const READY_LIMIT_MS = 5000;
 import { loadLesson } from './core/lesson-loader.js';
 import { takeSeat } from './core/headset-seat.js';
 import { getTemplate } from './templates/index.js';
@@ -82,6 +93,7 @@ export class LessonSync {
   /** Whether the last sound was an animal's own call, which stops with its step. */
   #calling = false;
   #loaded = null; // { lesson, stage } currently built
+  #readying = null; // the one in `#loaded` that is still getting ready in the dark, if it asked to
   #skyColour = null; // remembered so blackout can be undone
 
   /**
@@ -203,6 +215,27 @@ export class LessonSync {
       fade?.to(1);
 
       await this.#buildLesson(message.lesson);
+
+      // Only a lesson that asks for it. Every other one gets null here, and
+      // goes straight on to its step.
+      const ready = this.#getReady();
+      if (ready) {
+        const mine = this.#loaded;
+        this.#readying = mine;
+        await ready;
+        if (this.#readying === mine) this.#readying = null;
+        // Stopped, or sent to another land, while it was dark. The other land
+        // has a fade of its own; with no land at all, let the light back.
+        if (this.#loaded !== mine || this.#session.lesson !== mine.lesson.id) {
+          if (this.#session.lesson === null) fade?.to(0);
+          return;
+        }
+        this.#applyStep();
+        // Everything is there and has been drawn: no beat in the dark.
+        fade?.to(0);
+        return;
+      }
+
       this.#applyStep();
 
       // A beat in the dark. `#buildLesson` returns when the lesson is placed,
@@ -213,7 +246,42 @@ export class LessonSync {
       return;
     }
 
+    // The class moved on while this lesson was getting ready: it begins, in a
+    // moment, at the step the class is on by then.
+    if (this.#readying && this.#readying === this.#loaded) return;
+
     this.#applyStep();
+  }
+
+  /**
+   * A lesson may ask for a moment to get ready in the dark, before its step
+   * begins (builders/get-ready.js): its component has a method `getReady`.
+   * Nothing else about the step changes: its number, its `at` and the order of
+   * messages are the same, it only begins when the picture can move.
+   *
+   * @returns {Promise<void> | null} null when nobody asks, and then nothing waits
+   */
+  #getReady() {
+    const { stage } = this.#elements;
+    const asks = (name) => typeof window.AFRAME?.components[name]?.Component.prototype.getReady === 'function';
+    const built = [...(this.#loaded?.stage.props ?? []), ...(this.#loaded?.lesson.objects ?? [])].map((thing) => thing.build);
+    const names = [...new Set(built)].filter((name) => name && asks(name));
+    if (!names.length) return null;
+
+    const index = this.#session.step;
+    stage.emit('lesson-wait', { index, at: this.#beginsAt(index) }, false);
+
+    const all = names.flatMap((name) => [...stage.querySelectorAll(`[${name}]`)].map(async (el) => {
+      if (!el.hasLoaded) await new Promise((resolve) => el.addEventListener('loaded', resolve, { once: true }));
+      await el.components[name]?.getReady({ lang: this.#session.lang });
+    }));
+    const done = Promise.all(all).catch((error) => console.error('[lesson-sync] getting ready:', error));
+    return Promise.race([done, new Promise((resolve) => setTimeout(resolve, READY_LIMIT_MS))]);
+  }
+
+  /** How far into the lesson a step begins, in seconds, were every step before it to run its full time. */
+  #beginsAt(stepIndex) {
+    return this.#loaded.lesson.steps.slice(0, stepIndex).reduce((sum, s) => sum + (s.duration ?? 0), 0) / 1000;
   }
 
   /** Take the lesson away and go quiet, so the same one can be built again. */
@@ -229,6 +297,8 @@ export class LessonSync {
     if (this.#template) this.#template.teardown(stage);
     this.#template = null;
     this.#loaded = null;
+    if (this.#readying) stage?.emit('lesson-wait', { over: true }, false);
+    this.#readying = null;
     // A lesson that walked the child through its land leaves the land slid
     // away from the middle. Put it back: what is shown next (the menu of
     // lands, another lesson) is laid out round the middle.
@@ -593,7 +663,7 @@ export class LessonSync {
     // every headset is told the step at the same moment. `at` is how far into
     // the lesson this step begins, in seconds, were every step to run its
     // full time.
-    const at = this.#loaded.lesson.steps.slice(0, stepIndex).reduce((sum, s) => sum + (s.duration ?? 0), 0) / 1000;
+    const at = this.#beginsAt(stepIndex);
     stage.emit('lesson-step', { index: stepIndex, at }, false);
 
     // A step may be somewhere else in the land. The child is walked there

@@ -1,126 +1,21 @@
 {
   "id": "math-ukg-measurement",
   "template": "identify",
-  "stage": "naapmanch",
-  "notes": "Measurement as a small play on a plain page (app/stages/naapmanch.json): measuring is something a child DOES, so one built girl does all of it on one low stand, and each number counted is one thing seen. The three questions come in small (plank and ruler, balance, jug and cup); her spread hand goes five times along the front of a table that is exactly five spans long; she walks heel to toe along a mat of exactly six feet; her mother's hand needs three spans where hers needs five, so a ruler is laid along a plank that it fits end to end; a melon sinks one pan of a balance and a feather rides up on the other; four apples, side by side in one row, bring the beam level; standing beside it, she fills a clear jug with four cups, mark by mark; and the three questions are lit again, one by one. The plank and ruler are drawn larger than a metre, as everything here is drawn larger than life, so that they can be read. The English names and all the numbers are drawn by the play, because they come at a different second in each language (`CUES` in app/src/builders/naapkhel.js, read off the pauses in the clips); the Hindi words are objects here. The words are what the lesson has always said, so the clips are the old ones. Covers the sheet's UKG Maths \"Measurement\". Words and layout come from tools/build/measurement.js: change them there.",
+  "stage": "paimana",
+  "music": {
+    "src": "play.mp3",
+    "volume": 0.35
+  },
+  "notes": "A corner of a village market in the morning (app/stages/paimana.json, app/src/builders/paimana.js). A girl and her grandfather, the carpenter, measure what is there, and everything is true: five spans of her hand fill the table from edge to edge and a print of light stays of each, three of his fill the same table; six of her feet, heel to toe, fill the mat; the ruler lies on the plank from 0 to 100; a small round watermelon pulls one pan of a brass balance down, a feather leaves the other up, and four apples bring the beam level; four cups of water fill a glass jug mark by mark. The film calls it a melon in English and a watermelon in the other three languages: it is a small watermelon. After steps 4 to 7 a short question is written, never spoken, with pictures of the lesson's own things. The words are what the lesson has always said, so the clips are the old ones. Covers the sheet's UKG Maths \"Measurement\". Words, questions and layout come from tools/build/measurement.js, times from tools/build/measurement-times.json: change them there.",
   "objects": [
     {
-      "id": "naapPlay",
-      "build": "naapkhel",
+      "id": "paimanaPlay",
+      "build": "paimana",
       "contact": false,
-      "position": "0 0 0",
       "params": {
-        "acts": "hello span steps ruler balance weigh cups bye",
-        "names": "MEASURE|SPAN|STEPS|RULER|BALANCE|WEIGH|CUPS|MEASURE",
-        "sign": "-1.3 2.5 -2.35",
-        "letters": 0.19,
-        "over": "steps 0.35 0.3"
-      }
-    },
-    {
-      "id": "hindiHello",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "नापना",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
+        "plan": "{\"eye\":1.2,\"words\":[[\"whello\",\"MEASURE\",false],[\"vhello\",\"नापना\",true],[\"wspan\",\"SPAN\",false],[\"vspan\",\"बित्ता\",true],[\"wsteps\",\"STEPS\",false],[\"vsteps\",\"कदम\",true],[\"wruler\",\"RULER\",false],[\"vruler\",\"स्केल\",true],[\"wbalance\",\"BALANCE\",false],[\"vbalance\",\"तराज़ू\",true],[\"wweigh\",\"WEIGH\",false],[\"vweigh\",\"तौलना\",true],[\"wcups\",\"CUPS\",false],[\"vcups\",\"कप\",true],[\"n1\",\"1\",false],[\"n2\",\"2\",false],[\"n3\",\"3\",false],[\"n4\",\"4\",false],[\"n5\",\"5\",false],[\"n6\",\"6\",false]],\"steps\":[{\"act\":\"hello\",\"word\":\"hello\",\"at\":{\"en\":[3.75,4.98,6.16],\"hi\":[3.74,5.52,7.01],\"mr\":[4.19,5.75,7.03],\"or\":[4.39,6.11,7.62]},\"long\":10.5,\"length\":10.5},{\"act\":\"span\",\"word\":\"span\",\"at\":{\"en\":[2.45,3.87,4.43,4.92,5.2,5.64,7.1],\"hi\":[2.96,5.03,5.42,5.64,5.88,6.45,7.07],\"mr\":[2.95,4.83,5.1,5.85,6.42,6.88,7.98],\"or\":[3.54,5.63,6.57,7.13,7.49,7.85,9.6]},\"long\":13,\"length\":13},{\"act\":\"steps\",\"word\":\"steps\",\"at\":{\"en\":[1,2.92,3.44,4.1,4.42,4.9,5.28,6.3],\"hi\":[1.2,2.92,3.23,3.48,3.72,4.23,4.5,5.4],\"mr\":[1.2,3.43,4.09,4.5,4.78,5.12,5.88,6.6],\"or\":[1.45,4.29,4.8,5.02,5.22,5.56,5.97,7.1]},\"long\":10.5,\"length\":10.5},{\"act\":\"ruler\",\"word\":\"ruler\",\"at\":{\"en\":[0.45,3.94,5.95],\"hi\":[0.45,3.49,7.19],\"mr\":[0.45,3.39,7.41],\"or\":[0.45,4.7,8.07]},\"long\":12,\"length\":21.5,\"rounds\":[{\"ask\":{\"en\":\"What is always the same?\",\"hi\":\"हमेशा एक जैसा क्या है?\",\"mr\":\"नेहमी सारखे काय असते?\",\"or\":\"ସବୁବେଳେ ସମାନ କ'ଣ?\"},\"cards\":[{\"pic\":\"hand\"},{\"pic\":\"ruler\"},{\"pic\":\"foot\"}],\"right\":1}]},{\"act\":\"balance\",\"word\":\"balance\",\"at\":{\"en\":[2.06,4.4,5.43,7.7],\"hi\":[1.67,5.25,7.2,9.7],\"mr\":[1.94,4.8,6.32,8.7],\"or\":[1.97,4.95,6.02,8.4]},\"long\":12,\"length\":28.5,\"rounds\":[{\"ask\":{\"en\":\"Which is heavy?\",\"hi\":\"भारी क्या है?\",\"mr\":\"जड काय आहे?\",\"or\":\"କେଉଁଟି ଓଜନିଆ?\"},\"cards\":[{\"pic\":\"melon\"},{\"pic\":\"feather\"}],\"right\":0},{\"ask\":{\"en\":\"Which is light?\",\"hi\":\"हल्का क्या है?\",\"mr\":\"हलके काय आहे?\",\"or\":\"କେଉଁଟି ହାଲୁକା?\"},\"cards\":[{\"pic\":\"apple\"},{\"pic\":\"feather\"},{\"pic\":\"melon\"}],\"right\":1}]},{\"act\":\"weigh\",\"word\":\"weigh\",\"at\":{\"en\":[3.14,4.16,4.91,5.22,6.95,7.86],\"hi\":[2.78,3.3,3.55,3.76,5.2,6.48],\"mr\":[2.93,3.25,3.69,4,5.35,6.88],\"or\":[5,5.42,6.22,6.72,8.8,9.88]},\"long\":15.5,\"length\":25,\"rounds\":[{\"ask\":{\"en\":\"How many apples?\",\"hi\":\"कितने सेब?\",\"mr\":\"किती सफरचंदे?\",\"or\":\"କେତୋଟି ସେଓ?\"},\"cards\":[{\"n\":3},{\"n\":4},{\"n\":5}],\"right\":1}]},{\"act\":\"cups\",\"word\":\"cups\",\"at\":{\"en\":[2.85,4.55,5.27,5.89,6.15,7.5],\"hi\":[2.03,4.08,4.34,4.87,5.12,6.1],\"mr\":[2.62,4.62,4.93,5.65,6.02,6.95],\"or\":[2.59,5.07,5.5,6.2,6.58,7.8]},\"long\":14.5,\"length\":24,\"rounds\":[{\"ask\":{\"en\":\"How many cups?\",\"hi\":\"कितने कप?\",\"mr\":\"किती कप?\",\"or\":\"କେତେ କପ?\"},\"cards\":[{\"n\":4},{\"n\":2},{\"n\":5}],\"right\":0}]},{\"act\":\"bye\",\"word\":\"hello\",\"at\":{\"en\":[0.55,0.98,1.86,3.6,5.87,7.57],\"hi\":[0.31,1.12,1.62,4.14,7.34,10.29],\"mr\":[0.2,0.89,1.65,3.67,5.83,8.17],\"or\":[0.32,1.29,2.06,4.95,7.64,9.81]},\"long\":13,\"length\":13}]}"
       },
-      "position": "-1.3 1.985 -2.35"
-    },
-    {
-      "id": "hindiSpan",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "बित्ता",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
-      },
-      "position": "-1.3 1.985 -2.35"
-    },
-    {
-      "id": "hindiSteps",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "कदम",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
-      },
-      "position": "-0.95 2.285 -2.35"
-    },
-    {
-      "id": "hindiRuler",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "स्केल",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
-      },
-      "position": "-1.3 1.985 -2.35"
-    },
-    {
-      "id": "hindiBalance",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "तराज़ू",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
-      },
-      "position": "-1.3 1.985 -2.35"
-    },
-    {
-      "id": "hindiWeigh",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "तौलना",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
-      },
-      "position": "-1.3 1.985 -2.35"
-    },
-    {
-      "id": "hindiCups",
-      "build": "glyph",
-      "contact": false,
-      "castShadow": false,
-      "arrive": "pop",
-      "params": {
-        "char": "कप",
-        "height": 0.48,
-        "bare": true,
-        "ink": "#22303c",
-        "lead": "#22303c"
-      },
-      "position": "-1.3 1.985 -2.35"
+      "position": "0 0 0"
     }
   ],
   "steps": [
@@ -134,8 +29,7 @@
       },
       "audio": "math-ukg-measurement-s01.mp3",
       "show": [
-        "naapPlay",
-        "hindiHello"
+        "paimanaPlay"
       ]
     },
     {
@@ -148,8 +42,7 @@
       },
       "audio": "math-ukg-measurement-s02.mp3",
       "show": [
-        "naapPlay",
-        "hindiSpan"
+        "paimanaPlay"
       ]
     },
     {
@@ -162,12 +55,11 @@
       },
       "audio": "math-ukg-measurement-s03.mp3",
       "show": [
-        "naapPlay",
-        "hindiSteps"
+        "paimanaPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 21500,
       "script": {
         "hi": "पर सबके हाथ-पैर एक जैसे नहीं होते। इसलिए हम स्केल से नापते हैं। यह तख़्ता एक मीटर लंबा है!",
         "en": "But hands and feet are not the same for everyone. So we use a ruler. The plank is one metre long!",
@@ -176,12 +68,11 @@
       },
       "audio": "math-ukg-measurement-s04.mp3",
       "show": [
-        "naapPlay",
-        "hindiRuler"
+        "paimanaPlay"
       ]
     },
     {
-      "duration": 12000,
+      "duration": 28500,
       "script": {
         "hi": "यह तराज़ू है। तरबूज़ भारी है, इसलिए उसका पलड़ा नीचे जाता है। पंख हल्का है, इसलिए उसका पलड़ा ऊपर रहता है।",
         "en": "This is a balance. The melon is heavy, so its side goes down. The feather is light, so its side goes up.",
@@ -190,12 +81,11 @@
       },
       "audio": "math-ukg-measurement-s05.mp3",
       "show": [
-        "naapPlay",
-        "hindiBalance"
+        "paimanaPlay"
       ]
     },
     {
-      "duration": 15500,
+      "duration": 25000,
       "script": {
         "hi": "कितने सेब तरबूज़ के बराबर तुलेंगे? एक। दो। तीन। चार। अब दोनों पलड़े बराबर हैं। तरबूज़ चार सेब के बराबर भारी है!",
         "en": "How many apples weigh the same as the melon? One. Two. Three. Four. Now both sides are level. The melon weighs as much as four apples!",
@@ -204,12 +94,11 @@
       },
       "audio": "math-ukg-measurement-s06.mp3",
       "show": [
-        "naapPlay",
-        "hindiWeigh"
+        "paimanaPlay"
       ]
     },
     {
-      "duration": 14500,
+      "duration": 24000,
       "script": {
         "hi": "जग में कितना पानी आता है? चलो इसे कप से भरें। एक। दो। तीन। चार। जग में चार कप पानी आता है!",
         "en": "How much water does the jug hold? Let us fill it cup by cup. One. Two. Three. Four. The jug holds four cups of water!",
@@ -218,8 +107,7 @@
       },
       "audio": "math-ukg-measurement-s07.mp3",
       "show": [
-        "naapPlay",
-        "hindiCups"
+        "paimanaPlay"
       ]
     },
     {
@@ -232,8 +120,7 @@
       },
       "audio": "math-ukg-measurement-s08.mp3",
       "show": [
-        "naapPlay",
-        "hindiHello"
+        "paimanaPlay"
       ]
     }
   ]

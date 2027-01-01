@@ -1,0 +1,72 @@
+/**
+ * The faces of the three people in "Our clothes" (poshak.js): skin with lids and lips that close all the way, lashes, ears and teeth, and all
+ * that a face can do.
+ *
+ * The net was worked out by tools/build/poshak-face.js (assets/textures/poshak_face.bin), its paint by poshak-skin.js (poshak_skin_*.webp). Here
+ * it is only mixed: `show({ shut: 0.3, smile: 1, … })` moves each corner as far as the parts of the face ask, and only those corners that move.
+ *
+ * SKIN. Light sinks into it: where the sun's light ends it goes on a little, in red; it shines through ears and nostrils when the
+ * sun stands behind them; along the outline lies the pale down of a child's cheek. Lips, lids' edges and the tip of the nose are moist.
+ */
+import { U, clamp01, lists, patch, picture, quiet, shady, smooth } from './poshak-stuff.js';
+
+/** The stuff of all her skin: face, neck, arms and hands (those have no sheet, but a colour at each corner). */
+export function skinStuff({ map = null, corners = false } = {}) {
+  const m = new THREE.MeshStandardMaterial({ map, vertexColors: corners, roughness: 0.55, metalness: 0, envMapIntensity: 0.8 });
+  const tuck = m.userData.tuck = { value: 0 };
+  m.onBeforeCompile = (s) => {
+    s.uniforms.tuck = tuck; s.uniforms.cold = U.cold; s.vertexShader = patch(s.vertexShader, [['#include <common>', '#include <common>\nuniform float tuck; attribute vec3 look; varying vec3 vLook; varying vec3 vHere;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvLook = look; vHere = position;'], ['#include <project_vertex>', `#include <project_vertex>
+{ /* a leg under a hem lies a little deeper than it is, so that no knee comes through the cloth when they jump */ float in9 = tuck > 0.0 && abs(position.x) < 0.135 && position.y < 0.6 ? smoothstep(tuck - 0.075, tuck - 0.03, position.y) : 0.0; if (in9 > 0.0) { vec4 m9 = mvPosition; m9.xyz *= 1.0 + 0.1 * in9 / length(m9.xyz); m9 = projectionMatrix * m9; gl_Position.z = m9.z / m9.w * gl_Position.w; } }`]]);
+    s.fragmentShader = patch(s.fragmentShader, [
+      ['#include <common>', '#include <common>\nvarying vec3 vLook; varying vec3 vHere; uniform float cold;'],
+      // In the cold, cheeks, nose and ears turn red.
+      ['#include <color_fragment>', `#include <color_fragment>${corners ? '' : `
+if (cold > 0.01) { float x = abs(vHere.x), f = smoothstep(0.1, 0.45, vHere.z), k = f * exp(-pow((x - 0.46) / 0.21, 2.0) - pow((vHere.y + 0.33) / 0.17, 2.0)) + f * 0.9 * exp(-pow(vHere.x / 0.12, 2.0) - pow((vHere.y + 0.27) / 0.09, 2.0)) + 0.5 * smoothstep(0.82, 0.92, x); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.13, 0.09), clamp(k, 0.0, 1.0) * 0.5 * cold); }`}`],
+      ['#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.56, 0.2, vLook.z);'],
+      ['#include <lights_fragment_end>', `#include <lights_fragment_end>
+{ float deep = max(vLook.x, 0.0);${corners ? '' : ' /* no tired shadow under the eyes */ { float k = exp(-pow((abs(vHere.x) - 0.35) / 0.25, 2.0) - pow((vHere.y + 0.17) / 0.085, 2.0)) * step(0.2, vHere.z); deep = mix(deep, 1.0, 0.85 * k); reflectedLight.directDiffuse *= 1.0 + 0.14 * k; reflectedLight.indirectDiffuse *= 1.0 + 0.2 * k; }'} reflectedLight.indirectDiffuse *= pow(vec3(deep), vec3(0.72, 1.0, 1.12)); reflectedLight.directDiffuse *= pow(vec3(mix(1.0, deep, 0.7)), vec3(0.7, 1.0, 1.1)) * smoothstep(0.12, 0.55, deep); float wet = smoothstep(0.0, 0.7, vLook.z); reflectedLight.directSpecular *= mix(0.42, 1.0, wet) * smoothstep(0.0, 0.6, deep); reflectedLight.indirectSpecular *= mix(0.7, 1.0, wet) * smoothstep(0.0, 0.7, deep); /* Under the hair nothing shines, and dry skin never turns white. */ float bare = smoothstep(0.03, 0.16, diffuseColor.r); reflectedLight.directSpecular *= bare; reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / mix(0.045, 0.4, wet); /* never more than that, and no hard edge */ reflectedLight.indirectSpecular *= bare; }`],
+      ['#include <opaque_fragment>', `{
+  vec3 own = diffuseColor.rgb, N0 = normal; float away = 1.0 - clamp(dot(N0, geometryViewDir), 0.0, 1.0); vec3 fall = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+  #if NUM_DIR_LIGHTS > 0
+  for (int i = 0; i < NUM_DIR_LIGHTS; i += 1) {
+    vec3 L = directionalLights[i].direction, hue = directionalLights[i].color * RECIPROCAL_PI; float n = dot(N0, L);
+    // Where the light ends it has gone in and comes out warm.
+    vec3 w = vec3(0.42, 0.17, 0.1), sunk = clamp((n + w) / (1.0 + w), 0.0, 1.0); sunk = sunk * sunk * (0.9 + 0.1 * sunk) - clamp(n, 0.0, 1.0) * clamp(n, 0.0, 1.0); outgoingLight += own * hue * max(sunk, 0.0) * vec3(0.95, 0.62, 0.5) * mix(0.35, 1.0, vLook.x) * 0.75;
+    // Thin flesh with the light behind it.
+    outgoingLight += own * hue * vec3(1.25, 0.4, 0.2) * vLook.y * clamp(-n * 0.9 + 0.08, 0.0, 1.0);
+  }
+  #endif
+  #if NUM_DIR_LIGHTS > 0
+  // The low sun lies along her outline as a warm rim.
+  outgoingLight += (own * 0.8 + 0.06) * directionalLights[0].color * RECIPROCAL_PI * pow(away, 2.6) * clamp(dot(N0, directionalLights[0].direction) + 0.3, 0.0, 1.0) * smoothstep(0.25, 0.8, vLook.x);
+  #endif
+  outgoingLight += fall * (0.16 * away * away + 0.42 * pow(away, 4.0)) * vec3(1.0, 0.92, 0.84) * smoothstep(0.2, 0.9, vLook.x);
+}
+#include <opaque_fragment>`],
+    ]);
+  };
+  m.customProgramCacheKey = () => `poshak-skin${map ? 1 : 0}${corners ? 1 : 0}`; return m;
+}
+
+export class Chehra {
+  constructor(on, { file = 'poshak_face.bin', skin = 'girl' } = {}) {
+    this.group = new THREE.Group(); on.add(this.group); this.map = picture(`poshak_skin_${skin}.webp`); this.stuff = skinStuff({ map: this.map }); this.was = {}; this.ready = lists(file).then((d) => { if (!this.gone) this.make(d); }).catch((e) => console.error('[poshak] no face', e));
+  }
+  make({ head, lists: l }) {
+    this.head = head; const n = head.corners, P = 1.6 / 32767, g = this.g = new THREE.BufferGeometry(); this.at0 = Float32Array.from(l.at, (v) => v * P); this.n0 = Float32Array.from(l.normal, (v) => v / 127); this.at = this.at0.slice(); this.n = this.n0.slice();
+    g.setAttribute('position', new THREE.BufferAttribute(this.at, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('normal', new THREE.BufferAttribute(this.n, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('uv', new THREE.BufferAttribute(l.uv, 2, true)); g.setAttribute('look', new THREE.BufferAttribute(l.look, 3, true)); g.setIndex(new THREE.BufferAttribute(l.index, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1.7);
+    // Each part of the face can be done by one side alone (a wink, one brow, one ear): `L` is her left, +x.
+    this.parts = {}; for (const name of head.targets) { const i = l[`${name}:i`], p = Float32Array.from(l[`${name}:p`], (v) => (v * 0.5) / 32767), m = Float32Array.from(l[`${name}:n`], (v) => (v * 2) / 127); this.parts[name] = { i, p, m, side: Float32Array.from(i, (k) => smooth(this.at0[k * 3] / 0.12 + 0.5)) }; }
+    const touched = new Set(); for (const { i } of Object.values(this.parts)) for (const k of i) touched.add(k); this.moves = Uint16Array.from(touched); void n;
+    const [from, many] = head.lash, all = l.index, rest = new Uint16Array(all.length - many); rest.set(all.subarray(0, from)); rest.set(all.subarray(from + many), from); /* the back of the head lies under the hair and is never seen */ const seen = [], z = (k) => this.at0[k * 3 + 2], y = (k) => this.at0[k * 3 + 1]; for (let q = 0; q < rest.length; q += 3) { const t = [rest[q], rest[q + 1], rest[q + 2]]; if (!t.every((k) => z(k) < -0.36 && y(k) > -0.42)) seen.push(...t); } g.setIndex(new THREE.BufferAttribute(Uint16Array.from(seen), 1)); const hair = this.g2 = new THREE.BufferGeometry(); for (const name of ['position', 'normal', 'uv', 'look']) hair.setAttribute(name, g.getAttribute(name)); hair.setIndex(new THREE.BufferAttribute(all.slice(from, from + many), 1)); hair.boundingSphere = g.boundingSphere;
+    this.dark = new THREE.MeshBasicMaterial({ color: '#150a07', side: THREE.DoubleSide }); this.mesh = shady(new THREE.Mesh(g, this.stuff), false); /* her head's shadow is thrown by a plain round shape, which is not seen itself */ this.round = new THREE.SphereGeometry(1, 16, 12).scale(0.84, 0.86, 0.78).translate(0, -0.14, 0.02); this.none = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); this.group.add(shady(new THREE.Mesh(this.round, this.none), true, false)); this.lash = quiet(new THREE.Mesh(hair, this.dark)); this.group.add(this.mesh, this.lash); this.done = true;
+  }
+  /** `how`: { part: how much, or [her left, her right] }. The way of a lid is bent round the ball by its half way. */
+  show(how) {
+    if (!this.done) return; const { at, n, at0, n0, parts } = this; for (const k of this.moves) for (let q = k * 3; q < k * 3 + 3; q += 1) { at[q] = at0[q]; n[q] = n0[q]; }
+    const lay = (name, a, b) => { const t = parts[name]; if (!t || (Math.abs(a) < 0.002 && Math.abs(b) < 0.002)) return; const { i, p, m, side } = t; for (let j = 0, o = 0; j < i.length; j += 1, o += 3) { const w = b + (a - b) * side[j], k = i[j] * 3; at[k] += p[o] * w; at[k + 1] += p[o + 1] * w; at[k + 2] += p[o + 2] * w; n[k] += m[o] * w; n[k + 1] += m[o + 1] * w; n[k + 2] += m[o + 2] * w; } };
+    for (const [name, v] of Object.entries(how)) { const [a, b] = Array.isArray(v) ? v : [v, v]; lay(name, a, b); if (parts[`${name}Half`]) lay(`${name}Half`, 4 * clamp01(a) * (1 - clamp01(a)), 4 * clamp01(b) * (1 - clamp01(b))); }
+    this.g.getAttribute('position').needsUpdate = true; this.g.getAttribute('normal').needsUpdate = true;
+  }
+  remove() { this.round?.dispose(); this.none?.dispose(); this.gone = true; this.g?.dispose(); this.g2?.dispose(); this.dark?.dispose(); this.map.dispose(); this.stuff.dispose(); }
+}

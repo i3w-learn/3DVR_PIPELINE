@@ -1,196 +1,166 @@
 #!/usr/bin/env node
 /**
- * Lay out the Hindi poem "हाथी राजा कहाँ चले" as a little play, and write
+ * Lay out the Hindi poem "हाथी राजा कहाँ चले" as a small film in a village lane in the last golden hour, and write
  * its place.
  *
- *   node tools/build/kavitahathi.js
- *     writes app/stages/hathimanch.json and app/lessons/hin-nur-kavita-hathi.json
+ *   node tools/build/kavitahathi.js     writes app/stages/gajraj.json
+ *                                       and app/lessons/hin-nur-kavita-hathi.json
  *
- * The poem, a line a step (tools/lib/rhyme.js): a greeting under the poem's
- * name, its six lines, the whole poem together, and goodbye. Said in Hindi
- * in every language; the English, Marathi and Odia clips add the meaning.
+ * The place and the play are app/src/builders/gajraj.js and its helpers: a sandy lane between clay walls, a neighbour's
+ * hut with a straw roof, gulmohar in flower, strings of marigolds, a house washed with indigo. Round the bend comes
+ * Hathi Raja, a young bull elephant with painted brow, bells and a gold crown. A girl asks him where he is going, and
+ * leads him home by his trunk; her small brother and a mynah do all that he does. Each line is acted as it is sung:
  *
- * ## One stand, one King
+ *   1 hello         the ground trembles, and the girl looks into her pot; round the bend he comes; he trumpets a greeting
+ *   2 हाथी          he marches past; the girl asks him: where to? his trunk shows it
+ *   3 सूँड           the trunk swings wide on the beat, the children with it; one great puff into the boy's hair
+ *   4 घर            she takes the tip of his trunk and leads him home; the mynah lays marigolds round his crown
+ *   5 हलवा-पूरी      the boy lifts the basket off; one puri, a dip in the halwa, then the whole pile
+ *   6 कुर्सी         the boy pushes his chair up; the king looks at it, at himself, at the child, and sits down very slowly
+ *   7 चर-चर        three times the chair gives a little, then it folds under him, softly; a silence, and all three laugh
+ *   8 all together  the whole song twice; in the music between he swings the girl in his trunk, and the chair is mended
+ *                   with logs; the second time it holds
+ *   9 टाटा          he takes the ladoos off the plate, and walks away into the sun; one last wave of the trunk
  *
- * There is one low round stand in front of the child, on a cream page
- * (`studio`), with a warm card behind it. Nothing else is in the world. On
- * it the poem is played by the Elephant King, big and blue-grey, in his red
- * cloth and gold crown, and by the girl who calls him: both drawn, with the
- * stand and all that comes up on it, by `hathiraja`
- * (app/src/builders/hathiraja.js). Each line adds the one thing it names:
+ * THE GAME (steps 2, 3, 5, 7): the girl asks, three cards, and each right answer puts a ladoo on the plate of step 9. A
+ * child who touches nothing sees the right card answer by itself. All that stands in the lane answers a touch at once.
  *
- *   हाथी राजा कहाँ चले?       he walks across, swaying          हाथी
- *   सूँड हिला कर कहाँ चले?    he swings his trunk                सूँड
- *   मेरे घर भी आओ ना,         her house comes up; he comes       घर
- *   हलवा-पूरी खाओ ना।         a plate comes up; he eats          हलवा-पूरी
- *   आओ बैठो कुर्सी पर,         a little chair comes up; he sits   कुर्सी
- *   कुर्सी बोली चर-चर-चर!     it rocks, and gently gives way     चर-चर-चर
+ * (An older play of this lesson, hathiraja.js on the stage hathimanch.json, is still there; this lesson no longer uses
+ * it.)
  *
- * The stand is 0.45 m high and the King three metres off, so he is about
- * half the picture high, and his eyes are level with the child's. Nobody is
- * moved: no step has a `stand`.
+ * THE LINES ARE SUNG (steps 2 to 8), in Hindi in every language. When each word is sung stands in
+ * tools/build/hathi-times.json, which the song's own tool writes; every act and the singing mouths go by that file and
+ * by the clips themselves (`ffprobe`). It is a slow proud march: his fore feet fall on the big drum, beats 0 and 2 of a
+ * bar, and his hind feet on the bells between. In English, Marathi and Odia the meaning is spoken after the sung line.
  *
- * ## The words
- *
- * One word a step, on one cream board with a wooden edge, over the girl's
- * house: the word in Hindi, big (written by `hathiraja`: the solid letters
- * have no Hindi vowel signs), and its English under it in solid letters
- * (these are the lesson's objects).
- *
- * What is said, and its recordings, are the lesson's own and are not changed
- * here: they are read out of the lesson file as it stands and written back.
- * No step is shorter than it was.
+ * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file
+ * as it stands and written back. No step is shorter than it was.
  */
 
+import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
-import { letterHeight, loadFont, SPACING } from '../lib/board.js';
-import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
+import { AUDIO_DIR, ROOT, lessonFile, stageFile } from '../lib/paths.js';
 
-const LESSON = 'hin-nur-kavita-hathi';
-const STAGE = 'hathimanch';
+const LESSON = 'hin-nur-kavita-hathi', STAGE = 'gajraj', LANGS = ['en', 'hi', 'mr', 'or'];
+/** The lines, and which act plays each. */
+const LINES = ['हाथी राजा कहाँ चले?', 'सूँड हिला कर कहाँ चले?', 'मेरे घर भी आओ ना,', 'हलवा-पूरी खाओ ना।', 'आओ बैठो कुर्सी पर,', 'कुर्सी बोली चर-चर-चर!'], ACTS = ['march', 'swing', 'home', 'eat', 'sit', 'creak'];
+/** Which word of each line the scene is about, and how far a mouth opens on each word. */
+const KEY = [0, 0, 1, 0, 2, 2], LOUD = [[1, 0.9, 0.85, 0.8], [0.9, 0.75, 0.7, 0.85, 0.8], [0.8, 0.9, 0.7, 1, 0.8], [1, 0.95, 0.8], [0.9, 0.95, 0.85, 0.75], [0.85, 0.9, 1]];
+/** How long each step ran before: it never gets shorter than this. Seconds. */
+const LEAST = [12, 7.58, 8.2, 8.2, 6.96, 7.58, 8.5, 59, 10.5];
 
-/** The page the stand is on. */
-const PAGE = '#ffeccf';
-/** The eyes of whoever is watching on a screen, above the ground they stand on. */
-const EYE = 1.25;
-/** The stand: how high its top is, and how far the card at its back is from the child. */
-const TOP = 0.45, CARD = 3.9;
-/** How big the King is: 1 is 1.7 m to the top of his head. */
-const SIZE = 1;
+const run = promisify(execFile), r2 = (n) => Math.round(n * 100) / 100;
+/** How long the clip of step `n` (1 is the first) is in each language, in seconds. */
+const HEARD = await Promise.all(LEAST.map((_, i) => Promise.all(LANGS.map((lang) => run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AUDIO_DIR, lang, `${LESSON}-s0${i + 1}.mp3`)]).then(({ stdout }) => Number(stdout))))));
 
-/** A point of the play (across from the stand's middle, up from its top, out from its card), in the land's metres. */
-const onStand = (x, y, z) => at(x, TOP + y, z - CARD);
+/* ------------------------------------------------------------------ the song */
 
-/** Each step's word: in Hindi on the board, in English under it. */
-const WORDS = [
-  ['हाथी राजा', 'ELEPHANT KING'],
-  ['हाथी', 'ELEPHANT'],
-  ['सूँड', 'TRUNK'],
-  ['घर', 'HOME'],
-  ['हलवा-पूरी', 'HALWA PURI'],
-  ['कुर्सी', 'CHAIR'],
-  ['चर-चर-चर', 'CREAK'],
-  ['हाथी राजा', 'ELEPHANT KING'],
-  ['टाटा', 'BYE'],
+/** When each word is sung: { s02: { songEnds, words: [[word, from, to], …] }, …, s08: { …, beat, bar, firstBeat, music, lastChord } }, from the start of the step. */
+const TIMES = JSON.parse(await fs.readFile(new URL('./hathi-times.json', import.meta.url), 'utf8')), S8 = TIMES.s08, BEAT = S8.beat;
+/** The first word of a line begins a little before its beat, everywhere by the same: so the first beat of the short clips is known too. */
+const EARLY = S8.firstBeat + S8.music[0][1] * BEAT - S8.words[0][1], BEAT0 = r2(TIMES.s02.words[0][1] + EARLY), SUNG = (n) => TIMES[`s0${n}`]?.songEnds ?? 0;
+
+/** The song of one clip; `order` says which lines it sings, in turn. */
+function song(clip, order) {
+  const timed = TIMES[clip], need = order.reduce((sum, n) => sum + LOUD[n].length, 0); if (!timed || timed.words.length !== need) throw new Error(`hathi-times.json: ${clip} needs ${need} sung words, has ${timed?.words.length ?? 0}`);
+  const notes = [], lines = []; let next = 0;
+  for (const n of order) { const words = timed.words.slice(next, next + LOUD[n].length); next += LOUD[n].length; words.forEach(([, from, to], k) => notes.push([from, to, LOUD[n][k]])); lines.push({ act: ACTS[n], from: words[0][1], to: words.at(-1)[2], words: words.map(([, from, to]) => [from, to]), said: LINES[n], key: words[KEY[n]][1] }); }
+  return { notes, lines };
+}
+/** After the song has ended the meaning is spoken in English, Marathi and Odia: from when to when. */
+const meaning = (n) => Object.fromEntries(LANGS.flatMap((lang, l) => (SUNG(n) && n !== 8 && HEARD[n - 1][l] > SUNG(n) + 0.7 ? [[lang, [r2(SUNG(n)), r2(HEARD[n - 1][l])]]] : [])));
+/** What they still do after the longest clip, in seconds. */
+const AFTER = [3.9, 0, 0, 4.0, 0, 4.9, 0, 3.4, 9.2];
+/** When it is the child's turn, in the steps with a question: a little after the last word, and after the great act of the step (`SHOWN`). Then the cards come up, a child has about five seconds, and the right one answers by itself 4.5 s before the end. */
+const ASKED = [2, 3, 5, 7], SHOWN = { 2: 6.2, 3: 8.6, 5: 6.6, 7: 11.2 }, TURN = 1.35 + 5.2 + 4.5, yours = (n) => (ASKED.includes(n) ? Object.fromEntries(LANGS.map((lang, l) => [lang, r2(Math.max(HEARD[n - 1][l] + 0.4, SHOWN[n] ?? 0))])) : undefined);
+const lengthOf = (n) => Math.max(LEAST[n - 1], Math.ceil((ASKED.includes(n) ? Math.max(...Object.values(yours(n))) + TURN : Math.max(...HEARD[n - 1]) + AFTER[n - 1]) * 10) / 10);
+
+/* ----------------------------------------------------------------- the steps */
+
+const line = (n) => ({ ...song(`s0${n}`, [n - 2]), beat0: BEAT0, beat: BEAT }), sung = (n, k) => TIMES[`s0${n}`].words[k][1];
+/** The word over them: Hindi and large, English small under it, and the moment it comes. */
+const named = (word, small, wordAt) => ({ word, small, wordAt }), each = (en, hi, mr, or) => ({ en, hi, mr, or });
+/** In step 1 he walks to his own time: his first step is this many seconds after the ground first trembles. */
+const COMES = 0.75, steps1 = (n) => r2(COMES + n * BEAT);
+const STEPS = [
+  // When the voice says his name was read off the loudness of each clip.
+  { act: 'hello', beat0: COMES, beat: BEAT, at: { flies: steps1(10.5), greets: steps1(18.5) }, ...named('हाथी राजा', 'King Elephant', each(3.1, 3.42, 4.5, 5.8)) },
+  { act: 'march', ...line(2), ...named('हाथी', 'Elephant', sung(2, 0)) },
+  { act: 'swing', ...line(3), at: { puffs: r2(BEAT0 + 12 * BEAT) }, ...named('सूँड', 'Trunk', sung(3, 0)) },
+  { act: 'home', ...line(4), at: { takes: r2(sung(4, 3) + 0.15) }, ...named('घर', 'Home', sung(4, 1)) },
+  { act: 'eat', row: 0.22, ...line(5), ...named('हलवा-पूरी', 'Halwa puri', sung(5, 0)) },
+  { act: 'sit', ...line(6), ...named('कुर्सी', 'Chair', sung(6, 2)) },
+  { act: 'creak', row: -0.36, ...line(7), ...named('चर-चर', 'Creak', sung(7, 2)) },
+  { act: 'together', tells: [0.5, 3.9], ...song('s08', [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]), beat0: S8.firstBeat, beat: BEAT, at: { music: S8.music.map((m) => m.map((b) => r2(S8.firstBeat + b * BEAT))), chord: S8.lastChord, ends: S8.songEnds } },
+  { act: 'bye', tells: [4.6, 7.9], beat0: 0, beat: BEAT, ...named('टाटा', 'Bye-bye', each(1.63, 2.86, 1.16, 3.58)) },
 ];
-/** No step may be shorter than this: what the lesson gave it before, and the last a little more, for his trumpet after the voice. */
-const LEAST = [12000, 7580, 8200, 8200, 6960, 7580, 8500, 23460, 10500];
 
-/** The board: the middle of its foot (across, up, out), how tall it is, how tall its Hindi letters are and its English ones. */
-const BOARD = { x: 1.95, y: 1.98, z: 0.02, high: 0.8, hindi: 0.34, english: 0.14 };
-const ENGLISH = '#3d5f92';
-/** The room between two words of a name, in letter heights. */
-const GAP = 0.5;
+/* ------------------------------------------------------------------ the game */
 
-const font = await loadFont();
-const readJson = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
-const round = (n) => Math.round(n * 1000) / 1000;
-
-/* ---------------------------------------------------------------- words -- */
-
-const wide = (text) => 1 / letterHeight(font, text, Infinity, 1);
-/** How wide a name is in solid letters, in metres. */
-const across = (name) => (name.split(' ').reduce((sum, text) => sum + wide(text), 0) + GAP * (name.split(' ').length - 1)) * BOARD.english;
-
-/** A name in solid letters along the foot of the board: one object for each of its words. */
-function english(name) {
-  const key = name.split(' ').map((w) => w[0] + w.slice(1).toLowerCase()).join('');
-  const words = name.split(' ');
-  let left = -across(name) / 2;
-  return words.map((text, i) => {
-    const width = wide(text) * BOARD.english;
-    const middle = left + width / 2;
-    left += width + GAP * BOARD.english;
-    return {
-      id: `word${key}${words.length > 1 ? i + 1 : ''}`, build: 'letter3d', contact: false, castShadow: false,
-      params: { char: text, height: BOARD.english, depth: 0.02, drop: 0, color: ENGLISH, float: false, shadow: false, spacing: SPACING },
-      position: onStand(BOARD.x + middle, BOARD.y + 0.09, BOARD.z + 0.03),
-    };
-  });
+/**
+ * "Feed the king" (gajraj-khel.js): what the girl asks after the line, the three cards, and which is right; each right
+ * answer puts a ladoo on the plate. In the order of LANGS. Written, never spoken. The order of `names` is that of the
+ * pictures on the sheet (tools/build/gajraj-cards.js).
+ */
+const GAME = {
+  asks: {
+    2: { ask: ['Who is walking here?', 'यहाँ कौन चल रहा है?', 'इथे कोण चालतंय?', 'ଏଠି କିଏ ଚାଲୁଛି?'], yes: ['Yes! The elephant!', 'हाँ! हाथी!', 'हो! हत्ती!', 'ହଁ! ହାତୀ!'], cards: [1, 0, 2], right: 1 },
+    3: { ask: ['What does he swing?', 'वह क्या हिला रहा है?', 'तो काय हलवतोय?', 'ସେ କ\'ଣ ହଲାଉଛି?'], yes: ['Yes! His trunk!', 'हाँ! अपनी सूँड!', 'हो! त्याची सोंड!', 'ହଁ! ତା\' ଶୁଣ୍ଢ!'], cards: [3, 4, 5], right: 0 },
+    5: { ask: ['What does he eat?', 'वह क्या खाता है?', 'तो काय खातो?', 'ସେ କ\'ଣ ଖାଏ?'], yes: ['Yes! Halwa puri!', 'हाँ! हलवा-पूरी!', 'हो! हलवा-पुरी!', 'ହଁ! ହାଲୁଆ-ପୁରୀ!'], cards: [7, 8, 6], right: 2 },
+    7: { ask: ['What did the chair say?', 'कुर्सी क्या बोली?', 'खुर्ची काय म्हणाली?', 'ଚଉକି କ\'ଣ କହିଲା?'], yes: ['Yes! Char-char!', 'हाँ! चर-चर!', 'हो! चर-चर!', 'ହଁ! ଚର-ଚର!'], cards: [1, 9, 5], right: 1 },
+  },
+  wrong: ['Not this one. Try again!', 'यह नहीं। फिर से देखो!', 'हे नाही. पुन्हा बघ!', 'ଏହା ନୁହେଁ। ପୁଣି ଦେଖ!'],
+  names: [['Elephant', 'हाथी', 'हत्ती', 'ହାତୀ'], ['Cat', 'बिल्ली', 'मांजर', 'ବିଲେଇ'], ['Frog', 'मेंढक', 'बेडूक', 'ବେଙ୍ଗ'], ['Trunk', 'सूँड', 'सोंड', 'ଶୁଣ୍ଢ'], ['Bat', 'बल्ला', 'बॅट', 'ବ୍ୟାଟ୍'], ['Bell', 'घंटी', 'घंटी', 'ଘଣ୍ଟି'], ['Halwa puri', 'हलवा-पूरी', 'हलवा-पुरी', 'ହାଲୁଆ-ପୁରୀ'], ['Stones', 'पत्थर', 'दगड', 'ପଥର'], ['Shoe', 'जूता', 'बूट', 'ଜୋତା'], ['Chair', 'कुर्सी', 'खुर्ची', 'ଚଉକି']],
+  /** In step 7 the cards carry sounds. */
+  sounds: { 9: ['Char-char', 'चर-चर', 'चर-चर', 'ଚର-ଚର'], 1: ['Meow', 'म्याऊँ', 'म्याव', 'ମିଆଉଁ'], 5: ['Ting-ting', 'टन-टन', 'टण-टण', 'ଟଣ-ଟଣ'] },
+  /** Step 8 and step 9: play freely. */
+  king: ['Touch King Elephant!', 'हाथी राजा को छुओ!', 'हत्ती राजाला हात लाव!', 'ହାତୀ ରାଜାଙ୍କୁ ଛୁଅଁ!'],
+  bye: ['Touch the ladoos! Bye-bye!', 'लड्डू को छुओ! टाटा!', 'लाडूला हात लाव! टाटा!', 'ଲଡ଼ୁକୁ ଛୁଅଁ! ଟାଟା!'],
+};
+function game(n) {
+  const said = (make) => Object.fromEntries(LANGS.map((lang, l) => [lang, make(l)])), a = GAME.asks[n];
+  if (a) return { right: a.right, cards: a.cards, ...said((l) => ({ ask: a.ask[l], yes: a.yes[l], wrong: GAME.wrong[l], names: GAME.names.map((w, k) => (n === 7 && GAME.sounds[k] ? GAME.sounds[k][l] : w[l])) })) };
+  return n === 8 ? said((l) => ({ ask: GAME.king[l] })) : n === 9 ? said((l) => ({ ask: GAME.bye[l] })) : undefined;
 }
 
-const NAMES = new Map();
-for (const [, name] of WORDS) if (!NAMES.has(name)) NAMES.set(name, english(name));
-const objects = [...NAMES.values()].flat();
-// His trumpet is the sound of the poem's name: `hathiraja` asks for it when he lifts his trunk.
-const VOICE = NAMES.get('ELEPHANT KING')[0];
-VOICE.sound = 'elephant.mp3';
-
-/* ---------------------------------------------------------------- stage -- */
-
-const props = [
-  {
-    build: 'studio', position: at(0, 0, 0), contact: false, castShadow: false,
-    params: { color: PAGE, radius: 45, floor: 18, shade: '#8a5a2a', strength: 0.36 },
-    _comment: 'The cream page: all there is behind and under the stand.',
-  },
-  {
-    build: 'hathiraja', position: onStand(0, 0, 0), contact: false,
-    params: {
-      eye: { x: 0, y: EYE - TOP, z: CARD },
-      size: SIZE,
-      words: WORDS.map(([hindi]) => hindi),
-      wide: WORDS.map(([, name]) => round(across(name))),
-      board: { x: BOARD.x, y: BOARD.y, z: BOARD.z },
-      high: BOARD.high,
-      letters: BOARD.hindi,
-      voice: VOICE.id,
-    },
-    _comment: 'The stand, the card, the Elephant King, the girl, and what each line of the poem brings up: her house, the plate, the chair.',
-  },
-];
+/* ----------------------------------------------------------------- the place */
 
 const stage = {
   id: STAGE,
   _comment:
-    'The little stage (मंच) of the poem "हाथी राजा कहाँ चले": one low round stand in front of the child on a cream page (`studio`), a warm card behind it, and on it the Elephant King and the girl who calls him. ' +
-    '`hathiraja` (app/src/builders/hathiraja.js) draws all of it and plays the poem a line a step: he walks across swaying, swings his trunk, comes to her house, eats her puris, sits on her little chair, and the chair creaks and gives way. ' +
-    'The child is not moved: the King is three metres off, about half the picture high, level with their eyes. ' +
-    'The sun is on the child\'s left and a little behind them, so the front of everything is in the light and a shadow falls to the right and away. ' +
+    'A village lane in the last golden hour, for the poem "हाथी राजा कहाँ चले". Sand, walls, huts, trees, garlands and sky are all the play\'s own (app/src/builders/gajraj.js and its helpers). ' +
     'WRITTEN BY tools/build/kavitahathi.js: change the place there, not here.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.6, _comment: 'Kept only for its light: the cream page is all that is seen.' },
-  sun: { position: '-6.5 9 7.5', color: '#fff3e0', intensity: 1.35 },
-  light: { sky: '#fff6e8', ground: '#ffe6c4', intensity: 0.85, _comment: 'Soft and warm: a side in shade is still its own colour.' },
+  sky: { hdri: 'field.jpg', intensity: 0.34, _comment: 'Only for the shine in eyes, on brass and gold: the sky that is seen is the play\'s.' },
+  sun: { position: '-5.0 4.1 3.6', color: '#ffca8c', intensity: 3.25, _comment: 'Low, from the left and a little from the child\'s side, so that faces are in it and shadows are long.' },
+  light: { sky: '#b9c6ee', ground: '#c99a68', intensity: 0.72 },
   shadows: true,
-  shadow: { extent: 8, mapSize: 3072, centre: at(0, 0, -2.8), contact: 0.26, contactLift: 0.014, _comment: 'The stand and all that is on it.' },
-  start: { position: at(0, EYE, 0), facing: 0 },
-  props,
+  shadow: { extent: 4.5, mapSize: 2048, centre: '-0.2 1 -4.0', contact: 0 },
+  start: { position: '0 1.26 0.22', facing: 0 },
+  props: [],
 };
 
-/* --------------------------------------------------------------- lesson -- */
-
-// What is said, its recordings and how long each step is are the lesson's own: read from it as it stands, and written back.
-const old = await readJson(lessonFile(LESSON));
-if (old.steps.length !== WORDS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are words for ${WORDS.length}`);
-const steps = old.steps.map((was, i) => {
-  const step = { duration: Math.max(was.duration, LEAST[i]), script: was.script };
-  if (was.audio) step.audio = was.audio;
-  step.show = NAMES.get(WORDS[i][1]).map((o) => o.id);
-  return step;
-});
+const file = lessonFile(LESSON), old = JSON.parse(await fs.readFile(file, 'utf8')); if (old.steps.length !== STEPS.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are acts for ${STEPS.length}`);
+const plan = { steps: STEPS.map((s, i) => ({ number: i + 1, length: lengthOf(i + 1), clip: Object.fromEntries(LANGS.map((lang, l) => [lang, r2(HEARD[i][l])])), sung: SUNG(i + 1), means: meaning(i + 1), yours: yours(i + 1), ...s, game: game(i + 1) })) };
+const play = { id: 'hathiPlay', build: 'gajraj', contact: false, params: { plan: JSON.stringify(plan) }, position: '0 0 0' };
+const steps = old.steps.map((was, i) => ({ duration: Math.round(lengthOf(i + 1) * 1000), script: was.script, ...(was.audio ? { audio: was.audio } : {}), show: [play.id] }));
 
 const lesson = {
   id: LESSON,
   template: 'identify',
   stage: STAGE,
   notes:
-    'The Hindi poem "हाथी राजा कहाँ चले", a line a step, played on one low round stand on a plain cream page (sheet topic "कविता: हाथी राजा"). The child is not moved. ' +
-    'The Elephant King, the girl, the stand and everything on it are drawn by `hathiraja` (app/src/builders/hathiraja.js), and each line is seen as it is said: ' +
-    'step 1, he lifts his trunk to the class and she waves; step 2, he walks in from the left swaying from side to side, and trumpets; step 3, he turns and swings his trunk; ' +
-    'step 4, her house comes up, its door opens, she calls him and he comes; step 5, a plate of halwa and puris comes up and he eats two puris with his trunk; ' +
-    'step 6, a little chair comes up behind him and he backs up and sits on it; step 7, it rocks three times and gently gives way under him, and they laugh; ' +
-    'step 8, the whole play again, quickly, for the class to say the poem with; step 9, he waves his trunk, walks on his way and trumpets. ' +
-    'Each step has one word on one cream board: Hindi, big, written by `hathiraja`, with its English under it in solid letters (the solid letters have no Hindi vowel signs). ' +
-    'The trumpet is the `sound` of the first word of the name. Said in Hindi in every language, with the meaning in English, Marathi and Odia. ' +
-    'The words said are kept from the lesson as it stands; the layout comes from tools/build/kavitahathi.js: change it there.',
-  objects,
+    'The Hindi poem "हाथी राजा कहाँ चले", a line a step, as one small film in a village lane in the last golden hour (app/stages/gajraj.json, app/src/builders/gajraj.js). ' +
+    'Round the bend of the lane comes Hathi Raja, a young bull elephant with painted brow, bells and a gold crown; a girl asks him where he is going (हाथी), he swings his trunk and the children with him (सूँड), and she leads him home by his trunk (घर). There he eats halwa and puris (हलवा-पूरी), sits down on a chair that is too small (कुर्सी), and it creaks and folds under him, softly, so that all laugh (चर-चर); after the song of the whole class he goes, waving (टाटा). ' +
+    'In steps 2, 3, 5 and 7 the girl asks and three cards come; each right answer lays a ladoo on his plate, and the right card answers by itself for a child who touches nothing. ' +
+    'The lines are sung in Hindi in every language: when each word is sung stands in tools/build/hathi-times.json, and every act and the singing mouths go by that file. In English, Marathi and Odia the meaning is spoken after the sung line. ' +
+    'The words said are kept from the lesson as it stands; layout and times come from tools/build/kavitahathi.js: change them there.',
+  objects: [play],
   steps,
 };
 
 await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
-await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stageFile(STAGE))}: ${props.length} props`);
-console.log(`${path.relative(ROOT, lessonFile(LESSON))}: ${objects.length} objects, ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}`);
+await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, file)}: ${steps.length} steps (${steps.map((s) => s.duration).join(' ')}); first beat ${BEAT0}; ${path.relative(ROOT, stageFile(STAGE))}`);

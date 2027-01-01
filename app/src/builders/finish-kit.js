@@ -228,23 +228,44 @@ let inks = null;
  * metres one repeat is wide and high; `own: true` uses the shape's own picture
  * places as they are).
  */
-export function prints(list) { for (const [name, fn] of Object.entries(list)) if (!drawn.has(name)) drawn.set(name, { layer: drawn.size + 1, fn }); }
+export function prints(list) { for (const [name, fn] of Object.entries(list)) if (!drawn.has(name)) drawn.set(name, { layer: drawn.size + 1, fn, worn: false, dots: null }); }
+const INK = 256;
+/**
+ * One print as dots. Working one out takes a good while (a face, a tenth of a
+ * second on a slow machine), and this file knows the prints of every lesson:
+ * so only those that somebody WEARS are worked out, each once, and kept.
+ */
+function dotsOf(print) {
+  if (print.dots) return print.dots;
+  const { fn } = print, N = INK, dots = print.dots = new Uint8Array(N * N * 4), c = new THREE.Color();
+  for (let j = 0, at = 0; j < N; j += 1) for (let i = 0; i < N; i += 1, at += 4) {
+    const [r, g, b, a] = fn((i + 0.5) / N, (j + 0.5) / N);
+    // Kept as the square root of the light, which the material squares again.
+    deepen(c.setRGB(r, g, b, THREE.SRGBColorSpace));
+    dots[at] = Math.round(Math.sqrt(clamp01(c.r)) * 255); dots[at + 1] = Math.round(Math.sqrt(clamp01(c.g)) * 255); dots[at + 2] = Math.round(Math.sqrt(clamp01(c.b)) * 255); dots[at + 3] = Math.round(clamp01(a) * 255);
+  }
+  return dots;
+}
+/** Somebody wears this print: which layer of the sheet it is. One put on after the sheet was made is added to it. */
+function wear(name) {
+  const print = drawn.get(name);
+  if (!print.worn) { print.worn = true; if (inks) { inks.image.data.set(dotsOf(print), print.layer * INK * INK * 4); inks.needsUpdate = true; } }
+  return print.layer;
+}
 function inkSheet() {
   if (inks) return inks;
-  const N = 256, data = new Uint8Array(N * N * 4 * (drawn.size + 1)), c = new THREE.Color();
-  for (const { layer, fn } of drawn.values()) {
-    let at = layer * N * N * 4;
-    for (let j = 0; j < N; j += 1) for (let i = 0; i < N; i += 1, at += 4) {
-      const [r, g, b, a] = fn((i + 0.5) / N, (j + 0.5) / N);
-      // Kept as the square root of the light, which the material squares again.
-      deepen(c.setRGB(r, g, b, THREE.SRGBColorSpace));
-      data[at] = Math.round(Math.sqrt(clamp01(c.r)) * 255); data[at + 1] = Math.round(Math.sqrt(clamp01(c.g)) * 255); data[at + 2] = Math.round(Math.sqrt(clamp01(c.b)) * 255); data[at + 3] = Math.round(clamp01(a) * 255);
-    }
-  }
+  const N = INK, data = new Uint8Array(N * N * 4 * (drawn.size + 1));
+  for (const print of drawn.values()) if (print.worn) data.set(dotsOf(print), print.layer * N * N * 4);
   inks = new THREE.DataArrayTexture(data, N, N, drawn.size + 1);
   inks.format = THREE.RGBAFormat; inks.type = THREE.UnsignedByteType; inks.wrapS = inks.wrapT = THREE.RepeatWrapping;
   inks.magFilter = THREE.LinearFilter; inks.minFilter = THREE.LinearMipmapLinearFilter; inks.generateMipmaps = true; inks.anisotropy = 8; inks.needsUpdate = true;
   return inks;
+}
+/** Work out, a piece at a time, what the first picture of the lesson needs from here (see get-ready.js). Each `next()` is one piece. */
+export function* pieces() {
+  for (const print of drawn.values()) if (print.worn && !print.dots) { dotsOf(print); yield; }
+  surfaces(); yield;
+  inkSheet();
 }
 
 let toy = null;
@@ -266,7 +287,9 @@ varying vec4 vMade; varying vec2 vWorn; varying vec2 vSmall;`)
 vec4 worked = texture(inks, vec3(vInk.xy, floor(vInk.z + 0.5)));
 diffuseColor.rgb = mix(diffuseColor.rgb, worked.rgb * worked.rgb * vInk.w, worked.a);
 vec4 fleck = texture(small, vec3(vSmall, floor(vMade.x + 0.5)));
-diffuseColor.rgb *= max(0.0, 1.0 + (fleck.b - 0.5) * 2.0 * vWorn.y);`)
+diffuseColor.rgb *= max(0.0, 1.0 + (fleck.b - 0.5) * 2.0 * vWorn.y);
+// At the rim of a triangle a dark colour can come out a little below nothing; its square root further down is then no number, and the dot is black.
+diffuseColor.rgb = max(diffuseColor.rgb, vec3(0.0));`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vMade.y * (0.8 + 0.4 * fleck.a), 0.06, 1.0);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMade.z;')
       .replace('#include <normal_fragment_maps>', `{
@@ -367,7 +390,7 @@ export function gather(parts, shades = null) {
     const n = g.getAttribute('normal');
     // Whole repeats all the way round, so the surface meets itself.
     const tu = Math.max(1, Math.round((cross ? up : across) / k.tile)), tv = (cross ? across : up) / k.tile;
-    const layer = print ? drawn.get(print.of).layer : 0, pu = !print || print.own ? 1 : Math.max(1, Math.round(across / print.w)), pv = !print || print.own ? 1 : print.h ? up / print.h : 1;
+    const layer = print ? wear(print.of) : 0, pu = !print || print.own ? 1 : Math.max(1, Math.round(across / print.w)), pv = !print || print.own ? 1 : print.h ? up / print.h : 1;
     tone.set(paint); if (kind === 'skin' || kind === 'lip') deepen(tone, 1.0, 1.0); else deepen(tone);
     for (let i = 0; i < p.count; i += 1) {
       const j = at + i, x = p.getX(i), y = p.getY(i), z = p.getZ(i);

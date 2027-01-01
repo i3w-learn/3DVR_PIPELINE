@@ -1,296 +1,84 @@
 #!/usr/bin/env node
 /**
- * Lay out "गिनती 1 से 20": counting to twenty in Hindi, with flowers that
- * come up and open one by one.
+ * "गिनती 1 से 20" (hin-lkg-ginti-1-20): counting to twenty in Hindi while a small bee wakes the flowers of a valley.
  *
- *   node tools/build/ginti.js     rewrites app/lessons/hin-lkg-ginti-1-20.json
- *                                 and app/stages/phoolkyari.json
+ *   node tools/build/ginti.js     rewrites app/lessons/hin-lkg-ginti-1-20.json and app/stages/ghati.json
  *
- * The sheet's topic is one line: the flowers bloom one by one. So that is
- * all that happens. On one plain page of soft sky there is a terrace of baked
- * earth, close to the child: four long steps, one behind and above the other,
- * with a lip of grass along each and a wall behind the top one; and at its
- * right a block of the same earth with grass on top.
+ * A sunny slope in the foothills of the Himalaya at sunrise, four terraces of grass and natural stone one above the other, a brook at
+ * the side. At each of the twenty places waits a small green bud. The sun comes down the slope: it reaches the top terrace first, and
+ * there the bee begins. At each number it touches one bud; its stem stretches over the row, the flower opens there large, petal by petal, the row is counted with light, and
+ * it sinks back into its place, so that nothing ever covers a flower that counts. The big figure and its Hindi name come up; a girl of five on a stone by the brook shows it with her fingers (up to ten) and lives with it. Five to a row, one kind and one colour to a row
+ * (hibiscus, marigold, blue poppy, daisy): the eye sees 5, 10, 15 and 20 without counting.
+ * Each row has its own place and hour: dawn before the snow mountains, a waterfall with a small rainbow, the shade of a deodar with rays of sun, a broad
+ * meadow at the brook. From row to row the view changes in a short dark blink, four times in the lesson.
  *
- *   "1."  …  "20."   one more flower pushes up out of the grass and opens as
- *                    the voice comes to its number. As it opens the number
- *                    comes on the block, in its row's colour, and its Hindi
- *                    name (एक, दो, तीन …) on the cream plate on the block's
- *                    front. When a step begins the block is empty: no step
- *                    shows the number before.
+ * Everything that is seen is built and played by `ghati` (app/src/builders/ghati.js and its helpers ghati-*.js). Here is written
+ * what it plays: figures, names, questions, and the second of every word (ginti-times.json, measured on the recordings). The
+ * pictures are painted by tools/build/ghati-pictures.js, ghati-pahad.js and ghati-deodar.js. tools/check/ghati-count.js tries that the count is right at every moment.
  *
- * Five flowers to a step and one kind to a step (pink, marigold, violet,
- * blue), so a full row is five and the child sees 5, 10, 15 and 20 without
- * counting. At five and fifteen the row that has just been filled sways; at
- * ten and at twenty every row dances and a butterfly comes down to the
- * number: never to the flower being counted, which it would hide.
- *
- * "Here are many flowers." is the end: all twenty sway, loose petals come
- * down and six butterflies go up out of the garden.
- *
- * Nothing is pointed at with a ring or an arrow: the newest flower is the
- * one that moves, a little bigger than the rest for a moment, in a warm
- * light.
- *
- * ## The words
- *
- * There is no voice on this machine for a new sentence, so every line is one
- * that was recorded before, word for word, and tools/build/carry-clips.js
- * copies its clip to this lesson's name:
- *
- *   "Hello kids! Flowers bloom on plants. Every flower has its own colour and
- *   its own smell."                       from the flowers lesson: the four
- *                                         kinds, one big flower on each
- *                                         step, open one after another; a
- *                                         butterfly leans in to the first
- *                                         and its scent rises from it
- *   "1." … "20."                          from the counting board (the voice
- *                                         says "Now say, one.")
- *   "Here are many flowers."              from one-and-many: all twenty
- *                                         sway, petals come down and six
- *                                         butterflies go up
- *
- * The garden itself is drawn by the app (app/src/builders/phoolkyari.js) to
- * the plan in app/src/builders/phool-plan.js, which this tool reads too.
+ * What is said, and its recordings, are the lesson's own and are not changed here: they are read out of the lesson file as it stands
+ * and written back. No step is shorter than it was.
  */
-
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { BED, FLOWERS, KINDS, PLATE, STAND } from '../../app/src/builders/phool-plan.js';
-import { loadFont, loadTables, stepsFor } from '../lib/board.js';
 import { ROOT, lessonFile, stageFile } from '../lib/paths.js';
-import { at } from '../lib/shelf.js';
 
-const ID = 'hin-lkg-ginti-1-20';
-const STAGE = 'phoolkyari';
+const LESSON = 'hin-lkg-ginti-1-20', STAGE = 'ghati', LANGS = ['en', 'hi', 'mr', 'or'], TIMES = JSON.parse(await fs.readFile(path.join(ROOT, 'tools/build/ginti-times.json'), 'utf8'));
 
-/* ------------------------------------------------------------- the page -- */
+/** The Hindi name of each number, as it was always written in this lesson. */
+const HINDI = ['एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस', 'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस'];
+/** What the voice says in English, only to be sure that this and the lesson are the same. */
+const EN = ['Hello kids! Flowers bloom on plants. Every flower has its own colour and its own smell.', ...HINDI.map((_, i) => `${i + 1}.`), 'Here are many flowers.'];
 
-/** Where the child's eyes are. */
-const EYE = { x: 0, y: 1.25, z: 0.2 };
-/** The page: one soft sky all round. Baked earth and every colour of flower stand clear of it. */
-const PAGE = '#d3eaf9';
-
-/** Noto's cap height, in em: what `letter3d` sizes a letter by. A digit is as tall. */
-const CAP = 0.714;
-
-/**
- * The number: how tall, and where it stands, in the grass on top of its stand, a little behind the stand's front
- * edge. It stands to the child's right and further off than the stand's front, so its middle is put where the
- * child SEES it over the middle of the stand, which is a little to the right of the stand's own middle.
- */
-const NUMBER = { height: 0.64, y: STAND.tall + 0.03, z: BED.front - 0.1 };
-NUMBER.x = STAND.x * ((EYE.z - NUMBER.z) / (EYE.z - BED.front));
-
-/** How long a step lasts, in thousandths of a second. Ten and twenty are held for their dance. */
-const LENGTH = { hello: 10000, number: 4500, ten: 7500, twenty: 8500, many: 7500 };
-
-/** When the new flower opens, in seconds into its step: as the voice ("Now say, …") comes to the number. */
-const SPROUT = 0.3;
-const OPENS = 1.08;
-/** The number comes as the flower opens, and its name just after. Before that the stand is empty: never the number before. */
-const TURN = OPENS + 0.06;
-const NAMED = TURN + 0.08;
-
-/* ------------------------------------------------------------- the words -- */
-
-/** The Hindi name of each number from one to twenty. */
-const HINDI = [
-  'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस',
-  'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस', 'बीस',
-];
-
-const SAY = {
-  hello: {
-    en: 'Hello kids! Flowers bloom on plants. Every flower has its own colour and its own smell.',
-    hi: 'नमस्ते बच्चो! फूल पौधों पर खिलते हैं। हर फूल का अपना रंग और अपनी ख़ुशबू होती है।',
-  },
-  number: (n) => ({ en: `${n}.`, hi: `${n}।` }),
-  many: { en: 'Here are many flowers.', hi: 'ये बहुत सारे फूल हैं।' },
+/** The questions: three figures from left to right, which is right, and what is written: asked, answered, and kindly said to one that does not fit. */
+const COUNT = { en: ['How many flowers?', 'Count once more!'], hi: ['कितने फूल?', 'फिर से गिनो!'], mr: ['किती फुलं?', 'पुन्हा मोजा!'], or: ['କେତୋଟି ଫୁଲ?', 'ଆଉ ଥରେ ଗଣ!'] };
+const many = (n, en, hi, mr, or) => Object.fromEntries(LANGS.map((l, i) => [l, [COUNT[l][0], [`Yes! ${en} flowers!`, `हाँ! ${hi} फूल!`, `हो! ${mr} फुलं!`, `ହଁ! ${or} ଫୁଲ!`][i], COUNT[l][1]]]));
+const ASK = {
+  5: { cards: [3, 5, 4], right: 1, say: many(5, 'Five', 'पाँच', 'पाच', 'ପାଞ୍ଚଟି') },
+  8: { cards: [9, 7, 10], right: 0, say: { en: ['What comes after 8?', 'Yes! After 8 comes 9!', 'One more than 8!'], hi: ['8 के बाद क्या?', 'हाँ! 8 के बाद 9!', '8 से एक ज़्यादा!'], mr: ['8 नंतर काय?', 'हो! 8 नंतर 9!', '8 पेक्षा एक जास्त!'], or: ['8 ପରେ କ’ଣ?', 'ହଁ! 8 ପରେ 9!', '8 ଠାରୁ ଗୋଟିଏ ଅଧିକ!'] } },
+  10: { cards: [8, 9, 10], right: 2, say: many(10, 'Ten', 'दस', 'दहा', 'ଦଶଟି') },
+  15: { cards: [15, 12, 20], right: 0, say: many(15, 'Fifteen', 'पंद्रह', 'पंधरा', 'ପନ୍ଦରଟି') },
+  20: { cards: [10, 20, 15], right: 1, say: many(20, 'Twenty', 'बीस', 'वीस', 'କୋଡ଼ିଏଟି') },
 };
 
-/* ------------------------------------------------------------- the tools -- */
-
-const font = await loadFont();
-const tables = await loadTables();
-const r3 = (v) => Number(v.toFixed(3));
-/** Long after any step has ended. */
-const ALWAYS = 120;
-/** As good as not there: a thing that has not come yet. */
-const TINY = 0.0001;
-
-/**
- * A number written `height` tall: how wide its ink is, and how far each of its digits is from its middle (to the
- * right is more), all in metres.
- */
-function inked(text, height) {
-  const em = height / CAP / font.unitsPerEm;
-  let pen = 0, low = Infinity, high = -Infinity;
-  const middles = [];
-  for (const char of text) {
-    const glyph = font.glyphs[char];
-    if (!glyph) throw new Error(`the letter font has no "${char}"`);
-    low = Math.min(low, pen + glyph.box[0]);
-    high = Math.max(high, pen + glyph.box[2]);
-    middles.push(pen + (glyph.box[0] + glyph.box[2]) / 2);
-    pen += glyph.advance;
-  }
-  return { wide: (high - low) * em, digits: middles.map((one) => (one - (low + high) / 2) * em) };
-}
-
-/** A place on a path. */
-const key = (t, [x, y, z], more = {}) => ({ t: r3(t), at: [r3(x), r3(y), r3(z)], yaw: 0, stop: true, ...more });
-
-/** There all through its step. */
-const stays = (place) => [key(0, place, { size: 1 }), key(ALWAYS, place, { size: 1 })];
-/** Not there until second `t`; then it grows, a little too big, and settles. */
-const comes = (place, t) => [
-  key(0, place, { size: TINY }), key(Math.max(0.05, t), place, { size: TINY }),
-  key(t + 0.22, place, { size: 1.14 }), key(t + 0.4, place, { size: 1 }), key(ALWAYS, place, { size: 1 }),
-];
-
-/** The colour a number is written in: its row's. */
-const colourOf = (n) => KINDS[Math.floor((n - 1) / BED.per)].number;
-
-/** A number in solid digits on the stand. */
-const digits = (id, text, color, way, height = NUMBER.height, x = NUMBER.x) => {
-  const place = [x, NUMBER.y, NUMBER.z];
-  return {
-    id, build: 'letter3d', contact: false,
-    params: { char: text, height, depth: r3(Math.max(0.05, height * 0.17)), color, float: false, drop: 0, shadow: false },
-    position: at(...place),
-    perform: { exact: true, path: way(place) },
-  };
-};
-
-/** Where a butterfly sits on a number: on the top of digit `which` (0 is the first). */
-const perchOn = (text, which) => {
-  const { digits: middles } = inked(text, NUMBER.height);
-  return [r3(NUMBER.x + middles[which]), r3(NUMBER.y + NUMBER.height * 1.015 + 0.07), r3(NUMBER.z + 0.085)];
-};
-
-const ids = (placed) => placed.map((one) => one.id);
-
-/* ------------------------------------------------------------ the lesson -- */
-
-const file = lessonFile(ID);
-const old = JSON.parse(await fs.readFile(file, 'utf8').catch(() => '{}'));
-const { steps, add: step } = stepsFor(ID, tables, old);
-const objects = [];
-
-/** What each step leaves open and which steps dance: for the garden. The name on each step and when it comes: for the plate. */
-const counts = [];
-const cheers = [];
-const perches = [];
-const rows = [];
-const party = [];
-const names = [];
-const named = [];
-
-// "Hello kids! Flowers bloom on plants. Every flower has its own colour and its own smell.": the four kinds, one
-// big flower on each step of the terrace, open one after another; then a butterfly leans in to the first and its
-// scent rises from it (the garden does all of that on this step). On the stand, 1 2 3 in three of the colours,
-// over the word गिनती.
-const titleTall = 0.4;
-const titleGap = 0.31;
-const title = [1, 2, 3].map((n, i) => digits(`title${n}`, String(n), KINDS[i].number, (place) => comes(place, 0.5 + i * 0.45), titleTall, NUMBER.x + (i - 1) * titleGap));
-objects.push(...title);
-counts.push(0);
-names.push('गिनती');
-named.push(1.9);
-step(SAY.hello, LENGTH.hello, { show: ['garden', 'plate', ...ids(title)] });
-
-// One to twenty: one more flower each. The stand is empty when the step begins; the number comes as its flower
-// opens. No step shows the number before.
-for (let n = 1; n <= FLOWERS; n += 1) {
-  const text = String(n);
-  if (inked(text, NUMBER.height).wide > STAND.wide - 0.03) throw new Error(`${text} is wider than its stand`);
-  const number = digits(`num${n}`, text, colourOf(n), (place) => comes(place, TURN));
-  objects.push(number);
-  counts.push(n);
-  names.push(HINDI[n - 1]);
-  named.push(r3(NAMED));
-  const length = n === FLOWERS ? LENGTH.twenty : n === 10 ? LENGTH.ten : LENGTH.number;
-  const here = steps.length + 1;
-  if (n === 10 || n === FLOWERS) {
-    // The rows dance, and a butterfly comes to the number: to its last digit, and at twenty another to its first.
-    cheers.push(here);
-    // The last number of each perch is the way it comes: 1 from the right, 0 from straight overhead. Never over the flowers.
-    perches.push(here, ...perchOn(text, text.length - 1), 1);
-    if (n === FLOWERS) perches.push(here, ...perchOn(text, 0), 0);
-  } else if (n % BED.per === 0) rows.push(here);
-  step(SAY.number(n), length, { show: ['garden', 'plate', number.id] });
-}
-
-// "Here are many flowers.": every flower sways, loose petals come down, six butterflies go up, and twenty stays written.
-const last = digits('numMany', String(FLOWERS), colourOf(FLOWERS), stays);
-objects.push(last);
-counts.push(FLOWERS);
-names.push(HINDI[FLOWERS - 1]);
-named.push(0);
-party.push(steps.length + 1);
-step(SAY.many, LENGTH.many, { show: ['garden', 'plate', last.id] });
-
-// The garden and the name plate: there on every step. Each reads the step to know what to show.
-objects.unshift(
-  {
-    id: 'garden', build: 'countblooms', contact: false, castShadow: false,
-    params: { counts, lengths: steps.map((one) => one.duration / 1000), cheers, perches, rows, party, intro: [1], sprout: SPROUT, open: OPENS },
-    position: at(0, 0, 0),
-  },
-  {
-    id: 'plate', build: 'nameplate', contact: false, castShadow: false,
-    params: { names, from: named, wide: PLATE.wide, tall: PLATE.tall, em: PLATE.em },
-    position: at(PLATE.x, PLATE.y, PLATE.z),
-  },
-);
+const plan = { steps: [
+  { n: 0, length: TIMES.hello.long, words: TIMES.hello.words },
+  ...HINDI.map((name, i) => ({ n: i + 1, name, length: TIMES.number.long[i], words: { number: Object.fromEntries(LANGS.map((l) => [l, TIMES.number[l][i]])) }, ...(ASK[i + 1] && { ask: ASK[i + 1] }) })),
+  { n: 20, name: HINDI[19], many: true, length: TIMES.many.long, words: TIMES.many.words },
+] }, LEAST = [TIMES.hello.least, ...TIMES.number.least, TIMES.many.least];
 
 const stage = {
   id: STAGE,
   _comment:
-    'The page Hindi counting to twenty is taught on (tools/build/ginti.js): one soft sky all round, overhead and underfoot. ' +
-    'On it, close to the child, a terrace of baked earth: four long steps one behind and above the other with a lip of grass along each, where the flowers come up, ' +
-    'a wall behind the top step, and at its right a block of the same earth the number stands on. ' +
-    'Written by tools/build/ginti.js to the plan in app/src/builders/phool-plan.js: change it there and lay the lesson out again; do not edit this file.',
-  sky: { hdri: 'cloudy.jpg', intensity: 0.75 },
-  sun: {
-    position: '-4 9 9', color: '#fff4e2', intensity: 2.0,
-    _comment: 'To the left of the child and behind them: the faces of the flowers and the front of the number are in the light.',
-  },
-  light: { sky: '#f7fbff', ground: '#f3d9c4', intensity: 0.4 },
+    'A flower valley in the foothills of the Himalaya at sunrise, for "गिनती 1 से 20". Slope, brook, flowers, mountains and sky are all the play\'s own (app/src/builders/ghati.js and its helpers), because the light changes from step to step; ' +
+    'the play also turns the colour and the strength of these lights and puts them back when it ends. WRITTEN BY tools/build/ginti.js: change the place there, not here.',
+  sky: { hdri: 'field.jpg', intensity: 0.3, _comment: "Only for the shine in dew, water and eyes: the sky that is seen is the play's." },
+  sun: { position: '-8 5 -3', color: '#ffd9a0', intensity: 1.7, _comment: 'To the left and a little behind the slope, low: it comes through the petals and lies along every figure.' },
+  light: { sky: '#cfdcf4', ground: '#a59a72', intensity: 0.62 },
   shadows: true,
-  shadow: {
-    extent: 9, mapSize: 2048, centre: at(0.3, 0, BED.front - 0.5), contact: 0.3, contactLift: 0.012,
-    _comment: 'The garden is drawn without shadows: thin petals shadowing one another are blotches, not shade.',
-  },
-  start: { position: at(EYE.x, EYE.y, EYE.z), facing: 0 },
-  props: [
-    { build: 'studio', position: '0 0 0', contact: false, castShadow: false, params: { color: PAGE, shade: '#3f6688', strength: 0.35 } },
-    { build: 'phoolterrace', position: '0 0 0', contact: false, castShadow: false },
-  ],
+  shadow: { extent: 3.6, mapSize: 2048, centre: '0 1.0 -2.2', contact: 0 },
+  start: { position: '0 1.25 0', facing: 0 },
+  props: [],
 };
 
+const old = JSON.parse(await fs.readFile(lessonFile(LESSON), 'utf8'));
+if (old.steps.length !== EN.length) throw new Error(`${LESSON} has ${old.steps.length} steps, and there are ${EN.length} here`);
+const steps = old.steps.map((was, i) => {
+  if (was.script.en !== EN[i]) throw new Error(`${LESSON} step ${i + 1}: the lesson says "${was.script.en}", and this says "${EN[i]}"`);
+  const long = Math.round(plan.steps[i].length * 1000); if (long < LEAST[i] * 1000) throw new Error(`${LESSON} step ${i + 1} would be shorter than it was`);
+  return { duration: long, script: was.script, audio: was.audio, show: ['valley'] };
+});
 const lesson = {
-  id: ID,
-  template: 'identify',
-  stage: STAGE,
+  id: LESSON, template: 'identify', stage: STAGE, music: musicOf('hin-lkg-ginti-1-20'),
   notes:
-    'Counting to twenty in Hindi with flowers that bloom one by one (sheet topic 118, "गिनती 1 से 20"), on a plain page of one soft sky (app/stages/phoolkyari.json). ' +
-    'A terrace of baked earth stands close to the child: four long steps with a lip of grass along each, a wall behind the top step, and at its right a block the number stands on. ' +
-    '"Hello kids! Flowers bloom on plants…" first: the four kinds, one big flower on each step, open one after another; then a butterfly leans in to the first and its scent rises from it. 1 2 3 stand on the block over the word गिनती. ' +
-    'Then one step to a number: one more flower pushes up out of the grass and opens as the voice comes to its number; as it opens the number comes on the block in its row\'s colour and its Hindi name (एक, दो, तीन …) on the cream plate under it. ' +
-    'The block is empty when a step begins: no step shows the number before. Every name is written at one size on one line (the same headline), by the nameplate. ' +
-    'Five flowers to a step and one kind to a step (pink, marigold, violet, blue): a full row is five. At five and fifteen the row just filled sways; at ten and at twenty every row dances and a butterfly comes to the number, never to the flower being counted. ' +
-    '"Here are many flowers." last: every flower sways, loose petals come down and six butterflies go up. No ring and no arrow: the newest flower is the one that moves, in a warm light. ' +
-    'There is no voice for a new sentence, so every line is one recorded for another lesson (the counting board\'s "1." to "20.", the flowers lesson\'s hello, one-and-many\'s "many flowers"), carried here by tools/build/carry-clips.js. ' +
-    'The garden is drawn by app/src/builders/phoolkyari.js to the plan in phool-plan.js. Words and layout come from tools/build/ginti.js: change them there.',
-  objects,
-  steps,
+    'Counting to twenty in Hindi (sheet topic 118, "गिनती 1 से 20"): the morning of a small honey bee that wakes the flowers of a valley in the foothills of the Himalaya. Twenty green buds wait on four terraces, five to a row and one kind to a row (hibiscus, marigold, blue poppy, daisy). ' +
+    'The sun comes down the slope and the bee with it: at each number it touches one bud, its stem stretches over the row and the flower opens large, petal by petal, at the word; the big figure with its Hindi name comes up, the row is counted with light, and the flower sinks back into its place, so that it never hides the others. The finished rows stand together as 5, 5, 5 beside it and stay in full view, also while the number is said; the girl counts along on her fingers. From row to row (snow mountains at dawn, waterfall with a rainbow, under a deodar, meadow with butterflies) the view changes in a short dark blink. A girl of five on a stone by the brook shows the number with true fingers up to ten. ' +
+    'Figure, name and open flowers always agree, also after a touch, Back or a jump (tools/check/ghati-count.js). At five, ten, fifteen and twenty the full row sways and a question comes with three figures; after eight: what comes next? Each right answer adds to the wreath on the girl\'s head and to the petals in her basket. Whatever is touched answers in two ways; a touched flower shows its own number. ' +
+    'The last step draws back: a whole valley in bloom, and petals rain on the girl. The words said are kept from the lesson as it stands; the layout comes from tools/build/ginti.js: change it there.',
+  objects: [{ id: 'valley', build: 'ghati', contact: false, position: '0 0 0', params: { plan: JSON.stringify(plan) } }], steps,
 };
-
-const stagePath = stageFile(STAGE);
-await fs.writeFile(stagePath, `${JSON.stringify(stage, null, 2)}\n`);
-console.log(`${path.relative(ROOT, stagePath)}: the page`);
-await fs.writeFile(file, `${JSON.stringify(lesson, null, 2)}\n`);
-console.log(`${path.relative(ROOT, file)}: ${objects.length} objects, ${steps.length} steps`);
+await fs.writeFile(stageFile(STAGE), `${JSON.stringify(stage, null, 2)}\n`);
+await fs.writeFile(lessonFile(LESSON), `${JSON.stringify(lesson, null, 2)}\n`);
+console.log(`${path.relative(ROOT, stageFile(STAGE))}; ${path.relative(ROOT, lessonFile(LESSON))}: ${steps.length} steps: ${steps.map((s) => s.duration).join(' ')}`);

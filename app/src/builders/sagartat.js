@@ -1,0 +1,77 @@
+/**
+ * "Counting back to zero": one morning on a beach, from the deep blue before the sun to a clear day. Tara and her little brother Chintu have built a
+ * rocket. Eleven lamps, 0 to 10, stand before the child, and THE LAMP THAT IS LIT IS THE NUMBER JUST SAID (sagartat-ginti.js). When each word is spoken
+ * is what is written by tools/build/countdown.js; what everybody does then stands in sagartat-kahani.js.
+ *
+ * FLOW. Everything is a sum of the second of the step, and in the first second of a step the children go over into it from how they stood. So nothing
+ * jumps, a pause holds all still, and Back, Next and a photograph always show the same.
+ */
+import { stepNumber, stepSeconds } from './lesson-seconds.js';
+import { getReady } from './get-ready.js';
+import { Ank } from './sagartat-ank.js';
+import { Bachche } from './sagartat-bachche.js';
+import { Goggles, Grove, NEST, BASKET, Palms, Things } from './sagartat-cheezein.js';
+import { Touch, hold, swing } from './sagartat-chhuo.js';
+import { Shore } from './sagartat-dharti.js';
+import { Dhuan } from './sagartat-dhuan.js';
+import { Dhwani } from './sagartat-dhwani.js';
+import { ONBEAM, figureAt, litAt, shownAt, wayAt } from './sagartat-ginti.js';
+import { Kahani } from './sagartat-kahani.js';
+import { ASKS, SagarKhel } from './sagartat-khel.js';
+import { Nabh } from './sagartat-nabh.js';
+import { Nazar } from './sagartat-nazar.js';
+import { Rail } from './sagartat-rail.js';
+import { DECK, Rocket, STAND, Stand } from './sagartat-rocket.js';
+import { EYE, SIZE, TAU, U, V, after, allHere, clamp01, letPicturesGo, mix, smooth } from './sagartat-stuff.js';
+
+const FLOW = 0.9;
+AFRAME.registerComponent('sagartat', {
+  schema: { plan: { type: 'string', default: '' } },
+  init() {
+    this.plan = JSON.parse(this.data.plan); let from = 5; this.starts = this.plan.steps.map((s) => { const at = from; from += s.length; return at; }); this.lang = 'en'; const root = this.root = new THREE.Group(), set = this.set = new THREE.Group(); set.scale.setScalar(SIZE); root.add(set);
+    this.sky = new Nabh(root); this.shore = new Shore(set); this.palms = new Palms(set); this.things = new Things(set); this.stand = new Stand(set); this.rocket = new Rocket(set); this.dhuan = new Dhuan(set); this.grove = new Grove(set); this.kids = new Bachche(set); this.goggles = new Goggles(this.kids); this.story = new Kahani(this.plan, this.kids); this.view = new Nazar(); this.rail = new Rail(root); this.ank = new Ank(root); this.sound = new Dhwani(this.el); this.game = new SagarKhel({ el: this.el, root, eye: EYE }); this.fingers(); this.el.setObject3D('play', root);
+  },
+  /**
+   * All is made ready in the dark. The light that shining things mirror is taken FIRST and all nets are waited for, because a shader that is built before
+   * they are here is built a second time, and that second building fell into the first second of step 1.
+   */
+  async getReady(how) {
+    this.dark = true; const { sceneEl } = this.el, stage = this.el.closest('#stage') ?? this.el, all = () => { this.goggles.put(); return Boolean(this.sky.env && this.kids.loaded && this.goggles.all && this.rail.ready && this.ank.ready && allHere()); }; let begun = false; const begin = () => { begun = true; }; stage.addEventListener('lesson-step', begin, { once: true });
+    try { this.root.visible = false; this.sky.mirror(sceneEl.renderer, sceneEl.object3D); for (let n = 0; n < 150 && !all() && !begun && !this.gone && !document.hidden; n += 1) await new Promise((go) => { setTimeout(go, 10); }); this.root.visible = true; if (begun || this.gone) return; await getReady(this, how, all); } finally { this.root.visible = true; stage.removeEventListener('lesson-step', begin); this.dark = false; }
+  },
+  spoken() { const clip = document.querySelector('#voice')?.components?.sound?.data?.src ?? ''; return /audio\/([a-z]+)\//.exec(String(clip))?.[1] ?? document.body.dataset.lang ?? 'en'; },
+  tick(time, delta) {
+    const { steps } = this.plan, i = Math.min(Math.max(stepNumber(), 1), steps.length) - 1, t = stepSeconds(), clock = this.starts[i] + t, scene = this.el.sceneEl, lang = this.lang = this.spoken(), lens = Boolean(scene.renderer?.xr?.isPresenting), sec = Math.min(0.1, Math.max(0, delta ?? 16) / 1000), { set, story, touch, game } = this; if (this.now && this.now.i !== i) touch.fresh(); game.see(i + 1, steps[i], t, lang); this.now = { i, t, won: game.right }; set.position.set(...this.view.at(i, t, lens, this.dark)); set.updateMatrixWorld(); U.setAt.value.copy(set.position); touch.tick(sec);
+    /* until the blink is dark the last place goes on */ const old = !this.view.here && this.view.last !== undefined, I = old ? this.view.last : i, T = old ? steps[I].length + t : t, tale = this.tale = story.tell(I, T, lang), flows = I > 0 && T < FLOW && I !== 8 && I !== 11, was = flows ? story.tell(I - 1, steps[I - 1].length + T, lang) : null; story.mangoes = this.grove.mangoAt; this.answers(I, T, tale, clock);
+    const [d0, d1] = steps[I].day, day = mix(d0, d1, I === 6 ? smooth((T - 3) / 10) : clamp01(T / steps[I].length)), S = tale.ship, L = story.start(lang); this.rocket.show(S, clock); const won = ASKS.map((_, n) => game.star(n, i, t, steps)); this.stand.show(S.arm, won, S.soot, clock); this.shore.show(S.soot); const m = this.rocket.mouth(this.m_ ??= V()), fire = { at: [m.x * SIZE + set.position.x, (m.y - 0.12) * SIZE + set.position.y, m.z * SIZE + set.position.z], k: S.power * (S.there ? 1 : 0) }; this.sky.show(day, clock, fire, scene.object3D); this.sound.engine(fire.k, S.away * SIZE, clock);
+    const eye = [-set.position.x / SIZE, (EYE[1] - set.position.y) / SIZE, -set.position.z / SIZE]; this.dhuan.show({ s: I === 6 || I === 7 ? S.e : -1, power: fire.k, lift: (e) => story.lift(e, L.off), rocket: this.rocket, hiss: S.there ? S.hiss : 0, vent: V(...this.rocket.vent).applyMatrix4(this.rocket.group.matrix).toArray(), smoke: S.smoke }, clock, eye);
+    this.things.crabs(tale.crab, clock); /* the button calls when it is time: from "one" until it is pressed */ const last = steps[5].count.at(-1)[1], call = I === 5 ? after(T, last[lang] ?? last.en, 0.5) : I === 6 ? 1 - after(T, L.on, 0.5) : 0; this.things.show(tale.press, I < 7 ? mix(I < 6 ? 0.25 + 0.2 * Math.sin(clock * 2.2) : 0, 1.9 + 0.7 * Math.sin(clock * 6), call) : 0); this.grove.show(tale.grove, clock); if (this.kids.done) { if (was) { this.kids.stage(was.all, clock, eye); const a = this.kids.was; this.kids.stage(tale.all, clock, eye, { how: a, k: after(T, 0, FLOW) }); } else this.kids.stage(tale.all, clock, eye); for (const p of Object.values(this.kids.P)) p.detail(!lens); }
+    this.numbers(i, t, I, T, lang, lens, clock, old); const goal = (n) => { const p = V(0, 0, 0).setFromMatrixPosition(this.stand.spot(n, 1)).add(this.stand.group.position).multiplyScalar(SIZE).add(set.position); return i === 9 || i === 10 ? [EYE[0] + 1.6, EYE[1] + 0.9, EYE[2] - 3] : [p.x, p.y, p.z + 0.03]; }; const sparks = []; if (call > 0) { const b = this.things.button; sparks.push([b[0] * SIZE + set.position.x, (this.things.top + 0.05) * SIZE + set.position.y, b[1] * SIZE + set.position.z + 0.08, 0.85, call * (0.85 + 0.15 * Math.sin(clock * 6)), '#ff5a2a']); } if (I === 8) tale.grove.hop.forEach((h, n) => { const p = this.grove.mangoAt[n]; if (h > 0.02 && p) sparks.push([p.x * SIZE + set.position.x, p.y * SIZE + set.position.y, p.z * SIZE + set.position.z + 0.10, 0.40, Math.min(0.62, h * 0.85), '#ffd25a']); }); if (I === 7 || I === 11) { const k = I === 7 ? 1 - after(T, 6, 5) : after(T, 0.3, 1) * 0.8, a = I === 7 ? 0.26 : 0.34, r = 60, e = I === 7 ? 0.34 + 0.010 * T : 0.40; sparks.push([EYE[0] + Math.sin(a) * r, EYE[1] + Math.sin(e) * r, EYE[2] - Math.cos(a) * r, 2.2 * (1 + 0.15 * Math.sin(clock * 5)), 0.85 * k, '#ffd894']); } else if (I === 6 && S.e > 0 && S.away <= 6) { const k = fire.k * (1 - smooth((S.away - 3) / 3)), b = 1 + 0.06 * Math.sin(clock * 23); sparks.push([fire.at[0], fire.at[1] - 0.10, fire.at[2] + 0.12, 1.5 * b, 0.50 * k, '#ff7a22'], [fire.at[0], fire.at[1] - 0.16, fire.at[2] + 0.14, 0.62 * b, 0.45 * k, '#ffb14a']); } else if (I === 6 && S.e > 0 && S.away > 6) { const k = smooth((S.away - 6) / 10), s = 0.35 + 0.035 * S.away; sparks.push([fire.at[0], fire.at[1], fire.at[2], s * 1.5, 0.55 * k, '#ff9c3a'], [fire.at[0], fire.at[1], fire.at[2] + 0.05, s * 0.5, 0.9 * k, '#ffe0a0']); }
+    game.show(t, sec, { lens, warm: this.warmth(), camera: scene.camera, goal, sparks });
+  },
+  /** The row of lamps and the big number: both show the number just said. */
+  numbers(i, t, I, T, lang, lens, clock, old) {
+    const { steps } = this.plan, { rail, ank, touch } = this, on = ONBEAM.includes(I), lit = litAt(steps, I, T, lang), here = on ? (I === 1 ? smooth((T + 0.75) / 0.55) : /* whole until zero has been said, then gone at once */ I === 6 ? 1 - smooth((T - this.story.start(lang).on) / 0.16) : I === 7 ? 0 : 1) : 0, shown = shownAt(steps, I, T, lang), { since, before } = shown;
+    rail.show({ here, lit, since, before, way: wayAt(steps, I, T, lang), touch: (n) => { let h = 0, r = 0; touch.of(`lamp${n}`, (q, a) => { h += 0.055 * Math.abs(Math.sin(a * 7)) * Math.exp(-a * 2.2); r += TAU * smooth(a / 0.8) * (q ? -1 : 1) * (a < 0.8 ? 1 : 0); }); return [h, r]; } }, EYE, lens, clock);
+    ank.begin(); if (old) return; const { game } = this, cards = game.playing ? smooth((t - game.yours + 0.35) / 0.35) : 0, back = this.outAt ??= V(), p = this.set.position; back.set((STAND[0] + 0.05) * SIZE + p.x, (DECK + 0.9) * SIZE + p.y, (STAND[1] - 1.4) * SIZE + p.z); const SMALL = { flat: { right: -1.10, up: 0.66, cap: 0.50, small: 0.15 }, lens: { right: -1.25, up: 0.98, cap: 0.70, small: 0.20 } };
+    if (I === 0) { const a = steps[0].at.rocket[lang] ?? steps[0].at.rocket.en; ank.say(11, T - a + 0.05, 0, EYE, lens, clock, back, { flat: { right: -0.36, up: 0.66, cap: 0.20, small: 0.13 }, lens: { right: -0.55, up: 0.95, cap: 0.30, small: 0.18 } }); return; }
+    /* one figure and never two: the old one is gone as the new one comes */ const figure = figureAt(steps, I, T, lang); if (figure !== null) ank.say(figure, since, cards, EYE, lens, clock, back, I >= 8 && I <= 10 ? SMALL : null);
+  },
+  /** What can be touched: each has a ball nobody sees that goes with it. A first touch and a second have two answers. */
+  fingers() {
+    const touch = this.touch = new Touch(this.el), at = (out, x, y, z) => out.set(x, y, z).multiplyScalar(SIZE).add(this.set.position), i = () => this.now?.i ?? 0, grove = () => this.tale?.grove.here; for (let n = 0; n < 11; n += 1) touch.add(`lamp${n}`, 0.108, (out) => { if (!this.rail.group.visible || !this.rail.how) return false; this.rail.at(n, out); });
+    touch.add('rocket', 0.36, (out) => { if (!this.tale?.ship.there || this.tale.ship.e > 0 || grove()) return false; at(out, STAND[0], DECK + 0.85, STAND[1]); }); touch.add('rocket-low', 0.32, (out) => { if (!this.tale?.ship.there || this.tale.ship.e > 0 || grove()) return false; at(out, STAND[0], DECK + 0.35, STAND[1]); }); touch.add('stand', 0.34, (out) => { if (grove() || (this.tale?.ship.there && this.tale.ship.e < 3)) return false; at(out, STAND[0], DECK - 0.05, STAND[1] + 0.2); });
+    for (const n of ['tara', 'chintu']) touch.add(n, 0.24, (out) => { const p = this.kids.P[n]; if (!p?.headTo) return false; const v = V().setFromMatrixPosition(p.headTo).applyMatrix4(p.group.matrix); at(out, v.x, v.y, v.z); }); touch.add('crab', 0.15, (out) => { if (grove()) return false; const p = this.things.crab.position; at(out, p.x, p.y + 0.06, p.z); }); touch.add('button', 0.10, (out) => { if (grove()) return false; at(out, this.things.button[0], this.things.top + 0.03, this.things.button[1]); });
+    touch.add('sea', 2.4, (out) => { if (grove()) return false; at(out, -0.3, 0.0, -9); }); for (let n = 0; n < 3; n += 1) touch.add(`mango${n}`, 0.12, (out) => { const p = this.grove.mangoAt?.[n]; if (!grove() || !this.tale.grove.basket || !p) return false; at(out, p.x, p.y, p.z); }); touch.add('basket', 0.18, (out) => { if (!grove() || !this.tale.grove.basket) return false; at(out, BASKET[0], BASKET[1] + 0.06, BASKET[2] - 0.06); }); touch.add('nest', 0.19, (out) => { if (!grove() || !this.tale.grove.nest) return false; at(out, NEST[0], NEST[1] + 0.06, NEST[2]); }); void i;
+  },
+  answers(i, t, tale, clock) {
+    const { touch, game } = this, S = tale.ship, joy = game.playing ? game.joy(t) : 0, glad = (s, k) => { s.face.laugh = Math.max(s.face.laugh ?? 0, 0.9 * k); s.face.smile = Math.max(s.face.smile ?? 0, 0.9 * k); }; S.turn = 0; S.tilt = 0; S.peek = 0; if (joy) { glad(tale.all.tara, joy); glad(tale.all.chintu, joy); S.peek = joy; tale.crab.both = Math.max(tale.crab.both ?? 0, joy); }
+    for (const name of ['rocket', 'rocket-low']) touch.of(name, (n, a) => { S.peek = 1; S.lamp = Math.max(S.lamp, hold(a, 0.08, 1.4, 0.6)); S.warm = 1; if (n) S.hiss = Math.max(S.hiss, hold(a, 0.1, 1.4, 0.6)); else S.tilt += 0.030 * swing(a, 1.4, 1.6); }); touch.of('button', (n, a) => { tale.press = Math.max(tale.press, hold(a, 0.07, 0.25, 0.3)); S.lamp = Math.max(S.lamp, hold(a, 0.08, 1.2, 0.5) * (n ? 0.5 + 0.5 * Math.cos(a * 22) : 1)); }); touch.of('stand', (n, a) => { S.smoke = Math.max(S.smoke, 1.6 * hold(a, 0.1, 1.4, 1)); void n; });
+    for (const who of ['tara', 'chintu']) touch.of(who, (n, a) => { const s = tale.all[who], k = hold(a, 0.12, 1.9, 0.8); glad(s, k); s.gaze = { mixed: [s.gaze, 'child', k] }; if (n) s.roll += 0.13 * Math.sin(a * 7) * k; else s.nod = (s.nod ?? 0) - 0.10 * Math.sin(a * 9) * k; }); touch.of('crab', (n, a) => { if (n) tale.crab.look = TAU * smooth(a / 1.2) * (a < 1.2 ? 1 : 0); else { tale.crab.both = Math.max(tale.crab.both ?? 0, hold(a, 0.1, 1.2, 0.4)); tale.crab.hop = Math.abs(Math.sin(a * 8)) * Math.exp(-a * 2); } });
+    const G = tale.grove; G.hop ??= [0, 0, 0]; G.hop = G.hop.map((h, n) => { let q = h; touch.of(`mango${n}`, (_, a) => { q += 0.9 * Math.abs(Math.sin(a * 7)) * Math.exp(-a * 2.4); }); return q; }); touch.of('basket', (n, a) => { G.tip = Math.max(G.tip ?? 0, (n ? 0.35 : 0.20) * hold(a, 0.2, 0.6, 0.5)); }); touch.of('nest', (n, a) => { G.wag = (G.wag ?? [0, 0]).map((w) => Math.max(w, hold(a, 0.08, 1.2, 0.4))); if (tale.grove.fly?.[1] > 1) G.lean = Math.max(G.lean ?? 0, 1 + 0.25 * swing(a, 1.2, 1.5)); void n; }); U.wind.value = 0.55 + 0.25 * Math.sin(clock * 0.23);
+    /* while it is asked they look up to the cards */ const { sight } = game; if (sight) { const to = sight.to.map((v, c) => (v - this.set.position.getComponent(c)) / SIZE); for (const s of Object.values(tale.all)) s.gaze = { mixed: [s.gaze, to, 0.85 * sight.k] }; } for (const [name, thing] of touch.things) { const n = thing.times ?? thing.list.length; if (thing.list.length && thing.sang !== thing.list.at(-1).at) { thing.sang = thing.list.at(-1).at; this.sound.play(name.startsWith('lamp') ? (n % 2 ? 'lamp' : 'lamp2') : name === 'button' ? 'tap' : 'soft'); } }
+  },
+  /** The soft breath of light on a thing on which a finger rests: [x, y, z, size, how much] in the room. */
+  warmth() { const out = []; for (const q of this.touch.things.values()) if (q.warm > 0.02 && q.name !== 'sea') out.push([q.at.x, q.at.y, q.at.z, q.r * 2.7, q.warm]); return out; },
+  remove() { this.gone = true; this.view.remove(); this.touch.remove(); this.game.remove(); for (const p of [this.sound, this.ank, this.rail, this.goggles, this.kids, this.grove, this.dhuan, this.rocket, this.stand, this.things, this.palms, this.shore, this.sky]) p.remove(); letPicturesGo(); this.el.removeObject3D('play'); },
+});

@@ -34,6 +34,7 @@
  * (The lesson used to be one girl on a plain page: manbhav.js, still in the app.)
  */
 
+import { musicOf } from '../lib/lesson-music.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -191,7 +192,7 @@ const objects = [{ id: PLAY, build: 'manghar', contact: false, params: { plan: J
 const lesson = {
   id: LESSON,
   template: 'identify',
-  stage: STAGE,
+  stage: STAGE, music: musicOf('eng-nur-feelings'),
   notes:
     'Feelings, as one day of one girl at her home (app/stages/manrang.json, app/src/builders/manghar.js): an open veranda, a paved yard, the house across it, hills and sky. As the voice says it something happens to her, and her face and her whole body feel it while the set comes gently nearer. ' +
     '"Hello kids!": she walks in, waves, and shows three faces. Happy: her grandfather gives her a gift and she jumps with it. Sad: the scoop slides off her cone and falls, two tears; her mother hugs her. ' +

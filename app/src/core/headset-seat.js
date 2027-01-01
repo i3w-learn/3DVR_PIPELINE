@@ -22,34 +22,22 @@
  */
 export const HEADSET_BACK = {
   'eng-lkg-rhyme-humpty': 0.4, // the girl at the left, the second horse at the right
-  'eng-lkg-story-hare-tortoise': 0.9, // the tortoise at the finish line
-  'eng-lkg-story-lion-mouse': 0.6, // the word at the right
+  'eng-lkg-story-lion-mouse': 0.2, // all 13 steps, words and cards are whole through the lens
+  'eng-lkg-story-thirsty-crow': 0.2, // the tip of his beak at the tap, his wings in the air
   'eng-nur-classroom-things': 0.6, // BLACKBOARD, SCHOOL BAG, CLASSROOM
   'eng-nur-rhyme-hickory': 0.4, // the boy at the left while the mouse runs up the clock
   'eng-nur-rhyme-jackjill': 0.4, // the two children in the hay at the left, the little tree at the right
-  'eng-ukg-action-words': 0.6, // the two rows of ten words
-  'eng-ukg-naming-words': 0.6, // the word card at the right, the four shelves at the left
-  'evs-nur-day-night': 1.2, // DAY at the left and NIGHT at the right in one picture
-  'evs-nur-sunny-rainy': 1.2, // the word far to the left, the sun and the big cloud far to the right
-  'evs-nur-trees': 1.0, // PLANT A TREE, SAVE TREES, the sun at the top right
-  'evs-ukg-butterfly-life-cycle': 0.8, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
-  'evs-ukg-our-teeth': 0.4, // VEGETABLES
-  'evs-ukg-sun-moon-earth': 1.2, // the Sun's face at the left
-  'gk-lkg-desert-snow-animals': 0.6, // the mountain goat on its rock
-  'gk-lkg-kitchen-things': 0.4, // the fridge at the right
-  'gk-ukg-birds-nests': 0.5, // the wing and tail of the bird at the nest
-  'gk-ukg-land-water-forms': 0.8, // MOUNTAIN, DESERT, ISLAND
+  'eng-ukg-naming-words': 0.2, // the left edge of the album, the third card
+  'eng-ukg-simple-sentences': 0.3, // the capital of "The camel walks."
+  'evs-nur-my-family': 0.7, // whoever is named stands 0.9 m before the flat screen's eye
+  'evs-ukg-butterfly-life-cycle': 0.2, // CATERPILLAR, BUTTERFLY, LIFE CYCLE
+  'evs-ukg-types-of-houses': 0.4, // the houseboat to its bow, the grown one at the right
+  'gk-ukg-land-water-forms': 0.2, // the grandfather at the right, the carpet whole
+  'hin-nur-kavita-hathi': 0.2, // the third card, the wide lines of the whole song
   'hin-nur-kavita-machhli': 0.6, // the first letter of each line
   'hin-ukg-anusvar-chandrabindu': 0.6, // the girl at the left
   'hin-ukg-vyanjan': 0.7, // the last wagon of each group
-  'math-lkg-countdown-zero': 0.6, // the 0 at the end of the row
-  'math-lkg-indian-coins': 0.6, // 5 RUPEES, THANK YOU
-  'math-lkg-ordinal-numbers': 0.9, // FIRST and LAST over a row of five
-  'math-lkg-top-middle-bottom': 0.9, // the third boat and AFTER
-  'math-nur-count-match': 0.4,
-  'math-nur-sort-colour': 0.6, // the basket at the left, ALL SORTED at the right
-  'math-ukg-number-names': 0.6, // the girl at the left, the last balloon of the row
-  'math-ukg-skip-counting': 0.9, // the big number at the right, up to 100
+  'math-ukg-number-names': 0.35, // the boy at the left with his arm out, the printer at the right
 };
 
 /** Metres further back for this lesson in a headset; zero when it is not listed. */

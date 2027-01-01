@@ -1,0 +1,56 @@
+/**
+ * THE BAG OF LEAVES of the tailorbird in "Birds and their nests" (tinka.js): two broad leaves hang side by side from one stem; the bird pierces their edges, draws a thread of cotton through
+ * and the two close from below upwards like a zip, till they are one bag. Every place of the two leaves is worked out anew for each moment from ONE number, how far the seam has come.
+ * Round them the bush they grow on. Registers nothing.
+ */
+import { SILAI } from './tinka-gaon.js';
+import { solid, sprig } from './tinka-ped.js';
+import { curve, heap, sweep } from './tinka-roop.js';
+import { Tinke } from './tinka-tinke.js';
+import { TAU, clamp01, mix, patch, shady, smooth, some } from './tinka-stuff.js';
+
+/** Where the mouth of the bag is (height), how long the leaves are, how many stitches. */
+export const BAG = { y: 1.34, long: 0.46, many: 7 };
+const KEYS = [[0, 0.086], [0.12, 0.104], [0.32, 0.118], [0.55, 0.104], [0.76, 0.068], [0.92, 0.028], [1, 0.004]];
+const r_ = (v) => { let i = 0; while (i < KEYS.length - 2 && v > KEYS[i + 1][0]) i += 1; const a = KEYS[Math.max(0, i - 1)], b = KEYS[i], c = KEYS[i + 1], d = KEYS[Math.min(KEYS.length - 1, i + 2)], k = clamp01((v - b[0]) / (c[0] - b[0])); return Math.max(0.003, 0.5 * (2 * b[1] + (c[1] - a[1]) * k + (2 * a[1] - 5 * b[1] + 4 * c[1] - d[1]) * k * k + (3 * b[1] - a[1] - 3 * c[1] + d[1]) * k ** 3)); };
+/** Where stitch `i` sits along the leaf (0 the mouth, 1 the tip): from below upwards. */
+export const stitchAt = (i) => mix(0.86, 0.10, i / (BAG.many - 1));
+/** A place on leaf `side` (-1 left, 1 right): `s` 0 the seam behind, 1 the seam before; `v` from the mouth to the tip; `K` how far it is sewn. [right, up, towards us] from the mouth. */
+export function leafAt(side, s, v, K) { const k = smooth((K * 1.22 - (1 - v)) / 0.22), r = r_(v), L = Math.PI * r * 1.02, q = mix(1.05, Math.PI, k), e = s * q, x = (L / q) * Math.sin(e), z = -r + (L / q) * (1 - Math.cos(e)), loose = 1 - k; return [side * (x + 0.004 * loose), -BAG.long * v * (1 - 0.03 * loose) + 0.02 * loose * s * (1 - v), z - 0.05 * loose * s * s * v]; }
+const S = 12, N = 16;
+
+function leafStuff() {
+  const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), own = { holes: { value: 0 } }; m.userData.own = own; m.onBeforeCompile = (p) => { Object.assign(p.uniforms, own); p.vertexShader = patch(p.vertexShader, [['#include <common>', '#include <common>\nvarying vec2 vL;'], ['#include <begin_vertex>', '#include <begin_vertex>\nvL = uv;']]).replace('#include <common>', '#define USE_UV\n#include <common>');
+    p.fragmentShader = patch(p.fragmentShader, [['#include <common>', '#include <common>\nvarying vec2 vL; uniform float holes; float r2(vec2 p) { return fract(sin(dot(floor(p), vec2(12.99, 78.23))) * 43758.5); } float s2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(r2(i), r2(i + vec2(1.0, 0.0)), f.x), mix(r2(i + vec2(0.0, 1.0)), r2(i + vec2(1.0, 1.0)), f.x), f.y); }'],
+      ['#include <map_fragment>', `{ float x = vL.x - 0.5, v = vL.y, ax = abs(x); /* the middle rib, side ribs that bend towards the tip, a fine net between */ float rib = smoothstep(0.018, 0.006, ax), run = v * 9.0 - ax * 5.2 + ax * ax * 3.0, side_ = smoothstep(0.085, 0.02, abs(fract(run) - 0.5) * (1.0 + ax)) * smoothstep(0.5, 0.40, ax); float net = s2(vec2(x * 70.0, v * 90.0)), blot = s2(vec2(x * 6.0 + 3.0, v * 7.0)); bool back = gl_FrontFacing;
+ vec3 c = mix(vec3(0.050, 0.150, 0.018), vec3(0.105, 0.235, 0.032), blot) * (0.82 + 0.30 * net); c = mix(c, vec3(0.27, 0.38, 0.10), 0.75 * rib + 0.40 * side_); c *= 1.0 - 0.20 * smoothstep(0.10, 0.20, abs(fract(run) - 0.5)) * smoothstep(0.30, 0.20, abs(fract(run) - 0.5)); if (back) c = mix(c, vec3(0.30, 0.42, 0.17), 0.55); c = mix(c, vec3(0.42, 0.46, 0.14), 0.5 * smoothstep(0.455, 0.50, ax));
+ /* small holes along the edge where the beak has been */ for (int i = 0; i < ${BAG.many}; i++) { float at = mix(0.86, 0.10, float(i) / ${(BAG.many - 1).toFixed(1)}); if (float(i) < holes) { float d = length(vec2((0.945 - vL.x) * 0.33, (v - at) * ${BAG.long.toFixed(2)})); c *= mix(0.12, 1.0, smoothstep(0.0045, 0.0085, d)); } } diffuseColor.rgb = c; }`],
+      ['#include <opaque_fragment>', '\n#if NUM_DIR_LIGHTS > 0\n { float b = clamp(-dot(normal, directionalLights[0].direction), 0.0, 1.0); outgoingLight += diffuseColor.rgb * vec3(1.5, 1.5, 0.5) * directionalLights[0].color * b * 0.12; }\n#endif\n#include <opaque_fragment>']]); }; m.customProgramCacheKey = () => 'tinka-silai'; return m;
+}
+export class Silai {
+  constructor(world, wood, F, lining) {
+    this.dispose = []; const [x, z] = SILAI; this.F = F; this.group = new THREE.Group(); this.group.position.set(x, BAG.y, z); this.group.rotation.order = 'YXZ'; this.group.rotation.y = F.yaw(0); world.add(this.group); const bag = this.bag = new THREE.Group(); this.group.add(bag);
+    const stuff = leafStuff(); this.stuff = stuff; this.dispose.push(stuff); this.leaves = [-1, 1].map((side) => { const uv = [], index = []; for (let j = 0; j <= N; j += 1) for (let i = 0; i <= S; i += 1) { uv.push(i / S, j / N); if (i < S && j < N) { const a = j * (S + 1) + i; if (side > 0) index.push(a, a + S + 1, a + 1, a + 1, a + S + 1, a + S + 2); else index.push(a, a + 1, a + S + 1, a + 1, a + S + 2, a + S + 1); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((S + 1) * (N + 1) * 3), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index); const m = shady(new THREE.Mesh(g, stuff)); m.frustumCulled = false; bag.add(m); this.dispose.push(g); m.userData.side = side; return m; });
+    this.thread = new Tinke(bag, [], { most: 40, fine: 8, sorted: false }); this.rui = new Tinke(bag, lining, { fine: 3 }); this.rui.mesh.position.y = -0.012;
+    /* the bush: the stem the two leaves hang from, others behind, big leaves on them; what stands before the seam stays clear */ const h = heap(), list = [], Q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), P = (u, y, v) => F.at(u, y, v), CELLS = { oval: [824, 1032, 352, 560], heart: [460, 1032, 352, 598] };
+    const limb = (pts, r0, r1, own) => { const l = curve(pts, pts.length * 5); sweep(h, l, (t) => mix(r0, r1, t), { sides: 7, layer: 2, tile: [1, 0.6], col: () => [0.78, 0.86, 0.62] }); return l; }, leafy = (l, n, from, size, own) => { for (let i = 0; i < n; i += 1) { const t = mix(from, 1, (i + 0.5) / n), p = l[Math.min(l.length - 1, Math.round(t * (l.length - 1)))], a = i * 2.4 + own, d = new THREE.Vector3(Math.cos(a), mix(-0.55, 0.35, some(i, own)), Math.sin(a)).normalize(), s = size * mix(0.75, 1.15, some(i, own + 1)), q = [p[0] + d.x * s * 0.55, p[1] + d.y * s * 0.55, p[2] + d.z * s * 0.55], dx = q[0] - x, dz = q[2] - z, u = dx * F.c + dz * F.s, v = -dx * F.s + dz * F.c; if (v > -0.10 && u > -0.75 && u < 0.62 && q[1] > 0.62 && q[1] < 1.9) continue; if (u > 0.05 && q[1] > 1.36) continue; if (Math.abs(u) < 0.30 && v > -0.22 && q[1] < 1.46 && q[1] > 0.8) continue; Q.setFromUnitVectors(up, d); list.push({ cell: i % 3 ? 'oval' : 'heart', at: p, turn: Q.toArray(), size: s, shade: mix(0.55, 0.95, some(i, own + 2)), warm: some(i, own + 3) * 0.8, out: d.toArray() }); } };
+    limb([P(0.06, -0.05, -0.34), P(0.10, 0.70, -0.32), P(0.06, 1.30, -0.22), P(0.0, 1.47, -0.10), P(0.0, BAG.y + 0.012, -0.076)], 0.020, 0.0065, 1); for (let i = 0; i < 9; i += 1) { const a = mix(-1.25, 1.25, i / 8) + 0.2 * (some(i, 61) - 0.5), R = mix(0.45, 1.0, some(i, 62)), top = mix(0.95, 1.75, some(i, 63)), l = limb([P(0.05 + Math.sin(a) * 0.1, -0.05, -0.36 - 0.1 * Math.cos(a)), P(Math.sin(a) * R * 0.5, top * 0.55, -0.40 - Math.cos(a) * R * 0.35), P(Math.sin(a) * R, top, -0.45 - Math.cos(a) * R * 0.6), P(Math.sin(a) * R * 1.25, top + 0.05, -0.45 - Math.cos(a) * R * 0.7)], 0.015, 0.005, i); leafy(l, 15, 0.22, 0.26, 70 + i); }
+    this.wood = shady(solid(h, wood)); this.bush = sprig(list, CELLS, [2, 3]); const o = this.bush.material.userData.own; o.soft.value = 0.25; o.tone.value = 0.72; o.swell.value = 0.05; world.add(this.wood, this.bush); this.dispose.push(this.wood.geometry, this.bush.geometry, this.bush.material, this.bush.customDepthMaterial); this.at = null;
+  }
+  /** The twig the bird stands on, given as places from the mouth of the bag. */
+  twig(list) { if (this.stick) return; this.stick = new Tinke(this.group, list, { fine: 10 }); }
+  /** `K`: how far the seam is drawn together (0 to 1); `done`: how many stitches are in, with parts; `lining` 0 to 1; `swing` [x, z]; `beak`: the tip of the beak in the place, or nothing; `end`: the loose end of the thread. */
+  /** Back to its own bush. */
+  home() { this.group.position.set(SILAI[0], BAG.y, SILAI[1]); this.group.scale.setScalar(1); this.group.rotation.y = this.F.yaw(0); }
+  show(s, alone = false) {
+    const on = Boolean(s); this.group.visible = on; this.wood.visible = this.bush.visible = on && !alone; if (this.stick) this.stick.mesh.visible = !alone; if (!on) return; const { K, done, lining = 0, swing = [0, 0], beak = null } = s; this.bag.rotation.set(swing[0], 0, swing[1]); const key = K.toFixed(4); if (key !== this.key) { this.key = key; for (const m of this.leaves) { const p = m.geometry.getAttribute('position'); let n = 0; for (let j = 0; j <= N; j += 1) for (let i = 0; i <= S; i += 1, n += 1) p.setXYZ(n, ...leafAt(m.userData.side, i / S, j / N, K)); p.needsUpdate = true; m.geometry.computeVertexNormals(); } }
+    this.stuff.userData.own.holes.value = Math.floor(done + 0.75); this.rui.grow(lining); this.rui.mesh.visible = lining > 0.01; this.bag.updateMatrixWorld(true);
+    const out = [], hue = '#f4ecdc', add = (a, c, bow, r = 0.0042, h = hue) => out.push({ a, b: a.map((v, q) => (v + c[q]) / 2 + bow[q] * 2), c, r, hue: h, seed: 60 + out.length }), edge = (side, v, off = 0) => { const p = leafAt(side, 0.945, v, K); return [p[0], p[1], p[2] + 0.004 + off]; };
+    for (let i = 0; i < BAG.many; i += 1) { if (done < i + 0.45) break; const v = stitchAt(i), a = edge(-1, v), b = edge(1, v + 0.012); add(a, b, [0, 0, 0.006 + 0.10 * Math.hypot(a[0] - b[0], a[2] - b[2]) * 0.2]); /* the knot that keeps it from slipping back */ for (const [p, d] of [[a, -1], [b, 1]]) { add([p[0], p[1] + 0.003, p[2]], [p[0] + d * 0.006, p[1] - 0.004, p[2] + 0.004], [0, 0, 0.002], 0.0060); } if (i > 0) { const w = edge(1, stitchAt(i - 1) + 0.012); add(w, a, [0, 0, 0.006], 0.0032); } }
+    if (beak) { const inv = this.inv ??= new THREE.Matrix4(), t = (this.v ??= new THREE.Vector3()).set(...beak).applyMatrix4(inv.copy(this.bag.matrix).premultiply(this.group.matrix).invert()).toArray(), n = Math.min(BAG.many - 1, Math.floor(done)), v = stitchAt(n), from = done - n > 0.45 ? edge(-1, v) : n ? edge(-1, stitchAt(n - 1)) : null; if (from && s.thread) add(from, t, [0, -0.02 * (1 - (s.tight ?? 0)), 0.03], 0.0042); if (s.thread) { add(t, [t[0] + 0.05, t[1] - 0.10 * (1 - 0.6 * (s.tight ?? 0)), t[2] + 0.03], [0.02, 0.01, 0.01], 0.0040); } }
+    this.thread.now(out);
+  }
+  stir(k) { this.bush.material.userData.own.stir.value.set(0, 0, 0, k); }
+  remove() { for (const t of [this.thread, this.rui, this.stick]) t?.remove(); for (const m of [this.group, this.wood, this.bush]) m.removeFromParent(); for (const d of this.dispose) d?.dispose(); }
+}
+void TAU;

@@ -1,0 +1,53 @@
+/**
+ * What answers when a child touches it in "व्यंजन" (kumhaar.js), and how: a first and a second answer for the letter, its thing, every letter on the shelf and in a row, the two people, wheel,
+ * brush, word, photograph, kiln, flames, lights, tree and flower pots. A tile of a round is an answer to its question (kumhaar-khel.js). Nothing speaks here. (chhuo: touch!) Registers nothing.
+ *
+ * `felt` is made anew in each frame out of the touches that are still being answered; the lesson adds it to what it does anyway.
+ */
+import { WRITE } from './kumhaar-acts.js';
+import { LETTERS } from './kumhaar-jagah.js';
+import { TREE } from './kumhaar-ghar.js';
+import { TAU, clamp01, picture, quiet, smooth, some } from './kumhaar-stuff.js';
+import { Touch, hold } from './kumhaar-touch.js';
+
+const hump = (t, from, over) => { const k = (t - from) / over; return k <= 0 || k >= 1 ? 0 : 4 * k * (1 - k); };
+/** The small pictures of the things: this many side by side, and one over the other (textures/kumhaar_small.webp, by tools/build/kumhaar-small.js). */
+const CELLS = [6, 5];
+/** In which seconds of a step the letter stands there done, and how long it takes to write it once more. */
+const AGAIN = { from: 0.35, long: 1.7 };
+
+export class Chhuo extends Touch {
+  constructor(el, play) {
+    super(el); this.play = play; const put = (name, r, at) => this.add(name, r, (out) => { const n = play.now, L = play.L; if (!n || !L) return false; const w = at(n.i, n.t, L, play.plan.steps[n.i]); if (!w) return false; out.set(w[0], w[1], w[2]); play.set.localToWorld(out); this.el.object3D.worldToLocal(out); return true; });
+    const lone = (p, t) => (p.kind === 'letter' && t > WRITE.done) || p.kind === 'thing', over = (p, t) => p.round && t > p.round.from;
+    put('letter', 0.46, (i, t, L, p) => lone(p, t) && !over(p, t) && play.thosNow.mesh.visible | this.busy('letter') && [L.tile[0], L.tile[1], L.tile[2] + 0.05]); put('thing', 0.34, (i, t, L, p) => p.kind === 'thing' && !over(p, t) && t > play.when(i, 'name') + 0.4 && [L.wheel[0], L.top + 0.42 * L.size, L.wheel[2] + 0.12]);
+    for (const k of [0, 1, 2, 3, 4]) put(`row-${k}`, 0.17, (i, t, L, p) => p.kind === 'group' && k < p.row.length && play.row[k].mesh.visible && play.row[k].mesh.position.toArray());
+    for (const k of [0, 1, 2]) put(`tile-${k}`, 0.24, (i, t, L, p) => { const q = over(p, t) && play.khel.places.find((o) => o[0] === k); return q && [q[1], q[2], q[3] + 0.05]; });
+    for (const n of LETTERS.keys()) put(`shelf-${n}`, 0.095, (i, t, L) => { if (!(play.shelf.full.value[n] > 0.9)) return false; const q = play.shelf.place(n); return [q.x, q.y, q.z + 0.03]; });
+    for (const [who, r] of [['dadi', 0.17], ['meena', 0.19]]) put(who, r, () => { const p = play.log.all[who]; return p?.done && p.toRoom(p.onHead(0, -0.4, 0.3)); });
+    put('wheel', 0.20, (i, t, L) => [L.wheel[0] + 0.30, L.top - 0.06, L.wheel[2] + 0.22]); put('brush', 0.10, () => play.brushAt); put('word', 0.16, (i, t, L, p) => play.boardAt.visible && p.kind !== 'group' && !over(p, t) && L.word); put('photo', 0.34, (i, t, L, p) => over(p, t) && play.khel.photo.visible && [L.photo[0], L.photo[1], L.photo[2] + 0.05]);
+    put('kiln', 0.42, () => [-3.05, 0.55, -0.35]); put('lamps', 0.13, () => [2.2, 0.17, -1.42]); put('lights', 0.24, () => [0.2, 2.34, -3.26]); put('tree', 0.5, () => [2.6, 3.4, -4.5]); /* where its crown is seen left of the shelf */ play.room.pots.forEach(([x, y, z, r], k) => put(`pot-${k}`, Math.max(0.12, r * 1.5), () => [x, y + r, z]));
+    this.small = picture('kumhaar_small.webp'); this.u = { map: { value: this.small }, cell: { value: new THREE.Vector2() } }; this.peep = quiet(new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `uniform sampler2D map; uniform vec2 cell; varying vec2 v; void main() { float r = length(v - 0.5) * 2.0; vec3 c = texture2D(map, vec2((cell.x + clamp(v.x, 0.01, 0.99)) / ${CELLS[0]}.0, 1.0 - (cell.y + 1.0 - clamp(v.y, 0.01, 0.99)) / ${CELLS[1]}.0)).rgb; gl_FragColor = vec4(mix(c, vec3(0.42, 0.16, 0.05), smoothstep(0.90, 0.93, r)), 1.0);\n#include <colorspace_fragment>\n}` }))); this.peep.visible = false; play.set.add(this.peep);
+    this.cells = new Map(); play.plan.steps.filter((s) => s.kind === 'thing').forEach((s, k) => this.cells.set(s.n, k));
+  }
+  busy(name) { return this.things.get(name)?.list.length ? 1 : 0; }
+  begin(i) { if (this.step !== i) { this.step = i; this.fresh(); } }
+  touched(thing) { const n = thing.list.length; super.touched(thing); if (thing.list.length > n && thing.name.startsWith('tile-')) { const { i, t } = this.play.now; this.play.khel.pick(i, t, Number(thing.name.slice(5))); } }
+  /** All answers of this moment. `shine(x, y, z, size, hue, strength)`, `dust` the same. */
+  answer(L, shine, dust) {
+    const F = { letter: null, thing: null, extra: { hop: 0, turn: 0 }, row: [], shelf: new Map(), dadi: null, meena: null, wheel: 0, brush: 0, word: 0, photo: 0, stir: 0 }, p = this.play, ring = (at, t, r, hue, many = 14) => { const g = t / 0.95; if (g > 0 && g < 1) for (let k = 0; k < many; k += 1) { const a = (k / many) * TAU + some(k, 4), far = r * (0.45 + 0.75 * g); shine(at[0] + Math.sin(a) * far, at[1] + Math.cos(a) * far, at[2] + 0.06, 0.035 + 0.02 * some(k, 8), hue, 0.9 * (1 - g)); } }, up = (at, t, r, hue) => { for (let k = 0; k < 9; k += 1) { const g = (t - 0.12 * k) / 1.3; if (g > 0 && g < 1) shine(at[0] + r * (some(k, 1) - 0.5) * 2, at[1] + 0.45 * g, at[2] + 0.05, 0.04, hue, 0.9 * Math.sin(g * Math.PI)); } };
+    this.of('letter', (n, t) => { const at = [L.tile[0], L.tile[1], L.tile[2]]; if (n === 0) { const k = clamp01((t - AGAIN.from) / AGAIN.long), e = AGAIN.from + AGAIN.long; F.letter = { away: hold(t, 0.25, e + 0.15, 0.3), drawn: k, turn: 0, glow: 0.5 * hump(t, e + 0.2, 1.1) }; ring(at, t - e - 0.25, 0.62, '#ffd873', 20); } else { F.letter = { away: 0, drawn: 0, turn: TAU * smooth(t / 1.5), glow: 0.4 * hump(t, 0.1, 1.5) }; ring(at, t - 1.1, 0.62, '#ffe6a0', 20); } });
+    this.of('thing', (n, t) => { const at = [L.wheel[0], L.top + 0.45, L.wheel[2]]; if (n === 0) F.thing = t - 0.2; else { F.extra.hop += 0.16 * hump(t, 0, 0.42) + 0.07 * hump(t, 0.44, 0.3); F.extra.turn += TAU * smooth(t / 1.4); ring(at, t - 0.2, 0.5, '#ffe6a0'); } });
+    for (const k of [0, 1, 2, 3, 4]) this.of(`row-${k}`, (n, t) => { F.row[k] = { hop: 0.14 * hump(t, 0, 0.42) + (n ? 0.10 * hump(t, 0.45, 0.4) : 0.05 * hump(t, 0.44, 0.3)), turn: n ? TAU * smooth(t / 0.95) : 0, glow: 0.45 * hump(t, 0, 0.9) }; ring(p.row[k].mesh.position.toArray(), t - 0.1, 0.24, '#ffe6a0', n ? 14 : 8); });
+    let peeps = null; for (const n of LETTERS.keys()) this.of(`shelf-${n}`, (kind, t, at) => { F.shelf.set(n, { size: 0.30 * hump(t, 0, 0.45) + 0.16 * hump(t, 0.47, 0.35) + (kind ? 0.2 * hump(t, 0.85, 0.35) : 0), glow: 0.6 * hold(t, 0.12, 1.6, 0.6) }); const q = p.shelf.place(n), o = [q.x, q.y, q.z + 0.05]; ring(o, t, 0.14, kind ? '#ffffff' : '#ffe6a0', kind ? 14 : 8); if (this.cells.has(n) && (!peeps || at > peeps.at)) peeps = { n, t, at, kind, o }; });
+    this.peep.visible = false; if (peeps) { const { n, t, kind, o } = peeps, k = hold(t, 0.35, 2.7, 0.4), c = this.cells.get(n); if (k > 0.01) { this.peep.visible = true; this.u.cell.value.set(c % CELLS[0], Math.floor(c / CELLS[0])); this.peep.position.set(o[0] - 0.24 * k * L.shelfSize, o[1] - 0.05 * k + (kind ? 0.04 * hump(t, 0.6, 0.4) + 0.03 * hump(t, 1.1, 0.4) : 0), o[2] + 0.10); this.peep.rotation.set(0, L.shelf[3] * 0.6, kind ? 0.18 * Math.sin(t * 6) * hold(t, 0.4, 2, 0.4) : 0); this.peep.scale.setScalar(0.32 * k); } }
+    for (const who of ['dadi', 'meena']) this.of(who, (n, t) => { F[who] = { n, t, k: hold(t, 0.28, 2.0, 0.6) }; });
+    this.of('wheel', (n, t) => { F.wheel += (n ? -2 : 2) * TAU * (1 - (1 - clamp01(t / 2.8)) ** 3); for (let k = 0; k < 10; k += 1) { const g = (t - 0.08 * k) / 0.8; if (g <= 0 || g >= 1) continue; const a = some(k, 5) * TAU, r = 0.5 + 0.25 * g; dust(L.wheel[0] + Math.sin(a) * r, L.top - 0.02 + 0.10 * g - 0.3 * g * g, L.wheel[2] + Math.cos(a) * r, n ? 0.05 : 0.09, n ? '#8a4a2c' : '#d0a27c', 0.75 * (1 - g)); } });
+    this.of('brush', (n, t) => { const at = p.brushAt; if (n === 0) up(at, t, 0.06, p.brushHue); else ring(at, t, 0.20, p.brushHue, 16); F.brush += 0.03 * Math.sin(t * 16) * hold(t, 0.1, 0.7, 0.4); }); this.of('word', (n, t) => { F.word += (n ? 0.10 : 0.06) * (hump(t, 0, 0.4) + 0.5 * hump(t, 0.42, 0.3)); ring(L.word, t - 0.1, 0.34, '#ffe6a0', n ? 18 : 10); }); this.of('photo', (n, t) => { F.photo += n ? 0.10 * Math.sin(t * 9) * Math.exp(-t * 1.6) : 0.05 * Math.sin(t * 12) * Math.exp(-t * 2.4); ring([L.photo[0], L.photo[1], L.photo[2]], t, 0.6, '#ffe6a0', n ? 20 : 12); });
+    this.of('kiln', (n, t) => { const k = hold(t, 0.4, 2.4, 1.2); for (let c = 0; c < 7; c += 1) shine(-2.80, 0.20 + 0.04 * (c % 3), -0.35 + 0.05 * (c - 3), 0.26 + 0.05 * Math.sin(t * 9 + c * 2), c % 2 ? '#ff7a1e' : '#ffb347', 0.55 * k); if (n) for (let c = 0; c < 8; c += 1) { const g = ((t * 0.6 + some(c, 3)) % 1); dust(-3.45 + 0.1 * (some(c, 4) - 0.5), 1.2 + 0.7 * g, -0.35, 0.12 + 0.2 * g, '#e8ddca', 0.5 * k * Math.sin(g * Math.PI)); } });
+    this.of('lamps', (n, t) => { const l = p.room.lamps; for (let c = 0; c < 17; c += 1) { const g = t - (n ? Math.abs(c - 14) * 0.09 : 0.05 * some(c, 2)), a = hump(g, 0, 1.3); if (a > 0 && (n || c > 10)) shine(l[c][0], l[c][1] + 0.03 + (n ? 0.05 * a : 0), l[c][2], 0.17 * a, '#ffb347', 0.9 * a); } }); this.of('lights', (n, t) => { for (let c = 0; c < 28; c += 1) { const x = -2.3 + (4.25 * (c + 0.5)) / 28, w = ((c + 0.5) / 28) * 7 % 1, a = hump(t - (n ? Math.abs(c - 14) * 0.05 : c * 0.045), 0, 0.9); if (a > 0) shine(x, 2.42 - 0.13 * 4 * w * (1 - w), -3.26, 0.11, ['#ffd873', '#ff8a5c', '#9fe07a'][n ? c % 3 : 0], a); } });
+    this.of('tree', (n, t) => { F.stir = Math.max(F.stir, (n ? 1.6 : 1) * hold(t, 0.2, 1.2, 1.4)); for (let c = 0; c < (n ? 16 : 7); c += 1) { const g = (t - 0.15 - 0.09 * c) / 2.2; if (g > 0 && g < 1) dust(TREE.at[0] - 1.7 + 2.2 * some(c, 6) + 0.12 * Math.sin(g * 9 + c), 2.9 - 1.5 * g - 0.4 * some(c, 7), TREE.at[2] + 0.9, 0.055, c % 2 ? '#6f8f2f' : '#a5b04a', Math.sin(g * Math.PI) ** 0.5); } });
+    p.room.pots.forEach(([x, y, z, r], k) => this.of(`pot-${k}`, (n, t) => { if (n) ring([x, y + r * 2.4, z + 0.1], t, r * 1.8, '#fff3d8', 12); else up([x, y + r * 2.0, z + 0.1], t, r, '#fff3d8'); })); this.felt = F; return F;
+  }
+  remove() { super.remove(); this.small.dispose(); this.peep.geometry.dispose(); this.peep.material.dispose(); this.peep.removeFromParent(); }
+}

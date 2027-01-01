@@ -67,7 +67,8 @@ float sunThrough(vec3 at) {
 /* --------------------------------------------------------------- pictures -- */
 
 const pic = (w, h, fn) => { const data = new Uint8Array(w * h * 4); for (let j = 0, at = 0; j < h; j += 1) for (let i = 0; i < w; i += 1, at += 4) { const c = fn((i + 0.5) / w, (j + 0.5) / h); for (let q = 0; q < 3; q += 1) data[at + q] = 255 * clamp01(c[q]); data[at + 3] = 255 * clamp01(c[3] ?? 1); } const m = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.UnsignedByteType); m.colorSpace = THREE.SRGBColorSpace; m.magFilter = THREE.LinearFilter; m.minFilter = THREE.LinearMipmapLinearFilter; m.generateMipmaps = true; m.anisotropy = 8; m.needsUpdate = true; return m; };
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), lerp = (a, b, k) => a.map((v, i) => mix(v, b[i], clamp01(k)));
+/** A colour read once: the pictures below ask for the same few at every dot. */
+const read = new Map(), rgb = (h) => { let c = read.get(h); if (!c) read.set(h, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); return c; }, lerp = (a, b, k) => { const q = clamp01(k); return q === 0 ? a : [mix(a[0], b[0], q), mix(a[1], b[1], q), mix(a[2], b[2], q)]; };
 const RED = rgb('#8a3527'), CREAM = rgb('#c79a6c'), OCHRE = rgb('#b06a3c'), INK = rgb('#32201c'), GREEN = rgb('#5d6b4a');
 /** One old cement tile: a star of eight leaves in a ring, and a quarter of a flower in each corner that four tiles make whole. */
 const tile = () => { const m = pic(512, 512, (u, v) => {
