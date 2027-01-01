@@ -8,22 +8,25 @@
  *   line(i, t, T, clock, lens)    what hangs on the front line        changes(i, T)   who puts on what, and when
  *   season(i, t, T)               light, snow, rain                    near(i, t, T)   0 to 1: how far the view has gone in
  *
+ *   seat(worn)                    in a headset everybody has places of their own (poshak-chashma.js); called before all else of a frame
+ *
  * Places are real metres; -z is away from the child, turn 0 looks at the child.
  */
 import { armTo, bow, breathe, fingers, namaste, palmTo, rest, stride, turnHand, wave } from './jadu-folk.js';
 import { AT } from './poshak-aangan.js';
+import * as CHASHMA from './poshak-chashma.js';
 import { SEASONS, between } from './poshak-mausam.js';
 import { TAU, after, clamp, clamp01, during, mix, ramp, smooth, some, track } from './poshak-stuff.js';
 
 /** The two places in the game (under the cards), the places to wait at (behind to the left, under the word), mother on the veranda, mother beside a piece on the line. */
 const GB = [-0.12, -2.12, 0], GG = [0.48, -2.12, -0.05], BW = [-1.18, -2.5, 0.45], GW = [-0.84, -2.68, 0.38], MV = [2.3, -2.3, -0.48], VIA = [1.15, -2.05, -0.25], MR = [1.46, -1.98, -0.3], MB = [0.76, -1.2, -0.42], MB2 = [1.0, -1.2, -0.5];
 /** Where each one stands when a step ends: [x, z, turn]. */
-export const END = {
+const ENDS = {
   boy: [[0.0, -1.33, 0.08], [-0.06, -1.36, 0.85], BW, GB, [-0.16, -1.44, 0.3], GB, GB, [0.04, -1.36, 0.12], GB, [1.2, -2.2, -0.3], [-0.12, -2.2, 0], [-0.34, -1.62, 0.12]],
   girl: [[0.56, -1.33, -0.1], [0.86, -1.36, -0.85], [0.08, -1.36, 0], GG, [0.64, -1.44, -0.35], GG, GG, [0.6, -1.36, -0.1], GG, [1.86, -1.9, -0.55], [0.5, -2.2, -0.05], [0.24, -1.62, -0.05]],
   ma: [[1.06, -1.72, -0.25], [0.42, -2.05, 0], [0.6, -2.05, -0.1], VIA, [0.24, -1.42, 0], MV, MV, VIA, MV, [1.62, -2.5, -0.35], MV, [0.93, -1.82, -0.25]],
 };
-const START = { boy: [-0.5, -1.2, 0.15], girl: [0.95, -1.2, -0.2], ma: [0.3, -2.6, Math.PI - 0.12] };
+const STARTS = { boy: [-0.5, -1.2, 0.15], girl: [0.95, -1.2, -0.2], ma: [0.3, -2.6, Math.PI - 0.12] };
 /** What each one has on when a step ends. */
 export const WORN = { boy: ['summer', 'tee', 'tee', 'kurta', 'kurta', 'school', 'light', 'light', 'light', 'light', 'rain', 'light'], girl: ['lemon', 'lemon', 'frock', 'frock', 'frock', 'schoolgirl', 'lightgirl', 'lightgirl', 'lightgirl', 'lightgirl', 'raingirl', 'wintergirl'], ma: ['kameez', 'kameez', 'kameez', 'kameez', 'saree', 'saree', 'saree', 'shawl', 'shawl', 'saree', 'saree', 'saree'] };
 const BEFORE = { boy: 'summer', girl: 'lemon', ma: 'kameez' };
@@ -55,50 +58,54 @@ export function times(plan, i, lang) {
 /** Into the places of the game when the child's turn comes. */
 const toGame = (T, from, to) => [[T.yours - 0.5, ...from], [T.yours + 0.45, ...to]];
 /** The ways: [second, x, z, turn]; the first is where the last step ended. */
-const WAYS = {
+const PATHS = {
   boy: [
-    () => [[1.55, ...START.boy], [2.6, ...END.boy[0]]],
-    (T) => [[0.1, 0, 0, 0], [1.05, ...BW], [T.c0 - 0.45, ...BW], [T.c0 + 0.75, -0.06, -1.36, 0.12], [T.c1 + 0.05, -0.06, -1.36, 0.12], [T.c1 + 0.35, ...END.boy[1]]],
-    (T) => [[0.1, 0, 0, 0], [1.1, ...BW], [T.c0 + 0.2, ...BW], [T.c0 + 0.8, ...END.boy[2]]],
+    () => [[1.55, ...STARTS.boy], [2.6, ...ENDS.boy[0]]],
+    (T) => [[0.1, 0, 0, 0], [1.05, ...BW], [T.c0 - 0.45, ...BW], [T.c0 + 0.75, -0.06, -1.36, 0.12], [T.c1 + 0.05, -0.06, -1.36, 0.12], [T.c1 + 0.35, ...ENDS.boy[1]]],
+    (T) => [[0.1, 0, 0, 0], [1.1, ...BW], [T.c0 + 0.2, ...BW], [T.c0 + 0.8, ...ENDS.boy[2]]],
     (T) => [[0.1, 0, 0, 0], [T.c0 - 0.45, ...BW], [T.c0 + 0.75, 0.0, -1.36, 0.05], [T.c1 + 1.3, 0.0, -1.36, 0.05], [T.c1 + 1.7, 0.0, -1.36, 0.85], [T.c1 + 2.9, 0.0, -1.36, 0.85], ...toGame(T, [0.0, -1.36, 0.2], GB)],
-    (T) => [[0.5, 0, 0, 0], [1.35, ...BW], [T.c1 - 0.05, ...BW], [T.c1 + 0.95, ...END.boy[4]]],
+    (T) => [[0.5, 0, 0, 0], [1.35, ...BW], [T.c1 - 0.05, ...BW], [T.c1 + 0.95, ...ENDS.boy[4]]],
     (T) => [[0.1, 0, 0, 0], [1.0, ...BW], [T.c0 - 0.45, ...BW], [T.c0 + 0.75, -0.02, -1.36, 0.1], ...toGame(T, [-0.02, -1.36, 0.1], GB)],
     (T) => [[0.25, 0, 0, 0], [1.4, ...BW], [T.c0 - 0.45, ...BW], [T.c0 + 0.75, -0.02, -1.36, 0.1], ...toGame(T, [-0.02, -1.36, 0.1], GB)],
-    () => [[0.1, 0, 0, 0], [0.8, ...END.boy[7]]],
+    () => [[0.1, 0, 0, 0], [0.8, ...ENDS.boy[7]]],
     (T) => [[0.05, 0, 0, 0], [1.05, ...BW], [T.c0 - 0.45, ...BW], [T.c0 + 0.75, -0.02, -1.36, 0.1], ...toGame(T, [-0.02, -1.36, 0.2], GB)],
-    (T) => [[T.name + 0.75, 0, 0, 0], [T.name + 1.95, ...END.boy[9]]],
-    (T) => [[T.c1 + 0.1, 0, 0, 0], [T.c1 + 1.15, -0.04, -1.34, 0.05], [T.yours - 0.5, -0.04, -1.34, 0.1], [T.yours + 0.45, ...END.boy[10]]],
-    () => [[0.2, 0, 0, 0], [0.95, ...END.boy[11]]],
+    (T) => [[T.name + 0.75, 0, 0, 0], [T.name + 1.95, ...ENDS.boy[9]]],
+    (T) => [[T.c1 + 0.1, 0, 0, 0], [T.c1 + 1.15, -0.04, -1.34, 0.05], [T.yours - 0.5, -0.04, -1.34, 0.1], [T.yours + 0.45, ...ENDS.boy[10]]],
+    () => [[0.2, 0, 0, 0], [0.95, ...ENDS.boy[11]]],
   ],
   girl: [
-    () => [[1.5, ...START.girl], [2.35, ...END.girl[0]]],
-    (T) => [[0.25, 0, 0, 0], [1.25, ...GW], [T.c0 + 0.25, ...GW], [T.c0 + 0.95, 0.14, -1.74, 1.3], [T.c1 + 0.3, ...END.girl[1]]],
-    (T) => [[0.05, 0, 0, 0], [0.55, 0.2, -1.62, -1.2], [1.25, ...GW], [T.c0 - 0.15, ...GW], [T.c0 + 0.6, ...END.girl[2]]],
+    () => [[1.5, ...STARTS.girl], [2.35, ...ENDS.girl[0]]],
+    (T) => [[0.25, 0, 0, 0], [1.25, ...GW], [T.c0 + 0.25, ...GW], [T.c0 + 0.95, 0.14, -1.74, 1.3], [T.c1 + 0.3, ...ENDS.girl[1]]],
+    (T) => [[0.05, 0, 0, 0], [0.55, 0.2, -1.62, -1.2], [1.25, ...GW], [T.c0 - 0.15, ...GW], [T.c0 + 0.6, ...ENDS.girl[2]]],
     (T) => [[0.1, 0, 0, 0], [1.15, ...GW], [T.c0 - 0.15, ...GW], [T.c0 + 0.7, -0.12, -2.0, 0.8], [T.c0 + 1.45, 0.22, -1.72, 0.6], [T.c1 + 0.9, 0.54, -1.36, -0.2], [T.c1 + 1.3, 0.54, -1.36, -0.2], [T.c1 + 1.7, 0.54, -1.36, -0.85], [T.c1 + 2.9, 0.54, -1.36, -0.85], ...toGame(T, [0.54, -1.36, -0.2], GG)],
-    (T) => [[0.5, 0, 0, 0], [1.4, ...GW], [T.c1 - 0.35, ...GW], [T.c1 + 0.35, 0.44, -1.98, 1.3], [T.c1 + 0.95, ...END.girl[4]]],
+    (T) => [[0.5, 0, 0, 0], [1.4, ...GW], [T.c1 - 0.35, ...GW], [T.c1 + 0.35, 0.44, -1.98, 1.3], [T.c1 + 0.95, ...ENDS.girl[4]]],
     (T) => [[0.02, 0, 0, 0], [0.5, 0.52, -1.98, -1.0], [1.3, ...GW], [T.c0 - 0.2, ...GW], [T.c0 + 0.75, 0.55, -1.36, -0.1], ...toGame(T, [0.55, -1.36, -0.1], GG)],
     (T) => [[0.1, 0, 0, 0], [1.5, ...GW], [T.c0 - 0.15, ...GW], [T.c0 + 0.75, 0.56, -1.36, -0.05], ...toGame(T, [0.56, -1.36, -0.05], GG)],
-    () => [[0.15, 0, 0, 0], [0.85, ...END.girl[7]]],
+    () => [[0.15, 0, 0, 0], [0.85, ...ENDS.girl[7]]],
     (T) => [[0.05, 0, 0, 0], [1.2, ...GW], [T.c0 - 0.15, ...GW], [T.c0 + 0.75, 0.55, -1.36, -0.1], ...toGame(T, [0.55, -1.36, 0.0], GG)],
-    (T) => [[T.name + 0.6, 0, 0, 0], [T.name + 1.4, 1.12, -1.82, 1.4], [T.name + 1.95, ...END.girl[9]]],
-    (T) => [[T.c1 + 0.25, 0, 0, 0], [T.c1 + 1.25, 0.58, -1.4, -0.1], [T.yours - 0.5, 0.58, -1.4, -0.1], [T.yours + 0.45, ...END.girl[10]]],
-    () => [[0.35, 0, 0, 0], [1.0, ...END.girl[11]]],
+    (T) => [[T.name + 0.6, 0, 0, 0], [T.name + 1.4, 1.12, -1.82, 1.4], [T.name + 1.95, ...ENDS.girl[9]]],
+    (T) => [[T.c1 + 0.25, 0, 0, 0], [T.c1 + 1.25, 0.58, -1.4, -0.1], [T.yours - 0.5, 0.58, -1.4, -0.1], [T.yours + 0.45, ...ENDS.girl[10]]],
+    () => [[0.35, 0, 0, 0], [1.0, ...ENDS.girl[11]]],
   ],
   ma: [
-    () => [[1.0, ...START.ma], [1.7, 0.3, -2.6, 0.2], [2.0, 0.3, -2.6, 0.2], [3.4, ...END.ma[0]]],
-    (T) => [[0.05, 0, 0, 0], [0.7, ...MB], [T.c0 - 0.05, ...MB], [T.c0 + 0.85, ...END.ma[1]]],
-    (T) => [[0.1, 0, 0, 0], [0.6, 0.74, -1.86, 0.2], [1.1, ...MB], [T.c0 - 0.05, ...MB], [T.c0 + 0.9, ...END.ma[2]]],
+    () => [[1.0, ...STARTS.ma], [1.7, 0.3, -2.6, 0.2], [2.0, 0.3, -2.6, 0.2], [3.4, ...ENDS.ma[0]]],
+    (T) => [[0.05, 0, 0, 0], [0.7, ...MB], [T.c0 - 0.05, ...MB], [T.c0 + 0.85, ...ENDS.ma[1]]],
+    (T) => [[0.1, 0, 0, 0], [0.6, 0.74, -1.86, 0.2], [1.1, ...MB], [T.c0 - 0.05, ...MB], [T.c0 + 0.9, ...ENDS.ma[2]]],
     (T) => [[0.05, 0, 0, 0], [0.85, ...MB], [T.c0 - 0.05, ...MB], [T.c0 + 0.95, 0.32, -2.2, 0], [T.yours - 1.1, 0.32, -2.2, 0], [T.yours + 0.55, ...MV], [T.len - 1.3, ...MV], [T.len - 0.2, ...VIA]], // (behind the two; when the cards come, up to the veranda)
-    (T) => [[0.1, 0, 0, 0], [1.05, 1.02, -1.2, -0.5], [T.c0 - 0.05, 1.02, -1.2, -0.5], [T.c0 + 0.85, ...END.ma[4]]],
+    (T) => [[0.1, 0, 0, 0], [1.05, 1.02, -1.2, -0.5], [T.c0 - 0.05, 1.02, -1.2, -0.5], [T.c0 + 0.85, ...ENDS.ma[4]]],
     (T) => [[0.3, 0, 0, 0], [1.15, ...MB2], [T.c0 - 0.05, ...MB2], [T.c0 + 0.45, 1.06, -1.62, 0.4], [T.c1 + 0.15, ...MR], [T.bell + 1.75, ...MR], [T.bell + 2.4, ...MV]],
     (T) => [[T.act - 3.0, 0, 0, 0], [T.act - 2.15, ...VIA], [T.act - 1.45, 1.02, -1.22, -0.45], [T.c0, 1.02, -1.22, -0.45], [T.c0 + 0.6, 1.05, -1.72, -0.6], [T.yours - 1.4, 1.05, -1.72, -0.6], [T.yours - 0.9, ...VIA], [T.yours, ...MV]],
     (T) => [[T.len - 1.25, 0, 0, 0], [T.len - 0.2, ...VIA]],
     (T) => [[0.05, 0, 0, 0], [1.15, ...MB2], [T.c0 - 0.05, ...MB2], [T.c0 + 0.75, ...VIA], [T.c1 + 0.5, ...MV]],
-    () => [[0.2, 0, 0, 0], [0.9, ...END.ma[9]]],
-    (T) => [[T.c1 + 1.3, 0, 0, 0], [T.c1 + 1.9, ...END.ma[10]]],
-    () => [[0.1, 0, 0, 0], [1.4, ...END.ma[11]]],
+    () => [[0.2, 0, 0, 0], [0.9, ...ENDS.ma[9]]],
+    (T) => [[T.c1 + 1.3, 0, 0, 0], [T.c1 + 1.9, ...ENDS.ma[10]]],
+    () => [[0.1, 0, 0, 0], [1.4, ...ENDS.ma[11]]],
   ],
 };
+/** The places that hold now: those of the flat screen, or those of a headset. */
+let lensOn = false, WAYS = PATHS, START = STARTS, BALL = { boy: [0.115, -1.27], girl: [0.62, -1.27] }; const BALLS = BALL;
+export let END = ENDS;
+export function seat(worn) { if (worn === lensOn) return; lensOn = worn; const C = CHASHMA; [WAYS, START, END, BALL, BELL, HEAP, SHOWN] = worn ? [C.WAYS, C.START, C.END, C.BALL, C.BELL, C.HEAP, C.SHOWN] : [PATHS, STARTS, ENDS, BALLS, BELLS, HEAPS, SHOWNS]; }
 /** The frock turns: how far round she is, and how fast (radians a second). */
 function twirl(t, T) { let a = 0, v = 0; for (const [from, over, turns] of [[T.c1 - 0.05, 1.9, 2], [T.c1 + 3.0, 1.35, -1]]) { const u = clamp01((t - from) / over); a += turns * TAU * (u * u * u * (u * (u * 6 - 15) + 10)); if (u > 0 && u < 1) v += (turns * TAU * 30 * u * u * (1 - u) ** 2) / over; } return [a, v]; }
 /** How high the ground is: the step of the veranda. */
@@ -168,7 +175,7 @@ function plays(name, who, t, T, h) {
 }
 /** Mother beside a piece on the line: one hand at its peg, the other shows it; then she steps back, claps, and folds her hands. `x`, `low`: where the free hand shows. */
 function holdsUp(who, t, T, h, x, low = 0.86) {
-  const { face, sees, all } = h, w = changes(T.i, T)[0]?.who ?? 'boy', on = during(t, 0.75, T.c0 + 0.25, 0.4, 0.4); face.smile = 0.85; if (t < T.c0) { if ((t * 0.55) % 1 > 0.45) h.out.see = [0, 0.8, 0.13, 0.55]; else sees(x, 1.0, -0.8, 0.5); } handTo(who, R, x + 0.02, 1.085, -0.8, [-0.55, 0.75, 0.35], [-0.6, -0.1, 0.75], { much: on, hold: 'grab' }); /* the other hand lies on her hip */ palmTo(who, L, who.wide * 0.98, 0.17, 0.06, [-0.75, -0.45, 0.5], [-0.8, 0, -0.45], { much: on, hold: 'give' }); void low;
+  /* (in a headset she stands between two uniforms, and has the other one in her left hand) */ if (lensOn) x = [0, 0.33, 0.33, 0.33, 0, 0.08, 0, 0, 0.2][T.i] ?? x; const two = lensOn && T.i === 5, { face, sees, all } = h, w = changes(T.i, T)[0]?.who ?? 'boy', on = during(t, 0.75, T.c0 + 0.25, 0.4, 0.4); face.smile = 0.85; if (t < T.c0) { if ((t * 0.55) % 1 > 0.45) h.out.see = [0, 0.8, 0.13, 0.55]; else sees(x, 1.0, -0.8, 0.5); } handTo(who, R, x + 0.02, lensOn ? 1.0 : 1.085, -0.8, [-0.55, 0.75, 0.35], [-0.6, -0.1, 0.75], { much: on, hold: 'grab' }); /* the other hand lies on her hip */ if (two) handTo(who, L, 0.3, 1.0, -0.8, [0.55, 0.75, 0.35], [0.6, -0.1, 0.75], { much: on, hold: 'grab' }); else palmTo(who, L, who.wide * 0.98, 0.17, 0.06, [-0.75, -0.45, 0.5], [-0.8, 0, -0.45], { much: on, hold: 'give' }); void low;
   claps(who, t, during(t, T.c1 + 0.1, T.c1 + 2.4, 0.5, 0.5), 1.9); if (t > T.c0 + 0.1 && t < T.c1 + 2.2) h.other(w === 'ma' ? 'girl' : w); face.laugh = 0.45 * during(t, T.c1, T.c1 + 2.2); folds(who, ramp(T.c1 + 2.4, T.c1 + 2.9, t)); void all;
 }
 /** Her hands folded before her. */
@@ -202,7 +209,7 @@ const ACTS = [
   { // 5. The saree: the silk flies out from mother's hand, then she is in it, and the children come to her.
     boy(who, t, T, h) { const { face, sees } = h; if (t < T.c0) sees(0.3, 0.9, -0.8, 0.55); else h.other('ma'); face.oh = 0.6 * during(t, T.c0 + 0.5, T.c1 + 0.3, 0.25); face.browUp = 0.6 * during(t, T.c0 + 0.3, T.c1 + 0.8); const c = during(t, T.c1 + 0.9, T.len + 9, 0.5); if (c > 0) { who.body.rotation.z -= 0.09 * c; who.head.rotation.z -= 0.13 * c; palmTo(who, L, 0.13, who.torso * 0.78, 0.13, [0.75, 0.5, 0.2], [0.5, 0, -0.8], { much: c, hold: 'flat' }); h.out.see = [0, 0.8, 0.13, 0.55]; face.laugh = 0.45 * c * (0.7 + 0.3 * Math.sin(t * 2)); } },
     girl(who, t, T, h) { const { face } = h; if (t > T.c0) h.other('ma'); else h.sees(0.3, 0.9, -0.8, 0.55); face.laugh = 0.55 * during(t, 0.4, T.c0 + 0.4); claps(who, t, during(t, T.c0 + 0.3, T.c1 - 0.3, 0.3, 0.3)); const c = during(t, T.c1 + 0.9, T.len + 9, 0.5); if (c > 0) { who.body.rotation.z += 0.09 * c; who.head.rotation.z += 0.13 * c; palmTo(who, R, -0.13, who.torso * 0.78, 0.13, [-0.75, 0.5, 0.2], [-0.5, 0, -0.8], { much: c, hold: 'flat' }); h.out.see = [0, 0.8, 0.13, 0.55]; } face.laugh = Math.max(face.laugh, 0.5 * c); },
-    ma(who, t, T, h) { const { face } = h, on = during(t, 0.85, T.c0 + 0.3, 0.4, 0.4), f = 0.03 * Math.sin(t * 5.2); /* she holds the end of the silk, and it flies */ handTo(who, R, 0.62, 1.0 + f, -0.92, [-0.7, 0.45, 0.5], [-0.4, -0.2, 0.85], { much: on, hold: 'grab' }); palmTo(who, L, who.wide * 0.98, 0.17, 0.06, [-0.75, -0.45, 0.5], [-0.8, 0, -0.45], { much: on, hold: 'give' }); if (t < T.c0) h.out.see = (t * 0.5) % 1 > 0.4 ? [0, 0.8, 0.13, 0.55] : [0.4, 1.0, -0.8, 0.5]; const a = during(t, T.c0 + 0.8, T.c1 + 0.75, 0.4, 0.4); for (const j of [R, L]) { const s = who.arms[j].s; palmTo(who, j, s * 0.3, 0.28, 0.12, [s * 0.75, -0.35, 0.4], [0, 0.35, 1], { much: a, hold: 'open' }); } face.smile = 0.85; face.laugh = 0.4 * during(t, T.c1, T.c1 + 1.0) + 0.35 * during(t, T.c1 + 2.0, T.c1 + 3.4); const c = during(t, T.c1 + 0.8, T.len + 9, 0.6); /* a hand on each of them */ for (const j of [R, L]) { const s = who.arms[j].s, p = h.all[j === L ? 'girl' : 'boy'].place; palmTo(who, j, (p.x - h.place.x) * 0.86, 0.74 - who.leg + 0.02, p.z - h.place.z + 0.05, [s * 0.35, -0.9, 0.2], [-s * 0.45, -0.3, 0.6], { much: c, hold: 'give' }); } if (t > T.c1 + 0.9 && t < T.c1 + 2.6) h.other(t < T.c1 + 1.7 ? 'girl' : 'boy'); },
+    ma(who, t, T, h) { const { face } = h, on = during(t, 0.85, T.c0 + 0.3, 0.4, 0.4), f = 0.03 * Math.sin(t * 5.2); /* she holds the end of the silk, and it flies */ handTo(who, R, lensOn ? 0.53 : 0.62, (lensOn ? 0.96 : 1.0) + f, -0.92, [-0.7, 0.45, 0.5], [-0.4, -0.2, 0.85], { much: on, hold: 'grab' }); palmTo(who, L, who.wide * 0.98, 0.17, 0.06, [-0.75, -0.45, 0.5], [-0.8, 0, -0.45], { much: on, hold: 'give' }); if (t < T.c0) h.out.see = (t * 0.5) % 1 > 0.4 ? [0, 0.8, 0.13, 0.55] : [0.4, 1.0, -0.8, 0.5]; const a = during(t, T.c0 + 0.8, T.c1 + 0.75, 0.4, 0.4); for (const j of [R, L]) { const s = who.arms[j].s; palmTo(who, j, s * 0.3, 0.28, 0.12, [s * 0.75, -0.35, 0.4], [0, 0.35, 1], { much: a, hold: 'open' }); } face.smile = 0.85; face.laugh = 0.4 * during(t, T.c1, T.c1 + 1.0) + 0.35 * during(t, T.c1 + 2.0, T.c1 + 3.4); const c = during(t, T.c1 + 0.8, T.len + 9, 0.6); /* a hand on each of them */ for (const j of [R, L]) { const s = who.arms[j].s, p = h.all[j === L ? 'girl' : 'boy'].place; palmTo(who, j, (p.x - h.place.x) * 0.86, 0.74 - who.leg + 0.02, p.z - h.place.z + 0.05, [s * 0.35, -0.9, 0.2], [-s * 0.45, -0.3, 0.6], { much: c, hold: 'give' }); } if (t > T.c1 + 0.9 && t < T.c1 + 2.6) h.other(t < T.c1 + 1.7 ? 'girl' : 'boy'); },
   },
   { // 6. The uniform: bags on their backs, the bell rings, they march and wave.
     boy(who, t, T, h) { wants(who, L, t, T, h, 0.0); off(who, 'boy', t, T, h); },
@@ -212,7 +219,7 @@ const ACTS = [
   { // 7. Summer: the sun swells, they shade their eyes; light cotton comes; a hat, a cup of cool water.
     boy(who, t, T, h) { hot(who, L, t, T, h); const { face } = h, on = during(t, T.c0 + 0.6, T.c1 + 0.7, 0.3, 0.35), H = T.fetch; admires(who, t, on, h); face.laugh = Math.max(face.laugh ?? 0, 0.6 * on, 0.75 * during(t, H + 0.6, H + 2.0, 0.3)); const b = during(t, H + 0.3, H + 1.7, 0.35, 0.4); /* both hands at the brim of the hat */ for (const j of [R, L]) { const s = who.arms[j].s; palmTo(who, j, s * who.R * 1.18, who.torso + who.R * 1.42, who.R * 0.5, [-s * 0.2, 0.85, 0.3], [-s, -0.2, 0.1], { much: b, hold: 'give' }); } if (t > H - 0.3 && t < H + 0.4) h.sees(h.place.x + 0.1, 1.3, h.place.z + 0.3, 0.5); face.glad = glee(t, H + 0.9); if (t > T.turns) windy(who, R, t, T, h); },
     girl(who, t, T, h) { hot(who, R, t, T, h); const { face } = h, on = during(t, T.c0 + 0.6, T.c1 + 0.4, 0.3, 0.3); admires(who, t, on, h, 0.12); face.laugh = Math.max(face.laugh ?? 0, 0.55 * on); const [take, drink] = sips(t, T), s = who.arms[L].s; if (take > 0 && t < T.c1 + 1.3) h.other('ma'); palmTo(who, L, mix(s * 0.13, s * 0.035, drink), mix(who.torso * 0.86, who.torso + who.R * 0.36, drink), mix(0.21, who.R * 1.28, drink), [-s * mix(0.35, 0.85, drink), 0.1, mix(0.9, 0.25, drink)], [-s * mix(0.85, 0.3, drink), 0, mix(-0.35, -1, drink)], { much: take, hold: 'grab' }); who.head.rotation.x -= 0.2 * drink; face.laugh = Math.max(face.laugh * (1 - drink), 0.7 * during(t, T.c1 + 3.0, T.c1 + 4.0, 0.3)); face.oh = 0.5 * drink; face.glad = glee(t, T.c1 + 3.1); if (t > T.turns) windy(who, L, t, T, h); },
-    ma(who, t, T, h) { const { face, sees } = h; face.smile = 0.8; const on = during(t, T.act - 1.45, T.c0 + 0.25, 0.4, 0.35); shades(who, L, during(t, T.sun, T.act - 1.6, 0.4, 0.35)); if (t > T.sun - 0.2 && t < T.act - 1.6) sees(...SUN, 0.4); handTo(who, R, 0.62, 1.085, -0.8, [-0.55, 0.75, 0.35], [-0.6, -0.1, 0.75], { much: on, hold: 'grab' }); handTo(who, L, 0.7, 0.8, -0.86, [-0.75, 0.1, 0.55], [0.1, 0.95, 0.5], { much: on * 0.9, hold: 'give' }); const [take] = sips(t, T), give = Math.max(during(t, T.c0 + 0.5, T.c1 + 1.3, 0.4, 0.4), during(t, T.yours - 1.8, T.yours + 0.7, 0.4, 0.4)); palmTo(who, R, -0.2, 0.36, 0.3, [-0.45, 0.1, 0.9], [0.85, 0, 0.35], { much: give, hold: 'grab' }); if (t > T.c0 && t < T.yours - 0.8) h.other('girl'); void take; face.laugh = 0.45 * during(t, T.c1 + 1.0, T.c1 + 3.4); folds(who, during(t, Math.max(T.c1 + 1.9, T.fetch + 0.5), T.yours - 1.8, 0.5, 0.3)); if (t > T.turns) sees(-0.6, 1.9, -2.2, 0.5); },
+    ma(who, t, T, h) { const { face, sees } = h; face.smile = 0.8; const on = during(t, T.act - 1.45, T.c0 + 0.25, 0.4, 0.35); shades(who, L, during(t, T.sun, T.act - 1.6, 0.4, 0.35)); if (t > T.sun - 0.2 && t < T.act - 1.6) sees(...SUN, 0.4); handTo(who, R, lensOn ? 0.18 : 0.62, lensOn ? 1.0 : 1.085, -0.8, [-0.55, 0.75, 0.35], [-0.6, -0.1, 0.75], { much: on, hold: 'grab' }); handTo(who, L, lensOn ? 0.48 : 0.7, 0.8, -0.86, [-0.75, 0.1, 0.55], [0.1, 0.95, 0.5], { much: on * 0.9, hold: 'give' }); const [take] = sips(t, T), give = Math.max(during(t, T.c0 + 0.5, T.c1 + 1.3, 0.4, 0.4), during(t, T.yours - 1.8, T.yours + 0.7, 0.4, 0.4)); palmTo(who, R, -0.2, 0.36, 0.3, [-0.45, 0.1, 0.9], [0.85, 0, 0.35], { much: give, hold: 'grab' }); if (t > T.c0 && t < T.yours - 0.8) h.other('girl'); void take; face.laugh = 0.45 * during(t, T.c1 + 1.0, T.c1 + 3.4); folds(who, during(t, Math.max(T.c1 + 1.9, T.fetch + 0.5), T.yours - 1.8, 0.5, 0.3)); if (t > T.turns) sees(-0.6, 1.9, -2.2, 0.5); },
   },
   { // 8. Winter: they hug themselves; the first flake lands on her nose; then it snows and all grows white.
     boy(who, t, T, h) { const { face, sees } = h, f = FLAKE(T); shivers(who, t, during(t, T.act - 0.35, T.len + 9, 0.5) * (1 - 0.95 * during(t, f + 1.1, f + 4.0, 0.4, 0.5))); /* a shiver that is fun: big eyes and a grin */ face.cold = 0.7; face.smile = 1.5; face.wide = 0.55; face.browUp = 0.3; if (t > f - 0.5 && t < f + 1.3) h.other('girl', 0.05); points(who, L, 0.17, who.torso * 1.05, 0.17, during(t, f + 0.15, f + 1.15, 0.3)); face.laugh = 0.75 * during(t, f + 0.2, f + 1.5, 0.25); const c = during(t, f + 1.4, f + 4.0, 0.4, 0.4); catches(who, R, c, 0.13); if (c > 0.4) sees(h.place.x - 0.1, 1.1 + 0.25 * Math.sin(t * 1.3), h.place.z + 0.5, 0.5); face.oh = 0.4 * during(t, f + 1.5, f + 2.4, 0.3); },
@@ -227,7 +234,7 @@ const ACTS = [
   { // 10. The rain: the first big drops; they run under the roof and hold out their hands.
     boy(who, t, T, h) { const { face, sees } = h, run = T.name + 0.75; if (t < run) sees(h.place.x, 1.6, h.place.z + 0.5, 0.6); catches(who, L, during(t, 0.15, run + 0.1, 0.35, 0.25), 0.13); face.oh = 0.55 * during(t, T.name - 0.1, run + 0.2, 0.25); face.browUp = 0.6 * during(t, 0.1, run + 0.5); face.laugh = 0.7 * during(t, run + 0.3, run + 2.4, 0.3); const c = during(t, run + 1.9, T.len - 0.3, 0.45, 0.4); catches(who, R, c, 0.2, 0.95); if (c > 0.4) (t % 3 < 1.6 ? sees(0.75, 0.62, -1.3, 0.6) : h.other('girl')); face.laugh = Math.max(face.laugh, 0.45 * c); face.glad = glee(t, run + 3.2); },
     girl(who, t, T, h) { const { face, sees } = h, run = T.name + 0.6; if (t < run) sees(h.place.x, 1.6, h.place.z + 0.5, 0.6); const u = during(t, T.name - 0.05, run + 1.1, 0.25, 0.3); /* both hands over her head as she runs */ for (const j of [R, L]) { const s = who.arms[j].s; palmTo(who, j, s * who.R * 0.35, who.torso + who.R * 2.05, who.R * 0.25, [-s, 0.1, 0.15], [0, -1, 0], { much: u, hold: 'flat' }); } face.oh = 0.5 * during(t, T.name - 0.1, run + 0.2, 0.25); face.laugh = 0.8 * during(t, run + 0.2, run + 2.6, 0.3); claps(who, t, during(t, run + 2.0, run + 4.0, 0.4, 0.4)); const c = during(t, run + 4.2, T.len - 0.3, 0.4, 0.4); catches(who, R, c, 0.14, 0.95); if (t > run + 1.4) (t % 3.4 < 2 ? sees(0.3, 0.4, -1.5, 0.55) : (h.out.see = [0, 0.8, 0.13, 0.55])); face.glad = glee(t, run + 2.3); },
-    ma(who, t, T, h) { const { face, sees } = h, a = during(t, T.name - 0.1, T.name + 2.2, 0.4, 0.5); /* come, quickly! */ for (const j of [R, L]) { const s = who.arms[j].s, b = Math.sin(t * 7); palmTo(who, j, s * 0.24, 0.5 + 0.03 * b, 0.32, [s * 0.1, 0.5 + 0.2 * b, 0.8], [0, 0.8, -0.4], { much: a, hold: 'open' }); } face.smile = 0.8; face.laugh = 0.5 * during(t, T.name + 1.2, T.name + 3.4); if (t < T.name + 3) h.other(t % 2 < 1 ? 'boy' : 'girl'); else sees(-0.2, 0.9, -1.6, 0.5); folds(who, ramp(T.name + 2.2, T.name + 2.8, t)); },
+    ma(who, t, T, h) { const { face, sees } = h, a = during(t, T.name - 0.1, T.name + 2.2, 0.4, 0.5); if (lensOn) { /* in a headset the children stay before the eyes: she does not call them, she holds out a hand too */ catches(who, R, during(t, T.name + 0.2, T.len - 0.3, 0.5, 0.4), 0.2, 0.9); } else /* come, quickly! */ for (const j of [R, L]) { const s = who.arms[j].s, b = Math.sin(t * 7); palmTo(who, j, s * 0.24, 0.5 + 0.03 * b, 0.32, [s * 0.1, 0.5 + 0.2 * b, 0.8], [0, 0.8, -0.4], { much: a, hold: 'open' }); } face.smile = 0.8; face.laugh = 0.5 * during(t, T.name + 1.2, T.name + 3.4); if (t < T.name + 3) h.other(t % 2 < 1 ? 'boy' : 'girl'); else sees(-0.2, 0.9, -1.6, 0.5); if (!lensOn) folds(who, ramp(T.name + 2.2, T.name + 2.8, t)); },
   },
   { // 11. The raincoat and the umbrella: out again, and into the puddle.
     boy(who, t, T, h) { const { face, sees } = h; if (t < T.c0) sees(t > T.umbrella - 0.1 ? 0.5 : 0, 0.9, -0.8, 0.6); points(who, R, -0.15, who.torso * 1.3, 0.19, during(t, T.name - 0.1, T.c0 + 0.2, 0.3)); face.browUp = 0.5 * during(t, 0.4, T.c0); face.oh = 0.4 * during(t, T.umbrella, T.umbrella + 0.7, 0.2); let joy = 0; for (const [at, w] of splashes(T)) if (w === 'boy') { jump(who, t, at, 0.13); joy = Math.max(joy, during(t, at, at + 1.1, 0.2, 0.4)); if (Math.abs(t - at - 0.2) < 0.3) sees(h.place.x, 0.1, h.place.z + 0.4, 0.5); } face.laugh = Math.max(0.5 * during(t, T.c1 - 0.2, T.yours, 0.3), 0.9 * joy); face.glad = glee(t, splashes(T)[0][0] + 0.45); },
@@ -240,7 +247,7 @@ const ACTS = [
   },
 ];
 /** Where the sun stands when it swells; the bell under the eave; where the snowman stands. */
-export const SUN = [0.7, 8.0, -17], BELL = [1.2, 1.52, -1.46], HEAP = [1.02, 0.35, -1.66];
+export const SUN = [0.7, 8.0, -17]; const BELLS = [1.2, 1.52, -1.46], HEAPS = [1.02, 0.35, -1.66]; export let BELL = BELLS, HEAP = HEAPS;
 export const pull = (t, T) => { let k = 0; for (const a of [0, 0.5, 1.0]) k += Math.max(0, Math.sin(Math.PI * clamp01((t - T.bell - a) / 0.3))); return k; };
 /** The first flake is on her nose at this second; the snowman comes rolling from this one on. */
 export const FLAKE = (T) => T.snow - 0.35, SNOWMAN = (T) => T.c1 + 0.35;
@@ -261,11 +268,11 @@ function warm(who, name, t, T, h) { const { face } = h, on = during(t, T.c0 + 0.
 /** The end: each shows a season with its clothes; the bow; a wave. */
 function ends(who, name, t, T, h) { const { face, sees } = h, b = T.act + 2.6, i = name === 'boy' ? R : L, turn = lit(t, T), at = SHOWN[Math.max(0, turn)]; if (turn >= 0 && t < b) sees(at, 1.05, -0.8, 0.5); points(who, i, who.arms[i].s * 0.13, who.torso * 1.45, 0.2, during(t, T.act - 0.1, b - 0.1, 0.4, 0.35)); face.laugh = 0.45 * during(t, T.act, b, 0.4) + 0.6 * during(t, b + 1.7, T.len + 9, 0.4); namaste(who, during(t, b, b + 1.9, 0.5, 0.5), 0); bow(who, during(t, b + 0.4, b + 1.5, 0.4, 0.4)); wave(who, i, t, during(t, b + 2.0, T.len + 9, 0.4)); face.glad = glee(t, b + 2.6 + (i ? 0.4 : 0)); }
 /** The last step: which of the three seasons is lit now (0 summer, 1 winter, 2 rain, -1 none), and where their clothes hang. */
-export const SHOWN = [-0.13, 0.17, 0.68]; export const lit = (t, T) => { const k = Math.floor((t - T.act + 0.15) / 0.85); return k < 0 || k > 2 ? -1 : k; };
+const SHOWNS = [-0.13, 0.17, 0.68]; export let SHOWN = SHOWNS; export const lit = (t, T) => { const k = Math.floor((t - T.act + 0.15) / 0.85); return k < 0 || k > 2 ? -1 : k; };
 /** The game with the ball: who has the turn swings the foot; the other waits with bent knees; both look at the ball. */
 function balls(name, who, t, T, h) { if (t < T.c1 + 0.2) return; const b = ballAt(t, T), foot = name === 'boy' ? L : R; h.sees(b[0], b[1], b[2], 0.6); let joy = 0; for (const [at, w] of kicks(T)) { if (w === name) { kick(who, foot, t, at); joy = Math.max(joy, during(t, at, at + 0.9, 0.12, 0.4)); } else { const c = during(t, at, at + 0.95, 0.3, 0.3); who.hips.position.y -= who.leg * 0.05 * c; for (const a of who.arms) a.shoulder.rotation.z += a.s * 0.25 * c; } } h.face.laugh = Math.max(h.face.laugh ?? 0, 0.45 + 0.4 * joy); h.face.oh = 0; }
 /** Where the ball is: on the ground by the boy's foot, or on its way. */
-export function ballAt(t, T) { const rest2 = { boy: [0.115, -1.27], girl: [0.62, -1.27] }, l = kicks(T); let at = rest2.boy, y = 0.088, roll = 0; for (const [k, who] of l) { if (t < k) break; const a = rest2[who], b = rest2[who === 'boy' ? 'girl' : 'boy'], u = clamp01((t - k) / 0.72), e = 1 - (1 - u) ** 1.7; at = [mix(a[0], b[0], e), a[1]]; y = 0.088 + 0.17 * Math.max(0, 4 * (u / 0.62) * (1 - u / 0.62)) + 0.03 * Math.max(0, Math.sin(Math.PI * clamp01((u - 0.62) / 0.38))); roll = at[0]; } return [at[0], y, at[1], -(at[0] - 0.115) / 0.088]; }
+export function ballAt(t, T) { const rest2 = BALL, l = kicks(T); let at = rest2.boy, y = 0.088, roll = 0; for (const [k, who] of l) { if (t < k) break; const a = rest2[who], b = rest2[who === 'boy' ? 'girl' : 'boy'], u = clamp01((t - k) / 0.72), e = 1 - (1 - u) ** 1.7; at = [mix(a[0], b[0], e), a[1]]; y = 0.088 + 0.17 * Math.max(0, 4 * (u / 0.62) * (1 - u / 0.62)) + 0.03 * Math.max(0, Math.sin(Math.PI * clamp01((u - 0.62) / 0.38))); roll = at[0]; } return [at[0], y, at[1], -(at[0] - rest2.boy[0]) / 0.088]; }
 /** A sweet in the open hand: before the chest, or held out to the other. */
 function sweetHand(who, i, much, give) { const s = who.arms[i].s; palmTo(who, i, mix(s * 0.1, s * 0.03, give), who.torso * mix(0.72, 0.74, give), mix(0.16, 0.235, give), [-s * mix(0.5, 0.05, give), 0.12, mix(0.8, 1, give)], [0, 1, 0.05], { much, hold: 'give' }); }
 function takes(who, i, much, eat) { const s = who.arms[i].s; palmTo(who, i, mix(s * 0.06, s * 0.02, eat), mix(who.torso * 0.74, who.torso + who.R * 0.42, eat), mix(0.2, who.R * 1.12, eat), [-s * mix(0.3, 0.75, eat), mix(0.1, 0.55, eat), mix(0.9, 0.1, eat)], [mix(0, 0, eat), mix(1, 0.3, eat), mix(0.05, -1, eat)], { much, hold: 'give' }); }
@@ -292,13 +299,13 @@ export function line(i, t, T, clock, lens = false) {
   if (i === 8) { come('sweater', 0.03, 1.42); come('capG', 0.46, 0.95, Math.max(0.35, T.cap - 1.0), { own: 2.6, tip: 0.16 }); /* the mittens hang beside the heads, never over them (in a headset the board with the word fills the place left of the boy) */ come('mitten', lens ? 0.13 : -0.2, 0.7, T.c1 - 0.1, { own: 3 }); come('mittenG', lens ? 0.62 : 0.18, 0.7, T.c1, { own: 3.7 }); }
   if (i === 10) come('raincoat', -0.02, 1.22);
   if (i === 11) for (const [j, [n, x, k, y]] of [['cotton', SHOWN[0] - 0.075, 0.54, 0], ['sweater', SHOWN[1] - 0.07, 0.62, 0], ['cap', SHOWN[1] + 0.09, 0.5, 0], ['raincoat', SHOWN[2], 0.62, 0]].entries()) { const own = j < 1 ? 0 : j < 3 ? 1 : 2, on = during(t, T.act - 0.15 + own * 0.85, T.act + 0.7 + own * 0.85, 0.25), up = j === 2 ? 0.14 : 0; come(n, x, k * (1 + 0.14 * on), j === 3 ? 1.35 : 0.3 + j * 0.12, { y, own: j * 1.3, tip: up }); const q = l.at(-1); if (q) q.a += 0.3 * on * Math.sin((t - T.act) * 7); }
-  if (lens) for (const q of l) { q.x = q.x * 0.84 + 0.05; q.k *= 0.84; if (q.y) q.y *= 0.84; } return l;
+  /* (in a headset some hang at a place of their own; what comes or goes keeps its way) */ if (lens) for (const q of l) { q.x = q.x * 0.84 + 0.05 + (CHASHMA.ASIDE[i === 0 && t < 2.25 ? 'first' : i]?.[q.n] ?? 0); q.k *= 0.84; if (q.y) q.y *= 0.84; } return l;
 }
 /** The word: from which second it hangs, and until when. Before the season turns it rolls up: what a word says is true as long as it hangs there. */
 export const word = (i, t, T) => (i === 0 ? pop2(t, T.name - 0.12) : i === 7 || i === 9 ? pop2(t, Math.max(0.1, T.name - 0.12)) : Math.max(1 - ramp(0, 0.28, t), pop2(t, Math.max(0.32, T.name - 0.12)))) * (1 - ramp(T.turns - 0.1, T.turns + 0.3, t)), wordOf = (i, t) => (i && i !== 7 && i !== 9 && t < 0.3 ? i - 1 : i);
 const pop2 = (t, from) => { const u = (t - from) / 0.55; return u <= 0 ? 0 : u >= 1 ? 1 : 1 - (1 - u) ** 3; };
 /** How high the line is pulled: it comes down when mother stands beside a piece (then it does not cross her face), and goes up over the heads for what follows. */
-export const hoist = (i, t, T) => { const low = [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0][i]; return low ? (i === 6 ? 1 - during(t, T.act - 2.5, T.c0 + 1.0, 0.7, 0.9) : 1 - during(t, -0.2, T.c0 + 1.0, 0.7, 0.9)) * (i === 4 ? /* over mother's head */ 2 : 1) : 1; };
+export const hoist = (i, t, T) => { const low = [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0][i]; /* in a headset only half as far: the cloth with the word stays over the heads of the two who wait */ const d = lensOn ? 0.5 : 1; return low ? (i === 6 ? 1 - d * during(t, T.act - 2.5, T.c0 + 1.0, 0.7, 0.9) : 1 - d * during(t, -0.2, T.c0 + 1.0, 0.7, 0.9)) * (i === 4 ? /* over mother's head */ 2 : 1) : 1; };
 
 /** What somebody wears in this moment. */
 export function wears(name, i, t, T) { let on = i ? WORN[name][i - 1] : BEFORE[name]; for (const c of changes(i, T)) if (c.who === name && t >= c.at + c.over * c.down) on = c.to; return on; }

@@ -7,7 +7,7 @@ import { after, clamp01, mix, smooth } from './purvai-stuff.js';
 
 const RED = '#c5301c', INK = '#4a2211', CREAM = '#fff4dc';
 /** `x`: the middle of the word from the child's eyes; `y`: the foot of its lowest row; `cap`: how tall a letter is; `most`: how wide a word may be. */
-const FLAT = { x: -2.50, y: 1.32, z: -3.2, cap: 0.300, small: 0.150, most: 2.35 }, OVER = { /* over the wind sock: beside it stands its pole */ x: 0.10, y: 2.42, z: -3.2, cap: 0.240, small: 0.140, most: 1.6 }, LENS = { x: -1.26, y: 1.62, z: -3.2, cap: 0.270, small: 0.150, most: 1.75 };
+const FLAT = { x: -2.50, y: 1.32, z: -3.2, cap: 0.300, small: 0.150, most: 2.35 }, OVER = { /* in a headset, right of the children and under the wind sock */ x: 0.98, y: 0.57, z: -2.62, cap: 0.215, small: 0.122, most: 1.05 }, LENS = { x: -1.04, y: 1.62, z: -3.2, cap: 0.270, small: 0.150, most: 1.56 };
 const pop = (t, from, over) => { const k = clamp01((t - from) / over); return k <= 0 ? 0 : 1 + 2.0 * (k - 1) ** 3 + 1.0 * (k - 1) ** 2; };
 function solid(font, text) {
   const shapes = []; let pen = 0; const s = 1 / font.unitsPerEm; for (const char of [...text]) { const glyph = font.glyphs[char]; if (!glyph) { pen += 0.3; continue; } const path = new THREE.ShapePath(), at = pen, x = (v) => v * s + at; for (const c of glyph.commands) { if (c[0] === 'M') path.moveTo(x(c[1]), -c[2] * s); else if (c[0] === 'L') path.lineTo(x(c[1]), -c[2] * s); else if (c[0] === 'Q') path.quadraticCurveTo(x(c[1]), -c[2] * s, x(c[3]), -c[4] * s); else if (c[0] === 'C') path.bezierCurveTo(x(c[1]), -c[2] * s, x(c[3]), -c[4] * s, x(c[5]), -c[6] * s); } shapes.push(...path.toShapes(false)); pen += glyph.advance * s + 0.06; }
